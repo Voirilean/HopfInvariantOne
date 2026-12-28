@@ -85,6 +85,7 @@ import HopfInvariantOne.Specs.CobarReduceLead
 import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.ConeRelAux
 import HopfInvariantOne.Specs.CupCommAux
+import HopfInvariantOne.Specs.CupSquareFromSlicesAux
 import HopfInvariantOne.Specs.HopfConstructionAux
 import HopfInvariantOne.Specs.HopfCupSquareAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
