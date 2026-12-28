@@ -1,0 +1,16 @@
+\section{Card \texttt{M3H3}: cup square of the Hopf construction}
+
+\subsection{Literature}
+Adams 1960, \S 1.1 p.~21, records that an H-space structure on $S^{n-1}$ produces a map of Hopf invariant one, citing Whitehead~\cite{Whitehead1950}. The cohomological computation used here is the relative-diagonal argument of Lecture~15, Lemma~15.6, in the Hopf-construction notes accompanying Miller, \emph{Vector Fields on Spheres}, together with Kirsche, \emph{Topological K-theory}, Claim~2.6. The cup product is the Alexander--Whitney product of Hatcher~\S 3.2.
+
+\subsection{Reduction}
+The locked target asks: for $n\ge 2$, a unital multiplication $\mu$ on $S^{n-1}$, a Hopf construction $f$ of $\mu$, and a class $u\in H^n(M_f;\mathbb{Z}_2)$ restricting nontrivially to the bottom cell, one has $u\smile u\neq 0$.
+
+The parent card is reduced to three independent bundles in \texttt{Specs/HopfCupSquareAux.lean}:
+\begin{enumerate}
+  \item \texttt{BottomCollapseBundle} (\texttt{M3H3A}): for $n\ge 2$, $\operatorname{relToAbs}$ is bijective in degree $n+n$. This is item~2 of Lemma~15.6: $H^{2n}(M_f,S^n)\cong H^{2n}(M_f)$, using the long exact sequence of the pair together with vanishing of $H^{2n}(S^n)$, $H^{2n-1}(S^n)$ and $H^{2n-1}(M_f)$.
+  \item \texttt{HopfDiskModelBundle} (\texttt{M3H3B}): the Hopf construction extends to a relative homeomorphism $(D^n\times D^n,\partial)\to(M_f,S^n)$, as in Miller pp.~5--6 and the identification $C(X*Y)\cong C_+X\times C_-Y$.
+  \item \texttt{UnitalSliceBundle} (\texttt{M3H3C}): using the two-sided unit of $\mu$, the axial slices have degree one, so $u\smile u$ is the image of a nonzero relative class. This is Lemma~15.6 with $a=b=1$, equivalently Kirsche Claim~2.6.
+\end{enumerate}
+
+The reduction in \texttt{CupSquare/Main.lean} applies bijectivity of $\operatorname{relToAbs}$ to conclude that a nonzero relative preimage forces $u\smile u\neq 0$.
