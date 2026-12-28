@@ -122,6 +122,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularDiag
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondegenerate
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
 import HopfInvariantOne.Specs.BottomClassAux
+import HopfInvariantOne.Specs.Chapter2Ext
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CobarReduceLead
@@ -136,10 +137,12 @@ import HopfInvariantOne.Specs.M2D1Aux
 import HopfInvariantOne.Specs.MayFiltration
 import HopfInvariantOne.Specs.MilnorPairingMatrix
 import HopfInvariantOne.Specs.MilnorSeqFacts
+import HopfInvariantOne.Specs.ProjectiveSpaces
 import HopfInvariantOne.Specs.ReversePrism
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SteenrodAlgebra
 import HopfInvariantOne.Specs.SteenrodMilnorFacts
+import HopfInvariantOne.Specs.SteenrodSquares
 import HopfInvariantOne.Specs.SubCobarAdams
 import HopfInvariantOne.Specs.SubCobarStepQn
 import HopfInvariantOne.Specs.TripleIndex
