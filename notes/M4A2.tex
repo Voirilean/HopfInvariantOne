@@ -1,0 +1,25 @@
+\section{Card M4A2: Steenrod Coboundary Formula for Cup-$i$ Products}
+
+We prove \texttt{CupICoboundaryBundle} for the explicit Steenrod cup-$i$ cochains $\smile_i$ on mod~$2$ singular cochains (Steenrod 1947, p.~293; Medina-Mardones, arXiv:1810.06505, §2.1):
+\begin{enumerate}
+  \item $\delta(\varphi \smile_0 \psi) = \delta\varphi \smile_0 \psi + \varphi \smile_0 \delta\psi$;
+  \item for $i + 1 \le p + q$,
+  \[
+    \delta(\varphi \smile_{i+1} \psi) = \delta\varphi \smile_{i+1} \psi + \varphi \smile_{i+1} \delta\psi + \varphi \smile_i \psi + \psi \smile_i \varphi;
+  \]
+  \item for every $n$-cocycle $\alpha$ and $k \le n$, $\delta(\alpha \smile_{n-k} \alpha) = 0$.
+\end{enumerate}
+
+\subsection{Proof Architecture}
+A pair $(A, B)$ of subsets of $\{0, \dots, n\}$ is $i$-regular if and only if $A \cup B = \{0, \dots, n\}$, $|A \cap B| = i + 1$, and for every $x \notin A \cap B$,
+\[
+  x \in A \iff \bigl|\{y \in A \cap B : y < x\}\bigr| \text{ is even.}
+\]
+Moreover, the strictly increasing witness $s : \mathrm{Fin}(i+1) \to \mathrm{Fin}(n+1)$ is uniquely determined as the increasing enumeration of $A \cap B$.
+
+Expanding $\delta(\varphi \smile_{i+1} \psi)$, $\delta\varphi \smile_{i+1} \psi$, $\varphi \smile_{i+1} \delta\psi$, $\varphi \smile_i \psi$, and $\psi \smile_i \varphi$ over pairs $(A, B)$ of vertex subsets of $\Delta^{p+q-i}$ of cardinalities $p+1$ and $q+1$, the coboundary identity reduces to a pointwise $\mathbb{Z}/2\mathbb{Z}$ coefficient identity for each fixed $(A, B)$:
+\begin{itemize}
+  \item When $A \cup B \neq \mathrm{univ}$, both $\varphi \smile_i \psi$ and $\psi \smile_i \varphi$ vanish; if $|\mathrm{univ} \setminus (A \cup B)| \ge 2$, all remaining counts vanish, while if $\mathrm{univ} \setminus (A \cup B) = \{v\}$, the vertex $v$ has either even or odd rank in $A \cap B$, matching the unique face contribution from $\delta(\varphi \smile_{i+1} \psi)$ against either $\delta\varphi \smile_{i+1} \psi$ or $\varphi \smile_{i+1} \delta\psi$.
+  \item When $A \cup B = \mathrm{univ}$, $|A \cap B| = i + 1$ and $\delta(\varphi \smile_{i+1} \psi)$ contributes $0$. Setting $S = (A \cap B)^c$ and $P(x) :\!\iff (x \in A \leftrightarrow \mathrm{Even}\,|(A \cap B)_{< x}|)$, inserting $v \in S$ into $A \cap B$ flips the rank parity of all $x > v$ and preserves it for $x < v$. Thus the sum of the $\delta\varphi \smile_{i+1} \psi$ and $\varphi \smile_{i+1} \delta\psi$ indicators equals the number of cut points $v \in S$ with $P$ true below $v$ and false above $v$. By a telescoping identity in $\mathbb{Z}/2\mathbb{Z}$, this sum equals $\mathbf{1}[\forall x \in S, P(x)] + \mathbf{1}[\forall x \in S, \neg P(x)]$, which are precisely the indicators of $\varphi \smile_i \psi$ and $\psi \smile_i \varphi$.
+\end{itemize}
+The same cut-point argument with $A \cap B = \emptyset$ and $|A|, |B| \ge 1$ proves the $i = 0$ Leibniz rule, and $\delta(\alpha \smile_{n-k} \alpha) = 0$ follows immediately from $\delta\alpha = 0$ and cancellation in characteristic~$2$.
