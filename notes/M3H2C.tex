@@ -1,0 +1,43 @@
+\section{Card M3H2C: Relative isomorphism $H^*(M_f,S^n)\simeq H^*(D^{2n},S^{2n-1})$}
+
+Let $n\ge 2$ and $f\colon S^{2n-1}\to S^n$ be continuous, and let
+$M_f = S^n\cup_f D^{2n}$ be the mapping cone (Adams 1960, \S1.1, p.~21), with bottom cell
+$S^n=\operatorname{im}(\mathrm{mappingConeInr}\,f)$. The claim is that the characteristic map
+of the attached $2n$-cell induces, in every degree $k$, a $\mathbb{Z}_2$-linear equivalence
+\[
+  H^k(M_f,S^n;\mathbb{Z}_2)\;\cong\;H^k(D^{2n},S^{2n-1};\mathbb{Z}_2),
+\]
+the excision argument of Hatcher, \emph{Algebraic Topology}, Prop.~2.22, in the
+thickened-pair form required by the Eilenberg--Steenrod excision axiom
+(closure $U\subseteq\operatorname{interior}A$).
+
+\subsection{Reduction architecture}
+
+The card is split flatly into five independent contracts; the parent reduction
+(\texttt{Impl/Cohomology/HopfConstruction/BottomClass/ConeRel/Main.lean}) composes them:
+\[
+H^*(M_f,A)\;\xrightarrow[\text{thicken}]{\;\cong\;}\;H^*(M_f,N)
+\;\xrightarrow[\text{excision}]{\;\cong\;}\;H^*(M_f\setminus U,\,N\setminus U)
+\;\xrightarrow[\text{homeo}]{\;\cong\;}\;H^*(D^{2n},C)
+\;\xrightarrow[\text{thicken}]{\;\cong\;}\;H^*(D^{2n},S^{2n-1}),
+\]
+where $A=\texttt{bottomSet}\,n\,f$, $N=\texttt{coneCollar}\,n\,f$ is the closed collar of the
+bottom cell (the mapping cylinder of $f$), $U=\texttt{coneOpen}\,n\,f$ is the excisable open
+set, and $C=\texttt{diskCollar}\,n=\{x\in D^{2n}\mid \|x\|\ge \tfrac12\}$.
+
+\begin{enumerate}
+\item \textbf{M3H2C1 (Thicken).} If $A\subseteq B\subseteq X$ and the inclusion $A\hookrightarrow B$
+  induces bijections on cohomology, then $H^k(X,A)\cong H^k(X,B)$: surjectivity is clear at the
+  cochain level (a relative cocycle for $(X,B)$ is one for $(X,A)$), and injectivity follows from
+  the vanishing of $H^*(B,A)$, itself a consequence of the long exact sequence of the pair
+  $(B,A)$ together with the hypothesis on $H^*(B)\to H^*(A)$.
+\item \textbf{M3H2C2 (DiskCollar).} Radial projection $x\mapsto x/\|x\|$ is a strong deformation
+  retraction of the disk collar onto the boundary sphere.
+\item \textbf{M3H2C3 (ConeCollar).} Radial projection towards the attaching sphere is a strong
+  deformation retraction of the cone collar onto the bottom cell.
+\item \textbf{M3H2C4 (ConeExcision).} With $U=\texttt{coneOpen}\,n\,f$ one has
+  $\operatorname{closure}U\subseteq\operatorname{interior}N$, so the excision axiom applies.
+\item \textbf{M3H2C5 (ExcisedPair).} The characteristic map restricts to a homeomorphism of pairs
+  between the excised disk pair and the excised cone pair, and disk-side excision identifies the
+  excised disk pair with $(D^{2n},C)$.
+\end{enumerate}
