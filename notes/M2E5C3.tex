@@ -1,0 +1,14 @@
+\section{Adams (1960), Lemma 2.5.4: Relations in $H^2(Q_n)$ and $H^3(Q_2)$}
+
+We prove the two cochain coboundary relations packaged in \texttt{AdamsQnRelations}:
+\begin{enumerate}
+  \item For $n \ge 2$ and $i \ge 0$, the element $[\xi_2^{2^i}] \in F^1(A_n^*)$ satisfies
+    $\delta^1[\xi_2^{2^i}] = [\xi_1^{2^{i+1}} \mid \xi_1^{2^i}] = h_{i+1} h_i$.
+  \item In $F^3(A_2^*)$, writing $y_k = \xi_1^{2^k}$, $x_2 = \xi_2^{2^i}$, and $z_2 = \xi_2^{2^{i+1}}$,
+    we have $g_{2,i} h_{i+1} = [z_2 \mid y_0 \mid y_1] + [y_2 \mid x_2 \mid y_1]$ and
+    $h_{i+2}^2 h_i = [y_2 \mid y_2 \mid y_0]$. Setting
+    $u = [y_2 \mid x_2 y_1] + [z_2 \mid y_0 y_1] + [z_2 \mid x_2] \in F^2(A_2^*)$,
+    direct expansion of $\delta^2 u$ over $\mathbb{F}_2$ cancels $[y_2 \mid y_1 \mid x_2]$,
+    $[y_2 \mid y_1 \mid y_0 y_1]$, and $[z_2 \mid y_1 \mid y_0]$, yielding
+    $g_{2,i} h_{i+1} + h_{i+2}^2 h_i = \delta^2 u$.
+\end{enumerate}
