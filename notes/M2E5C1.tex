@@ -1,0 +1,14 @@
+\section*{M2E5C1: Transgressive Cocycles $g_{n,i}$ and $f_{n,i}$ in $F(A_n^*)$}
+
+\textbf{Target.} Formalize Adams (1960), Lemma~2.5.2 (pp.~45--46): for every $n \ge 1$ and $i, j \in \mathbb{N}$, the transgressive cochains $g_{n,i} = \delta[\xi_{n+1}^{2^i}]$ and $f_{n,i} = \delta([\xi_{n+1}^{2^i} | \xi_{n+1}^{2^i}] + g_{n,i} \cup_1 [\xi_{n+1}^{2^i}])$ lie in $F^2(A_n^*)$ and $F^3(A_n^*)$ respectively and are cocycles, together with the corresponding subcomplex membership and cocycle properties for $h_j h_i$, $h_k h_j h_i$, and $g_{n,j} h_i$.
+
+\textbf{Proof Outline.}
+\begin{enumerate}
+  \item \emph{Sub-Hopf algebra closure:} For every $k \le n$, $\varphi^*(\xi_k) \in A_n^* \otimes A_n^*$, so $\bar{\varphi}^*$ preserves $\bar{A}_n^* \otimes \bar{A}_n^*$. Moreover, for $x = \xi_{n+1}^{2^i}$, raising $\varphi^*(\xi_{n+1}) = \sum_{r=0}^{n+1} \xi_{n+1-r}^{2^r} \otimes \xi_r$ to the $2^i$-th power in characteristic $2$ and projecting to $\bar{A}^* \otimes \bar{A}^*$ kills $r = 0$ and $r = n+1$, leaving $\bar{\varphi}^*(x) \in \bar{A}_n^* \otimes \bar{A}_n^*$, which immediately gives $g_{n,i} \in F^2(A_n^*)$.
+  \item \emph{Product formula for $\bar{\varphi}^*$:} From the counit axioms $(\varepsilon \otimes \mathrm{id})\varphi^*(p) = 1 \otimes p$ and $(\mathrm{id} \otimes \varepsilon)\varphi^*(p) = p \otimes 1$, every $u \in \bar{A}^*$ satisfies $\varphi^*(u) = u \otimes 1 + 1 \otimes u + \bar{\varphi}^*(u)$, yielding the explicit reduced coproduct of $a \cdot x$.
+  \item \emph{Leibniz decomposition of $\delta^2(z \cup_1 [x])$:} Expanding $\delta^2(z \cup_1 [x])$ for $z \in F^2(A^*)$ gives
+  \[
+    \delta^2(z \cup_1 [x]) = (L_x^{(1)} + L_x^{(2)} + L_x^{(3)})(\delta^2 z) + [z | x] + [x | z] + R_x(z),
+  \]
+  where $R_x(z)$ depends only on $z$, $\bar{\varphi}^*(z)$, and $\bar{\varphi}^*(x)$ and hence lands in $F^3(A_n^*)$ whenever $z \in F^2(A_n^*)$ and $\bar{\varphi}^*(x) \in \bar{A}_n^* \otimes \bar{A}_n^*$. Setting $z = g_{n,i}$ cancels $[z|x]+[x|z]$ against $\delta^2([x|x])$ in characteristic $2$ and kills the $L_x^{(r)}$ terms because $\delta^2 g_{n,i} = 0$, proving $f_{n,i} = R_x(g_{n,i}) \in F^3(A_n^*)$.
+\end{enumerate}
