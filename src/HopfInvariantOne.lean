@@ -76,6 +76,7 @@ import HopfInvariantOne.Impl.ExtCobar.Part2SpanningReduce
 import HopfInvariantOne.Impl.ExtCobar.Part2SpanningXi1
 import HopfInvariantOne.Impl.ExtCobar.Part3Indep
 import HopfInvariantOne.Impl.ExtCobar.Part3NonzeroCaseA
+import HopfInvariantOne.Impl.ExtCobar.Part3NonzeroCaseB
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel1
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel2
 import HopfInvariantOne.Impl.ExtCobar.Part3Separation
