@@ -21,4 +21,5 @@ import HopfInvariantOne.Specs.MilnorPairingMatrix
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SteenrodAlgebra
 import HopfInvariantOne.Specs.SteenrodMilnorFacts
+import HopfInvariantOne.Specs.SubCobarAdams
 import HopfInvariantOne.Specs.TripleIndex
