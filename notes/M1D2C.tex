@@ -1,0 +1,31 @@
+\section{Card M1D2C: Below-Diagonal Vanishing of the Milnor Pairing}
+
+We formalize the below-diagonal half of Milnor (1958), Lemma~8 at $p = 2$ (pp.~160--161 and Appendix~1, p.~171): if $\deg R = \deg S$ and $I(S) < I(R)$ in the right-lexicographic order, then
+\[
+  P(\xi^R, \mathrm{Sq}^{I(S)}) = 0.
+\]
+
+\subsection{Proof Strategy}
+As in card \texttt{M1D2B}, define the $\xi_1^d$-slice operator
+\[
+  \mathrm{slice}_d = (\mathrm{coeff}_{\xi_1^d} \otimes \mathrm{id}) \circ \varphi^* : A^* \to A^*,
+\]
+which satisfies $P(p, \mathrm{Sq}^d \cdot b) = P(\mathrm{slice}_d(p), b)$ and the convolution identity $\mathrm{slice}_d(pq) = \sum_{a=0}^d \mathrm{slice}_a(p)\,\mathrm{slice}_{d-a}(q)$.
+
+For each generator $\xi_i$ ($i \ge 1$), the Milnor coproduct gives only two nonzero slices:
+\[
+  \mathrm{slice}_0(\xi_i) = \xi_i, \qquad
+  \mathrm{slice}_{2^{i-1}}(\xi_i) = \xi_{i-1}, \qquad
+  \mathrm{slice}_d(\xi_i) = 0 \text{ otherwise.}
+\]
+By induction on $R$ via \texttt{Finsupp.induction\_linear}, $\mathrm{slice}_d(\xi^R)$ lies in the $\mathbb{F}_2$-span of monomials $\xi^T$ satisfying:
+\begin{enumerate}
+  \item $\deg T + d = \deg R$, and
+  \item $I_{k+1}(T) \ge I_{k+2}(R) = I_{k+1}(R')$ for every $k \ge 0$, where $R'(j) = R(j+1)$.
+\end{enumerate}
+
+We prove $P(\xi^R, \mathrm{Sq}^{I(S)}) = 0$ by induction on $m = \mathrm{milnorMaxIndex}(S)$.
+\begin{itemize}
+  \item For $m = 0$, $S = 0$ forces $\deg R = 0$, hence $R = 0$, contradicting irreflexivity of the right-lex order.
+  \item For $m + 1$, peel off $\mathrm{Sq}^{I_1(S)}$ to obtain $P(\mathrm{slice}_{I_1(S)}(\xi^R), \mathrm{Sq}^{I(S')})$. Because $\sum I(S) = \deg S = \deg R = \sum I(R)$, the rightmost disagreement between $I(S)$ and $I(R)$ cannot occur at index $0$, so $I(S') < I(R')$ in the right-lex order. For every $\xi^T$ in the span of $\mathrm{slice}_{I_1(S)}(\xi^R)$, we have $\deg T = \deg S'$ and $I_k(R') \le I_k(T)$ for all $k \ge 1$, which implies $I(S') < I(T)$ in the right-lex order. The induction hypothesis on $m = \mathrm{milnorMaxIndex}(S')$ yields $P(\xi^T, \mathrm{Sq}^{I(S')}) = 0$, hence $P(\xi^R, \mathrm{Sq}^{I(S)}) = 0$.
+\end{itemize}
