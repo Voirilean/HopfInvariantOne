@@ -1,0 +1,98 @@
+\section*{M3H3B: Disk Model of the Hopf Construction $(D^n \times D^n, \partial) \to (M_f, S^n)$}
+
+Let $n \ge 2$, let $\mu$ be a unital multiplication on $S^{n-1}$ and let
+$f : S^{2n-1} \to S^n$ be a Hopf construction of $\mu$ (H.\ Miller, \emph{Vector Fields on Spheres, etc.}, pp.~5--6;
+course notes Lecture 15, $C(X \ast Y) \cong C_{+}X \times C_{-}Y$).
+Writing $M_f = \mathrm{MappingCone}\, f = D^{2n} \cup_f S^n$ for the mapping cone and
+$A = \operatorname{range}(\mathrm{mappingConeInr}\, f) \subseteq M_f$ for the bottom cell, we prove the
+\texttt{HopfDiskModelBundle} contract: there is a continuous map
+$\Phi : D^n \times D^n \to M_f$ with
+\[
+  \Phi(\partial(D^n \times D^n)) \subseteq A, \qquad
+  \Phi(\complement\partial(D^n \times D^n)) \subseteq \complement A,
+\]
+and a continuous inverse $\Psi : \complement A \to \complement\partial(D^n \times D^n)$ on the complementary
+subspaces (\texttt{RelativeHomeomorph} on the pair). The proof is split over three modules.
+
+\subsection*{1. \texttt{DiskProd.lean}: the radial homeomorphism $D^n \times D^n \cong D^{n+n}$}
+
+Splice $(x, y) \in \mathbb{R}^n \times \mathbb{R}^n$ into $\mathbb{R}^{n+n}$ (\texttt{splice}, with inverse
+\texttt{unsplice1}, \texttt{unsplice2}). On $\mathbb{R}^{n+n}$ two continuous radius functions are used:
+the Euclidean radius $\|z\|$ (the disk $D^{n+n}$) and the ``square radius''
+$\mathrm{sqNorm}(z) = \max\{\|\mathrm{unsplice1}\, z\|, \|\mathrm{unsplice2}\, z\|\}$ (the product
+$D^n \times D^n$, whose boundary is $\mathrm{sqNorm} = 1$). The radial rescalings
+\[
+  \mathrm{radFwd}(z) = \frac{\mathrm{sqNorm}(z)}{\|z\|}\, z, \qquad
+  \mathrm{radInv}(w) = \frac{\|w\|}{\mathrm{sqNorm}(w)}\, w
+\]
+(with the Lean convention $0/0 = 0$ at the origin) are mutually inverse and exchange the two radii:
+$\|\mathrm{radFwd}\, z\| = \mathrm{sqNorm}(z)$ and $\mathrm{sqNorm}(\mathrm{radInv}\, w) = \|w\|$.
+Both are continuous (continuity of \texttt{radFwd} is the delicate point: the map is a quotient of a
+continuous map by a positive function, handled by bounding on annuli). Restricting to the closed unit balls
+gives continuous maps \texttt{diskProdMap} and \texttt{diskProdInv} which are mutually inverse, and
+\texttt{exists\_diskProd\_pair} packages this as: for $d = n + n$ there are
+$H : C(D^n \times D^n, D^d)$ and $G : C(D^d, D^n \times D^n)$ with
+\[
+  \|H(p)\| = \max\{\|p_1\|, \|p_2\|\}, \quad H \circ G = \mathrm{id}, \quad G \circ H = \mathrm{id}, \quad
+  \|(G z)_i\| \le \|z\|.
+\]
+In particular $H$ sends $\partial(D^n \times D^n)$ onto $S^{2n-1}$ and its complement into the open disk.
+
+\subsection*{2. \texttt{OpenCell.lean}: the open cell of a mapping cone}
+
+For any attaching map $f : S^p \to Y$, a map \texttt{coneRep} recording the interior disk point of a
+representative descends to the quotient (\texttt{coneLift}), because the gluing relation only identifies
+boundary points, where \texttt{coneRep} takes the value \texttt{none}. Consequently interior points of the
+disk are alone in their equivalence class (\texttt{eq\_inl\_of\_mk\_eq}), hence never identified with
+bottom-cell points (\texttt{mk\_inl\_ne\_mk\_inr}, \texttt{mk\_inl\_ne\_inr}). One deduces
+\[
+  \complement A = \mathrm{openCell}\, f = \mathrm{Quot.mk}(\mathrm{inl}(\operatorname{int} D^{p+1})),
+\]
+that the open cell is open, and that \texttt{coneSec} is continuous on it. Since $D^{p+1}$ is compact and
+$M_f$ Hausdorff, \texttt{Quot.mk} restricted to $\operatorname{int} D^{p+1}$ is an open embedding, so the
+continuous section
+\[
+  \mathrm{openCellSection} : C(\{y \in M_f \mid y \notin A\}, D^{p+1})
+\]
+of the characteristic map $\mathrm{mappingConeInl}\, f$ over $\complement A$ is well defined, lands in the
+open disk, and satisfies
+\[
+  \mathrm{Quot.mk}(\mathrm{inl}(\mathrm{openCellSection}\, y)) = y, \qquad
+  \mathrm{openCellSection}(\mathrm{Quot.mk}(\mathrm{inl}\, z)) = z \ (\|z\| < 1).
+\]
+This is the purely topological input: \emph{the characteristic map of a mapping cone restricts to a
+homeomorphism $\operatorname{int} D^{p+1} \cong M_f \setminus A$.}
+
+\subsection*{3. \texttt{Main.lean}: assembling the relative homeomorphism}
+
+Take $d = 2n - 1 + 1 = 2n$ and the pair $(H, G)$ of \texttt{exists\_diskProdPair}, and set
+\[
+  \Phi = \mathrm{mappingConeInl}\, f \circ H : D^n \times D^n \longrightarrow M_f .
+\]
+Since $\|H(p)\| = \max\{\|p_1\|, \|p_2\|\|$ and every point of $D^n$ has norm $\le 1$,
+$p \in \partial(D^n \times D^n)$ gives $\|H(p)\| = 1$, so $H(p) \in S^{2n-1}$ and
+$\mathrm{Quot.mk}(\mathrm{inl}(H(p)))$ is glued to $\mathrm{mappingConeInr}(f(H(p))) \in A$; conversely
+$p \notin \partial(D^n \times D^n)$ gives $\|H(p)\| < 1$, i.e. $H(p) \in \operatorname{int} D^{2n}$, so
+$\Phi(p) \notin A$ by \texttt{mk\_inl\_ne\_inr}. Thus $\Phi$ maps the pair to the pair.
+The inverse is
+\[
+  \Psi : \complement A \longrightarrow \complement\partial(D^n \times D^n), \qquad
+  \Psi(y) = G(\mathrm{openCellSection}\, f\, y),
+\]
+which is continuous (composition of continuous maps) and lands in $\complement\partial(D^n \times D^n)$
+because $\mathrm{openCellSection}$ lands in the open disk and $\|(G z)_i\| \le \|z\| < 1$.
+Finally $\Psi \circ \Phi = \mathrm{id}$ on $\complement\partial(D^n \times D^n)$: writing
+$x \notin \partial(D^n \times D^n)$, we have $H(x) \in \operatorname{int} D^{2n}$, so
+$\mathrm{openCellSection}$ recovers $H(x)$ (\texttt{openCellSection\_mk\_inl}) and $G(H(x)) = x$; and
+$\Phi \circ \Psi = \mathrm{id}$ on $\complement A$ because $\mathrm{openCellSection}$ is a section of
+the characteristic map (\texttt{mk\_inl\_openCellSection}) and $H \circ G = \mathrm{id}$.
+
+\subsection*{Remarks}
+
+\begin{itemize}
+  \item Only the mapping-cone structure of $M_f$ is used; the hypothesis
+        \texttt{IsHopfConstruction n $\mu$ f} is exactly what makes the two axial slices of $\Phi$ the
+        identity maps (used in the successor card \texttt{UnitalSliceBundle}, Kirsche Claim 2.6).
+  \item All modules are axiom-free (\texttt{AxiomAudit} passes); the only noncomputable objects are the
+        real-analytic homeomorphisms, which is unavoidable.
+\end{itemize}
