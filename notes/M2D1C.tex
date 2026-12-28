@@ -1,0 +1,11 @@
+\section*{M2D1C: Bilinear Pairing on $\bar{A}^*$ from a Good Weight Function}
+
+\textbf{Target.} For all $i, j \in \mathbb{N}$ and $n = 2^j + 2^i$, given a weight function $f : \mathbb{N} \to \mathbb{Z}_2$ with $f(0) = f(n) = 0$, $f(2^j) = 1$, and $\sum_{r=0}^a \binom{a}{r} f(2b + r) = 0$ for all $a + 3b = n$, construct a bilinear pairing $B : \bar{A}^* \times \bar{A}^* \to \mathbb{Z}_2$ vanishing on $\bar{\varphi}^*(a)$ for all $a \in \bar{A}^*$ with $B(\xi_1^{2^j}, \xi_1^{2^i}) = 1$.
+
+\textbf{Proof Outline.}
+\begin{enumerate}
+  \item Define the algebra homomorphism $\rho : A^* \to \mathbb{Z}_2[X]$ by $\rho(\xi_1) = X$ and $\rho(\xi_k) = 0$ for $k \ge 2$, and set $B(u, v) = \sum_{p=0}^n f(p) [X^p]\rho(u)\, [X^{n-p}]\rho(v)$.
+  \item Because $f(0) = f(n) = 0$, $B$ vanishes whenever either factor is constant, so $\widetilde{B}(\bar{\varphi}^*(a)) = \widetilde{B}_{\mathrm{poly}}(\Psi(a))$ where $\Psi = (\rho \otimes \rho) \circ \varphi^*$.
+  \item On generators, $\Psi(\xi_1) = X \otimes 1 + 1 \otimes X$, $\Psi(\xi_2) = X^2 \otimes X$, and $\Psi(\xi_k) = 0$ for $k \ge 3$. Expanding any polynomial into monomials, terms containing $\xi_k$ ($k \ge 3$) vanish under $\Psi$, while $\xi_1^a \xi_2^b$ maps to $\sum_{r=0}^a \binom{a}{r} X^{2b+r} \otimes X^{a-r+b}$, whose pairing equals $\sum_{r=0}^a \binom{a}{r} f(2b + r) = 0$ when $a + 3b = n$ and $0$ otherwise.
+  \item Finally, $B(\xi_1^{2^j}, \xi_1^{2^i}) = B_{\mathrm{poly}}(X^{2^j}, X^{2^i}) = f(2^j) = 1$.
+\end{enumerate}
