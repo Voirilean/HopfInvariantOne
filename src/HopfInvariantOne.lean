@@ -19,6 +19,7 @@ import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.DiskCollar.
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.DiskRel.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Embedding.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.ExcisedPair.Main
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Thicken.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Thicken.Restrict
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Thicken.Vanish

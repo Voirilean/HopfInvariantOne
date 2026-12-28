@@ -1,0 +1,40 @@
+\section{Card \texttt{M3H2}: bottom-cell generator on the mapping cone}
+
+\subsection{Target and literature}
+The locked contract asks: for \(n \ge 2\) and every continuous
+\(f \colon S^{2n-1} \to S^n\), there exists
+\(u \in H^n(M_f;\mathbb{Z}_2)\) whose restriction along
+\(S^n \hookrightarrow M_f\) is nonzero.
+This is the first cohomological step in Adams' Hopf construction reduction
+(J.~F.~Adams, \emph{Ann.\ of Math.}\ \textbf{72} (1960), \S1.1, p.~21),
+using the two-cell complex \(K = S^n \cup_f E^{2n}\) of Theorem~1.1.1(d)
+and the Eilenberg--Steenrod axioms cited as~\cite{ES}.
+
+\subsection{Split and reduction}
+The parent card is reduced to three independent lemmas, recorded in
+\texttt{Specs/BottomClassAux.lean}:
+\begin{enumerate}
+  \item \texttt{M3H2A}: \(\mathrm{mappingConeInr}\, f\) is a closed embedding,
+  so \(S^n\) is homeomorphic to its image \(A \subset M_f\).
+  \item \texttt{M3H2B}: \(H^n(D^{2n},S^{2n-1};\mathbb{Z}_2)
+  = H^{n+1}(D^{2n},S^{2n-1};\mathbb{Z}_2) = 0\), by the pair LES,
+  contractibility of the disk, and \(H^*(S^{2n-1};\mathbb{Z}_2)\).
+  The hypothesis \(n \ge 2\) gives \(n,n+1 \notin \{0,2n\}\).
+  \item \texttt{M3H2C}: the characteristic map induces
+  \(H^*(M_f,A;\mathbb{Z}_2) \simeq H^*(D^{2n},S^{2n-1};\mathbb{Z}_2)\),
+  by thickening \(A\) to a collar, excision, and deformation retraction
+  (cf.\ Hatcher, Proposition~2.22).
+\end{enumerate}
+
+\subsection{Assembly}
+Transport the two disk vanishings across the relative isomorphism to obtain
+\(H^n(M_f,A) = H^{n+1}(M_f,A) = 0\).
+In the long exact sequence of \((M_f,A)\), the connecting map
+\(H^n(A) \to H^{n+1}(M_f,A)\) therefore vanishes, so
+\(H^n(M_f) \to H^n(A)\) is surjective.
+The sphere bundle supplies a nonzero class in \(H^n(S^n;\mathbb{Z}_2)\);
+push it to \(A\) by the closed-embedding homeomorphism and lift to
+\(u \in H^n(M_f)\). Functoriality of \(\mathrm{cohomologyMap}\) then yields
+\(\mathrm{RestrictsToBottomCell}\, n\, f\, u\).
+(The two-cell bundle \(h_{\mathrm{CELL}}\) is part of the locked signature and is
+not required for this existence statement.)
