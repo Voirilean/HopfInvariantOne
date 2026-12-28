@@ -1,0 +1,17 @@
+\section*{M2C: Commutativity of Cup Product on $H^1(A)$ ($h_j h_i = h_i h_j$)}
+
+For any $i, j \in \mathbb{N}$, let $x_k = \xi_1^{2^k} \in \bar{A}^*$. Since $\xi_1$ is primitive
+and $\mathbb{Z}/2$ has characteristic $2$, the coproduct satisfies
+\[
+  \varphi^*(x_k) = x_k \otimes 1 + 1 \otimes x_k.
+\]
+Therefore the product $x_j x_i \in \bar{A}^*$ has full coproduct
+\[
+  \varphi^*(x_j x_i) = (x_j x_i) \otimes 1 + x_j \otimes x_i + x_i \otimes x_j + 1 \otimes (x_j x_i),
+\]
+so its reduced coproduct is $\bar{\varphi}^*(x_j x_i) = x_j \otimes x_i + x_i \otimes x_j$.
+Hence in the cobar complex $F(A^*)$ over $\mathbb{Z}/2$,
+\[
+  \delta^1([x_j x_i]) = [x_j \mid x_i] + [x_i \mid x_j] = [x_j \mid x_i] - [x_i \mid x_j],
+\]
+showing $h_j h_i = h_i h_j$ in $H^2(A)$.
