@@ -1,0 +1,61 @@
+\section{Card M3D: Cup Product Naturality, Unit, and Associativity}
+
+\subsection{Literature Reference}
+J. F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics \textbf{72} (1960), \S 1.1, pp.\ 20--21, adopting the
+Alexander--Whitney cup product conventions of N. E. Steenrod [31]
+(\emph{Products of cocycles and extensions of mappings}, Annals of Mathematics
+\textbf{48} (1947), 290--320).
+
+\subsection{Formalized Declarations}
+In \texttt{src/HopfInvariantOne/Impl/Cohomology/CupStruct/Main.lean} (namespace
+\texttt{HopfInvariantOne.Impl.Cohomology.CupStruct}), we prove
+\texttt{bundle : CupStructBundle}, consisting of:
+\begin{itemize}
+  \item \texttt{cupProduct\_natural}: $f^*(x \smile y) = (f^* x) \smile (f^* y)$
+    for any continuous map $f : X \to Y$ and $x \in H^p(Y; \mathbb{Z}_2)$,
+    $y \in H^q(Y; \mathbb{Z}_2)$.
+  \item \texttt{cupProduct\_unit}: $1 \smile x = x$ (up to the degree cast
+    $0 + p = p$) and $x \smile 1 = x$ for $x \in H^p(X; \mathbb{Z}_2)$.
+  \item \texttt{cupProduct\_assoc}: $(x \smile y) \smile z = x \smile (y \smile z)$
+    (up to the degree cast $(p + q) + r = p + (q + r)$) for
+    $x \in H^p(X; \mathbb{Z}_2)$, $y \in H^q(X; \mathbb{Z}_2)$,
+    $z \in H^r(X; \mathbb{Z}_2)$.
+\end{itemize}
+
+\subsection{Proof Outline}
+All three ring axioms hold strictly at the cochain level for the
+Alexander--Whitney formula
+\[
+  (\varphi \smile \psi)(\sigma)
+  = \varphi(\sigma \circ \mathrm{front}_{p,q}) \cdot
+    \psi(\sigma \circ \mathrm{back}_{p,q}),
+\]
+and descend to $H^*(X; \mathbb{Z}_2)$ via the surjectivity of the quotient
+projection \texttt{toCohomologyClass}:
+\begin{enumerate}
+  \item \textbf{Naturality.} Associativity of composition of continuous maps
+    gives $(f \circ \sigma) \circ \mathrm{front}_{p,q} =
+    f \circ (\sigma \circ \mathrm{front}_{p,q})$ and similarly for
+    $\mathrm{back}_{p,q}$, so $f^*(\varphi \smile \psi) = (f^*\varphi) \smile (f^*\psi)$
+    on cochains.
+  \item \textbf{Left and right unit.} The unit class $1 \in H^0(X; \mathbb{Z}_2)$
+    is represented by the constant-$1$ $0$-cochain. In \texttt{SimplexCategory},
+    $\mathrm{back}_{0,p} : [p] \to [0+p]$ equals the canonical degree-cast
+    isomorphism $\mathrm{eqToHom}(p = 0 + p)$, while
+    $\mathrm{front}_{p,0} : [p] \to [p+0]$ is $\mathrm{id}_{[p]}$. Hence
+    $1 \smile \psi = \mathrm{cochainCast}(\psi)$ and $\varphi \smile 1 = \varphi$.
+  \item \textbf{Associativity.} In \texttt{SimplexCategory}, letting
+    $e : [p+(q+r)] \xrightarrow{\sim} [(p+q)+r]$ be the canonical degree-cast
+    morphism, direct comparison on vertices of $\Delta^p$, $\Delta^q$, $\Delta^r$
+    gives the three identities
+    \begin{align*}
+      \mathrm{front}_{p,q} \gg \mathrm{front}_{p+q,r} &= \mathrm{front}_{p,q+r} \gg e,\\
+      \mathrm{back}_{p,q} \gg \mathrm{front}_{p+q,r} &= \mathrm{front}_{q,r} \gg \mathrm{back}_{p,q+r} \gg e,\\
+      \mathrm{back}_{p+q,r} &= \mathrm{back}_{q,r} \gg \mathrm{back}_{p,q+r} \gg e.
+    \end{align*}
+    Applying the topological realization functor \texttt{SimplexCategory.toTop}
+    together with associativity of multiplication in $\mathbb{Z}_2$ yields
+    $(\varphi \smile \psi) \smile \chi = \mathrm{cochainCast}(\varphi \smile (\psi \smile \chi))$
+    at the cochain level, which descends to cohomology.
+\end{enumerate}
