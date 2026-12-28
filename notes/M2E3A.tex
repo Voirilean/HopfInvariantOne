@@ -1,0 +1,47 @@
+\section{Nonvanishing of $h_k h_j h_i$ for $j = i$ (M2E3A)}
+
+\subsection{Statement}
+Following J.~F.~Adams, \emph{On the Non-Existence of Elements of Hopf Invariant One}, Annals of Mathematics \textbf{72} (1960), Theorem~2.5.1(3), p.~45, we prove that for every allowed triple $t = ((i, j, k), \mathrm{ht}) \in \mathrm{TripleIdx}$ with $j = i$, the cohomology class
+\[
+  h_k h_i h_i = [\, \xi_1^{2^k} \mid \xi_1^{2^i} \mid \xi_1^{2^i} \,] \in H^3(\mathcal{A}) = \mathrm{Ext}_{\mathcal{A}}^{3,*}(\mathbb{F}_2, \mathbb{F}_2)
+\]
+is nonzero in the cobar cohomology of the dual Steenrod algebra $\mathcal{A}_* = \mathbb{F}_2[\xi_1, \xi_2, \dots]$.
+
+By the definition of \texttt{AllowedTriple}, when $j = i$ the index $k$ satisfies either $k = i$ (so the internal degree is $D = 3 \cdot 2^i = 2^{i+1} + 2^i$) or $k \ge i + 3$ (so $D = 2^k + 2^{i+1}$). In both cases the cobar $3$-cocycle $[\xi_1^{2^k} \mid \xi_1^{2^i} \mid \xi_1^{2^i}]$ has the form $[x_u \mid x_v \mid x_v]$ where $x_s = \xi_1^{2^s}$ and $|u - v| \ne 1$, with internal degree $D = 2^a + 2^b$ ($a > b$) having binary popcount $2$.
+
+\subsection{Proof Outline via May Weight Descent}
+We assign to every monomial $\prod_{r \ge 1} \xi_r^{e_r}$ in $\mathcal{A}_*$ its \emph{May weight}
+\[
+  w\!\left(\prod_{r \ge 1} \xi_r^{e_r}\right) = \sum_{r \ge 1} (2r - 1)\, s_2(e_r),
+\]
+where $s_2(e)$ denotes the binary popcount (number of $1$-bits in the base-$2$ expansion of $e$), and extend additively to tensor monomials in the cobar complex $\Omega^\bullet(\mathcal{A}_*)$.
+
+\begin{enumerate}
+  \item \textbf{Milnor coproduct and weight filtration.}
+  Using the Milnor coproduct formula $\psi(\xi_n) = \sum_{i+j=n} \xi_i^{2^j} \otimes \xi_j$ and the Lucas/Frobenius identity over $\mathbb{F}_2$, the reduced coproduct $\bar{\psi}$ on $\overline{\mathcal{A}}_*$ never increases May weight. Moreover, the top-weight component $\bar{\psi}_0$ splits a monomial strictly by partitioning its binary generator bits $g = (r, s)$ (corresponding to $\xi_r^{2^s}$, of weight $2r-1$ and degree $(2^r - 1)2^s$) into two disjoint nonempty subsets, without carrying or splitting individual generators.
+
+  \item \textbf{Reduction to generator-diagonal cobar $2$-cochains.}
+  Suppose for contradiction that $[x_u \mid x_v \mid x_v] = \delta^2(w)$ for some homogeneous cobar $2$-cochain $w \in \Omega^2(\mathcal{A}_*)$ of internal degree $D = 2^a + 2^b$ ($a > b$). Let $W$ be the maximum May weight occurring in $w$. Since $[x_u \mid x_v \mid x_v]$ has May weight $3$, if $W > 3$ then the weight-$W$ part of $\delta^2(w)$ must vanish. By a greedy reduction using coboundaries $\delta^1(m) \in \mathrm{im}(\delta^1)$ (since $\delta^2 \circ \delta^1 = 0$), we eliminate all weight-$W$ monomials $[m_1 \mid m_2]$ with $\min(\mathrm{bits}(m_1)) < \min(\mathrm{bits}(m_2))$ or with composite $m_1$, leaving only symmetric generator-diagonal terms $[g \mid g]$ (possible only when $W$ is even, $W = 2(2r-1)$).
+
+  \item \textbf{Descent from $W \ge 8$ to $W \le 6$.}
+  For any even $W \ge 8$, the remaining weight-$W$ part of $w$ consists of terms $[g \mid g]$ with $g = (r, s)$ and $2r - 1 = W/2 \ge 4$, so $r \ge 3$ and $\deg([g \mid g]) = 2(2^r - 1)2^s = (2^r - 1)2^{s+1}$. Because $D = 2^a + 2^b$ ($a > b$) has binary popcount $s_2(D) = 2$, whereas $s_2((2^r - 1)2^{s+1}) = r \ge 3$, no such generator exists in degree $D$. Thus every $W \ge 7$ can be strictly lowered to $W - 1$, yielding a cobar $2$-cochain $w'$ of May weight $\le 6$ with $\delta^2(w') = [x_u \mid x_v \mid x_v]$.
+
+  \item \textbf{Weight-$6$ kernel absorption and descent to $W \le 4$.}
+  At $W = 6$, the only possible top-weight reduced terms in degree $D = 2^a + 2^b$ ($a > b$) are $[y_s \mid y_s]$ where $y_s = \xi_2^{2^s}$ (weight $3$, degree $3 \cdot 2^s$) and $[x_p \mid z_q] + [z_q \mid x_p]$ where $z_q = \xi_3^{2^q}$ (weight $5$, degree $7 \cdot 2^q$) and $x_p = \xi_1^{2^p}$ (weight $1$, degree $2^p$). By binary popcount classification of $D = 2^a + 2^b$:
+  \begin{itemize}
+    \item $[y_s \mid y_s]$ occurs only when $D = 6 \cdot 2^s = 2^{s+2} + 2^{s+1}$, and is absorbed by the explicit weight-$6$ cochain
+    \[
+      w_{\mathrm{rel1}}(s) = [y_s x_{s+1} \mid x_s] + [x_{s+1} \mid y_s x_s] + [y_s \mid y_s],
+    \]
+    whose coboundary is $\delta^2(w_{\mathrm{rel1}}(s)) = [x_{s+2} \mid x_s \mid x_s] + [x_{s+1} \mid x_{s+1} \mid x_{s+1}]$ (encoding the relation $h_{s+2} h_s^2 = h_{s+1}^3$).
+    \item $[x_p \mid z_q] + [z_q \mid x_p]$ occurs only when $D = 2^{q+3} + 2^q$ with $p = q + 1$, and is absorbed by
+    \[
+      w_{\mathrm{rel2}}(q) = [x_{q+2} \mid x_{q+1} y_q] + [y_{q+1} \mid y_q] + [z_q \mid x_{q+1}] + [y_{q+1} \mid x_{q+1} x_q] + \delta^1([y_{q+1} y_q] + [z_q x_{q+1}]),
+    \]
+    whose coboundary is $\delta^2(w_{\mathrm{rel2}}(q)) = [x_{q+2} \mid x_{q+2} \mid x_q]$.
+  \end{itemize}
+  Adding these explicit witnesses lowers the May weight to $W \le 4$ while keeping a nonzero target cocycle of the form $[x_{u'} \mid x_{v'} \mid x_{v'}]$ with $|u' - v'| \ne 1$ (switching $(s+1, s+1) \leftrightarrow (s+2, s)$ when $w_{\mathrm{rel1}}(s)$ is added, and preserving $(u, v)$ when $w_{\mathrm{rel2}}(q)$ is added since $[x_{q+2} \mid x_{q+2} \mid x_q]$ vanishes under the permutation-invariant projection $\pi_3$ at $(u, v, v)$ when $v \ne q+2$).
+
+  \item \textbf{Contradiction at $W \le 4$.}
+  For any homogeneous cobar $2$-cochain $w''$ of May weight $\le 4$, direct evaluation of the permutation-invariant projection $\pi_3(\delta^2(w''), u', v', v')$ over all weight-$\le 4$ monomials shows that $\pi_3(\delta^2(w''), u', v', v') = 0$ whenever $|u' - v'| \ne 1$, contradicting $\pi_3([x_{u'} \mid x_{v'} \mid x_{v'}], u', v', v') = 1$.
+\end{enumerate}
