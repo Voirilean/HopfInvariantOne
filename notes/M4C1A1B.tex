@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\begin{document}
+
+\section*{M4C1A1B: iterated interval-cut diagonal is a chain map}
+
+\paragraph{Target declaration.}
+\texttt{HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.cut\_diagonal\_chain\_map}
+has type \texttt{HopfInvariantOne.Specs.CartanWordChains.CutDiagonalChainMapStatement}, namely:
+for all $L,M:\mathbb N$ and all normalized chains $c$ on the $(M-1)$-simplex,
+\[
+  \mathrm{dTensor}\;L\;M\;(\mathrm{cutDiag}\;L\;M\;c)
+  =
+  \mathrm{cutDiag}\;L\;M\;(\mathrm{bdry}\;c).
+\]
+Here the chain groups are functions on \texttt{Finset (Fin M)} with values in
+\texttt{ZMod 2}; the boundary is
+$(\partial c)(U)=\sum_{x\notin U} c(U\cup\{x\})$ for $U\neq\emptyset$
+and $(\partial c)(\emptyset)=0$.
+
+\paragraph{Literature alignment.}
+This is the chain-map property of the interval-cut coproduct $AW$ of
+Berger--Fresse, \emph{Combinatorial operad actions on cochains},
+arXiv:math/0109158, \S 2.2, Lemma 2.2.7.  In arity $L=2$ it is the
+classical fact that the Alexander--Whitney diagonal is a chain map; see
+Brumfiel--Medina-Mardones--Morgan, arXiv:2006.09354, \S 1.1.5.  The Lean
+specification \texttt{Specs/CartanWordChains.lean} uses the same cut-tuple
+predicate: a tuple $(S_0,\ldots,S_{L-1})$ is a cut tuple when all pieces are
+nonempty, consecutive pieces are ordered, and consecutive pieces intersect
+(equivalently, $\max S_i=\min S_{i+1}$ whenever both are nonempty).
+
+\paragraph{Proof structure.}
+The proof is formalized in
+\texttt{Impl/SteenrodSquares/Cartan/Coboundary/CutDiagonal.lean}.
+In fact it proves the stronger statement without the normalization hypothesis
+(checking the case $L=0$ uses only $(\partial c)(\emptyset)=0$).
+
+\begin{enumerate}
+\item \emph{Pair criterion.}  For nonempty finite subsets $A,B\subseteq \mathrm{Fin}\,M$,
+the pair cut condition ``all elements of $A$ are $\le$ all elements of $B$ and
+$A\cap B\ne\emptyset$'' is equivalent to $\max A=\min B$
+(\texttt{pairCut\_iff\_max\_min}).
+
+\item \emph{Factorization of cut tuples.}  Write a tuple of length $n+2$ as
+$S=\mathrm{snoc}(\mathrm{snoc}(P,A),B)$ and let
+$U=\mathrm{snoc}(P,A\cup B)$.  Then
+\[
+  S\ \text{is a cut tuple}\iff U\ \text{is a cut tuple and}\ \mathrm{PairCut}(A,B)
+\]
+(\texttt{isCutTuple\_snoc\_snoc\_iff}), and therefore
+\[
+  \mathrm{cutDiag}\;(n+2)\;c\;S
+  =
+  \begin{cases}
+    \mathrm{cutDiag}\;(n+1)\;c\;U,&\mathrm{PairCut}(A,B),\\
+    0,&\text{otherwise}
+  \end{cases}
+\]
+(\texttt{cutDiag\_succ\_snoc\_snoc}).  This is coassociativity of the
+interval-cut diagonal.
+
+\item \emph{Base case $L=2$.}  For a pair $(A,B)$ with both sets nonempty put
+$a=\max A$, $b=\min B$.  Expanding the two tensor-boundary sums gives terms
+supported at $x\notin A$ (condition $\max(a,x)=b$) and at $x\notin B$
+(condition $a=\min(b,x)$).
+If $a=b$, for every $x\notin A\cup B$ exactly one of the two conditions holds,
+giving the boundary summand $c(A\cup B\cup\{x\})$.
+If $a<b$, the first sum has its unique nonzero term at $x=b$ and the second at
+$x=a$; both equal $c(A\cup B)$ and cancel because $2=0$ in $\mathbb Z/2$.
+If $b<a$, both sums vanish.  The cases where $A$ or $B$ is empty are
+immediate.  This proves \texttt{chainMap\_two}.
+
+\item \emph{Induction step.}  Split the tensor boundary on a tuple
+$S=\mathrm{snoc}(\mathrm{snoc}(P,A),B)$ into
+\[
+  (\text{boundary in prefix coordinates }P)
+  +(\text{boundary in }A)
+  +(\text{boundary in }B)
+\]
+(\texttt{dTensor\_snoc\_snoc}); similarly the $(n+1)$-fold boundary at
+$U=\mathrm{snoc}(P,A\cup B)$ splits into the prefix part plus the last
+coordinate boundary (\texttt{dTensor\_snoc\_last}).  For the slice chain
+$g_P(Y)=\mathrm{cutDiag}\;(n+1)\;c\;(\mathrm{snoc}(P,Y))$, the last two
+terms combine to $\mathrm{dTensor}\;2\;(\mathrm{cutDiag}\;2\;g_P)$ evaluated
+at $(A,B)$ (\texttt{cutDiag\_two\_slice\_eq}).  The base case $L=2$ for
+$g_P$ replaces these two terms by $(\partial g_P)(A\cup B)$, which is exactly
+the last-coordinate boundary of the $(n+1)$-fold tensor boundary at $U$.
+The induction hypothesis identifies the whole expression with
+$(\partial c)$ applied to the cut diagonal, yielding
+\texttt{chainMap\_succ}.  The case $\neg\mathrm{PairCut}(A,B)$ is absorbed by
+the same $L=2$ base case (the pair diagonal is zero); no extra case analysis
+is required.
+
+\item \emph{Edge arities.}  The cases $L=0$ and $L=1$ are proved directly
+(\texttt{chainMap\_zero}, \texttt{chainMap\_one}); then
+\texttt{chainMap\_ge\_one} and \texttt{cut\_diagonal\_chain\_map\_univ}
+assemble all $L\ge 1$ and $L=0$.
+\end{enumerate}
+
+\paragraph{Conclusion.}
+The final theorem \texttt{cut\_diagonal\_chain\_map} establishes the locked
+statement \texttt{CutDiagonalChainMapStatement}.  No axioms, \texttt{sorry},
+or nonconstructive shortcuts beyond Mathlib's standard classical reasoning
+and \texttt{ZMod 2} algebra are used.
+
+\end{document}

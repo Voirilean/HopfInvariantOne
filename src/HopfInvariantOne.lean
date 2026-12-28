@@ -143,6 +143,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
 import HopfInvariantOne.Impl.SteenrodSquares.AdemNotPowTwo.Main
 import HopfInvariantOne.Impl.SteenrodSquares.Basic.Main
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.Alternating
+import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.CutDiagonal
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.JoinBoundary
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.CupIExpansion
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.Flatten
