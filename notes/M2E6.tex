@@ -1,0 +1,14 @@
+\section{Degree Bookkeeping for Surviving Triple Products (\texttt{M2E6})}
+
+We prove that among admissible triples $t = (i, j, k)$ satisfying \texttt{AllowedTriple} (i.e., $i \le j \le k$, $j \neq i+1$, $k \neq j+1$, $(j,k) \neq (i, i+2)$, and $(j,k) \neq (i+2, i+2)$), at most two share the same internal weight $w(t) = 2^i + 2^j + 2^k$.
+
+\subsection{Classification by Binary Expansion}
+Each admissible triple $(i,j,k)$ falls into one of four cases:
+\begin{enumerate}
+  \item $i < j < k$: $w(t) = 2^i + 2^j + 2^k$ has three distinct $1$-bits.
+  \item $i = j = k$: $w(t) = 2^i + 2^{i+1}$ has two adjacent $1$-bits.
+  \item $i = j < k$: admissibility rules out $k = i+1$ and $k = i+2$, so $k \ge i+3$ and $w(t) = 2^{i+1} + 2^k$ has two $1$-bits separated by at least $2$.
+  \item $i < j = k$: admissibility rules out $j = i+1$, so $j \ge i+2$ and $w(t) = 2^i + 2^{j+1}$ has two $1$-bits separated by at least $3$.
+\end{enumerate}
+
+By uniqueness of binary expansions (established via $2$-adic divisibility), cases (1), (2), and (3) have mutually disjoint weight ranges and each uniquely determines $(i,j,k)$ from $w(t)$, while case (4) likewise uniquely determines $(i,j,k)$ from $w(t)$. Consequently, the pair $(w(t), \mathbf{1}_{\text{case (4)}}(t))$ is injective on \texttt{TripleIdx}, so among any three equal-weight admissible triples at least two coincide.
