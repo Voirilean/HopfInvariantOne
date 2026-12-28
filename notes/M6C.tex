@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\title{Card M6C: The mod 2 cohomology ring $H^*(\mathbb{R}P^\infty;\mathbb{Z}_2)\cong\mathbb{Z}_2[x]$}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Goal}
+Construct a model of $\mathbb{R}P^\infty$ together with a class
+$x\in H^1(\mathbb{R}P^\infty;\mathbb{Z}_2)$ and prove the cohomology-ring conditions
+of Adams \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics \textbf{72} (1960), \S4.5, p.~97:
+\begin{itemize}
+\item $H^k(\mathbb{R}P^\infty;\mathbb{Z}_2)\cong\mathbb{Z}_2$ for every $k\ge 0$;
+\item $x^t\neq 0$ for every $t\ge 0$ (where $x^t$ is the iterated cup product
+  \texttt{cupPowOdd} of the specification).
+\end{itemize}
+
+\section{Models fixed in \texttt{Specs/RPInf.lean}}
+For $n\ge 0$, $\mathbb{R}P^n$ is defined as the quotient
+\texttt{RPFin n} of the Euclidean unit sphere $S^n\subset\mathbb{R}^{n+1}$
+by the antipodal involution.  The infinite sphere $S^\infty$ is realized as
+the union of the finite spheres inside $\mathbb{R}^{(\mathbb{N})}$, equipped
+with the weak (final) topology of the inclusions $S^n\hookrightarrow S^\infty$;
+$\mathbb{R}P^\infty$ is the quotient \texttt{RPInfSpace} of $S^\infty$ by the
+antipodal involution.  The maps \texttt{rpFinToInf n} are the canonical
+inclusions $\mathbb{R}P^n\to\mathbb{R}P^\infty$.  This is the standard CW model
+of $\mathbb{R}P^\infty=\operatorname{colim}_n\mathbb{R}P^n$ with one cell in
+each dimension (cf.\ Hatcher, \emph{Algebraic Topology}, \S3.2).
+
+\section{Reduction (this file, \texttt{Impl/ProjectiveSpaces/RPInf/Main.lean})}
+The target \texttt{rpInfRing} is assembled from three independent child results
+in \texttt{Impl/ProjectiveSpaces/RPInf/}:
+\begin{enumerate}
+\item[(M6C1)] \texttt{finrank\_theorem}: for all $n,k$ with $k\le n$,
+  $\dim_{\mathbb{Z}_2} H^k(\mathbb{R}P^n;\mathbb{Z}_2)=1$.
+  This is the finite cellular computation
+  $H^*(\mathbb{R}P^n;\mathbb{Z}_2)\cong\mathbb{Z}_2[x]/(x^{n+1})$.
+\item[(M6C2)] \texttt{pow\_theorem}: for $n\ge1$, $t\le n$ and any nonzero
+  $y\in H^1(\mathbb{R}P^n;\mathbb{Z}_2)$, one has $y^t\neq 0$.
+\item[(M6C3)] \texttt{stabilize\_theorem}: for $k<n$, the inclusion
+  $\mathbb{R}P^n\to\mathbb{R}P^\infty$ induces a bijection
+  $H^k(\mathbb{R}P^\infty;\mathbb{Z}_2)\to H^k(\mathbb{R}P^n;\mathbb{Z}_2)$.
+\end{enumerate}
+Given a degree $k$, M6C3 with $n=k+1$ identifies $H^k(\mathbb{R}P^\infty)$
+with $H^k(\mathbb{R}P^{k+1})$, so M6C1 gives $\dim H^k(\mathbb{R}P^\infty)=1$.
+In particular $H^1(\mathbb{R}P^\infty)$ is nontrivial; choose a nonzero
+$x\in H^1(\mathbb{R}P^\infty)$.  For $t\ge0$, pull $x$ back along
+$\mathbb{R}P^{t+2}\to\mathbb{R}P^\infty$; naturality of the cup product
+(\texttt{cupProduct\_natural}) shows that the pullback of $x^t$ is the $t$-th
+power of the pulled-back class, which is nonzero by M6C2.  Hence $x^t\neq0$.
+
+\end{document}

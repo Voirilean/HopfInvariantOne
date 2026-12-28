@@ -114,6 +114,7 @@ import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Rel.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Rel.Topology
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Surj.Geom
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Surj.Main
+import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Pow.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.SimplexFactor.Main
