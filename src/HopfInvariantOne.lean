@@ -142,6 +142,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondegenerate
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
 import HopfInvariantOne.Impl.SteenrodSquares.AdemNotPowTwo.Main
 import HopfInvariantOne.Impl.SteenrodSquares.Basic.Main
+import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.Alternating
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.Translation
 import HopfInvariantOne.Impl.SteenrodSquares.Coboundary.Main
 import HopfInvariantOne.Impl.SteenrodSquares.CupI.Main

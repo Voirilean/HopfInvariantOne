@@ -1,0 +1,36 @@
+\section*{M4C1A2C: Evaluation of Concatenated Alternating Words as the Cut Sum}
+
+\subsection*{Statement}
+Let $p, q, K \in \mathbb{N}$ satisfy $K \le p + q$ and $0 < p + q + K$, and set $N = p + q + K + 1$ and $i = p + q - K$. For arbitrary functions $a, b : \mathcal{P}(\mathrm{Fin}\,N) \to \mathbb{Z}/2\mathbb{Z}$, we prove
+\[
+  \operatorname{concatSum}(p, q, K, a, b) = \operatorname{cartanTerm2}(p, q, K, a, b),
+\]
+that is,
+\[
+  \sum_{d=0}^{i} \operatorname{wordAction}(\operatorname{alt01}(d) \mathbin{++} \operatorname{alt23}(i - d), p, q, N, a, b)
+  = \sum_{\substack{0 \le t \le K \\ t \le p,\; K - t \le q}}
+    \operatorname{cupIComb}(p - t, p, p, a, a, W_{\le p+t}) \cdot
+    \operatorname{cupIComb}(q - (K - t), q, q, b, b, W_{\ge p+t}),
+\]
+where $W_{\le c} = \{x \in \mathrm{Fin}\,N \mid x \le c\}$ and $W_{\ge c} = \{x \in \mathrm{Fin}\,N \mid c \le x\}$.
+
+\subsection*{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Alternating cut sequences and $d$-regular pairs.}
+  On any discrete interval $W = [lo, hi] \subseteq \mathrm{Fin}\,N$, define a valid alternating cut sequence of degree $d$ to be a monotone map $u : \mathrm{Fin}(d+3) \to \mathrm{Fin}\,N$ with $u(0) = lo$, $u(d+2) = hi$, and strictly increasing interior cuts $u(1) < \cdots < u(d+1)$. The unions $A_0, A_1$ of even and odd intervals $[u(j), u(j+1)]$ satisfy $A_0 \cup A_1 = W$ and $A_0 \cap A_1 = \{u(1), \dots, u(d+1)\}$, so $|A_0 \cap A_1| = d+1$, and any $x \in W \setminus (A_0 \cap A_1)$ lies in the unique interval indexed by $|\{k \mid u(k+1) < x\}|$, proving $\operatorname{IsRegularPair}(d, W, A_0, A_1)$. Conversely, sorting the $(d+1)$-element intersection $A \cap B$ of any $d$-regular pair $(A, B)$ on $W$ reconstructs the unique valid alternating cut sequence. Thus summing $f(A_0)f(A_1)$ over valid alternating cut sequences with $|A_0| = |A_1| = r+1$ equals $\operatorname{cupIComb}(d, r, r, f, f, W)$.
+
+  \item \textbf{Splitting concatenated alternating words.}
+  For $s = \operatorname{alt01}(d) \mathbin{++} \operatorname{alt23}(e)$ with $e = i - d$, a cut vector $t : \mathrm{Fin}(d+e+5) \to \mathrm{Fin}\,N$ splits at index $d+2$ into a front cut $u$ on $[0, c]$ and a back cut $v$ on $[c, N-1]$ where $c = t(d+2)$. The same-label interval disjointness condition is equivalent to strict monotonicity of the interior cuts of both $u$ and $v$. The cardinality constraints $|A_0| = |A_1| = p+1$ and $|B_2| = |B_3| = q+1$ force $d \le p$, $e \le q$, and
+  \[
+    c + 1 = |W_{\le c}| = |A_0| + |A_1| - |A_0 \cap A_1| = 2p - d + 1 \implies c = 2p - d.
+  \]
+  Hence $\operatorname{wordAction}(s, p, q, N, a, b) = 0$ unless $d \le p$ and $i - d \le q$, in which case gluing $(u, v)$ yields
+  \[
+    \operatorname{wordAction}(s, p, q, N, a, b) =
+    \operatorname{cupIComb}(d, p, p, a, a, W_{\le 2p-d}) \cdot
+    \operatorname{cupIComb}(i - d, q, q, b, b, W_{\ge 2p-d}).
+  \]
+
+  \item \textbf{Reindexing the outer sum.}
+  The involution $t = p - d$ gives a bijection between $\{d \in \{0,\dots,i\} \mid d \le p \land i - d \le q\}$ and $\{t \in \{0,\dots,K\} \mid t \le p \land K - t \le q\}$, sending $d \mapsto p - t$, $i - d \mapsto q - (K - t)$, and $2p - d \mapsto p + t$, yielding $\operatorname{cartanTerm2}(p, q, K, a, b)$.
+\end{enumerate}
