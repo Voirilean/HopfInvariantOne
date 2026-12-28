@@ -1,0 +1,32 @@
+\section{Perfectness of the Milnor pairing (\texttt{M1D})}
+
+This card is reduced to three flat children, following J.~F.~Adams,
+\emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ (2) \textbf{72} (1960), Theorem~2.4.1, p.~43, and
+J.~Milnor, \emph{The Steenrod algebra and its dual},
+Ann.\ of Math.\ (2) \textbf{67} (1958), Lemma~8 and Appendix~1.
+
+\subsection{Literature route}
+Adams quotes Milnor's description of \(A^*=\mathbb{Z}_2[\xi_1,\xi_2,\dots]\)
+and the evaluation \(\xi_1^k(\mathrm{Sq}^k)=1\). Perfectness of the pairing
+is Milnor's triangular-matrix argument: after ordering sequences
+lexicographically from the right, the pairing of dual monomials \(\xi^R\)
+against the admissible squares \(\mathrm{Sq}^{I(S)}\) is triangular with
+diagonal \(1\). At \(p=2\) one has
+\(I_k(R)=r_k+2r_{k+1}+4r_{k+2}+\cdots\).
+
+\subsection{Children}
+\begin{itemize}
+\item \texttt{M1D1}: finite-dimensionality of \(A_n\) and \(A^*_n\), the
+  monomial basis of \(A^*_n\), and the bijection \(R\mapsto I(R)\).
+\item \texttt{M1D2}: the triangular pairing matrix, computed from
+  \texttt{MilnorPairingProps.coprod} and \texttt{monomial\_sq}.
+\item \texttt{M1D3}: finite-dimensional linear algebra converting the
+  triangular matrix into the bijection
+  \(A^*_n\cong\mathrm{Hom}(A_n,\mathbb{Z}_2)\).
+\end{itemize}
+
+The parent file
+\texttt{Impl/SteenrodMilnor/MilnorNondegenerate.lean} instantiates these
+three contracts. Serre--Cartan spanning and independence in \(A_n\) are
+not used; they remain the business of \texttt{M1B} and \texttt{M1E}.

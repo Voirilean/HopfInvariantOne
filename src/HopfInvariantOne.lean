@@ -70,6 +70,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.SeqFacts
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.Triangular
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularBelow
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularDiag
+import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondegenerate
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
 import HopfInvariantOne.Specs.BottomClassAux
 import HopfInvariantOne.Specs.CobarComplex
