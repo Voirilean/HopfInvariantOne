@@ -1,0 +1,105 @@
+\section*{M6C1B: Relative mod 2 cohomology of the one-cell pair $(\mathbb{R}P^{n+1},\mathbb{R}P^n)$}
+
+For the finite real projective spaces $\mathbb{R}P^n = S^n/(x\sim -x)$ of
+\texttt{Specs/RPInf.lean} and the equatorial embedding
+$\mathbb{R}P^n \hookrightarrow \mathbb{R}P^{n+1}$ with image \texttt{rpEquator\ n},
+we prove that
+\[
+  H^k(\mathbb{R}P^{n+1},\mathbb{R}P^n;\mathbb{Z}_2) \cong
+  \begin{cases}
+    \mathbb{Z}_2, & k = n+1,\\
+    0, & k \neq n+1,
+  \end{cases}
+\]
+i.e.\ \texttt{RpStepRel} (\texttt{HopfInvariantOne.Specs.RPInfFinrankAux.RpStepRel}).
+This is the standard one-cell pair computation used in the induction computing
+$H^*(\mathbb{R}P^n;\mathbb{Z}_2)$ (Adams (1960), \S 4.5, p.~97; Hatcher,
+\emph{Algebraic Topology}, \S 3.2; Eilenberg--Steenrod axioms as formalized in
+project milestone \texttt{M3}).
+
+\subsection*{Proof outline}
+
+\begin{enumerate}
+  \item \textbf{Topology of $\mathbb{R}P^n$ and the mapping-cone model.}
+  We prove that every $\mathbb{R}P^n$ is compact (quotient of the compact sphere
+  $S^n$) and Hausdorff (\texttt{t2Space\_rpFin}: four distinct points
+  $x,-x,y,-y$ on $S^n$ are separated by pairwise disjoint open sets using
+  \texttt{Set.Finite.t2\_separation}; intersecting with the antipodal translate
+  gives disjoint saturated neighborhoods in the quotient).
+
+  The pair $(\mathbb{R}P^{n+1},\mathbb{R}P^n)$ is then identified with the mapping
+  cone pair $(\mathrm{MappingCone}(q),\mathrm{Yset}(q))$ of the canonical quotient
+  map $q = \mathrm{rpQuot}_n : S^n \to \mathbb{R}P^n$.  Explicitly
+  (\texttt{MappingConePair.homeoMappingConeRP}),
+  \[
+    \Phi : \mathrm{MappingCone}(q) \xrightarrow{\ \sim\ } \mathbb{R}P^{n+1},
+    \qquad
+    \mathrm{inl}(x) \mapsto [(\mathrm{dropLast}(x),\sqrt{1-\lVert x\rVert^2})],\quad
+    \mathrm{inr}(y) \mapsto \mathrm{rpEquatorFun}_n(y).
+  \]
+  Its set-theoretic inverse sends a class $[w]\in\mathbb{R}P^{n+1}$ to
+  $\mathrm{inl}(\mathrm{dropLast}(w))$ when the last coordinate of $w$ is
+  $\ge 0$ and to $\mathrm{inl}(-\mathrm{dropLast}(w))$ otherwise, with the two
+  representatives agreeing on the equator up to the antipodal identification.
+  Continuity of $\Phi$, compactness of the mapping cone (from compactness of
+  $\mathbb{R}P^n$ and of the closed ball), and Hausdorffness of
+  $\mathbb{R}P^{n+1}$ give a homeomorphism of pairs; it maps
+  $\mathrm{Yset}(q)$ onto \texttt{rpEquator\ n}.
+  \item \textbf{Thickening $\mathrm{Yset}$ to $\mathrm{Aimg}$.}
+  The radial retraction $\rho$ of the TwoCell development
+  (\texttt{HopfInvariantOne.Impl.Cohomology.TwoCell.rho}) is a deformation
+  retraction of $\mathrm{Aimg}(q,1/4)$ onto the base
+  $\mathrm{Yset}(q)$.  Hence
+  \texttt{CohoInclBijective\ (Yset\ q)\ (Aimg\ q\ (1/4))}
+  and the collar-thickening isomorphism \texttt{thickenRelEquiv} gives, for every
+  $k$,
+  \[
+    H^k(\mathbb{R}P^{n+1},\mathbb{R}P^n;\mathbb{Z}_2)
+    \cong H^k(\mathrm{MappingCone}(q),\mathrm{Aimg}(q,1/4);\mathbb{Z}_2).
+  \]
+  \item \textbf{The TwoCell computation for $n \ge 1$.}
+  The excised relative pair $(D^{n+1},\{1/4 \le \lVert x\rVert\le 1/2\})$ has
+  relative cohomology identified via the connecting homomorphism with
+  $H^{k-1}(S^n;\mathbb{Z}_2)$ for $k\ge 2$ (\texttt{relCohomEquiv\_sphere}),
+  while the low degrees are handled in the TwoCell development
+  (\texttt{rel\_X\_zero\_subsingleton}, \texttt{rel\_X\_one\_subsingleton}).
+  Thus for $n\ge 1$:
+  \[
+    \dim_{\mathbb{Z}_2} H^{n+1}(\mathrm{MappingCone}(q),\mathrm{Aimg}(q,1/4)) = 1,
+    \qquad
+    H^k(\mathrm{MappingCone}(q),\mathrm{Aimg}(q,1/4)) = 0 \quad (k\ne n+1).
+  \]
+  \item \textbf{The zero-dimensional case $n=0$.}
+  Here the excision computation reduces to the pair
+  $(D^1_0 = [-\frac12,\frac12],\, \{1/4\le |x|\})$ of the closed ball of radius
+  $1/2$ with its two boundary collars.
+  \begin{itemize}
+    \item In degree $0$, the restriction $H^0(D^1_0)\to H^0(\mathrm{Ann})$
+    is injective because $D^1_0$ is contractible (hence path-connected) and
+    $\mathrm{Ann}$ is nonempty (\texttt{cohomologyMap\_subtypeIncl\_zero\_injective});
+    exactness of the pair sequence then gives $H^0(D^1_0,\mathrm{Ann})=0$.
+    \item In degree $1$, the connecting homomorphism
+    $\delta : H^0(\mathrm{Ann})\to H^1(D^1_0,\mathrm{Ann})$ is surjective, its
+    kernel is the image of the injective map $H^0(D^1_0)\to H^0(\mathrm{Ann})$,
+    and $\mathrm{Ann}\simeq S^0$ gives $\dim H^0(\mathrm{Ann})=2$ while
+    $\dim H^0(D^1_0)=1$.  Rank--nullity for $\delta$ yields
+    $\dim H^1(D^1_0,\mathrm{Ann})=1$.
+    \item For $k\ge 2$, the excision/sphere comparison identifies the group with
+    $H^{k-1}(S^0;\mathbb{Z}_2)=0$
+    (\texttt{subsingleton\_singCohomology\_sphere\_zero\_succ}).
+  \end{itemize}
+  Combining with the homeomorphism of pairs gives the result for $n=0$.
+\end{enumerate}
+
+\subsection*{Main declarations}
+\begin{itemize}
+  \item \texttt{MappingConePair.homeoMappingConeRP} and its pair compatibility
+  \texttt{homeoMappingConeRP\_mapsTo\_Yset}, \texttt{homeoMappingConeRP\_mapsTo\_Yset\_symm};
+  \item \texttt{cohoInclBijective\_Yset\_Aimg}, \texttt{relEquiv\_rpFin\_Aimg};
+  \item \texttt{rel\_pair\_zero\_subsingleton\_all},
+  \texttt{rel\_pair\_one\_finrank\_zero},
+  \texttt{rel\_X\_finrank\_one\_zero},
+  \texttt{rel\_X\_subsingleton\_zero\_ge\_two};
+  \item \texttt{rel\_cohomology : RpStepRel}.
+\end{itemize}
+All results are proved without \texttt{sorry}; the project axiom audit passes.

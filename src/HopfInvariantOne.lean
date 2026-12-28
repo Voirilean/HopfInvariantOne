@@ -109,6 +109,8 @@ import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.Relations.Main
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStepQn
 import HopfInvariantOne.Impl.ExtCobar.TripleCocycleRep
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Basic.Main
+import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Rel.Main
+import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Rel.Topology
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Pow.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.SimplexFactor.Main
