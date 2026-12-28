@@ -1,0 +1,21 @@
+\section{Graded Linear Independence Transfer in $H^3(A)$ (\texttt{M2E4})}
+
+We prove that the family $\texttt{tripleClass} : \texttt{TripleIdx} \to H^3(A)$ is linearly independent over $\mathbb{F}_2$ given:
+\begin{enumerate}
+  \item $\texttt{tripleClass}(t) \neq 0$ for every admissible triple $t$;
+  \item $\texttt{tripleClass}(s) \neq \texttt{tripleClass}(t)$ whenever $s \neq t$ have equal weight $w(s) = w(t)$;
+  \item at most two admissible triples share any given weight $d$.
+\end{enumerate}
+
+\subsection{Internal-Degree Projection on the Cobar Complex}
+On the Milnor dual $A^* = \mathbb{F}_2[\xi_1, \xi_2, \dots]$ with $\deg(\xi_i) = 2^i - 1$, let $\pi_d : A^* \to A^*$ be the linear projection onto the homogeneous component of weighted degree $d$. Because the Milnor coproduct $\phi^*$ preserves weighted degree ($\deg(\xi_{k-i}^{2^i}) + \deg(\xi_i) = 2^k - 1$), $\pi_d$ restricts to the augmentation ideal $\bar{A}^*$ and induces projections $\Pi_d^s : F^s(A^*) \to F^s(A^*)$ commuting with the cobar differential $\delta^s$. Quotienting yields $\overline{\Pi}_d : H^3(A) \to H^3(A)$ satisfying
+\[
+  \overline{\Pi}_d(\texttt{tripleClass}(t)) =
+  \begin{cases}
+    \texttt{tripleClass}(t) & \text{if } w(t) = d, \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+
+\subsection{Linear Independence}
+Given any finite $\mathbb{F}_2$-linear relation $\sum_{t \in S} c_t\,\texttt{tripleClass}(t) = 0$ with $c_{t_0} \neq 0$, applying $\overline{\Pi}_{w(t_0)}$ isolates the sum over the active weight fiber $W = \{t \in S \mid c_t \neq 0,\, w(t) = w(t_0)\}$. By (3), $|W| \in \{1, 2\}$; $|W| = 1$ contradicts (1), while $|W| = 2$ yields $\texttt{tripleClass}(t_0) = \texttt{tripleClass}(t_1)$ in characteristic $2$, contradicting (2).

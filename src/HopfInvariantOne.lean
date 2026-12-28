@@ -2,6 +2,7 @@
 import HopfInvariantOne.Impl.Cohomology.CupStruct.Main
 import HopfInvariantOne.Impl.ExtCobar.Part0
 import HopfInvariantOne.Impl.ExtCobar.Part1
+import HopfInvariantOne.Impl.ExtCobar.Part3Indep
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel1
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel2
 import HopfInvariantOne.Impl.ExtCobar.Part3WeightMult
