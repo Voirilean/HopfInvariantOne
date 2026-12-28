@@ -1,0 +1,76 @@
+\section{Card M3H3C2C: Open Triad Neighborhoods, Relative Lifts, and Axial-Slice Detection on the Hopf Mapping Cone}
+
+\subsection{Goal and Contract}
+This card proves the bundle
+\texttt{HopfInvariantOne.Specs.CupSquareFromSlicesAux.HopfTriadLiftBundle}
+in \texttt{HopfTriad.Main.hopfTriadLift}, verified by \texttt{Targets.M3H3C2C.verify\_m3h3c2c}.
+
+Given $m \ge 1$, a continuous unital multiplication $\mu$ on $S^m$, a Hopf construction map
+$f : S^{2(m+1)-1} \to S^{m+1}$ equipped with a unital slice model
+$(e_1 : S^{2(m+1)-1} \simeq S^m * S^m,\ e_2 : \Sigma S^m \simeq S^{m+1},\ f = e_2 \circ h_\mu \circ e_1)$,
+and a cohomology class $u \in H^{m+1}(M_f; \mathbb{F}_2)$ restricting nontrivially to the bottom cell
+$S^{m+1} \hookrightarrow M_f$, we construct:
+\begin{itemize}
+  \item open subsets $B_1, B_2 \subseteq M_f$,
+  \item a continuous triad map $\Phi : D^{m+1} \times D^{m+1} \to M_f$ sending
+    $D^{m+1} \times \partial D^{m+1}$ into $B_1$ and $\partial D^{m+1} \times D^{m+1}$ into $B_2$,
+  \item relative lifts $u_1 \in H^{m+1}(M_f, B_1; \mathbb{F}_2)$ and
+    $u_2 \in H^{m+1}(M_f, B_2; \mathbb{F}_2)$ mapping to $u$,
+\end{itemize}
+such that the restriction $H^{2(m+1)}(M_f, B_1 \cup B_2; \mathbb{F}_2) \to H^{2(m+1)}(M_f; \mathbb{F}_2)$
+is injective, and both pullbacks
+$\Phi^*(u_1) \in H^{m+1}(D^{m+1} \times D^{m+1}, D^{m+1} \times \partial D^{m+1}; \mathbb{F}_2)$ and
+$\Phi^*(u_2) \in H^{m+1}(D^{m+1} \times D^{m+1}, \partial D^{m+1} \times D^{m+1}; \mathbb{F}_2)$
+are nonzero.
+
+This implements the geometric triad-and-slice half of the cup-square argument for the Hopf
+construction (cf.\ Hatcher, \emph{Algebraic Topology}, Section~4.B and Proposition~2.22;
+Kirsche, Claim~2.6; Haynes, Lemma~15.6).
+
+\subsection{Module Architecture}
+The implementation resides under
+\texttt{src/HopfInvariantOne/Impl/Cohomology/HopfConstruction/CupSquare/UnitalSlice/CupSquare/HopfTriad/}:
+\begin{enumerate}
+  \item \texttt{SuspOpen.lean}: Defines the height map \texttt{suspHeight} on $\Sigma X$,
+    open contractible hemispheres
+    $\texttt{suspOpenLower } X = \{z \mid h(z) < 2/3\}$ and
+    $\texttt{suspOpenUpper } X = \{z \mid h(z) > 1/3\}$,
+    and the equatorial disk-to-suspension maps
+    $\texttt{diskToSuspLower } m : D^{m+1} \to \Sigma S^m$ ($y \mapsto [y/\|y\|, \|y\|/2]$) and
+    $\texttt{diskToSuspUpper } m = \texttt{suspReflect} \circ \texttt{diskToSuspLower } m$.
+    Using excision (\texttt{Excision.bundle}), homeomorphism of pairs
+    $(D^{m+1}, \{2/3 < \|y\|\}) \simeq (\Sigma S^m \setminus U, A \setminus U)$, and radial
+    thickening (\texttt{Thicken.thickenMap\_injective}), it proves injectivity of
+    $\texttt{relCohomologyMap (diskToSuspLower m)}$ and
+    $\texttt{relCohomologyMap (diskToSuspUpper m)}$ in every degree $k$.
+  \item \texttt{ConeTriad.lean}: Defines open cone-collar thickenings
+    $\texttt{coneOpenThicken } f\, V \subseteq M_f$ of open subsets $V \subseteq S^{m+1}$,
+    sets $B_1 = \texttt{coneOpenLower } f\, e_2$ and $B_2 = \texttt{coneOpenUpper } f\, e_2$,
+    and proves:
+    \begin{itemize}
+      \item $B_1$ and $B_2$ are open in $M_f$ and strong-deformation-retract onto
+        $e_2(\texttt{suspOpenLower } S^m)$ and $e_2(\texttt{suspOpenUpper } S^m)$, hence are
+        contractible with vanishing $H^{m+1}(B_i; \mathbb{F}_2)$;
+      \item $B_1 \cup B_2 = \texttt{coneOpenThicken } f\, S^{m+1}$ strong-deformation-retracts
+        onto the bottom cell $S^{m+1} \subseteq M_f$, whose cohomology in degree $2(m+1)-1$
+        vanishes (since $m \ge 1$ implies $2(m+1)-1 > m+1$), yielding injectivity of
+        $H^{2(m+1)}(M_f, B_1 \cup B_2; \mathbb{F}_2) \to H^{2(m+1)}(M_f; \mathbb{F}_2)$ via the
+        long exact sequence of the pair (\texttt{PairLES.bundle}).
+    \end{itemize}
+  \item \texttt{TriadMap.lean}: Constructs the boundary map
+    $\texttt{bdryToJoinFun } m : \partial(D^{m+1} \times D^{m+1}) \to S^m * S^m$
+    (verified continuous using tube lemmas at $t = 0$ and $t = 1$ on $S^m * S^m$ and closed-set
+    pasting along $S^m \times S^m$), extends $e_1^{-1} \circ \texttt{bdryToJoinFun } m$ radially
+    to $\texttt{diskProdToBall } e_1 : D^{m+1} \times D^{m+1} \to D^{2(m+1)}$, and defines
+    $\Phi = \texttt{triadCharMap } f\, e_1 = \texttt{mappingConeInl } f \circ \texttt{diskProdToBall } e_1$.
+    Verifies $\Phi(D^{m+1} \times \partial D^{m+1}) \subseteq B_1$,
+    $\Phi(\partial D^{m+1} \times D^{m+1}) \subseteq B_2$, and the exact axial-slice identities
+    $\Phi \circ \texttt{axialInclSecond } \mu = \iota \circ \texttt{diskToSuspUpper } m$ and
+    $\Phi \circ \texttt{axialInclFirst } \mu = \iota \circ \texttt{diskToSuspLower } m$,
+    where $\iota = \texttt{mappingConeInr } f \circ e_2$.
+  \item \texttt{Main.lean}: Assembles \texttt{hopfTriadLift}. The relative lifts $u_1, u_2$ are
+    obtained from \texttt{PairLES.bundle} using $H^{m+1}(B_i; \mathbb{F}_2) = 0$. Pulling back
+    $\Phi^*(u_1)$ along $y \mapsto (e, y)$ and $\Phi^*(u_2)$ along $x \mapsto (x, e)$ reduces
+    nonvanishing directly to the injectivity theorems in \texttt{SuspOpen.lean} and the
+    nontriviality of $\iota^*(u)$.
+\end{enumerate}

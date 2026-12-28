@@ -27,6 +27,10 @@ import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.BottomCollaps
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.DiskModel.DiskProd
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.DiskModel.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.DiskModel.OpenCell
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.CupSquare.HopfTriad.ConeTriad
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.CupSquare.HopfTriad.Main
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.CupSquare.HopfTriad.SuspOpen
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.CupSquare.HopfTriad.TriadMap
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.CupSquare.OpenTriad.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.Lift.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.SliceModel.Main
