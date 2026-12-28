@@ -90,3 +90,4 @@ import HopfInvariantOne.Specs.SteenrodMilnorFacts
 import HopfInvariantOne.Specs.SubCobarAdams
 import HopfInvariantOne.Specs.SubCobarStepQn
 import HopfInvariantOne.Specs.TripleIndex
+import HopfInvariantOne.Specs.UnitalSliceAux
