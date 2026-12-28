@@ -1,0 +1,20 @@
+\section{Card M3B: Long Exact Cohomology Sequence of a Pair}
+
+\subsection{Literature Reference}
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one}, Annals of Mathematics, Vol.~72, No.~1 (1960), \S 1.1, p.~20, citing S.~Eilenberg and N.~Steenrod, \emph{Foundations of Algebraic Topology} [15], Chapter~I (the exactness axiom for singular cohomology).
+
+\subsection{Delivered Declaration}
+\begin{itemize}
+  \item \texttt{HopfInvariantOne.Impl.Cohomology.PairLES.bundle} : \texttt{PairExactnessBundle}, verifying \texttt{verify\_m3b} in \texttt{src/Targets/M3B.lean}.
+\end{itemize}
+
+\subsection{Proof Outline}
+For any topological space $X$ and subspace $A \subseteq X$, consider the sequence of mod $2$ singular cochain complexes
+\[
+  0 \longrightarrow C^n(X, A; \mathbb{Z}_2) \xrightarrow{\;j^*\;} C^n(X; \mathbb{Z}_2) \xrightarrow{\;i^*\;} C^n(A; \mathbb{Z}_2) \longrightarrow 0.
+\]
+\begin{enumerate}
+  \item \textbf{Short exactness on cochains.} By definition, $C^n(X, A; \mathbb{Z}_2) = \ker(i^*)$ (\texttt{mem\_relSingCochain\_iff\_pullback\_eq\_zero}). The restriction $i^*$ admits a canonical $\mathbb{Z}_2$-linear section \texttt{extendCochain} that extends a cochain $\psi \in C^n(A; \mathbb{Z}_2)$ by $0$ on singular simplices whose image is not contained in $A$ (\texttt{pullback\_extendCochain}).
+  \item \textbf{Connecting homomorphism $\delta$.} Given a cocycle $\psi \in Z^n(A; \mathbb{Z}_2)$, its extension $\tilde{\psi} = \mathrm{extendCochain}(\psi)$ satisfies $i^*(\delta^n \tilde{\psi}) = \delta^n(i^* \tilde{\psi}) = \delta^n \psi = 0$, so $\delta^n \tilde{\psi} \in Z^{n+1}(X, A; \mathbb{Z}_2)$. This defines \texttt{connectingCocycle} and descends to $\delta : H^n(A; \mathbb{Z}_2) \to H^{n+1}(X, A; \mathbb{Z}_2)$ (\texttt{connectingMap}). Moreover, for any cochain lift $\beta \in C^n(X; \mathbb{Z}_2)$ of $\psi$, $\delta[\psi] = [\delta^n \beta]$ in $H^{n+1}(X, A; \mathbb{Z}_2)$ (\texttt{connectingMap\_toCohomologyClass\_eq\_of\_lift}).
+  \item \textbf{Exactness.} Injectivity of $j^* : H^0(X, A) \to H^0(X)$ (\texttt{relToAbsMap\_zero\_injective}) follows from $H^0 = \ker \delta^0$ and the injectivity of the cochain inclusion. The three exactness identities $\operatorname{im} j^* = \ker i^*$, $\operatorname{im} i^* = \ker \delta$, and $\operatorname{im} \delta = \ker j^*$ are proved by direct diagram chases (\texttt{range\_relToAbsMap\_eq\_ker\_pullback}, \texttt{range\_pullback\_eq\_ker\_connectingMap}, \texttt{range\_connectingMap\_eq\_ker\_relToAbsMap}).
+\end{enumerate}
