@@ -1,0 +1,9 @@
+\section*{M2D3ABB: Descent of $2$-Cocycles from $F^2(A_{n+1}^*)$ to $F^2(A_n^*)$}
+
+\subsection*{Reduction}
+We split \texttt{M2D3ABB} into two flat direct sub-cards:
+\begin{enumerate}
+  \item \texttt{M2D3ABBA} (depending on the existing inductive-step card \texttt{M2E5C}, alongside completed \texttt{M2E5B}): establishes \texttt{AdamsQnInvariant n} for all $n \ge 1$ (Adams 1960, \S2.5, Lemmas~2.5.3 \&~2.5.6).
+  \item \texttt{M2D3ABBB} (immediately ready): given \texttt{AdamsQnInvariant (n + 1)}, uses \texttt{h2\_span} to absorb all transgressive cocycles $g_{n+1, i} = \delta^1[\xi_{n+2}^{2^i}]$ into a coboundary $\delta^1 w$ in $F^1(A^*)$, leaving a linear combination of $h_j h_i \in F^2(A_1^*) \subseteq F^2(A_n^*)$.
+\end{enumerate}
+The parent reduction applies \texttt{M2D3ABBB} to \texttt{M2D3ABBA (n + 1)}.
