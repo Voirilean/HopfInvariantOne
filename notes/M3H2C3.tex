@@ -1,0 +1,26 @@
+\section*{M3H2C3: Strong Deformation Retraction of the Mapping-Cylinder Collar onto the Bottom Cell}
+
+\subsection*{Goal and Literature Reference}
+Prove that for every $n \in \mathbb{N}$ and continuous attaching map $f : S^{2n-1} \to S^n$, given the Eilenberg--Steenrod homotopy invariance bundle (\texttt{hHI}), the bottom cell $S^n \cong \texttt{bottomSet n f} = \operatorname{range}(\texttt{mappingConeInr f})$ is a strong deformation retract of the closed mapping-cylinder collar
+\[
+\texttt{coneCollar n f} = \texttt{mappingConeInl f}''(\{x \in D^{2n} \mid \|x\| \ge \tfrac{1}{2}\}) \cup \texttt{bottomSet n f} \subseteq M_f,
+\]
+so that the inclusion induces bijections on mod~2 singular cohomology in every degree (\texttt{ConeRelAux.CohoInclBijective}). This is the mapping-cylinder collar deformation retraction used in Hatcher, \emph{Algebraic Topology}, Proposition~2.22 (and Adams 1960, \S1.1, p.~21, via Eilenberg--Steenrod).
+
+\subsection*{Formalized Declaration}
+\begin{itemize}
+  \item \texttt{HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.ConeCollar.coneCollarCohoInclBijective}
+\end{itemize}
+
+\subsection*{Proof}
+\begin{enumerate}
+  \item \emph{Radial scaling on the closed ball:} Define the continuous scaling factor $c(s) = 1 / \max(s, 1/2)$ and the straight-line homotopy factor $\sigma(t, s) = (1 - t)c(s) + t$ for $t \in [0, 1]$ and $s \in \mathbb{R}$. Then $\sigma(t, \|x\|) \cdot x$ defines a continuous map $D^{2n} \times [0, 1] \to D^{2n}$ satisfying:
+  \begin{itemize}
+    \item $\|\sigma(t, \|x\|)\cdot x\| = (1-t)\cdot (c(\|x\|)\|x\|) + t\|x\| \le 1$ for all $x \in D^{2n}$;
+    \item $\sigma(t, 1) = 1$, so the boundary sphere $S^{2n-1}$ is fixed pointwise for all $t \in [0, 1]$;
+    \item for $\|x\| \ge 1/2$, $c(\|x\|)\|x\| = 1$, so $\|\sigma(t, \|x\|)\cdot x\| = (1-t) + t\|x\| \in [1/2, 1]$ stays in \texttt{diskCollar n}, and at $t = 0$ lands on the boundary sphere $S^{2n-1}$;
+    \item at $t = 1$, $\sigma(1, \|x\|)\cdot x = x$.
+  \end{itemize}
+  \item \emph{Descent to the mapping cone:} Define $\tilde{H} : D^{2n} \sqcup S^n \to C([0, 1], M_f)$ sending $\operatorname{inl}(x) \mapsto (t \mapsto q(\operatorname{inl}(\sigma(t, \|x\|)\cdot x)))$ and $\operatorname{inr}(y) \mapsto (t \mapsto q(\operatorname{inr}(y)))$. By the compact-open adjunction (\texttt{ContinuousMap.continuous\_of\_continuous\_uncurry}), $\tilde{H}$ is continuous. Since $\sigma(t, 1) = 1$, $\tilde{H}$ respects \texttt{MappingConeRel f} and descends via \texttt{Quot.lift} and \texttt{continuous\_quot\_lift} to a continuous map $M_f \to C([0, 1], M_f)$. Because $[0, 1]$ is locally compact, \texttt{ContinuousMap.continuous\_eval} yields a continuous homotopy $H : [0, 1] \times M_f \to M_f$.
+  \item \emph{Strong deformation retraction and cohomology isomorphism:} Restricting $H(0, -)$ to \texttt{coneCollar n f} gives a continuous retraction $r : \texttt{coneCollar n f} \to \texttt{bottomSet n f}$ fixing \texttt{bottomSet n f} pointwise, and restricting $H$ to $[0, 1] \times \texttt{coneCollar n f}$ yields a homotopy $i \circ r \simeq \operatorname{id}_{\texttt{coneCollar n f}}$. Applying \texttt{ConeRelAux.CohoInclBijective.of\_deformRetract} with \texttt{hHI} completes the proof.
+\end{enumerate}
