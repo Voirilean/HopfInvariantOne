@@ -1,0 +1,38 @@
+\section*{M2E3B1: Explicit Cobar 3-Cocycle Representative for \texttt{tripleClass t}}
+
+\subsection*{Literature Reference}
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics, Vol.~72, No.~1 (1960), \S 2.2 (p.~33) and \S 2.5 (p.~45),
+Theorem~2.5.1(3).
+
+\subsection*{Formalized Declarations}
+In \texttt{src/HopfInvariantOne/Impl/ExtCobar/TripleCocycleRep.lean}:
+\begin{itemize}
+  \item \texttt{cobarMul\_xiOnePowTwo\_pair}: verifies at the chain level that
+        $\mathrm{cobarMul}_{1,1}([\xi_1^{2^j}], [\xi_1^{2^i}]) = [\xi_1^{2^j} \mid \xi_1^{2^i}]
+        = \texttt{hPairCocycle}\; i\; j$.
+  \item \texttt{cobarMul\_xiOnePowTwo\_triple}: verifies at the chain level that
+        $\mathrm{cobarMul}_{1,2}([\xi_1^{2^k}], [\xi_1^{2^j} \mid \xi_1^{2^i}])
+        = [\xi_1^{2^k} \mid \xi_1^{2^j} \mid \xi_1^{2^i}]
+        = \texttt{hTripleCocycle}\; i\; j\; k$.
+  \item \texttt{theorem\_tripleCocycleRep}: proves that for every admissible triple
+        $t = (i, j, k) \in \texttt{TripleIdx}$,
+        \[
+          \texttt{tripleClass}\; t
+          = h_k \smile (h_j \smile h_i)
+          = \texttt{toCobarClass}\; 3\; \langle \texttt{hTripleCocycle}\; i\; j\; k,\, \texttt{hTripleCocycle\_isCocycle}\; i\; j\; k \rangle.
+        \]
+\end{itemize}
+
+\subsection*{Proof Outline}
+By definition, $h_m = \texttt{toCobarClass}\; 1\; \langle 1 \otimes \xi_1^{2^m}, \dots \rangle$
+and the cup product $\texttt{cobarCup}_{p,q}$ on cobar cohomology is induced via
+\texttt{Submodule.liftQ} from the chain-level concatenation product $\texttt{cobarMul}_{p,q}$.
+Unfolding $\texttt{tripleClass}\; t = \texttt{cobarCup}_{1,2}(h_k, \texttt{cobarCup}_{1,1}(h_j, h_i))$
+reduces the equality of cohomology classes to the chain-level identity
+\[
+  \mathrm{cobarMul}_{1,2}\bigl(1 \otimes \xi_1^{2^k},\, \mathrm{cobarMul}_{1,1}(1 \otimes \xi_1^{2^j},\, 1 \otimes \xi_1^{2^i})\bigr)
+  = (((1 \otimes \xi_1^{2^k}) \otimes \xi_1^{2^j}) \otimes \xi_1^{2^i}),
+\]
+which follows directly from the recursive definition of \texttt{cobarMul} and
+$1 \cdot x = x$ in the $\mathbb{Z}_2$-module $F^1(A^*)$.
