@@ -1,0 +1,14 @@
+\section*{M3H3C1: Slice-Compatible Disk Model of the Hopf Construction}
+
+For $n = m + 1 \ge 2$, a continuous two-sided unital multiplication $\mu : S^m \times S^m \to S^m$ with unit $e \in S^m$, and a Hopf construction $f = e_2 \circ h(\mu) \circ e_1 : S^{2m+1} \to S^{m+1}$, we construct a `UnitalSliceModel` witnessing `SliceModelBundle` (Kirsche, Claim~2.6; Haynes Miller, Lecture~15, Lemma~15.6).
+
+\begin{enumerate}
+  \item \textbf{Join--boundary homeomorphism.} The continuous bijection
+  \[
+    \psi^{-1} : S^m * S^m \longrightarrow \partial(D^{m+1} \times D^{m+1}), \qquad
+    [u, v, t] \longmapsto \bigl(\min(2t, 1)\,u,\; \min(2(1-t), 1)\,v\bigr),
+  \]
+  maps a compact space onto a Hausdorff space, hence is a homeomorphism with inverse $\psi$.
+  \item \textbf{Radial extension.} Coning $h = e_1^{-1} \circ \psi : \partial(D^{m+1} \times D^{m+1}) \xrightarrow{\sim} S^{2m+1}$ radially with respect to the max-norm $r(x,y) = \max(\|x\|, \|y\|)$ yields a homeomorphism $\Phi : D^{m+1} \times D^{m+1} \xrightarrow{\sim} D^{2m+2}$ extending $h$ on the boundary.
+  \item \textbf{Characteristic map and axial slices.} The composition $\mathrm{char} = \mathrm{mappingConeInl}_f \circ \Phi$ is a relative homeomorphism $(D^{m+1} \times D^{m+1}, \partial) \to (M_f, S^{m+1})$. On the axial slices $D^{m+1} \times \{e\}$ ($t = \|x\|/2 \le \frac12$) and $\{e\} \times D^{m+1}$ ($t = 1 - \|y\|/2 \ge \frac12$), the two-sided unit laws $\mu(u,e) = u$ and $\mu(e,v) = v$ show that $\mathrm{char}$ maps the two slices injectively onto the lower and upper suspension hemispheres inside $S^{m+1} \hookrightarrow M_f$.
+\end{enumerate}
