@@ -1,0 +1,25 @@
+\section*{Card M3E3: Cup Product Intertwines with Vertex Reversal over $\mathbb{Z}_2$}
+
+\subsection*{Goal}
+Establish \texttt{HopfInvariantOne.Specs.CupCommAux.CupReverseBundle}: for any topological space $X$, integers $p, q \ge 0$, and mod $2$ singular cochains $\varphi \in C^p(X; \mathbb{Z}_2)$ and $\psi \in C^q(X; \mathbb{Z}_2)$,
+\[
+  \rho^{p+q}(\varphi \smile \psi)
+  \;=\;
+  \mathrm{cast}_{q+p = p+q}\bigl(\rho^q(\psi) \smile \rho^p(\varphi)\bigr),
+\]
+where $\rho^n : C^n(X; \mathbb{Z}_2) \to C^n(X; \mathbb{Z}_2)$ is the pullback along the vertex-reversal homeomorphism $\mathrm{reverseMap}_n : \Delta^n \to \Delta^n$, $(t_0, \dots, t_n) \mapsto (t_n, \dots, t_0)$ (Hatcher, \emph{Algebraic Topology}, \S3.2, Theorem~3.11, specialised to $\mathbb{Z}_2$ where $(-1)^{pq} = 1$).
+
+\subsection*{Proof Strategy}
+Evaluating both sides on a singular $(p+q)$-simplex $\sigma : \Delta^{p+q} \to X$ and using commutativity of multiplication in $\mathbb{Z}_2$, the identity reduces to two continuous-map equalities on standard topological simplices:
+\begin{align*}
+  \mathrm{reverseMap}_{p+q} \circ \mathrm{frontFaceMap}_{p,q}
+  &= \mathrm{cast}_{q+p = p+q} \circ \mathrm{backFaceMap}_{q,p} \circ \mathrm{reverseMap}_p, \\
+  \mathrm{reverseMap}_{p+q} \circ \mathrm{backFaceMap}_{p,q}
+  &= \mathrm{cast}_{q+p = p+q} \circ \mathrm{frontFaceMap}_{q,p} \circ \mathrm{reverseMap}_q.
+\end{align*}
+In barycentric coordinates on $\Delta^{p+q}$, each simplicial map acts by summing input coordinates over fibers of the underlying monotone map on $\mathrm{Fin}$. Reindexing the fiber sum by the involution $\mathrm{Fin.revPerm}$ identifies the two sides term-by-term:
+\begin{itemize}
+  \item For the front/back identity, $q + i = k \iff (p - i) = (p + q) - k$.
+  \item For the back/front identity, $j = k \iff p + (q - j) = (p + q) - k$.
+\end{itemize}
+This yields \texttt{cup\_reverse} directly without additional assumptions on $\varphi$ or $\psi$, and packages it as \texttt{bundle : CupReverseBundle}.
