@@ -13,6 +13,7 @@ import HopfInvariantOne.Impl.Cohomology.Excision.Main
 import HopfInvariantOne.Impl.Cohomology.Excision.Small
 import HopfInvariantOne.Impl.Cohomology.HomotopyInvariance.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.ConeExcision.Main
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.DiskCollar.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.DiskRel.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Embedding.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.BottomCollapse.Main

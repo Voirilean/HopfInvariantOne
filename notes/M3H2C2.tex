@@ -1,0 +1,42 @@
+\section{M3H2C2: Disk Collar Strong Deformation Retract}
+
+\subsection*{Target Declaration}
+\begin{itemize}
+  \item Module: \texttt{HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.DiskCollar.Main}
+  \item Main theorem: \texttt{diskCollarCohoInclBijective}
+  \item Statement: For every $n \in \mathbb{N}$ and homotopy invariance bundle $h_{\mathrm{HI}}$,
+  the inclusion $\mathrm{diskBoundary}(n) \hookrightarrow \mathrm{diskCollar}(n)$ induces bijections
+  on mod $2$ singular cohomology in every degree $k \in \mathbb{N}$.
+\end{itemize}
+
+\subsection*{Literature Alignment}
+This lemma is the disk-collar deformation retraction step in the excision proof of
+$H^*(M_f, S^n; \mathbb{Z}_2) \cong H^*(D^{2n}, S^{2n-1}; \mathbb{Z}_2)$:
+\begin{itemize}
+  \item A.~Hatcher, \emph{Algebraic Topology}, Proposition~2.22 (and Proposition~0.16, p.~2),
+  retracting a closed collar $\{x \in D^{2n} \mid \|x\| \ge \tfrac{1}{2}\}$ radially onto the boundary sphere $S^{2n-1}$.
+  \item S.~Eilenberg and N.~Steenrod, \emph{Foundations of Algebraic Topology} [15],
+  Homotopy Invariance Axiom (ES~1).
+  \item J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+  Annals of Mathematics 72 (1960), \S 1.1, p.~21.
+\end{itemize}
+
+\subsection*{Proof Outline}
+Let $d = \mathrm{coneDiskDim}(n) = (2n - 1) + 1 \ge 1$, so that $\mathrm{diskBoundary}(n) = S^{2n-1} \subset D^d$
+consists of unit vectors and $\mathrm{diskCollar}(n) = \{x \in D^d \mid \tfrac{1}{2} \le \|x\| \le 1\}$.
+\begin{enumerate}
+  \item \textbf{Inclusion:} Every $x \in \mathrm{diskBoundary}(n)$ satisfies $\|x\| = 1 \ge \tfrac{1}{2}$,
+  so $\mathrm{diskBoundary}(n) \subseteq \mathrm{diskCollar}(n)$.
+  \item \textbf{Radial retraction:} For $x \in \mathrm{diskCollar}(n)$, $\|x\| \ge \tfrac{1}{2} > 0$,
+  so $r(x) = \|x\|^{-1} x$ is a well-defined continuous map $\mathrm{diskCollar}(n) \to \mathrm{diskBoundary}(n)$
+  satisfying $r \circ i = \mathrm{id}$ since $\|x\| = 1$ on the boundary sphere.
+  \item \textbf{Linear radial homotopy:} Define $H : [0,1] \times \mathrm{diskCollar}(n) \to \mathrm{diskCollar}(n)$ by
+  \[
+    H(t, x) = \bigl((1 - t)\|x\|^{-1} + t\bigr) x.
+  \]
+  Since $(1 - t)\|x\|^{-1} + t \ge 0$, we have $\|H(t,x)\| = (1 - t) + t\|x\| \in [\tfrac{1}{2}, 1]$
+  for all $t \in [0,1]$ and $\tfrac{1}{2} \le \|x\| \le 1$. Moreover, $H(0, x) = r(x)$ and $H(1, x) = x$,
+  establishing \texttt{IsDeformRetract (diskBoundary n) (diskCollar n)}.
+  \item \textbf{Cohomology bijection:} Applying \texttt{ConeRelAux.CohoInclBijective.of\_deformRetract}
+  with \texttt{hHI} yields \texttt{diskCollarCohoInclBijective}.
+\end{enumerate}
