@@ -1,0 +1,20 @@
+\section{M6A: Steenrod Square Formulas on $\mathbb{C}P^\infty$ and $\mathbb{R}P^\infty$}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), \S 4.5 (p.~97), we derive the Steenrod square formulas
+on $H^*(\mathbb{C}P^\infty; \mathbb{Z}_2) \cong \mathbb{Z}_2[y]$ ($|y| = 2$) and
+$H^*(\mathbb{R}P^\infty; \mathbb{Z}_2) \cong \mathbb{Z}_2[x]$ ($|x| = 1$) purely from
+\texttt{SteenrodSquaresAxioms} and the cohomology-ring axioms.
+
+\subsection*{Main Declarations}
+\begin{itemize}
+  \item \texttt{rp\_sq\_formula}: proves $\mathrm{Sq}^k(x^t) = \binom{t}{k} x^{t+k}$ by induction on $t$.
+  For $t + 1$ and $k = k' + 1$, the Cartan formula splits $\mathrm{Sq}^{k'+1}(x \smile x^t)$ into a sum over $i \le k' + 1$;
+  by instability ($\mathrm{Sq}^i(x) = 0$ for $i \ge 2$), only $i = 0$ ($\mathrm{Sq}^0 x = x$) and $i = 1$ ($\mathrm{Sq}^1 x = x \smile x$) survive,
+  yielding $\bigl(\binom{t}{k'+1} + \binom{t}{k'}\bigr) x^{t+k'+2} = \binom{t+1}{k'+1} x^{t+k'+2}$ via cup-product associativity and Pascal's identity.
+  \item \texttt{cp\_sq\_odd\_formula}: proves $\mathrm{Sq}^{2k+1}(y^t) = 0$ directly from the vanishing of odd cohomology groups (\texttt{odd\_subsingleton}).
+  \item \texttt{cp\_sq\_even\_formula}: proves $\mathrm{Sq}^{2k}(y^t) = \binom{t}{k} y^{t+k}$ by induction on $t$.
+  In the Cartan expansion of $\mathrm{Sq}^{2(k'+1)}(y \smile y^t)$, $\mathrm{Sq}^1(y) = 0$ by \texttt{odd\_subsingleton} and $\mathrm{Sq}^i(y) = 0$ for $i \ge 3$ by instability,
+  leaving only $i = 0$ ($\mathrm{Sq}^0 y = y$) and $i = 2$ ($\mathrm{Sq}^2 y = y \smile y$), which combine via cup-product associativity and Pascal's identity.
+  \item \texttt{steenrodFormulas}: packages both results into \texttt{SteenrodFormulasStatement}.
+\end{itemize}

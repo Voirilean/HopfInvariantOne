@@ -108,6 +108,7 @@ import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.Triples
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.Relations.Main
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStepQn
 import HopfInvariantOne.Impl.ExtCobar.TripleCocycleRep
+import HopfInvariantOne.Impl.ProjectiveSpaces.SteenrodFormulas.Main
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
