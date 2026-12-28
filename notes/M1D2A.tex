@@ -1,0 +1,12 @@
+\section*{Card \texttt{M1D2A}: Combinatorics of $R \mapsto I(R)$ and Right-Lex Order}
+
+\textbf{Source.} J.~Milnor, \emph{The Steenrod algebra and its dual}, Ann.\ of Math.\ (2) \textbf{67} (1958), Lemma~8 (pp.~160--161) and Appendix~1 (p.~171), in the case $p = 2$.
+
+\textbf{Formalized Result.} We prove \texttt{HopfInvariantOne.Specs.MilnorSeqFacts.MilnorAdmissibleSeqFacts} in \texttt{src/HopfInvariantOne/Impl/SteenrodMilnor/MilnorNondeg/SeqFacts.lean}:
+\begin{enumerate}
+  \item $I(0) = []$, since the support of $0 : \mathbb{N}_+ \to_0 \mathbb{N}$ is empty and $\mathrm{milnorMaxIndex}(0) = 0$.
+  \item $|I(R)| = \mathrm{milnorMaxIndex}(R)$ directly from the \texttt{List.range} map definition.
+  \item If $m = \mathrm{milnorMaxIndex}(R) > 0$, then $m \in \operatorname{supp}(R)$ (by \texttt{Finset.exists\_mem\_eq\_sup}) and every $i \in \operatorname{supp}(R)$ satisfies $i \le m$; hence $I_m(R) = \sum_{i \ge m} 2^{i-m} r_i = r_m > 0$.
+  \item If $\mathrm{milnorMaxIndex}(S) < \mathrm{milnorMaxIndex}(R) = m$, then after right-padding to length $m$, the sequences agree vacuously beyond index $m-1$, while at index $m-1$ we have $I(S)'_{m-1} = 0 < r_m = I(R)'_{m-1}$, establishing $\mathrm{lexLtFromRight}(I(S), I(R))$.
+  \item Irreflexivity $\neg\,\mathrm{lexLtFromRight}(I, I)$ follows immediately from irreflexivity of $<$ on $\mathbb{N}$.
+\end{enumerate}
