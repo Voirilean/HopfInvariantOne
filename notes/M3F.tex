@@ -1,0 +1,45 @@
+\section{Card \texttt{M3F}: Mod 2 Singular Cohomology of the Spheres $H^*(S^n; \mathbb{Z}_2)$}
+
+\subsection{Target Contract and Literature Alignment}
+\begin{itemize}
+  \item \textbf{Target file}: \texttt{src/Targets/M3F.lean} (\texttt{verify\_m3f}).
+  \item \textbf{Implementation}: \texttt{HopfInvariantOne.Impl.Cohomology.SphereCoho.bundle} in \texttt{src/HopfInvariantOne/Impl/Cohomology/SphereCoho/Main.lean}, supported by \texttt{Basic.lean} and \texttt{Hemispheres.lean}.
+  \item \textbf{Literature reference}: J. F. Adams, \emph{On the non-existence of elements of Hopf invariant one}, Annals of Mathematics \textbf{72} (1960), \S 1.1, p.\ 20, following the Eilenberg--Steenrod singular cohomology axioms [15] (S. Eilenberg and N. Steenrod, \emph{Foundations of Algebraic Topology}, Princeton, 1952, Ch.\ VII).
+\end{itemize}
+
+Given the three Eilenberg--Steenrod property bundles \texttt{HomotopyInvarianceBundle} ($h_{\mathrm{HI}}$), \texttt{PairExactnessBundle} ($h_{\mathrm{LES}}$), and \texttt{ExcisionBundle} ($h_{\mathrm{EXC}}$), we prove \texttt{SphereCohomologyBundle}: for every $n \ge 1$ and $k \in \mathbb{N}$,
+\[
+  \dim_{\mathbb{Z}_2} H^k(S^n; \mathbb{Z}_2) = 1 \quad (k \in \{0, n\}),
+  \qquad
+  H^k(S^n; \mathbb{Z}_2) = 0 \quad (k \notin \{0, n\}).
+\]
+
+\subsection{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Point, contractible spaces, $H^0$, and $S^0$ (\texttt{Basic.lean})}:
+  \begin{itemize}
+    \item Functoriality of \texttt{cohomologyMap} and homotopy invariance ($h_{\mathrm{HI}}$) yield linear equivalences $H^k(Y; \mathbb{Z}_2) \simeq H^k(X; \mathbb{Z}_2)$ for homotopy equivalences $X \simeq Y$.
+    \item Direct computation on $\mathrm{PUnit}$ shows $H^0(\mathrm{PUnit}; \mathbb{Z}_2) \simeq \mathbb{Z}_2$ and $H^{k+1}(\mathrm{PUnit}; \mathbb{Z}_2) = 0$ for all $k \ge 0$ (using parity of $k + 2$ in $\mathbb{Z}_2$). Hence any contractible space has $\dim H^0 = 1$ and $H^{k+1} = 0$.
+    \item Converting paths into singular $1$-simplices shows that $0$-cocycles are constant along paths, giving $\dim_{\mathbb{Z}_2} H^0(X; \mathbb{Z}_2) = 1$ for any nonempty path-connected space $X$, as well as injectivity/surjectivity of $i^* : H^0(X) \to H^0(A)$ when $A \subseteq X$ is nonempty (resp.\ path-connected).
+    \item Using connectedness of the standard $m$-simplex $\Delta^m$ via the intermediate value theorem, every singular simplex in $S^0 = \{\pm 1\}$ is constant, yielding $\dim_{\mathbb{Z}_2} H^0(S^0; \mathbb{Z}_2) = 2$ and $H^{k+1}(S^0; \mathbb{Z}_2) = 0$ for all $k \ge 0$.
+  \end{itemize}
+
+  \item \textbf{Thickened hemisphere decomposition (\texttt{Hemispheres.lean})}:
+  For $n \ge 1$, we prove $S^n$ is path-connected and define
+  \[
+    A = \{x \in S^n \mid x_n \ge -\tfrac{1}{2}\}, \qquad
+    U = \{x \in S^n \mid x_n > 0\}, \qquad
+    H_- = S^n \setminus U, \qquad
+    B = A \cap H_-.
+  \]
+  Then $\overline{U} \subseteq \{x_n \ge 0\} \subseteq \{x_n > -\tfrac{1}{2}\} \subseteq \operatorname{int}(A)$, so $h_{\mathrm{EXC}}$ applies to $(S^n, A, U)$. Normalized linear homotopies contract $A$ to the north pole and $H_-$ to the south pole (so both are contractible and path-connected). For $n = m + 1$, projecting off the last coordinate and scaling $x_{m+1}$ linearly to $0$ gives a strong deformation retraction $B \simeq S^m$.
+
+  \item \textbf{Suspension isomorphism and induction (\texttt{Main.lean})}:
+  \begin{itemize}
+    \item From the long exact sequence of $(S^n, A)$ and contractibility of $A$ (plus surjectivity of $H^0(S^n) \to H^0(A)$ for $k = 1$), we obtain $H^k(S^n, A) \simeq H^k(S^n)$ for all $k \ge 1$.
+    \item Excision gives $H^k(S^n, A) \simeq H^k(H_-, B)$.
+    \item For $k \ge 2$, the long exact sequence of $(H_-, B)$ and contractibility of $H_-$ yield $H^k(H_-, B) \simeq H^{k-1}(B) \simeq H^{k-1}(S^{n-1})$, establishing the suspension isomorphism $H^k(S^{m+1}) \simeq H^{k-1}(S^m)$.
+    \item For $k = 1$, exactness of $0 \to H^0(H_-) \xrightarrow{i^*} H^0(B) \xrightarrow{\delta} H^1(H_-, B) \to 0$ with $i^*$ injective gives $\dim H^1(S^1) = \dim H^0(S^0) - 1 = 2 - 1 = 1$, and for $m \ge 1$ gives $i^*$ bijective (both spaces $1$-dimensional), hence $H^1(S^{m+1}) = 0$.
+  \end{itemize}
+  Induction on $n \ge 1$ completes the proof of \texttt{SphereCohomologyBundle}.
+\end{enumerate}

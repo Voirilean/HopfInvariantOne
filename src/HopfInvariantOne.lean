@@ -5,6 +5,9 @@ import HopfInvariantOne.Impl.Cohomology.CupComm.ReverseChain
 import HopfInvariantOne.Impl.Cohomology.CupStruct.Main
 import HopfInvariantOne.Impl.Cohomology.HomotopyInvariance.Main
 import HopfInvariantOne.Impl.Cohomology.PairLES.Main
+import HopfInvariantOne.Impl.Cohomology.SphereCoho.Basic
+import HopfInvariantOne.Impl.Cohomology.SphereCoho.Hemispheres
+import HopfInvariantOne.Impl.Cohomology.SphereCoho.Main
 import HopfInvariantOne.Impl.ExtCobar.Part0
 import HopfInvariantOne.Impl.ExtCobar.Part1
 import HopfInvariantOne.Impl.ExtCobar.Part3Indep
