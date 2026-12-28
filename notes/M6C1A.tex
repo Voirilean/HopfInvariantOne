@@ -1,0 +1,49 @@
+\section*{M6C1A: Basic topology of finite real projective spaces}
+
+For the quotient model $\mathbb{R}P^n = S^n/(x\sim -x)$ of
+\texttt{HopfInvariantOne.Specs.RPInf}, we verify
+\texttt{HopfInvariantOne.Specs.RPInfFinrankAux.RpBasicTopology} as
+\texttt{HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Basic.basic\_topology}.
+
+\begin{itemize}
+  \item \textbf{$\mathbb{R}P^0$ is a point.}  Here
+        $S^0=\{x\in\mathbb{R}:\|x\|=1\}=\{\pm1\}$.  Using
+        \texttt{euclideanSpace\_norm\_sq'} we obtain $(x.1\,0)^2=1$, hence
+        $x.1\,0=\pm1$.  Any two points of $S^0$ are therefore equal or antipodal,
+        so the quotient $\mathbb{R}P^0$ is a subsingleton and nonempty
+        (\texttt{subsingleton\_rpFin\_zero}, \texttt{nonempty\_rpFin\_zero}).
+        \texttt{uniqueOfSubsingleton} together with
+        \texttt{Homeomorph.homeomorphOfUnique} gives
+        $\mathbb{R}P^0\simeq_{\mathrm{top}}\mathrm{PUnit}$
+        (\texttt{rpFin\_zero\_homeo}).
+  \item \textbf{Injectivity of the equator map.}  If two equatorial classes
+        coincide, the representatives \texttt{equatorVec n v} and
+        \texttt{equatorVec n w} are equal or negated.  Projecting to the first
+        $n+1$ coordinates using \texttt{equatorVec\_castSucc} and
+        \texttt{equatorVec\_neg} yields $v=\pm w$, hence
+        \texttt{rpEquatorFun n} is injective
+        (\texttt{rpEquatorFun\_injective}).
+  \item \textbf{Closedness of the equator map.}  For closed
+        $C\subseteq\mathbb{R}P^n$, the saturated preimage
+        $q_n^{-1}(C)\subseteq S^n$ is closed, hence compact.  Its image under
+        \texttt{equatorSphereIncl n} is compact, hence closed in $S^{n+1}$.
+        Checking the quotient topology along the quotient map
+        $q_{n+1}:S^{n+1}\to\mathbb{R}P^{n+1}$ gives
+        \[
+          q_{n+1}^{-1}\bigl(e(C)\bigr)
+            = \mathrm{equatorSphereIncl}_n\bigl(q_n^{-1}(C)\bigr),
+        \]
+        which is closed.  Thus $e$ is a closed map
+        (\texttt{isClosedMap\_rpEquatorFun}).  Continuity, injectivity and
+        closedness give a closed embedding
+        (\texttt{rpEquatorEmbedding\_isClosedEmbedding}), and
+        \texttt{Homeomorph.ofIsEmbedding} identifies the range
+        \texttt{rpEquator n}, with its subspace topology, with
+        $\mathbb{R}P^n$ (\texttt{rpEquator\_homeo}).
+\end{itemize}
+
+These are standard point-set topology facts used for the one-cell structure of
+finite real projective spaces in the induction computing
+$H^*(\mathbb{R}P^n;\mathbb{Z}/2)$ (cf.\ the cell decomposition underlying
+Adams 1960); no statement beyond the definitions in
+\texttt{Specs/RPInf.lean} is required.
