@@ -1,0 +1,64 @@
+\section*{M2D2: Linear independence of $\{h_j h_i \mid i \le j,\ j \ne i+1\}$ in $H^2(A)$}
+
+This card proves the linear-independence part of Adams (1960), Theorem~2.5.1(2), p.~45
+(cf.\ Lemma~2.5.3(iii) and Lemma~2.5.5(iii)): assuming that every product
+$h_j h_i = \texttt{cobarCup 1 1 (hClass j) (hClass i)}$ with $i \le j$, $j \ne i+1$ is nonzero
+in $H^2(A)$, the family
+\[
+  \bigl(p \mapsto h_{p.2} h_{p.1}\bigr)_{p : \{p : \mathbb{N}\times\mathbb{N} \mid p.1 \le p.2,\ p.2 \ne p.1+1\}}
+\]
+is linearly independent over $\mathbb{Z}/2$.
+
+\subsection*{Internal-degree grading}
+The Milnor dual $A^* = \mathbb{F}_2[\xi_1,\xi_2,\dots]$ carries the weight grading
+$\deg(\xi_k) = 2^k - 1$ (\texttt{milnorVarDeg}). Its weighted homogeneous pieces are
+\texttt{MvPolynomial.weightedHomogeneousSubmodule}; the corresponding projections
+$\pi_d : A^* \to A^*$ are \texttt{weightedHomogeneousComponent}. On the tensor square
+$A^* \otimes A^*$ we define the total-weight component projections
+\[
+  \mathrm{twhc}_d = \sum_{a+b=d} \pi_a \otimes \pi_b,
+\]
+and the weight submodules $T_d = \langle u \otimes v \mid \deg u + \deg v = d\rangle$.
+The following are verified:
+\begin{itemize}
+  \item $\xi_1^{2^i}$ is homogeneous of weight $2^i$ (\texttt{xiOnePowTwo\_isWeightedHomogeneous});
+  \item the Milnor coproduct preserves weight:
+        $\mathrm{twhc}_d(\varphi^*(p)) = \varphi^*(\pi_d p)$
+        (\texttt{twhc\_milnorComul}), because each generator term
+        $\xi_{k-i}^{2^i} \otimes \xi_i$ in $\varphi^*(\xi_k)$ has total weight
+        $2^i(2^{k-i}-1) + (2^i - 1) = 2^k - 1$;
+  \item the augmentation projection $p \mapsto p - \varepsilon(p)\cdot 1$ commutes with
+        $\pi_d$ (\texttt{whc\_comm\_ap}) and preserves $\bar A^*$
+        (\texttt{whc\_mem\_augIdeal}); hence $\mathrm{twhc}_d$ commutes with
+        $\pi \otimes \pi$ (\texttt{twhc\_comm\_ap}).
+\end{itemize}
+
+\subsection*{Distinct weights}
+The chain-level representative of $h_j h_i$ is
+$[\xi_1^{2^j} \mid \xi_1^{2^i}]$ (\texttt{cobarMul\_one\_one}, \texttt{cobarCup\_hClass\_eq}),
+which has weight $2^j + 2^i$. Uniqueness of binary expansions gives
+(\texttt{two\_pow\_add\_inj}): if $i \le j$, $i' \le j'$ and
+$2^j + 2^i = 2^{j'} + 2^{i'}$, then $i = i'$ and $j = j'$.
+Hence the weights $d(p) = 2^{p.2} + 2^{p.1}$ are pairwise distinct on the index set
+(\texttt{wdeg\_injective}).
+
+\subsection*{Linear independence}
+Suppose $\sum_p c_p h_{p.2} h_{p.1} = 0$ in $H^2(A)$. Lifting along
+$H^2(A) = \ker \delta^2 / \operatorname{im}\delta^1$ yields an element
+$w = 1 \otimes a \in F^1(A^*)$ with
+$\delta^1(1 \otimes a) = \sum_p c_p\,[\xi_1^{2^{p.2}} \mid \xi_1^{2^{p.1}}]$.
+Identifying $F^2(A^*) \cong \bar A^* \otimes \bar A^*$, this becomes
+\[
+  \bar\varphi^*(a) = \sum_p c_p\, \xi_1^{2^{p.2}} \otimes \xi_1^{2^{p.1}}.
+\]
+For a fixed $q$ with $c_q \ne 0$, applying $\mathrm{twhc}_{d(q)}$ isolates the $q$-th term
+(using pairwise distinct weights):
+\[
+  (\pi \otimes \pi)\bigl(\varphi^*(\pi_{d(q)} a)\bigr)
+    = c_q\, \xi_1^{2^{q.2}} \otimes \xi_1^{2^{q.1}} .
+\]
+Since $c_q = 1$ in $\mathbb{Z}/2$, the right-hand side is the reduced coproduct
+$\bar\varphi^*(\pi_{d(q)} a)$ of an element of $\bar A^*$, hence a coboundary in $F^2(A^*)$.
+Therefore $h_{q.2} h_{q.1} = 0$ in $H^2(A)$, contradicting the nonvanishing hypothesis.
+Thus every $c_q = 0$, proving linear independence
+(\texttt{linearIndependent\_of\_nonvanishing}).
