@@ -33,6 +33,7 @@ import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.CupCommAux
+import HopfInvariantOne.Specs.HopfConstructionAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
 import HopfInvariantOne.Specs.M2D1Aux
 import HopfInvariantOne.Specs.MilnorPairingMatrix
