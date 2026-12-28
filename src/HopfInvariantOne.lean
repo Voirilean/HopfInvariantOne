@@ -4,6 +4,10 @@ import HopfInvariantOne.Impl.Cohomology.CupComm.Descent
 import HopfInvariantOne.Impl.Cohomology.CupComm.PrismDegreeOne
 import HopfInvariantOne.Impl.Cohomology.CupComm.ReverseChain
 import HopfInvariantOne.Impl.Cohomology.CupStruct.Main
+import HopfInvariantOne.Impl.Cohomology.Excision.Algebra
+import HopfInvariantOne.Impl.Cohomology.Excision.Defs
+import HopfInvariantOne.Impl.Cohomology.Excision.Main
+import HopfInvariantOne.Impl.Cohomology.Excision.Small
 import HopfInvariantOne.Impl.Cohomology.HomotopyInvariance.Main
 import HopfInvariantOne.Impl.Cohomology.PairLES.Main
 import HopfInvariantOne.Impl.Cohomology.SphereCoho.Basic

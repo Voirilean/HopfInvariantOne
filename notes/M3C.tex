@@ -1,0 +1,18 @@
+\section*{M3C: Excision for Mod 2 Singular Cohomology}
+
+This note documents the formalization of Eilenberg--Steenrod excision (\texttt{HopfInvariantOne.Specs.CohomologyBundles.ExcisionBundle}; Adams 1960, \S 1.1, p.~20; Eilenberg--Steenrod [15], Ch.~III; Hatcher \S 2.2, Prop.~2.21) for mod 2 singular cohomology.
+
+\subsection*{Main Theorem}
+Given a topological space $X$ and subsets $U, A \subseteq X$ with $\overline{U} \subseteq \operatorname{int}(A)$, the inclusion $(X \setminus U, A \setminus U) \hookrightarrow (X, A)$ induces a bijection
+\[
+  H^n(X, A; \mathbb{Z}_2) \xrightarrow{\;\cong\;} H^n(X \setminus U, A \setminus U; \mathbb{Z}_2)
+\]
+for every degree $n \in \mathbb{N}$ (\texttt{HopfInvariantOne.Impl.Cohomology.Excision.bundle}).
+
+\subsection*{Proof Structure}
+\begin{enumerate}
+  \item \texttt{Defs.lean}: Defines mod 2 singular chains $C_n(X; \mathbb{Z}_2)$, pushforward \texttt{mapChain}, boundary $\partial$ with $\partial^2 = 0$, affine simplices \texttt{affineSimplex} on the standard topological simplex $\Delta^n$, and universal barycentric subdivision \texttt{barySubdiv}.
+  \item \texttt{Algebra.lean}: Proves that \texttt{barySubdiv} is a universal chain map ($\partial S_{n+1} = \sum_i (\delta_i)_* S_n$) and constructs the universal affine cone chain homotopy $T_n \in C_{n+1}(\Delta^n; \mathbb{Z}_2)$ satisfying $\partial T_0 = \mathrm{id} + S_0$ and $\partial T_{n+1} + \sum_i (\delta_i)_* T_n = \mathrm{id} + S_{n+1}$.
+  \item \texttt{Small.lean}: Proves that each barycentric subdivision shrinks the sup-metric vertex diameter of an affine $n$-simplex by $n/(n+1)$, proves compactness of $\Delta^n$, and applies the Lebesgue number lemma to obtain an iterate $S^k(\mathrm{id}_{\Delta^n})$ refining any two-set open cover $V_1 \cup V_2 = \Delta^n$.
+  \item \texttt{Main.lean}: Implements Hatcher's iterated subdivision operators $D$ and $\rho$ using the recursive subdivision index $m(\sigma) = \max(m_0(\sigma), \sup_i m(\sigma \circ \delta_i))$, verifies $\partial D + D \partial = \mathrm{id} + \rho$, $\partial \rho = \rho \partial$, smallness of $\rho(\sigma)$, and $\rho(\sigma) = \sigma$ on small simplices. Dualizing via \texttt{extSmall} yields a cochain map \texttt{excInvCochain} that is a right inverse on the nose and a left inverse up to cochain homotopy $D^*$, giving a two-sided inverse on $H^n(-; \mathbb{Z}_2)$.
+\end{enumerate}
