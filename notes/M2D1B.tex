@@ -1,0 +1,10 @@
+\section*{M2D1B: Finite-Dimensional Duality (\texttt{PolyNonMem} $\implies$ \texttt{HasGoodF})}
+
+\textbf{Target.} For all $i, j \in \mathbb{N}$, if $e_{2^j} \notin \mathrm{polySpan}(n)$ in $V = \mathbb{Z}_2^{n+1}$ (where $n = 2^j + 2^i$), then there exists a weight function $f : \mathbb{N} \to \mathbb{Z}_2$ satisfying $f(0) = f(n) = 0$, $f(2^j) = 1$, and $\sum_{r=0}^a \binom{a}{r} f(2b + r) = 0$ for all $a + 3b = n$.
+
+\textbf{Proof Outline.}
+\begin{enumerate}
+  \item Since $v = e_{2^j} \notin W = \mathrm{polySpan}(n)$, the quotient class $\bar{v} \in V / W$ is nonzero. Choosing a $\mathbb{Z}_2$-basis $B$ of $V / W$ (\texttt{Basis.ofVectorSpace}), some coordinate functional $\mathrm{coord}_{\mathrm{idx}}$ satisfies $\mathrm{coord}_{\mathrm{idx}}(\bar{v}) \ne 0$, hence $= 1$ in $\mathbb{Z}_2$.
+  \item Composing with the quotient projection gives $L : V \to \mathbb{Z}_2$ vanishing on $W$ with $L(v) = 1$. Setting $f(k) = L(e_k)$ immediately yields $f(0) = L(e_0) = 0$, $f(n) = L(e_n) = 0$, and $f(2^j) = L(v) = 1$.
+  \item For $a + 3b = n$, direct coordinate comparison gives $\mathrm{cobarVec}(n, b) = \sum_{r=0}^{a} \binom{a}{r} e_{2b+r}$. Since $\mathrm{cobarVec}(n, b) \in W$, applying $L$ yields the required coboundary constraint.
+\end{enumerate}
