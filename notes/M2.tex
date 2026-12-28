@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newcommand{\FF}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Astar}{A^*}
+\newcommand{\Abar}{\overline{A}^*}
+\newcommand{\cobar}{F(\Astar)}
+\title{Notes for Milestone M2: The Cobar Spectral Sequence and $H^s(A)$ for $s\le 3$}
+\author{Hopf Invariant One formalization}
+\begin{document}
+\maketitle
+
+\section{Reference}
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics \textbf{72} (1960), 20--104.
+This milestone formalizes Chapter~2, \S2.3 (Theorem~2.3.1, the filtered cobar
+spectral sequence) and \S2.5, Theorem~2.5.1 (pp.~44--49), on top of the
+pre-existing definitions in \texttt{src/HopfInvariantOne/Specs/CobarComplex.lean}
+and \texttt{src/HopfInvariantOne/Specs/SteenrodAlgebra.lean}.
+
+\section{Setup in the project specification}
+The Milnor dual Hopf algebra is $\Astar = \FF[\xi_1,\xi_2,\ldots]$ with
+$\xi_0 = 1$ and coproduct
+\[
+  \varphi^*(\xi_k) = \sum_{i+j=k} \xi_j^{2^i}\otimes \xi_i ,
+\]
+and augmentation ideal $\Abar = \ker(\varepsilon)$.
+The cobar complex has $s$-th term $\cobar^s = \Abar^{\otimes s}$,
+differential $\delta^s$ determined by $\delta(a) = \bar\varphi^*(a)$ on degree $1$
+and the Leibniz rule. The cohomology is
+$H^s(A) = \operatorname{CobarCohomology} s = \ker\delta^s/\operatorname{im}\delta^{s-1}$,
+with concatenation cup product
+$\operatorname{cobarCup} p\,q : H^p(A)\to H^q(A)\to H^{p+q}(A)$.
+The degree-one classes are
+$h_i = \{[\xi_1^{2^i}]\} = \{\operatorname{cobarCup}\text{-generator}\}$,
+formalized as \texttt{hClass i : CobarCohomology 1}, and
+\texttt{cobarOne : CobarCohomology 0} is the unit class.
+
+\section{Theorem 2.5.1 (Adams, pp.~44--45)}
+\begin{enumerate}
+\item[(0)] $H^0(A)$ has as a basis the unit element $1$.
+\item[(1)] $H^1(A)$ has as a basis the elements $h_i = \{[\xi_1^{2^i}]\}$,
+  $i = 0,1,2,\ldots$.
+\item[(2)] In $H^2(A)$ we have $h_{i+1}h_i = 0$; and $H^2(A)$ has as a basis
+  the products $h_j h_i$ with $j\ge i\ge 0$ and $j\ne i+1$ (equivalently, with
+  the pair $(j,i)$ totally ordered and $h_j h_i = h_i h_j$).
+\item[(3)] In $H^3(A)$ we have the relations
+  \[
+    h_{i+2}h_i^2 = h_{i+1}^3, \qquad h_{i+2}^2 h_i = 0 .
+  \]
+  If one takes the triple products $h_k h_j h_i$ with $k\ge j\ge i\ge 0$ and
+  removes
+  \[
+    h_{j+1}h_j h_i, \quad h_k h_{i+1}h_i, \quad h_{i+2}h_i^2, \quad h_{i+2}^2 h_i ,
+  \]
+  the remaining products are linearly independent in $H^3(A)$; in particular
+  $h_k^2 h_0 \ne 0$ for all $k\ge 3$.
+\end{enumerate}
+
+\section{Decomposition of the locked target}
+The locked target \texttt{src/Targets/M2.lean} asks for exactly the following
+five families of statements, which are delivered by five parallel PROOF
+subcards together with the reduction in
+\texttt{src/HopfInvariantOne/Impl/ExtCobar/Main.lean}:
+\begin{itemize}
+\item \textbf{M2A} (\texttt{Impl/ExtCobar/Part0.lean}):
+  Theorem~2.5.1(0), $H^0(A) = \FF\cdot 1$.
+\item \textbf{M2B} (\texttt{Impl/ExtCobar/Part1.lean}):
+  Theorem~2.5.1(1), the family $h_i$ is a basis of $H^1(A)$.
+\item \textbf{M2C} (\texttt{Impl/ExtCobar/PartComm.lean}):
+  graded commutativity of the cup product on $H^1(A)$,
+  $h_j h_i = h_i h_j$ (used in the statement of Theorem~2.5.1(2) and in
+  \S2.5 of the paper); at characteristic $2$ this is proved by an explicit
+  cochain homotopy in the cobar complex.
+\item \textbf{M2D} (\texttt{Impl/ExtCobar/Part2.lean}):
+  Theorem~2.5.1(2): $h_{i+1}h_i=0$ and the indicated products form a
+  $\FF$-basis of $H^2(A)$ (linear independence and spanning).
+\item \textbf{M2E} (\texttt{Impl/ExtCobar/Part3.lean}):
+  Theorem~2.5.1(3): the two families of relations in $H^3(A)$, linear
+  independence of the remaining triple products, and $h_k^2 h_0\ne 0$ for
+  $k\ge 3$.
+\end{itemize}
+
+\section{Proof route in the paper (for the subcards)}
+Adams proves Theorem~2.5.1 in \S2.5 using the filtered cobar spectral sequence
+of Theorem~2.3.1 applied to the algebras $\Lambda = K_n$, $\Gamma = Q_n$,
+$\Omega = Q_{n-1}$, where $Q_n = A^*//A^*_{n-1}$ and $K_n$ is the divided
+power algebra on one generator dual to $\xi_n$. The key intermediate results
+are:
+\begin{itemize}
+\item Lemma 2.5.2 (transgressions, explicit cocycles for $g_{n,i}$ and
+  $f_{n,i}$, pp.~45--46);
+\item Lemma 2.5.3 (linear independence in $Q_n$ and the differential
+  $d_2(h_{n,i}) = g_{n-1,i}$, p.~46);
+\item Lemma 2.5.4 (Massey product computations in $H^2(Q_n)$,
+  including $h_{i+1}h_i = 0$, pp.~47--48);
+\item Lemma 2.5.5 (structure of ${}_nE_\infty^{0,2}$, ${}_nE_\infty^{1,2}$,
+  ${}_nE_\infty^{2,1}$, p.~48);
+\item Lemma 2.5.1 (as labelled on p.~48, often cited as Lemma 2.5.6):
+  linear independence in $H^3(Q_n)$ and spanning of $H^2(Q_n)$, pp.~48--49.
+\end{itemize}
+Passing to the limit $n\to\infty$ (for fixed cohomological degree $s$ and
+internal degree $t$) yields Theorem~2.5.1. Subcards M2D and M2E carry the
+corresponding full statements; their proofs may develop the necessary
+spectral-sequence or chain-level machinery inside their own
+\texttt{Impl/ExtCobar} files.
+
+\section{Reduction}
+\texttt{Impl/ExtCobar/Main.lean} merely repackages the five child contracts:
+\texttt{theorem\_2\_5\_1\_part0}--\texttt{part3} and
+\texttt{cobarCup\_h\_comm} are obtained by direct application of the
+corresponding child theorems, so that \texttt{Targets/M2.lean} is verified
+exactly as locked.
+\end{document}
