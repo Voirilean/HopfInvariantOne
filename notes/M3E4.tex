@@ -1,0 +1,22 @@
+\section*{M3E4: Descent of Vertex-Reversal Homotopy Data to \texttt{CupCommBundle}}
+
+Given the three chain-level bundles
+\texttt{ReverseChainMapBundle} ($\delta \rho = \rho \delta$),
+\texttt{ReverseHomotopyBundle} ($\rho + \mathrm{id} = \delta H + H \delta$ in positive degrees),
+and \texttt{CupReverseBundle} ($\rho(\varphi \smile \psi) = \rho(\psi) \smile \rho(\varphi)$ up to
+$q + p = p + q$), we descend to graded commutativity of the mod~2 singular cup product.
+
+\paragraph{Proof outline.}
+\begin{enumerate}
+  \item In degree~$0$, $\mathrm{rev}_0 : \Delta^0 \to \Delta^0$ is the identity, so $\rho^0 = \mathrm{id}$.
+  \item In degree $n+1$, for any cocycle $\varphi \in \ker \delta^{n+1}$, the homotopy relation gives
+        $\rho^{n+1}(\varphi) - \varphi = \rho^{n+1}(\varphi) + \varphi = \delta^n(H_n\varphi)$ over $\mathbb{Z}_2$,
+        so $[\rho(\varphi)] = [\varphi]$ in $H^{n+1}(X;\mathbb{Z}_2)$.
+  \item For cohomology classes $x = [\varphi] \in H^p(X;\mathbb{Z}_2)$ and $y = [\psi] \in H^q(X;\mathbb{Z}_2)$,
+        \[
+          x \smile y = [\varphi \smile \psi] = [\rho(\varphi \smile \psi)]
+          = \mathrm{cast}_{q+p=p+q}([\rho(\psi) \smile \rho(\varphi)])
+          = \mathrm{cast}_{q+p=p+q}([\rho(\psi)] \smile [\rho(\varphi)])
+          = \mathrm{cast}_{q+p=p+q}(y \smile x).
+        \]
+\end{enumerate}
