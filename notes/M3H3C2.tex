@@ -1,0 +1,10 @@
+\section*{M3H3C2: Relative Diagonal Detects the Cup Square}
+
+We prove \texttt{CupSquareFromSlicesBundle} by combining three independent ingredients:
+\begin{enumerate}
+  \item \texttt{M3H3C2A} (\texttt{OpenTriadSmallBundle}): for open subsets $U, V \subseteq X$, the inclusion of relative cochains into the intersection $C^*(X, U) \cap C^*(X, V)$ induces an isomorphism $H^k(X, U \cup V; \mathbb{Z}_2) \xrightarrow{\sim} H^k_{\mathrm{sum}}(X; U, V; \mathbb{Z}_2)$.
+  \item \texttt{M3H3C2B} (\texttt{DiskProdCupNonzeroBundle}): for $n = m + 1 \ge 2$, the relative cup product on $(D^n \times D^n; D^n \times \partial D^n, \partial D^n \times D^n)$ sends any pair of nonzero classes in degree $n$ to a nonzero class in $H^{2n}_{\mathrm{sum}}(D^n \times D^n; D^n \times \partial D^n, \partial D^n \times D^n; \mathbb{Z}_2)$.
+  \item \texttt{M3H3C2C} (\texttt{HopfTriadLiftBundle}): given a unital slice model and $u \in H^n(M_f; \mathbb{Z}_2)$ restricting nontrivially to $S^n$, there exist open subsets $B_1, B_2 \subseteq M_f$, a triad map $\Phi : (D^n \times D^n; D^n \times \partial D^n, \partial D^n \times D^n) \to (M_f; B_1, B_2)$, and relative lifts $u_i \in H^n(M_f, B_i; \mathbb{Z}_2)$ of $u$ with $H^{2n}(M_f, B_1 \cup B_2; \mathbb{Z}_2) \hookrightarrow H^{2n}(M_f; \mathbb{Z}_2)$ injective and $\Phi^*(u_i) \neq 0$.
+\end{enumerate}
+
+If $u \smile u = 0$ in $H^{2n}(M_f; \mathbb{Z}_2)$, then the image of $u_1 \smile_{\mathrm{rel}} u_2$ in $H^{2n}(M_f; \mathbb{Z}_2)$ vanishes. By \texttt{M3H3C2A} it lifts to a class $w \in H^{2n}(M_f, B_1 \cup B_2; \mathbb{Z}_2)$ whose absolute image is $0$; injectivity from \texttt{M3H3C2C} forces $w = 0$, hence $u_1 \smile_{\mathrm{rel}} u_2 = 0$. Pulling back along $\Phi$ yields $\Phi^*(u_1) \smile_{\mathrm{rel}} \Phi^*(u_2) = 0$, contradicting \texttt{M3H3C2B}.
