@@ -1,0 +1,42 @@
+\section*{M2D3AA: Milnor-Degree Decomposition of Cobar $2$-Cochains}
+
+\subsection*{Target}
+We prove \texttt{HopfInvariantOne.Specs.CobarReduceLead.CobarGradeDecomp} via
+\texttt{HopfInvariantOne.Impl.ExtCobar.Part2ReduceGrade.grade\_decomp}:
+\begin{enumerate}
+  \item Every $2$-cochain $z \in F^2(A^*)$ decomposes as a finite sum $z = \sum_{t \in s} f(t)$
+        with $f(t) \in \texttt{cobar2Homog}\,t$, such that if $\delta^2 z = 0$ then
+        $\delta^2(f(t)) = 0$ for all $t \in s$.
+  \item The differential $\delta^1 : F^1(A^*) \to F^2(A^*)$ preserves finite sums.
+\end{enumerate}
+
+\subsection*{Literature Alignment}
+This formalizes the internal-degree grading of the cobar complex $F(A^*)$ on the
+Milnor dual Steenrod algebra $A^* = \mathbb{Z}_2[\xi_1, \xi_2, \dots]$ with
+$\deg(\xi_k) = 2^k - 1$ (J.~F.~Adams, \emph{On the non-existence of elements of Hopf
+invariant one}, Ann.\ of Math.\ 72 (1960), \S\S2.2, 2.4--2.5, Theorem~2.4.1).
+
+\subsection*{Proof Strategy}
+\begin{enumerate}
+  \item \textbf{Weighted projections on $A^*$ and $\bar{A}^*$.}
+        Using \texttt{MvPolynomial.weightedHomogeneousComponent} for $\texttt{milnorVarDeg}(k) = 2^k - 1$,
+        we define linear projections $\texttt{polyDegProj}_n$ on $A^*$. Since
+        $\varepsilon(p) = \mathrm{coeff}_0(p)$ and $\mathrm{weight}(0) = 0$, these restrict to
+        $\mathbb{Z}_2$-linear projections $\texttt{augDegProj}_n : \bar{A}^* \to \bar{A}^*$
+        landing in $\texttt{augHomog}\,n$, commuting with $\texttt{augProj}$ and summing to the
+        identity on any element for sufficiently large finite range.
+  \item \textbf{Homogeneity of $\varphi^*$ and $\bar{\varphi}^*$.}
+        On generators, each summand $\xi_{k-i}^{2^i} \otimes \xi_i$ of $\varphi^*(\xi_k)$
+        has total Milnor weight $2^i(2^{k-i}-1) + (2^i-1) = 2^k - 1$. By induction on
+        monomials, $\varphi^*$ maps homogeneous polynomials of degree $k$ into the
+        total-degree-$k$ subspace of $A^* \otimes A^*$, whence the total-degree-$t$ projection
+        commutes with $\varphi^*$ and with the reduced coproduct $\bar{\varphi}^*$.
+  \item \textbf{Cobar projections and commutation with $\delta^1, \delta^2$.}
+        We define total-degree-$t$ projections $\texttt{proj1}_t, \texttt{proj2}_t, \texttt{proj3}_t$
+        on $F^1(A^*), F^2(A^*), F^3(A^*)$. Reindexing the double sum shows
+        $\texttt{proj2}_t \circ \delta^1 = \delta^1 \circ \texttt{proj1}_t$ and
+        $\texttt{proj3}_t \circ \delta^2 = \delta^2 \circ \texttt{proj2}_t$.
+        Hence for any $z \in F^2(A^*)$ with $\delta^2 z = 0$, each homogeneous piece
+        $f(t) = \texttt{proj2}_t(z) \in \texttt{cobar2Homog}\,t$ satisfies
+        $\delta^2(f(t)) = \texttt{proj3}_t(\delta^2 z) = 0$.
+\end{enumerate}
