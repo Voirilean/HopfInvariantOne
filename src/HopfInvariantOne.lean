@@ -29,6 +29,7 @@ import HopfInvariantOne.Impl.ExtCobar.Part3Rel1
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel2
 import HopfInvariantOne.Impl.ExtCobar.Part3WeightMult
 import HopfInvariantOne.Impl.ExtCobar.PartComm
+import HopfInvariantOne.Impl.ExtCobar.SubCobarBaseQ1
 import HopfInvariantOne.Impl.ExtCobar.SubCobarExhaustion
 import HopfInvariantOne.Impl.ExtCobar.TripleCocycleRep
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
