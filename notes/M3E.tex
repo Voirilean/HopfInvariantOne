@@ -1,0 +1,23 @@
+\documentclass{article}
+\begin{document}
+\section*{M3E: graded commutativity of the mod 2 cup product}
+
+Adams 1960, \S1.1, treats the ring structure on $H^*(X;\mathbb{Z}_2)$ as standard
+and cites Steenrod~\cite{Steenrod1947}. The parent card is reduced to four
+flat children along Hatcher, \emph{Algebraic Topology}, \S3.2, Theorem~3.11,
+specialised to coefficients in $\mathbb{Z}_2$ (all orientation signs equal $1$).
+
+Shared operators $\rho$ and the bundles \texttt{ReverseChainMapBundle},
+\texttt{ReverseHomotopyBundle}, \texttt{CupReverseBundle} live in
+\texttt{Specs/CupCommAux.lean}.
+
+\begin{itemize}
+\item M3E1: $\rho$ commutes with the coboundary.
+\item M3E2: $\rho$ is cochain-homotopic to the identity via the prism operator.
+\item M3E3: $\rho^*(\varphi\smile\psi)=\rho^*\psi\smile\rho^*\varphi$.
+\item M3E4: the three cochain facts imply
+  $\varphi\smile\psi=\psi\smile\varphi$ on cohomology, up to $p+q=q+p$.
+\end{itemize}
+
+The reduction file instantiates M3E4 on the three proved bundles.
+\end{document}
