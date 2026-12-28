@@ -1,0 +1,30 @@
+\section{Triangular Milnor pairing (\texttt{M1D2})}
+
+This card is reduced to three flat children, following J.~Milnor,
+\emph{The Steenrod algebra and its dual}, Ann.\ of Math.\ (2) \textbf{67}
+(1958), Lemma~8, pp.~160--161, specialised to \(p=2\) in Appendix~1,
+p.~171, as used by J.~F.~Adams, Ann.\ of Math.\ (2) \textbf{72} (1960),
+Theorem~2.4.1.
+
+\subsection{Literature route}
+After ordering finite sequences lexicographically from the right, Milnor
+proves that the pairing matrix \(\langle \mathrm{Sq}^{I(S)}, \xi^R\rangle\)
+is triangular: the diagonal entries equal \(1\), and the entries with
+\(I(S)<I(R)\) vanish. The argument inducts on dimension, peeling the last
+nonzero exponent of \(R\) and using the coproduct together with the
+evaluation of monomials on a single \(\mathrm{Sq}^k\).
+
+\subsection{Children}
+\begin{itemize}
+\item \texttt{M1D2A}: combinatorial facts for \(R\mapsto I(R)\) and the
+  right-lex order (length, last entry, comparison by maximal index).
+\item \texttt{M1D2B}: diagonal pairings
+  \(P(\xi^R,\mathrm{Sq}^{I(R)})=1\).
+\item \texttt{M1D2C}: vanishing below the diagonal when
+  \(I(S)<I(R)\) and \(\deg R=\deg S\).
+\end{itemize}
+
+The parent file
+\texttt{Impl/SteenrodMilnor/MilnorNondeg/Triangular.lean} packages these
+two halves into \texttt{MilnorPairingTriangular}. Serre--Cartan
+independence in \(A_n\) is not used.
