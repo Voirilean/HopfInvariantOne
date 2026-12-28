@@ -1,0 +1,130 @@
+\section*{M2D1: Nonvanishing of $h_j h_i$ in $H^2(A)$ (Adams 1960, Theorem 2.5.1(2))}
+
+We prove that for all natural numbers $i \le j$ with $j \ne i + 1$, the class
+\[
+  h_j h_i = [\xi_1^{2^j} \mid \xi_1^{2^i}] \in H^2(A) = \mathrm{CobarCohomology}\;2
+\]
+is nonzero. This is the nonvanishing half of Adams (1960), Theorem 2.5.1(2), p.~45.
+The statement is taken from the paper, while the proof route recorded here (explicit
+dual functionals on the cobar complex, formalized in the split cards
+\texttt{M2D1A}--\texttt{M2D1D}) is self-contained and differs from Adams's
+spectral-sequence proof via the quotients $Q_n$ (Lemma 2.5.5(iii), p.~46).
+
+\subsection*{Step 0: reduction to a dual functional}
+
+Let $n = 2^j + 2^i$. By definition of \texttt{cobarCup}, the class
+$h_j h_i \in H^2(A)$ is represented by the $2$-cocycle
+$\xi_1^{2^j} \otimes \xi_1^{2^i} \in \bar A^* \otimes \bar A^*$ (with the unit
+identifications of the cobar complex). It is nonzero iff
+\[
+  \xi_1^{2^j} \otimes \xi_1^{2^i} \notin \operatorname{im}\bigl(\bar\varphi^* \colon \bar A^* \to \bar A^* \otimes \bar A^*\bigr),
+\]
+where $\bar\varphi^* = (\mathrm{augProj} \otimes \mathrm{augProj}) \circ \varphi^*$ is
+the reduced coproduct (\texttt{milnorBarComul}). A sufficient condition is a
+$\mathbb Z_2$-linear functional $\Phi$ on $\bar A^* \otimes \bar A^*$ such that
+$\Phi(\bar\varphi^*(a)) = 0$ for all $a \in \bar A^*$ and
+$\Phi(\xi_1^{2^j} \otimes \xi_1^{2^i}) = 1$.
+
+\subsection*{Step 1 (card \texttt{M2D1B}): from non-membership to a weight function}
+
+Let $\rho \colon A^* \to \mathbb Z_2[X]$ be the algebra map sending $\xi_1 \mapsto X$
+and $\xi_k \mapsto 0$ for $k \ge 2$. Define the bilinear form on $A^*$ by
+\[
+  B(u,v) = \sum_{p=0}^{n} f(p)\,[X^p]\rho(u)\,[X^{n-p}]\rho(v),
+\]
+where $f \colon \mathbb N \to \mathbb Z_2$ satisfies $f(0)=f(n)=0$.
+Then $B(1,v) = f(0)[X^0]\rho(1)\cdots = 0$ and $B(u,1) = f(n)\cdots = 0$, so
+$B(\bar\varphi^*(a)) = B(\varphi^*(a))$ for $a \in \bar A^*$. Moreover, for a monomial
+$m = \xi_1^a \xi_2^b \ne 1$ one computes
+\[
+  \sum_{p+q=n} f(p)\,[X^pY^q]\bigl((\rho \otimes \rho)(\varphi^*(m))\bigr)
+  = \sum_{\substack{0 \le r \le a \\ a + 3b = n}} \binom{a}{r} f(2b + r),
+\]
+and for monomials involving $\xi_k$ with $k \ge 3$ the same expression vanishes
+(see Step 2). Hence any $f$ with the \emph{constraint}
+\[
+  \sum_{r=0}^{a} \binom{a}{r}\, f(2b+r) = 0
+  \qquad \text{whenever } a + 3b = n
+\]
+produces a functional $\Phi$ killing all reduced coboundaries, and $f(2^j) = 1$ gives
+$\Phi(\xi_1^{2^j} \otimes \xi_1^{2^i}) = 1$.
+
+Such a function $f$ exists iff the vector $e_{2^j} = (t^{2^j})$ does not lie in the span
+of $(1), (t^n)$ and the coefficient vectors of $t^{2b}(1+t)^{n-3b}$ ($3b \le n$) in the
+space of polynomials of degree $\le n$ over $\mathbb Z_2$ (finite-dimensional duality;
+statement \texttt{PolyNonMem} of \texttt{Specs/M2D1Aux.lean}).
+
+\subsection*{Step 2 (card \texttt{M2D1C}): monomial computation of the pairing}
+
+On generators, $(\rho \otimes \rho)(\varphi^*(\xi_1)) = X \otimes 1 + 1 \otimes X$,
+$(\rho \otimes \rho)(\varphi^*(\xi_2)) = X^2 \otimes X$, and
+$(\rho \otimes \rho)(\varphi^*(\xi_k)) = 0$ for $k \ge 3$ (every term
+$\xi_{k-c}^{2^c} \otimes \xi_c$ with $0 \le c \le k$ has a factor $\xi_t$ with $t \ge 2$
+when $k \ge 3$). Since $\rho \otimes \rho$ and $\varphi^*$ are algebra maps,
+\[
+  (\rho \otimes \rho)(\varphi^*(\xi_1^a \xi_2^b)) = (X \otimes 1 + 1 \otimes X)^a (X^2 \otimes X)^b
+  = \sum_{r \subseteq a} X^{2b+r} \otimes X^{b+a-r}
+\]
+in characteristic $2$, which yields the constraint formula of Step 1.
+
+\subsection*{Step 3 (card \texttt{M2D1A}): the polynomial non-membership}
+
+Let $V = U^2(1+U)$ and let $P_b(X) = X^{2b}(1+X)^{n-3b}$. We must show
+\[
+  X^{2^j} \notin \mathrm{span}\{1, X^n, P_b(X)\mid 3b \le n\} \qquad (n = 2^j + 2^i,\ j \ge i,\ j \ne i+1).
+\]
+The proof is a chain of elementary substitutions.
+
+\begin{enumerate}
+\item Substitute $X = U/(1+U)$ and multiply by $(1+U)^n$ (an automorphism of the space
+  of polynomials of degree $\le n$). Since
+  \[
+    (1+U)^n P_b(U/(1+U)) = U^{2b}(1+U)^b = V^b, \qquad
+    (1+U)^n (U/(1+U))^{2^j} = U^{2^j} + U^n,
+  \]
+  the non-membership is equivalent to
+  $U^{2^j} \notin \mathrm{span}\{(1+U)^n, U^n, V^b : 3b \le n\}$.
+\item Since $(1+U)^n = 1 + U^{2^i} + U^{2^j} + U^n$ (for $i<j$; for $i=j$,
+  $(1+U)^n = 1 + U^n$), this is equivalent to
+  $U^{2^i} \notin \mathrm{span}\{(1+U)^n, U^n, V^b\}$ when $i<j$; the case $i=j$ is
+  handled identically by the argument below with $r = i$.
+\item Suppose $U^{2^r} = P(V) + c(1+U)^n + dU^n$ with $P$ a polynomial and $r \in \{i,j\}$.
+  Using $(1+U)^n = 1 + U^{2^i} + U^{2^j} + U^n$ one obtains
+  \[
+    U^{2^r} + \varepsilon_0 + \delta\, U^n \in \mathbb Z_2[V]
+  \qquad \text{for some } \varepsilon_0, \delta \in \mathbb Z_2,\ r \in \{i, j\}.
+  \]
+\item Write $D = Z^2 + Z + 1$ and apply the substitution $U = Z/D$ to this polynomial
+  identity (in the fraction field of $\mathbb Z_2[Z]$). Since
+  $V(Z/D) = Z^2(Z+1)^2/D^3 = V((Z+1)/D)$, the same identity holds with $Z$ replaced by
+  $Z+1$; adding the two identities and clearing the denominator $D^n$ gives the
+  polynomial identity
+  \[
+    D^{\,n - 2^r} = \delta\,\bigl(Z^n + (Z+1)^n\bigr).
+  \]
+\item This identity fails for all admissible $(i,j)$:
+  \begin{itemize}
+  \item if $\delta = 0$, the left-hand side $D^{n-2^r}$ is nonzero;
+  \item if $\delta = 1$ and $r = i < j$, then
+    $\deg D^{n-2^i} = 2(n-2^i) > n-1 \ge \deg(Z^n + (Z+1)^n)$ (as $n \ge 3\cdot 2^i > 2^{i+1}$);
+  \item if $\delta = 1$ and $r = j = i$, then $\deg D^{n-2^i} = n > n-1 \ge \deg(Z^n+(Z+1)^n)$;
+  \item if $\delta = 1$ and $r = j > i$, then
+    $D^{n-2^j} = D^{2^i} = Z^{2^{i+1}} + Z^{2^i} + 1$
+    and
+    $Z^n + (Z+1)^n = Z^{2^j} + Z^{2^i} + 1$,
+    which are equal if and only if $2^{i+1} = 2^j$, i.e.\ $j = i+1$.
+  \end{itemize}
+\end{enumerate}
+Thus \texttt{PolyNonMem} holds for all $i \le j$, $j \ne i+1$. The excluded case
+$j = i+1$ is exactly where the identity does hold (consistently with
+$h_{i+1} h_i = 0$, \texttt{cobarCup\_h\_succ\_h} in the Specs).
+
+\subsection*{Step 4 (card \texttt{M2D1D}): assembling the nonvanishing}
+
+Given $B$ from Step 2, define $\Phi$ on $\mathrm{CobarTerm}\;2 = (\mathbb Z_2 \otimes \bar A^*) \otimes \bar A^*$
+by $\Phi((z \otimes u) \otimes v) = z \cdot B(u,v)$. Since
+$\delta^1(z \otimes a) = z \otimes \bar\varphi^*(a)$ (up to the associativity
+identification), $\Phi$ vanishes on $\operatorname{im}\delta^1$, whereas
+$\Phi((1 \otimes \xi_1^{2^j}) \otimes \xi_1^{2^i}) = B(\xi_1^{2^j}, \xi_1^{2^i}) = 1$.
+Hence the class of $\xi_1^{2^j} \otimes \xi_1^{2^i}$ in
+$H^2(A) = \ker \delta^2 / \operatorname{im}\delta^1$ is nonzero, i.e.\ $h_j h_i \ne 0$.
