@@ -26,6 +26,7 @@ import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.CupCommAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
+import HopfInvariantOne.Specs.M2D1Aux
 import HopfInvariantOne.Specs.MilnorPairingMatrix
 import HopfInvariantOne.Specs.MilnorSeqFacts
 import HopfInvariantOne.Specs.ReversePrism
