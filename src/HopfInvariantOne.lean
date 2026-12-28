@@ -66,6 +66,7 @@ import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishDual
 import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishPoly
 import HopfInvariantOne.Impl.ExtCobar.Part2Nonvanishing
 import HopfInvariantOne.Impl.ExtCobar.Part2ReduceGrade
+import HopfInvariantOne.Impl.ExtCobar.Part2ReduceHomog
 import HopfInvariantOne.Impl.ExtCobar.Part2ReduceHomogBasis
 import HopfInvariantOne.Impl.ExtCobar.Part2ReduceHomogDescent
 import HopfInvariantOne.Impl.ExtCobar.Part2ReduceHomogQnAll

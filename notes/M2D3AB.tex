@@ -1,0 +1,15 @@
+\section*{M2D3AB: Homogeneous 2-cocycles reduce to pure \(\xi_1\)-pairs}
+
+\subsection*{Statement}
+The locked contract is \texttt{CobarHomogReduce}: for every internal degree \(t\) and every homogeneous \(2\)-cochain \(z\in F^2(A^*)\) of degree \(t\) with \(\delta^2 z=0\), there exists a \(1\)-cochain \(w\) such that \(z-\delta^1 w\) lies in \(\mathrm{pureXi1Pair}=\mathrm{span}\{[\xi_1^a\mid\xi_1^b]:a,b\ge 1\}\). Internal degree is the Milnor weight \(\deg(\xi_i)=2^i-1\) of Adams (1960), Theorem 2.4.1. This is the homogeneous half of the normal-form reduction toward Theorem 2.5.1(2), p.~45.
+
+\subsection*{Literature alignment}
+Adams computes \(H^2(A)\) by induction over the quotients \(Q_n\), dual to the Hopf subalgebras \(A_n^*=\mathbb{Z}_2[\xi_1,\dots,\xi_n]\) (\S\S2.4--2.5, Lemmas 2.5.1--2.5.6). The Cartan seminar account of the same cobar complex likewise filters by the subalgebras \(B'_n=\mathbb{Z}_2[\xi_1,\dots,\xi_n]\). The present reduction follows that filtration: every \(2\)-cochain lies in some \(F^2(A_n^*)\) (completed card M2E5A), cocycles descend from \(A_{n+1}^*\) to \(A_n^*\) modulo coboundaries, and \(F^2(A_1^*)\) is precisely the pure \(\xi_1\)-pair subspace.
+
+\subsection*{Reduction}
+The parent file \texttt{Part2ReduceHomog.lean} assembles two flat children.
+\begin{enumerate}
+  \item M2D3ABA identifies \(\mathrm{subCobar2}\,1\subseteq\mathrm{pureXi1Pair}\). Since \(A_1^*=\mathbb{Z}_2[\xi_1]\) is spanned by the powers \(\xi_1^k\), the augmentation ideal is spanned by \(\xi_1^{m+1}\), and tensoring yields the generators of \(\mathrm{pureXi1Pair}\).
+  \item M2D3ABB proves the descent: if \(n\ge 1\), \(z\in F^2(A_{n+1}^*)\) and \(\delta^2 z=0\), then \(z-\delta^1 w\in F^2(A_n^*)\) for some \(w\). The reduced coproduct is triangular in the Milnor index, \(\bar\varphi^*(\xi_{n+1})=\sum_{1\le i\le n}\xi_{n+1-i}^{2^i}\otimes\xi_i\), so leading \(\xi_{n+1}\)-terms of a cocycle may be cancelled by coboundaries of \(\xi_{n+1}\)-monomials, as in the transgressive cocycles \(g_{n,i}=\delta[\xi_{n+1}^{2^i}]\) of Adams, p.~45.
+\end{enumerate}
+Starting from an arbitrary \(2\)-cocycle, M2E5A places it in \(F^2(A_n^*)\) for some \(n\ge 1\). Iterating the descent produces a cohomologous cochain in \(F^2(A_1^*)\), which M2D3ABA places in \(\mathrm{pureXi1Pair}\). Homogeneity of the original cochain is not required for this argument.
