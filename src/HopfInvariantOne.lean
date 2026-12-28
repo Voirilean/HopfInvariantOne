@@ -77,6 +77,7 @@ import HopfInvariantOne.Impl.ExtCobar.Part2ReduceHomogXi1
 import HopfInvariantOne.Impl.ExtCobar.Part2Spanning
 import HopfInvariantOne.Impl.ExtCobar.Part2SpanningReduce
 import HopfInvariantOne.Impl.ExtCobar.Part2SpanningXi1
+import HopfInvariantOne.Impl.ExtCobar.Part3
 import HopfInvariantOne.Impl.ExtCobar.Part3Indep
 import HopfInvariantOne.Impl.ExtCobar.Part3Nonzero
 import HopfInvariantOne.Impl.ExtCobar.Part3NonzeroCaseA
