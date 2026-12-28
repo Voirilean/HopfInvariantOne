@@ -1,0 +1,108 @@
+\section*{M4C1A1A: Join Boundary Formula for the Disjoint-Union Convolution}
+
+\subsection*{Statement}
+Let $M \in \mathbb{N}$ and let $\mathrm{Chain}(M) = \mathcal{P}(\mathrm{Fin}\,M) \to \mathbb{Z}/2\mathbb{Z}$.
+For chains $p, q$ with $p(\emptyset) = q(\emptyset) = 0$ (normalized) we prove
+\[
+  \partial(p * q) \;=\; \partial p * q \;+\; p * \partial q \;+\; \varepsilon(p)\cdot q \;+\; p \cdot \varepsilon(q)
+  \qquad\text{in } \mathrm{Chain}(M),
+\]
+i.e.\ pointwise for every $U \subseteq \mathrm{Fin}\,M$:
+\[
+  \operatorname{bdry}(\operatorname{conv} p\, q)(U)
+  = \bigl(\operatorname{conv}(\operatorname{bdry} p)\, q\bigr)(U)
+  + \bigl(\operatorname{conv} p\,(\operatorname{bdry} q)\bigr)(U)
+  + \operatorname{aug} p \cdot q(U) + p(U)\cdot \operatorname{aug} q ,
+\]
+where
+\[
+  \operatorname{conv} p\, q (U) = \sum_{A \subseteq U} p(A)\, q(U \setminus A), \qquad
+  \operatorname{bdry} c (U) = \begin{cases} \sum_{x \notin U} c(U \cup \{x\}) & U \ne \emptyset,\\ 0 & U = \emptyset,\end{cases}
+\]
+and $\operatorname{aug} c = \sum_{x} c(\{x\})$. This is the join boundary formula
+$\partial(a * b) = \partial a * b + a * \partial b + \varepsilon(a) b + a \varepsilon(b)$ of
+Brumfiel--Medina-Mardones--Morgan (\texttt{arXiv:2006.09354}, \S1.1.5), the chain-level input
+to McClure--Smith (\texttt{arXiv:math/0106024}, Proposition 2.18).
+
+\subsection*{Declarations}
+\begin{itemize}
+  \item \texttt{rawBdry}, \texttt{rawBdry\_empty}, \texttt{bdry\_eq\_rawBdry\_add}
+        (unreduced boundary and its relation to the reduced one),
+  \item \texttt{conv\_bdry\_left}, \texttt{conv\_bdry\_right}
+        (inserting the empty-simplex correction into the convolution),
+  \item \texttt{rawBdry\_conv} (Leibniz rule for the unreduced boundary),
+  \item \texttt{join\_boundary} (the target \texttt{JoinBoundaryStatement}).
+\end{itemize}
+
+\subsection*{Proof Outline}
+Write $U * A := U \cup A$ and let $\partial^{\mathrm{raw}} c (U) = \sum_{x \notin U} c(U \cup \{x\})$
+for \emph{all} $U$, including $U = \emptyset$, where $\partial^{\mathrm{raw}} c(\emptyset) = \operatorname{aug} c$.
+Then $\operatorname{bdry} c(U) = \partial^{\mathrm{raw}} c (U) + [U = \emptyset]\operatorname{aug} c$
+(over $\mathbb{F}_2$ adding $\operatorname{aug} c$ at $U=\emptyset$ turns $\operatorname{aug} c$ into $0$).
+
+\begin{enumerate}
+  \item \textbf{Leibniz rule for the unreduced boundary.}
+  For $U \ne \emptyset$ and $x \notin U$, splitting the subsets of $U \cup \{x\}$ according to
+  whether they contain $x$ gives (using \texttt{Finset.sum\_powerset\_insert})
+  \[
+    (p*q)(U \cup \{x\}) = \sum_{A \subseteq U} p(A)\, q\bigl((U\setminus A)\cup\{x\}\bigr)
+      + \sum_{A \subseteq U} p(A \cup \{x\})\, q(U \setminus A),
+  \]
+  since $(U\cup\{x\}) \setminus A = (U\setminus A)\cup\{x\}$ and
+  $(U \cup \{x\})\setminus(A\cup\{x\}) = U\setminus A$.
+  Summing over $x \notin U$ produces two groups of terms:
+  \[
+    P_1 = \sum_{x \notin U}\sum_{A \subseteq U} p(A) q\bigl((U\setminus A)\cup\{x\}\bigr),
+    \qquad
+    P_2 = \sum_{x \notin U}\sum_{A \subseteq U} p(A\cup\{x\}) q(U\setminus A).
+  \]
+  On the other hand, expanding the two convolutions $(\partial^{\mathrm{raw}} p)*q$ and
+  $p*(\partial^{\mathrm{raw}} q)$ at $U$ and splitting the sum $\sum_{y \notin A}$ into
+  $y \notin U$ and $y \in U \setminus A$ (and $\sum_{y \notin U\setminus A}$ into $y \notin U$ and $y \in A$)
+  gives
+  \[
+    (\partial^{\mathrm{raw}} p) * q\,(U) = P_2 + F_1, \qquad
+    p * (\partial^{\mathrm{raw}} q)\,(U) = P_1 + F_2,
+  \]
+  where
+  \[
+    F_1 = \sum_{A\subseteq U}\sum_{y\in U\setminus A} p(A\cup\{y\})\,q(U\setminus A),
+    \qquad
+    F_2 = \sum_{A\subseteq U}\sum_{y\in A} p(A)\,q\bigl((U\setminus A)\cup\{y\}\bigr).
+  \]
+  \item \textbf{Cancellation of the overlap terms.}
+  Both $F_1$ and $F_2$ equal
+  \[
+    G = \sum_{y \in U} \sum_{A \subseteq U \setminus \{y\}} p(A \cup \{y\})\, q\bigl(U \setminus A\bigr):
+  \]
+  for $F_1$ swap the order of summation ($A \subseteq U$, $y \in U \setminus A$
+  $\iff$ $y \in U$, $A \subseteq U \setminus \{y\}$); for $F_2$ swap the order of summation and
+  substitute $A \mapsto A\cup\{y\}$ (bijection $\{A \subseteq U : y \in A\} \cong \mathcal{P}(U\setminus\{y\})$,
+  using $(U \setminus A)\cup\{y\} = U \setminus (A\setminus\{y\})$ for $y \in A \subseteq U$).
+  Hence $F_1 = F_2$ in \emph{any} coefficient ring, and so
+  \[
+    \partial^{\mathrm{raw}}(p*q) = \partial^{\mathrm{raw}} p * q + p * \partial^{\mathrm{raw}} q .
+  \]
+  \item \textbf{Passing to the reduced boundary.}
+  Since $\operatorname{bdry} p = \partial^{\mathrm{raw}} p + [\,\cdot = \emptyset\,]\operatorname{aug} p$ and
+  $\operatorname{conv}$ is additive in each argument,
+  \[
+    \operatorname{conv}(\operatorname{bdry} p)\, q\,(U) = \operatorname{conv}(\partial^{\mathrm{raw}} p)\, q\,(U) + \operatorname{aug} p\cdot q(U)
+  \]
+  because the only subset $A \subseteq U$ with $A = \emptyset$ contributes $\operatorname{aug} p \cdot q(U\setminus\emptyset) = \operatorname{aug} p \cdot q(U)$;
+  symmetrically $\operatorname{conv} p\,(\operatorname{bdry} q)(U) = \operatorname{conv} p\,(\partial^{\mathrm{raw}} q)(U) + p(U)\cdot\operatorname{aug} q$
+  (the unique contributing index being $A = U$, since $U\setminus A = \emptyset$ forces $A = U$ for $A \subseteq U$).
+  Combining the two identities, the correction terms $\operatorname{aug} p\cdot q(U)$ and $p(U)\cdot\operatorname{aug} q$
+  each occur twice in the right-hand side and cancel modulo $2$, leaving
+  $\operatorname{bdry}(\operatorname{conv} p\, q)(U) = \partial^{\mathrm{raw}}(\operatorname{conv} p\, q)(U)$.
+  \item \textbf{The empty simplex.}
+  For $U = \emptyset$ both sides vanish: $\operatorname{bdry}(\operatorname{conv} p\, q)(\emptyset) = 0$,
+  $\operatorname{conv}(\operatorname{bdry} p)\, q(\emptyset) = 0$ (since $\operatorname{bdry} p(\emptyset)=0$),
+  and the remaining terms are $\operatorname{aug} p \cdot q(\emptyset) + p(\emptyset)\cdot\operatorname{aug} q = 0$
+  because $p$ and $q$ are normalized.
+\end{enumerate}
+
+\subsection*{Verification}
+The identity was also checked exhaustively over $\mathbb{F}_2$ for all pairs of normalized chains
+with $M \le 3$ and on random samples for $M = 4$; the formal proof in
+\texttt{Impl/SteenrodSquares/Cartan/Coboundary/JoinBoundary.lean} covers all $M$.
