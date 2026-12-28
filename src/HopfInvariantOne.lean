@@ -37,6 +37,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
 import HopfInvariantOne.Impl.SteenrodMilnor.Grading
+import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.FiniteType
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.SeqFacts
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.Triangular
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularBelow

@@ -1,0 +1,123 @@
+\section{Finite Type of $A_n$, $A^*_n$ and the Bijection $R \mapsto I(R)$ (\texttt{M1D1})}
+
+We prove the combinatorial input for the perfectness of the Milnor pairing, namely
+J.~Milnor, \emph{The Steenrod algebra and its dual}, Ann.~of Math.~(2) \textbf{67} (1958),
+Theorem~2, Lemma~8 and Appendix~1 in the case $p = 2$, as quoted in
+J.~F.~Adams, Ann.~of Math.~(2) \textbf{72} (1960), \S 2.4, Theorem~2.4.1:
+the degree pieces $A_n$ and $A^*_n$ are finite dimensional over $\mathbb{F}_2$, the degree-$n$
+Milnor monomials form a basis of $A^*_n$, and the correspondence $R \mapsto I(R)$ between Milnor
+exponents and admissible sequences is a bijection.
+
+\subsection{Notation}
+$\mathbb{F}_2 = $\texttt{ZMod~2}; $A^* = \mathbb{F}_2[\xi_1,\xi_2,\dots] = $\texttt{MilnorDual}
+with $\deg(\xi_i) = 2^i - 1$ (\texttt{milnorVarDeg}). A \emph{Milnor exponent} is a function
+$r : \mathbb{N}_{>0} \to \mathbb{N}$ with finite support (\texttt{$\mathbb{N}_+ \to_0 \mathbb{N}$}),
+of weighted degree $\deg(r) = \sum_i r_i(2^i - 1)$ (\texttt{milnorExponentDeg}); the associated
+monomial is $\xi^r = \prod_i \xi_i^{r_i}$ (\texttt{milnorMonomial}). For $k \ge 1$ put
+\[
+  I_k(R) \;=\; \sum_{j \ge 0} 2^j r_{k+j} \;=\; r_k + 2r_{k+1} + 4r_{k+2} + \cdots
+\]
+(\texttt{milnorAdmissibleEntry}), let $m(R) = \max\{i : r_i \ne 0\}$ (\texttt{milnorMaxIndex}) and
+$I(R) = (I_1(R),\dots,I_{m(R)}(R))$ (\texttt{milnorAdmissibleSeq}). Recall that a sequence
+$I = (i_1,\dots,i_r)$ is \emph{admissible} (\texttt{IsAdmissible}) if $i_k \ge 2i_{k+1}$ for all
+$k$ and $i_r > 0$.
+
+\subsection{The Weighted Degree}
+Since $2^i \ge 2$ for $i \ge 1$ we have $1 \le i \le \deg(\xi_i)$
+(\texttt{milnorVarDeg\_pos}, \texttt{le\_milnorVarDeg}), and \texttt{milnorExponentDeg} is
+exactly the weight \texttt{Finsupp.weight} grading $A^*$ (\texttt{milnorExponentDeg\_eq\_weight}).
+Consequently a monomial $\xi^r$ lies in the homogeneous piece $A^*_{\deg(r)}$
+(\texttt{milnorMonomial\_mem}).
+
+\subsection{Finite Type of $A^*_n$}
+If $\deg(r) = n$ then every term satisfies $r_i(2^i-1) \le n$
+(\texttt{milnorExponentDeg\_term\_le}), whence $r_i \le n$ (\texttt{milnorExponentDeg\_value\_le})
+and $r_i = 0$ for $i > n$ (\texttt{milnorExponentDeg\_eq\_zero\_of\_lt}). Hence $r$ is determined by
+its values on $\{1,\dots,n\}$, each at most $n$: the set of Milnor exponents of weighted degree
+$n$ is finite (\texttt{finite\_milnorExponentDeg}, an injection into $\texttt{Fin } n \to
+\texttt{Fin }(n+1)$).
+
+Expanding a polynomial in its monomials (\texttt{MvPolynomial.as\_sum}) shows that the weighted
+homogeneous piece $A^*_n = $\texttt{milnorDegreePiece}$(n)$ is \emph{spanned} by the monomials
+$\xi^r$ with $\deg(r) = n$ (\texttt{milnorDegreePiece\_eq\_span}); transporting this equality along
+the injective subtype map $A^*_n \hookrightarrow A^*$ gives \texttt{Module.Finite} for $A^*_n$
+(\texttt{milnorDegreePiece\_finite}). Distinct monomials are linearly independent, since the
+coefficient functional at the exponent $r$ separates $\xi^r$ from all the other monomials
+(\texttt{milnorMonomial\_linearIndependent}, the field \texttt{monomial\_indep} of
+\texttt{MilnorDegreeFinite}).
+
+\subsection{Finite Type of $A_n$}
+By card \texttt{M1B} the admissible monomials $\mathrm{Sq}^I$ with $|I| = n$ span
+$A_n = $\texttt{steenrodDegreePiece}$(n)$ (\texttt{steenrod\_admissible\_span}). Since
+$\mathrm{Sq}^0 = 1$, a monomial $\mathrm{Sq}^I$ depends only on the positive entries of $I$, so
+$I$ may be assumed positive; then all entries are $\le n$ and the length is $\le n$, but instead of
+repeating the encoding argument we use the bijection below: the map $R \mapsto I(R)$ is injective
+and surjective onto the admissible sequences of degree $n$, so $\texttt{AdmissibleSeq}\,n$ is the
+image of the finite set of exponents of degree $n$ (\texttt{finite\_admissibleSeq}). A finite
+spanning family makes $A_n$ finite dimensional (\texttt{steenrodDegreePiece\_finite}).
+
+\subsection{The Bijection $R \mapsto I(R)$ (Milnor 1958, Lemma 8, Appendix 1)}
+\begin{enumerate}
+\item \textbf{Vanishing above $m(R)$.} If $m(R) < k$ then $r_i = 0$ for $i \ge k$, so
+  $I_k(R) = 0$ (\texttt{milnorAdmissibleEntry\_eq\_zero\_of\_lt}); also $r_i = 0$ for
+  $i > m(R)$ (\texttt{apply\_eq\_zero\_of\_lt\_milnorMaxIndex}).
+
+\item \textbf{Admissibility.} Since $I_k(R) = r_k + 2I_{k+1}(R)$
+  (\texttt{milnorAdmissibleEntry\_add\_two\_succ}) we get $2I_{k+1}(R) \le I_k(R)$
+  (\texttt{two\_milnorAdmissibleEntry\_le}), and $I_{m(R)}(R) = r_{m(R)} > 0$
+  (\texttt{milnorAdmissibleEntry\_pos\_of\_max}); hence $I(R)$ is admissible
+  (\texttt{milnorAdmissibleSeq\_admissible}, proved through the entrywise criterion
+  \texttt{isAdmissible\_of\_nth}).
+
+\item \textbf{Total degree.} Interchanging the two finite sums
+\[
+  \sum_{k=1}^{m(R)} I_k(R)
+  \;=\; \sum_{i} r_i \sum_{k=1}^{i} 2^{\,i-k}
+  \;=\; \sum_{i} r_i\,(2^i - 1) \;=\; \deg(R),
+\]
+the inner geometric sum being evaluated by induction (\texttt{telescoping}, \texttt{inner\_sum});
+this is \texttt{milnorAdmissibleSeq\_sum}, the field \texttt{sum\_deg}.
+
+\item \textbf{Injectivity.} If $I(R) = I(S)$ then $m(R) = m(S)$ (lengths agree) and the entries
+  agree; since $r_k = I_k(R) - 2I_{k+1}(R)$ by the inversion formula of step 2, we get $r_k = s_k$
+  for $k \le m(R)$, while both vanish above (\texttt{milnorAdmissibleSeq\_injective}).
+
+\item \textbf{Surjectivity.} Conversely, for an admissible sequence $I = (i_1,\dots,i_m)$ set
+\[
+  r_k \;=\; i_k - 2i_{k+1} \quad (k < m), \qquad r_m = i_m,
+\]
+i.e.\ $r = $\texttt{invSeq}$(I)$; the differences are nonnegative precisely because
+$i_k \ge 2i_{k+1}$. Then $m(r) = m$ (\texttt{milnorMaxIndex\_invSeq}: the last entry
+$i_m - 2\cdot 0 = i_m$ is positive) and the entries telescope,
+\[
+  I_k(r) \;=\; \sum_{k' \ge k} (i_{k'} - 2i_{k'+1})\,2^{k'-k} \;=\; i_k,
+\]
+because the sum telescopes to $i_k - i_{m+1}2^{m+1-k} = i_k$ with $i_{m+1} = 0$
+(\texttt{telescoping3}, \texttt{milnorAdmissibleEntry\_invSeq}). Hence $I(r) = I$ and, by step 3,
+$\deg(r) = \sum_k i_k = n$ (\texttt{milnorAdmissibleSeq\_surjective}, the field
+\texttt{hits\_admissible}).
+\end{enumerate}
+
+\subsection{Conclusion}
+The two structures \texttt{MilnorDegreeFinite} and \texttt{MilnorAdmissibleCorrespondence} of
+\texttt{Specs/MilnorPairingMatrix.lean} are assembled in \texttt{milnor\_degree\_finite} and
+\texttt{milnor\_admissible\_correspondence}. Together they reduce the perfectness of the Milnor
+pairing (card \texttt{M1D}) to a finite dimensional triangularity statement: $A^*_n$ has the
+monomial basis $\{\xi^R : \deg(R) = n\}$, $A_n$ is spanned by the admissible monomials, and the
+index sets of these two families are in bijection through $R \mapsto I(R)$.
+
+\subsection{Remarks}
+For $n = 0$ the only exponent is $R = 0$ and $I(0) = \varnothing$, so $A^*_0$ and $A_0$ are
+spanned by $1$. For $n = 3$ the exponents of weighted degree $3$ are $R = (3)$ and $R = (0,1)$
+(the monomials $\xi_1^3$ and $\xi_2$), and
+\[
+  I(3) = (3), \qquad I(0,1) = (2,1),
+\]
+the two admissible sequences of total degree $3$, matching $\dim A_3 = 2$. For $n = 4$ the
+exponents are $R = (4)$ and $R = (1,1)$ (the monomials $\xi_1^4$ and $\xi_1\xi_2$), giving
+$I(4) = (4)$ and $I(1,1) = (3,1)$, again the two admissible sequences of total degree $4$. Note
+that in each case $\deg(R) = \sum_k I_k(R)$, as proved in step~3, and that the exponent
+$R = (1,1)$ has $r_1 = 3 - 2\cdot 1 = 1$ and $r_2 = 1$, illustrating the inversion
+$r_k = I_k - 2I_{k+1}$ of step~5. These low degree checks agree with the witnesses
+\texttt{isAdmissible\_pos\_witness} ($I = [4,2,1]$ is admissible) and
+\texttt{isAdmissible\_neg\_witness} ($[1,1]$ is not).
