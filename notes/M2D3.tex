@@ -1,0 +1,43 @@
+% M2D3: spanning of $H^2(A)$ by the cup products $h_j h_i$ (Adams 1960, Theorem 2.5.1(2))
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M2D3: spanning of $H^2(A)$ by $h_j h_i$}
+
+The card proves
+\[
+  \operatorname{span}_{\mathbb{Z}_2}\{\, h_j h_i : (i,j)\in \mathbb{N}\times\mathbb{N}\,\} = H^2(A),
+\]
+where $h_i = \{[\xi_1^{2^i}]\}$ and $h_j h_i = \{[\xi_1^{2^j}\mid \xi_1^{2^i}]\}$ in the
+cobar complex $F(A^*)$ of the Milnor dual Hopf algebra $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$
+(Adams, \emph{On the non-existence of elements of Hopf invariant one}, Ann.\ of Math.\ 72
+(1960), Theorem 2.5.1(2), p.~45; see also Lemmas 2.5.1--2.5.5).
+
+\paragraph{Reduction.}
+The assertion is split into two independent proof cards.
+\begin{enumerate}
+\item \texttt{Part2SpanningReduce.reduce\_to\_xi1}: every $2$-cocycle $z \in F^2(A^*)$ is
+  congruent modulo a coboundary $\delta^1 w$ to an element of the pure $\xi_1$-pair
+  subspace $\operatorname{span}\{[\xi_1^a\mid\xi_1^b]\}$.
+  This is the cobar-complex normal-form step: the reduced coproduct is triangular in the
+  Milnor index ($\bar\varphi(\xi_k)=\sum_{i=1}^{k-1}\xi_{k-i}^{2^i}\otimes\xi_i$) and the
+  partial derivations $\partial_\xi_1$ and $\partial^R$ (with
+  $\partial^R(\xi_1)=1$, $\partial^R(\xi_k)=\xi_{k-1}^2$) are compatible with
+  $\bar\varphi$, so cocycles can be reduced to the $\xi_1$-subalgebra.
+\item \texttt{Part2SpanningXi1.xi1\_spanning}: for a pure $\xi_1$ cocycle $y$ the
+  cohomology class of $y$ lies in the span of the products $h_j h_i$.  Equivalently, the
+  cobar complex of the primitively generated polynomial algebra
+  $\mathbb{Z}_2[\xi_1]$ has $H^* \cong \mathbb{Z}_2[h_0,h_1,\dots]$ with $h_i$ in
+  cohomological degree $1$ and internal degree $2^i$, so $H^2$ is spanned by products
+  $h_j h_i$.
+\end{enumerate}
+The file \texttt{ExtCobar/Part2Spanning.lean} assembles the two statements: writing
+$z = \delta^1 w + y$ with $y$ a pure $\xi_1$ cocycle, the class of $z$ equals the class of
+$y$, which is a combination of products $h_j h_i$.
+
+\paragraph{Note on attribution.}
+The paper proof of Theorem 2.5.1(2) uses filtered cobar spectral sequences and the
+quotients $Q_n$ (Lemmas 2.5.1--2.5.3).  The two intermediate statements above follow the
+alternative direct cocycle normal-form route indicated for this card; no direct
+literature reference for the intermediate normal-form lemma was located.
+\end{document}
