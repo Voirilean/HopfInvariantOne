@@ -43,6 +43,7 @@ import HopfInvariantOne.Specs.CobarReduceLead
 import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.CupCommAux
 import HopfInvariantOne.Specs.HopfConstructionAux
+import HopfInvariantOne.Specs.HopfCupSquareAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
 import HopfInvariantOne.Specs.M2D1Aux
 import HopfInvariantOne.Specs.MilnorPairingMatrix
