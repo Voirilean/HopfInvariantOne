@@ -1,0 +1,19 @@
+\section*{M2D3A: reduction of cobar \(2\)-cocycles to pure \(\xi_1\)-pairs}
+
+This card is the normal-form reduction step for Adams, Theorem~2.5.1(2), p.~45.
+The parent statement is assembled from two independent lemmas.
+
+\begin{itemize}
+\item M2D3AA decomposes every \(2\)-cochain into homogeneous pieces for the Milnor
+weight \(\deg(\xi_i)=2^i-1\), and records that the coboundary preserves this grading.
+A cocycle therefore splits into homogeneous cocycles.
+\item M2D3AB reduces every homogeneous \(2\)-cocycle, modulo a coboundary, into
+\(\operatorname{pureXi1Pair}\). The intended route is the leading-term cancellation
+suggested on the card: after ordering monomials by highest Milnor index, a
+homogeneous cocycle has a leading term with a primitive factor, and that term is
+cancelled by an explicit coboundary built from the product of the two factors
+(or from a Milnor carry when the right factor is larger).
+\end{itemize}
+
+The parent file sums the homogeneous witnesses. Over \(\mathbb{Z}/2\) the resulting
+difference remains in the submodule \(\operatorname{pureXi1Pair}\).
