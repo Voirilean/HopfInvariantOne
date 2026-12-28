@@ -1,0 +1,20 @@
+\section*{M2D1A: Polynomial Non-Membership for $h_j h_i$}
+
+This note documents the proof of \texttt{HopfInvariantOne.Impl.ExtCobar.Part2NonvanishPoly.poly\_nonmem}: for all $i \le j$ with $j \ne i + 1$ and $n = 2^j + 2^i$, the basis vector $e_{2^j}$ does not lie in the $\mathbb{F}_2$-span of $e_0$, $e_n$, and the cobar vectors \texttt{cobarVec n b} representing $t^{2b}(1+t)^{n-3b}$ ($3b \le n$).
+
+\subsection*{Proof Idea}
+Over $\mathbb{F}_2[X]$, let $D = X^2 + X + 1$ and define the $\mathbb{F}_2$-linear homogenized evaluation map
+\[
+  \operatorname{evalHom}_n(p, q)(v) = \sum_{k=0}^n v_k\, p^k (q + p)^{n - k}
+\]
+and the difference map $\Delta_n = \operatorname{evalHom}_n(X, D) + \operatorname{evalHom}_n(X + 1, D)$.
+\begin{enumerate}
+  \item By the binomial theorem in characteristic $2$, $\operatorname{evalHom}_n(p, q)(\texttt{cobarVec } n\, b) = (p^2(q+p))^b q^{n-3b}$. Since $X^2(D + X) = X^2(X^2 + 1) = (X+1)^2(D + X + 1)$, $\Delta_n$ vanishes identically on every \texttt{cobarVec n b}.
+  \item Direct expansion via $(a+b)^{2^k} = a^{2^k} + b^{2^k}$ gives:
+    $\Delta_n(e_0) = X^{2^{j+1}} + X^{2^{i+1}} + 1$,
+    $\Delta_n(e_n) = X^{2^j} + X^{2^i} + 1$,
+    and $\Delta_n(e_{2^j}) = X^{2^j} + X^{2^{i+1}}$.
+  \item Hence $e_{2^j} \in \texttt{polySpan } n$ implies $\Delta_n(e_{2^j}) = \varepsilon \Delta_n(e_0) + \delta \Delta_n(e_n)$ for some $\varepsilon, \delta \in \mathbb{F}_2$. Comparing constant terms forces $\varepsilon = \delta$:
+    $\varepsilon = \delta = 0$ yields $X^{2^j} = X^{2^{i+1}}$ ($j = i + 1$, contradiction);
+    $\varepsilon = \delta = 1$ yields $X^{2^{j+1}} = X^{2^i}$ ($j + 1 = i$, contradicting $i \le j$).
+\end{enumerate}

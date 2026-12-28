@@ -19,6 +19,7 @@ import HopfInvariantOne.Impl.ExtCobar.Part2LinInd
 import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishBilinear
 import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishCobar
 import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishDual
+import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishPoly
 import HopfInvariantOne.Impl.ExtCobar.Part2SpanningXi1
 import HopfInvariantOne.Impl.ExtCobar.Part3Indep
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel1
