@@ -1,0 +1,19 @@
+\section{Homotopy Invariance of Mod 2 Singular Cohomology (\texttt{M3A})}
+
+We prove \texttt{HomotopyInvarianceBundle} (Eilenberg--Steenrod property 1; Adams 1960, \S 1.1, p.~20): for any continuous homotopy $H : I \times X \to Y$ between $f, g : C(X, Y)$ and every $n \in \mathbb{N}$, $f^* = g^* : H^n(Y; \mathbb{Z}_2) \to H^n(X; \mathbb{Z}_2)$.
+
+\subsection{Prism Operator and Cochain Homotopy}
+For each $n \ge 0$ and $k \in \{0, \dots, n\}$, define the $k$-th prism simplex map
+\[
+  \operatorname{prismMap}_k = (\tau_k, \sigma_k) : \Delta^{n+1} \to I \times \Delta^n,
+\]
+where $\tau_k(t) = \sum_{j > k} t_j \in [0, 1]$ and $\sigma_k : \Delta^{n+1} \to \Delta^n$ is the $k$-th degeneracy map. The dual prism operator $P_n : C^{n+1}(Y; \mathbb{Z}_2) \to C^n(X; \mathbb{Z}_2)$ is given by
+\[
+  (P_n \varphi)(\sigma) = \sum_{k=0}^{n} \varphi\bigl(H \circ (\operatorname{id}_I \times \sigma) \circ \operatorname{prismMap}_k\bigr).
+\]
+Using the simplicial identities between $\delta_i$ and $\sigma_k$ together with the corresponding identities for $\tau_k \circ \delta_i$, all off-diagonal pairs $(k, i)$ ($i < k$ or $i > k + 1$) match the terms of $\delta P$, while the diagonal pairs ($i = k, k+1$) telescope in characteristic $2$, leaving only the endpoints $(0, 0)$ (evaluating at $t = 1$, i.e.\ $g$) and $(n+1, n+2)$ (evaluating at $t = 0$, i.e.\ $f$):
+\begin{align*}
+  P_0(\delta^0 \varphi) &= g^*\varphi + f^*\varphi, \\
+  \delta^n(P_n \varphi) + P_{n+1}(\delta^{n+1} \varphi) &= g^*\varphi + f^*\varphi.
+\end{align*}
+Restricting to cocycles immediately yields $f^* = g^*$ on $H^0 = \ker \delta^0$ and on $H^{n+1} = \ker \delta^{n+1} / \operatorname{im} \delta^n$.
