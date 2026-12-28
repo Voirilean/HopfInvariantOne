@@ -1,0 +1,67 @@
+\section*{M2D: Structure of $H^2(A)$ (Adams 1960, Theorem 2.5.1(2))}
+
+This card formalizes part (2) of Adams' Theorem 2.5.1
+(J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics \textbf{72} (1960), p.~45):
+in $H^2(A)$ one has $h_{i+1}h_i = 0$, and $H^2(A)$ has as a $\mathbb{Z}/2$-base the
+products $h_j h_i$ for which $j \ge i \ge 0$ and $j \ne i+1$.
+
+\paragraph{Setting.}
+In \texttt{HopfInvariantOne.Specs.CobarComplex}, $H^s(A) = \texttt{CobarCohomology}\; s$ is the
+cohomology of the cobar complex $F(A^*)$ of the Milnor dual
+$A^* = \mathbb{Z}/2[\xi_1,\xi_2,\dots]$; the cup product is \texttt{cobarCup} and
+$h_i = \{[\xi_1^{2^i}]\} = \texttt{hClass}\; i \in H^1(A)$.
+The relation $h_{i+1}h_i = 0$ is already proved in the specification as
+\texttt{cobarCup\_h\_succ\_h}, with the coboundary witness
+$\delta[\xi_2^{2^i}] = [\xi_1^{2^{i+1}} \mid \xi_1^{2^i}]$
+(cf.\ Adams, Lemma 2.5.4(i) and Lemma 2.5.2(i): $g_{1,i} = h_{i+1}h_i$).
+
+\paragraph{Target and reduction.}
+The locked target \texttt{verify\_m2d\_part2} is the conjunction
+\[
+  \bigl(\forall i,\ h_{i+1}h_i = 0\bigr)
+  \ \wedge\
+  \operatorname{LinearIndependent}_{\mathbb{Z}/2}
+    \bigl(p \mapsto h_{p_2} h_{p_1}\bigr)_{p \in \{p \in \mathbb{N}\times\mathbb{N} \mid p_1 \le p_2,\ p_2 \ne p_1+1\}}
+  \ \wedge\
+  \operatorname{span}\{\, h_j h_i \mid i \le j,\ j \ne i+1 \,\} = \top .
+\]
+The first conjunct is \texttt{cobarCup\_h\_succ\_h}. The remaining two assertions are supplied
+by three flat child cards (all independent, no mutual dependencies):
+\begin{itemize}
+  \item \textbf{M2D1} (\texttt{Impl/ExtCobar/Part2Nonvanishing.lean}): every basis product
+        $h_j h_i$ with $i \le j$, $j \ne i+1$ is nonzero in $H^2(A)$;
+  \item \textbf{M2D2} (\texttt{Impl/ExtCobar/Part2LinInd.lean}): assuming M2D1, the family
+        $p \mapsto h_{p_2}h_{p_1}$ is linearly independent over $\mathbb{Z}/2$;
+  \item \textbf{M2D3} (\texttt{Impl/ExtCobar/Part2Spanning.lean}): the products $h_j h_i$
+        over all ordered pairs $(i,j) \in \mathbb{N}\times\mathbb{N}$ span $H^2(A)$.
+\end{itemize}
+The reduction file \texttt{Impl/ExtCobar/Part2.lean} assembles them: it applies M2D2 to M2D1 to
+obtain linear independence, and derives spanning by the restricted family from M2D3 using
+commutativity $h_j h_i = h_i h_j$ (\texttt{PartComm.cobarCup\_h\_comm}, Adams \S2.2, already
+integrated by card M2C) together with $h_{i+1}h_i = 0$: for any pair $(i,j)$, if $i \le j$ the
+product is either $0$ or one of the listed basis products, while if $j < i$ one commutes to
+$h_i h_j$ and applies the same dichotomy.
+
+\paragraph{Paper proof route for the children.}
+Adams proves Theorem 2.5.1(2) via the filtered cobar spectral sequence of Theorem 2.3.1 applied
+to $\Lambda = K_n$, $\Gamma = Q_n$, $\Omega = Q_{n-1}$, where $Q_n$ is dual to
+$A_n^* = \mathbb{Z}/2[\xi_1,\dots,\xi_n]$, together with Lemmas 2.5.2--2.5.5 and induction on $n$:
+\begin{itemize}
+  \item Lemma 2.5.2(ii)--(iii): explicit cocycles $g_{n,i} = \delta[\xi_n^{2^i}] = \sum_{j+k=n,\ j,k>0} [\xi_j^{2^{k+i}} \mid \xi_k^{2^i}]$
+        and their expressions in $E_\infty$;
+  \item Lemma 2.5.3(iii): linear independence of the classes $h_j h_i$
+        ($j \ge i \ge 0$, $j \ne i+1$) in $H^2(Q_n)$;
+  \item Lemma 2.5.5(i)--(iii): the differential $d_2(h_{n,i}h_{n,i'}) = h_{n,i'}g_{n-1,i} + h_{n,i}g_{n-1,i'}$,
+        linear independence of $\{f_{n,i}\}$ in $E_\infty^{1,2}$, and linear independence of
+        $\{g_{n,j}h_i\}$ ($j \ne i+1$) in $E_\infty^{2,1}$;
+  \item Lemma 2.5.1(ii): $H^2(Q_n)$ is spanned by the $g_{n,k}$ and the $h_j h_i$
+        ($j \ge i \ge 0$, $j \ne i+1$); the limit $H^s(Q_n) \to H^s(A)$ as $n \to \infty$
+        (for fixed $s,t$) then yields Theorem 2.5.1(2) for $A$.
+\end{itemize}
+Since no spectral-sequence or $Q_n$ specification exists yet in \texttt{Specs/}, the children
+state self-contained sub-goals expressed with the existing cobar complex. Each child can later
+be split further along Adams' Lemmas 2.5.2--2.5.5 (after adding the necessary
+$Q_n$/spectral-sequence definitions) or proved by a direct graded-cobar computation; note that
+the internal degrees $\deg(h_j h_i) = 2^j + 2^i$ are pairwise distinct on the assigned pairs
+$i \le j$, $j \ne i+1$, which is the natural route for M2D2 once the cobar grading is set up.

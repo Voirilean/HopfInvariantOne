@@ -59,6 +59,7 @@ import HopfInvariantOne.Impl.Cohomology.TwoCell.Topology
 import HopfInvariantOne.Impl.ExtCobar.MayE2Vanishing.Main
 import HopfInvariantOne.Impl.ExtCobar.Part0
 import HopfInvariantOne.Impl.ExtCobar.Part1
+import HopfInvariantOne.Impl.ExtCobar.Part2
 import HopfInvariantOne.Impl.ExtCobar.Part2LinInd
 import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishBilinear
 import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishCobar
