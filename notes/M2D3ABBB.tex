@@ -1,0 +1,20 @@
+\section*{M2D3ABBB: Reduction of Adams $H^2(Q_{n+1})$ Basis Cocycles to $F^2(A_n^*)$}
+
+\subsection*{Target}
+We prove \texttt{HopfInvariantOne.Impl.ExtCobar.Part2ReduceHomogBasis.basis\_reduce\_subCobar2}:
+for every $n \ge 1$, assuming \texttt{AdamsQnInvariant (n + 1)}, every $2$-cocycle
+$z \in \texttt{subCobar2}\,(n + 1)$ admits $w \in F^1(A^*)$ such that
+$z - \delta^1 w \in \texttt{subCobar2}\,n$.
+
+\subsection*{Proof Strategy}
+\begin{enumerate}
+  \item By \texttt{AdamsQnInvariant.h2\_span} (Adams 1960, \S2.5, Lemma~2.5.6(ii)),
+        $z = \sum_{x \in s} \texttt{adamsH2Cocycle}\,(n + 1)\,x + \delta^1 u$ for some
+        finite set $s \subseteq \texttt{AdamsH2Idx}$ and $u \in F^1(A_{n+1}^*)$.
+  \item Every transgressive generator $g_{n+1, i} = \delta^1[\xi_{n+2}^{2^i}]$ is already
+        a coboundary in $F^1(A^*)$; adding the corresponding witnesses $[\xi_{n+2}^{2^i}]$
+        to $u$ gives $w \in F^1(A^*)$ such that $z - \delta^1 w$ is a finite sum of
+        $h_j h_i = [\xi_1^{2^j} \mid \xi_1^{2^i}]$.
+  \item Since $1 \le n$, $\xi_1 \in A_n^*$, hence $\xi_1^{2^k} \in A_n^*$ for all $k$ and
+        each $h_j h_i \in F^2(A_n^*)$.
+\end{enumerate}
