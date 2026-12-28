@@ -31,6 +31,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularDiag
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
+import HopfInvariantOne.Specs.CobarReduceLead
 import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.CupCommAux
 import HopfInvariantOne.Specs.HopfConstructionAux
