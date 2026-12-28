@@ -1,0 +1,62 @@
+\section{M6C1: Cohomology ranks of finite real projective spaces}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), \S 4.5 (p.~97), and Hatcher, \emph{Algebraic Topology},
+\S 3.2, we prove
+\[
+  \dim_{\mathbb{Z}_2} H^k(\mathbb{R}P^n; \mathbb{Z}_2)=1
+  \qquad (0 \le k \le n)
+\]
+for the quotient model $\mathbb{R}P^n = S^n/(x \sim -x)$ of \texttt{Specs/RPInf.lean}.
+
+\subsection*{Main declarations}
+\begin{itemize}
+  \item \texttt{finrank\_theorem}: the target statement
+  $\forall n\, k,\ k \le n \Rightarrow \mathrm{finrank}_{\mathbb{Z}_2} H^k(\mathbb{R}P^n)=1$.
+  It is obtained from \texttt{finrank\_theorem\_of} by applying the three geometric
+  contracts of the split.
+  \item \texttt{RpBasicTopology}: $\mathbb{R}P^0 \simeq \ast$ and the equator inclusion
+  $\mathbb{R}P^n \hookrightarrow \mathbb{R}P^{n+1}$ induces a homeomorphism from its range
+  onto $\mathbb{R}P^n$.
+  \item \texttt{RpStepRel}: for the one-cell pair
+  $(\mathbb{R}P^{n+1}, \mathbb{R}P^n)$ one has
+  $\mathrm{finrank}_{\mathbb{Z}_2} H^{n+1}(\mathbb{R}P^{n+1},\mathbb{R}P^n)=1$
+  and $H^k(\mathbb{R}P^{n+1},\mathbb{R}P^n)=0$ for $k \neq n+1$.
+  \item \texttt{RpStepSurj}: the restriction
+  $H^n(\mathbb{R}P^{n+1}) \to H^n(\mathbb{R}P^n)$ is surjective.
+\end{itemize}
+
+\subsection*{Reduction argument (\texttt{Finrank/Main.lean})}
+Let $P(n)$ be the conjunction of $\dim H^k(\mathbb{R}P^n)=1$ for $k \le n$ and the
+vanishing $H^k(\mathbb{R}P^n)=0$ for $k>n$.
+
+\textbf{Base $n=0$.} From $\mathbb{R}P^0 \simeq \ast$ and the computation of the
+cohomology of a point (\texttt{SphereCoho.Basic}) we get $H^0(\mathbb{R}P^0)=\mathbb{Z}_2$
+and $H^k(\mathbb{R}P^0)=0$ for $k>0$.
+
+\textbf{Inductive step.} Put $X=\mathbb{R}P^{n+1}$, $A=\mathbb{R}P^n \subset X$.
+Using \texttt{RpBasicTopology} we identify $H^*(A)$ with $H^*(\mathbb{R}P^n)$ and use $P(n)$.
+Consider the long exact sequence of the pair $(X,A)$ (\texttt{PairLES.Main}):
+\[
+  \cdots \to H^k(X,A) \to H^k(X) \xrightarrow{i_k^*} H^k(A)
+  \xrightarrow{\delta_k} H^{k+1}(X,A) \to H^{k+1}(X) \to \cdots
+\]
+By \texttt{RpStepRel}, $H^{n+1}(X,A)\cong\mathbb{Z}_2$ and all other relative groups
+vanish. By \texttt{RpStepSurj}, $i_n^*$ is onto, hence $\delta_n=0$ by exactness.
+Then:
+\begin{itemize}
+  \item for $k<n$, both $H^k(X,A)$ and $H^{k+1}(X,A)$ vanish, so $i_k^*$ is an isomorphism
+  and $H^k(X)\cong H^k(A)$ has dimension $1$;
+  \item for $k=n$, $H^n(X,A)=0$ makes $i_n^*$ injective, and surjectivity gives
+  $H^n(X)\cong H^n(A)$ of dimension $1$;
+  \item for $k=n+1$, $\delta_n=0$ makes $H^{n+1}(X,A)\to H^{n+1}(X)$ injective, while
+  $H^{n+1}(A)=0$ makes it surjective; hence $H^{n+1}(X)\cong\mathbb{Z}_2$;
+  \item for $k>n+1$, $H^k(X,A)=0$ and $H^k(A)=0$ force $H^k(X)=0$.
+\end{itemize}
+Thus $P(n+1)$ holds, and the theorem follows by induction.
+
+The three geometric contracts are the content of the child cards:
+\texttt{M6C1A} (equator homeomorphism and $\mathbb{R}P^0\simeq\ast$),
+\texttt{M6C1B} (relative cohomology of the one-cell pair) and
+\texttt{M6C1C} (surjectivity of the degree-$n$ restriction, equivalently vanishing of the
+connecting map; over $\mathbb{Z}_2$ the attaching map $S^n\to\mathbb{R}P^n$ has even degree).
