@@ -1,0 +1,22 @@
+\section{M4E: Adem's Vanishing Theorem for $n \neq 2^r$ on Two-Cell Complexes}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), \S 1.2 (pp.~21--22), we prove \texttt{AdemNotPowTwo S}
+for any family $S$ of Steenrod squares satisfying \texttt{SteenrodSquaresAxioms S}.
+
+\subsection*{Proof Summary (\texttt{adem\_notPowTwo})}
+Given $n \ge 1$ not a power of $2$ (hence $n \ge 3$), $m \ge 1$, a continuous attaching map
+$f : S^{m+n-1} \to S^m$, and $u \in H^m(S^m \cup_f E^{m+n}; \mathbb{Z}_2)$:
+\begin{enumerate}
+  \item Set $i = \lfloor \log_2 n \rfloor$, $b = 2^i$, and $a = n - 2^i$, so $0 < a < b < 2b$ and $a + b = n$.
+  \item In $\mathbb{Z}_2[X]$, $(X+1)^{2^i} = X^{2^i} + 1$, whence $\binom{2^i}{k} \equiv 0 \pmod{2}$ for $0 < k < 2^i$,
+  and by Pascal's identity $\binom{2^i - 1}{a} \equiv 1 \pmod{2}$ (\texttt{choose\_two\_pow\_sub\_one\_cast\_zmod2}).
+  \item Apply the Adem relation \texttt{hS.sq\_adem} to $(a, b)$ on $u$:
+  \[
+    \mathrm{Sq}^a \mathrm{Sq}^b u = \mathrm{Sq}^n u + \sum_{c=1}^{\lfloor a/2 \rfloor}
+      \binom{b - c - 1}{a - 2c} \mathrm{Sq}^{n-c} \mathrm{Sq}^c u.
+  \]
+  \item By \texttt{two\_cell\_mappingCone\_cohomology} (M3G), $H^{m+d}(S^m \cup_f E^{m+n}; \mathbb{Z}_2)$
+  is a subsingleton for all $0 < d < n$. Hence $\mathrm{Sq}^b u = 0$ and $\mathrm{Sq}^c u = 0$ for every
+  $1 \le c \le \lfloor a/2 \rfloor$, forcing $\mathrm{Sq}^n u = 0$.
+\end{enumerate}
