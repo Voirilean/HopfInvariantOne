@@ -1,0 +1,26 @@
+\section*{Card M6C1C: Surjectivity of $H^n(\mathbb{R}P^{n+1}; \mathbb{Z}_2) \to H^n(\mathbb{R}P^n; \mathbb{Z}_2)$}
+
+We prove \texttt{RpStepSurj}: for every $n \in \mathbb{N}$, the restriction homomorphism
+$H^n(\mathbb{R}P^{n+1}; \mathbb{Z}_2) \to H^n(\mathbb{R}P^n; \mathbb{Z}_2)$ is surjective.
+
+\begin{enumerate}
+\item For $n = 0$, $\mathbb{R}P^0$ (and hence its equatorial image in $\mathbb{R}P^1$) is a singleton,
+so the inclusion admits a constant retraction $\mathbb{R}P^1 \to \mathrm{rpEquator}\ 0$, making
+the induced map on $H^0$ surjective.
+\item We prove vanishing $H^k(\mathbb{R}P^d; \mathbb{Z}_2) = 0$ for all $k > d$ by induction on $d$,
+using $\mathbb{R}P^0 \simeq \mathrm{pt}$, the explicit squaring homeomorphism $\mathbb{R}P^1 \simeq S^1$,
+and the pair long exact sequence for $(\mathbb{R}P^{d+1}, A_d)$ where $A_d \simeq_h \mathbb{R}P^d$ is the
+thickened equator.
+\item For $n = m + 1 \ge 1$, we show $q^* : H^{m+1}(\mathbb{R}P^{m+1}; \mathbb{Z}_2) \to H^{m+1}(S^{m+1}; \mathbb{Z}_2)$
+vanishes: the vanishing of $H^{m+1}(A_m)$ makes $j^* : H^{m+1}(\mathbb{R}P^{m+1}, A_m) \to H^{m+1}(\mathbb{R}P^{m+1})$
+surjective; after excising the open equator $U_m$, the complement in $S^{m+1}$ decomposes into two clopen
+hemispheres swapped by the antipodal map $a$, giving an exact cochain-level splitting
+$q_{\mathrm{exc}}^* = e_+^* + a_{\mathrm{exc}}^* \circ e_+^*$. Transporting back via excision yields
+$q^* \circ j^* = (1 + a^*) \circ \cdots = 0$ since any $\mathbb{Z}_2$-linear automorphism of the
+$1$-dimensional space $H^{m+1}(S^{m+1}; \mathbb{Z}_2)$ is the identity.
+\item Finally, by naturality of the pair connecting homomorphism $\delta$ under excision and the
+homeomorphism $(\mathbb{R}P^{n+1} \setminus U_n, A_n \setminus U_n) \simeq (D^{n+1}_{3/4}, \mathrm{Ann})$,
+the restriction of the gluing map to the annulus factors through $q : S^n \to \mathbb{R}P^n$, so
+$\delta : H^n(A_n) \to H^{n+1}(\mathbb{R}P^{n+1}, A_n)$ vanishes, and exactness of the pair sequence
+yields surjectivity of $H^n(\mathbb{R}P^{n+1}) \to H^n(A_n) \cong H^n(\mathrm{rpEquator}\ n)$.
+\end{enumerate}
