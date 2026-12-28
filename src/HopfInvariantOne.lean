@@ -12,6 +12,7 @@ import HopfInvariantOne.Impl.ExtCobar.Part3WeightMult
 import HopfInvariantOne.Impl.ExtCobar.PartComm
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
+import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.CupCommAux

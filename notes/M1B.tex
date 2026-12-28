@@ -1,0 +1,71 @@
+\section{Admissible Monomials Span the Degree Pieces $A_n$ (\texttt{M1B})}
+
+We prove the Serre--Cartan spanning theorem used by Adams 1960, \S 1.2, pp.~21--22: for every
+$n$, the admissible monomials $\mathrm{Sq}^I = \mathrm{Sq}^{i_1}\cdots\mathrm{Sq}^{i_r}$
+(i.e.\ $i_k \ge 2i_{k+1}$ for all $k$ and all $i_k > 0$) with $\sum_k i_k = n$ span the degree
+piece $A_n = \texttt{steenrodDegreePiece}(n)$ of the mod 2 Steenrod algebra $A$.
+
+\subsection{Notation}
+For an index sequence $I = [i_1,\dots,i_r]$ write $\mathrm{Sq}^I = \mathrm{Sq}^{i_1}\cdots
+\mathrm{Sq}^{i_r}$ (\texttt{sqMonomial}), and $|I| = \sum_k i_k$ for its total degree. The
+admissibility predicate \texttt{IsAdmissible} is $i_k \ge 2i_{k+1}$ together with $i_r > 0$.
+
+\subsection{Proof Summary}
+The argument is the classical one: Adem relations reduce inadmissible monomials to admissible
+ones along a strictly decreasing complexity, so a well--founded induction on that complexity
+expresses every monomial as an $\mathbb{F}_2$-combination of admissible monomials of the same
+total degree.
+
+\begin{enumerate}
+\item \textbf{Monomial algebra.} \texttt{sqMonomial} is multiplicative in concatenation,
+  $\mathrm{Sq}^{L\,+\,+[x,y]\,+\,+R} = \mathrm{Sq}^{L}\,\mathrm{Sq}^{x}\mathrm{Sq}^{y}\,
+  \mathrm{Sq}^{R}$ (\texttt{sqMonomial\_append}, \texttt{sqMonomial\_cons\_cons}), and inserting a
+  zero index changes nothing because $\mathrm{Sq}^0 = 1$ (\texttt{sqMonomial\_insert\_zero}).
+
+\item \textbf{Adem rewriting.} If $0 < a < 2b$ then, by the Adem relation \texttt{sq\_adem},
+\[
+  \mathrm{Sq}^{L}\mathrm{Sq}^{a}\mathrm{Sq}^{b}\mathrm{Sq}^{R}
+  = \sum_{0 \le c \le \lfloor a/2\rfloor}
+    \binom{b-c-1}{a-2c}\,\mathrm{Sq}^{L\,+\,+[a+b-c,\,c]\,+\,+R},
+\]
+which is \texttt{sqMonomial\_adem\_rewrite}; distributing the product over the finite sum uses
+that scalars are central in the $\mathbb{F}_2$-algebra $A$.
+
+\item \textbf{The complexity.} Put $w(I) = \sum_{k} k\,i_k$ (weighted sum \texttt{wsum}, with the
+  first index carrying weight $1$) and $\mu(I) = w(I) + \mathrm{length}(I)$
+  (\texttt{meas}). Both operations above strictly decrease $\mu$:
+  \begin{itemize}
+  \item deleting a zero index leaves $w$ unchanged or smaller and shortens $I$
+    (\texttt{meas\_lt\_of\_zero});
+  \item replacing the inadmissible pair $(a,b)$ by $(a+b-c,c)$ changes the weighted sum by
+    \[
+      \bigl[k(a+b-c) + (k+1)c\bigr] - \bigl[k\,a + (k+1)b\bigr] = c - b < 0,
+    \]
+    because $c \le \lfloor a/2\rfloor < b$ when $a < 2b$; the length is unchanged
+    (\texttt{wsum\_adem\_step}, \texttt{meas\_lt\_of\_adem}).
+  \end{itemize}
+  The total degree is preserved by both operations.
+
+\item \textbf{Induction.} By induction on the bound $\mu(I) < m$ (\texttt{sqMonomial\_mem
+  \_admissible\_span}): if $I$ is admissible there is nothing to prove; if $I$ contains a zero
+  index, delete it; otherwise all indices are positive and \texttt{exists\_inadmissible\_pair}
+  exhibits an adjacent pair $a < 2b$ with $0 < a$, which is rewritten by step 2, each resulting
+  monomial having strictly smaller complexity. Hence every $\mathrm{Sq}^I$ with $|I| = n$ lies in
+  the span of $\{\mathrm{Sq}^J : J \text{ admissible}, |J| = n\}$.
+
+\item \textbf{Conclusion.} Since $A_n$ is by definition spanned by the monomials with $|I| = n$,
+  $A_n$ is contained in the span of the admissible monomials of degree $n$
+  (\texttt{steenrodDegreePiece\_le\_admissibleSet}), while the converse inclusion is immediate
+  from \texttt{sqMonomial\_mem\_degreePiece}; the two spans therefore coincide. Transporting this
+  equality along the injective subtype map $\iota : A_n \hookrightarrow A$ (which sends a span to
+  a span, \texttt{Submodule.map\_span}) turns it into the statement that the admissible monomials
+  span $A_n$ \emph{inside} the submodule $\texttt{steenrodDegreePiece}(n)$, i.e.
+  \texttt{steenrod\_admissible\_span}.
+\end{enumerate}
+
+\subsection{Remarks}
+The linear independence of the admissible monomials (the basis half of the Serre--Cartan
+theorem) is card \texttt{M1E} and is not needed here. Note that for $n = 0$ the empty sequence is
+admissible with $\mathrm{Sq}^{\varnothing} = 1$, and for $n = 1,2$ the admissible sequences are
+$[1]$ and $[2]$ respectively; e.g.\ $\mathrm{Sq}^1\mathrm{Sq}^1 = 0$ and
+$\mathrm{Sq}^1\mathrm{Sq}^2 = \mathrm{Sq}^3$, in agreement with the Adem relations.
