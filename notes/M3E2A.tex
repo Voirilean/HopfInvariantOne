@@ -1,0 +1,16 @@
+\section*{M3E2A: Degree-1 Reverse-Prism Cochain Homotopy}
+
+\textbf{Target.} For every topological space $X$ and mod~2 singular 1-cochain $\varphi \in C^1(X; \mathbb{Z}_2)$,
+\[
+  \rho^1 \varphi + \varphi = \delta^0 (H^0 \varphi) + H^1 (\delta^1 \varphi),
+\]
+where $\rho$ is vertex reversal on $\Delta^1$ and $H^n$ is the dual reverse-prism operator from \texttt{Specs/ReversePrism.lean} (Hatcher \S 3.2, Theorem~3.11).
+
+\textbf{Proof Outline.}
+Evaluating both sides on a singular 1-simplex $\sigma : \Delta^1 \to X$ expands $\delta^0 H^0 \varphi(\sigma)$ into $2$ terms (corresponding to the two constant maps $\Delta^1 \to \Delta^1$ at vertices $v_1$ and $v_0$) and $H^1 \delta^1 \varphi(\sigma)$ into $2 \times 3 = 6$ terms corresponding to $\mathrm{revPrismMap}_k \circ \mathrm{faceMap}_i$ for $k \in \{0,1\}$ and $i \in \{0,1,2\}$. Direct coordinate computation in $\Delta^1$ identifies these six compositions as:
+\begin{itemize}
+  \item $(k,i) = (0,0)$: $\mathrm{reverseMap}_1$;
+  \item $(k,i) = (0,1)$ and $(1,0)$: the two constant maps matching the two terms of $\delta^0 H^0$;
+  \item $(k,i) = (0,2), (1,1), (1,2)$: three copies of $\mathrm{id}_{\Delta^1}$.
+\end{itemize}
+Cancelling pairs in $\mathbb{Z}_2$ yields $\varphi(\sigma \circ \mathrm{reverseMap}_1) + \varphi(\sigma)$.
