@@ -1,0 +1,24 @@
+\section*{M2E5C2: Inductive Step for $H^1$ Spanning and $H^2$ Independence of $Q_{n+1}$}
+
+Given $n \ge 1$, the inductive invariant \texttt{AdamsQnInvariant n}, and the transgressive cocycles of \texttt{AdamsTransgressiveCocycles} (Adams 1960, Lemma 2.5.2), we prove Lemma 2.5.3(iii)--(iv) for $Q_{n+1}$ directly on the polynomial sub-Hopf algebra $A_{n+1}^* = A_n^*[\xi_{n+1}]$.
+
+\begin{enumerate}
+  \item \textbf{Leading $\xi_{n+1}$-degree formula (\texttt{DegreeCoeff.lean}).}
+  For $p \in A_{n+1}^*$ with $\xi_{n+1}$-degree $d = \deg_{\xi_{n+1}}(p)$, write $p = p_{\mathrm{top}}\,\xi_{n+1}^d + p_{\mathrm{low}}$ with $p_{\mathrm{top}} \in A_n^*$ and $\deg_{\xi_{n+1}}(p_{\mathrm{low}}) < d$. Because $\varphi^*(\xi_{n+1}) \equiv \xi_{n+1} \otimes 1 + 1 \otimes \xi_{n+1}$ modulo $A_n^* \otimes A_n^*$, any monomial pair $(s_1, s_2)$ with $s_1(\xi_{n+1}) + s_2(\xi_{n+1}) = d$ satisfies
+  \[
+    \mathrm{comulCoeff}(s_1, s_2)(\varphi^*(p))
+    = \binom{d}{s_1(\xi_{n+1})} \cdot
+      \mathrm{comulCoeff}(s_1 \setminus \xi_{n+1},\, s_2 \setminus \xi_{n+1})(\varphi^*(p_{\mathrm{top}})).
+  \]
+  Consequently, whenever $\delta^1[p]$ vanishes in all positive bidegrees $(a, b)$ ($a, b \ge 1$) and in bidegrees $(0, d)$ ($s_1 \neq 0$), we must have $d = 2^k$ (otherwise some $0 < j < d$ has $\binom{d}{j} \equiv 1 \pmod 2$) and $p_{\mathrm{top}} = 1$, and moreover $\delta^1[p]$ vanishes in all bidegrees $(d, 0)$ with $s_2 \neq 0$.
+
+  \item \textbf{$H^1(Q_{n+1})$ spanning.}
+  For any $1$-cocycle $z = [a] \in F^1(A_{n+1}^*)$, downward induction on $\deg_{\xi_{n+1}}(a)$ strips off each leading $\xi_{n+1}^{2^k}$, yielding $a = a_0 + \sum_{k \in T} \xi_{n+1}^{2^k}$ with $a_0 \in \bar{A}_n^*$. Then $\sum_{k \in T} g_{n,k} = \delta^1[a_0] \in \delta^1(F^1(A_n^*))$, forcing $T = \emptyset$ by \texttt{hQn.h2\_indep}, so $z \in F^1(A_n^*)$ and \texttt{hQn.h1\_span} applies.
+
+  \item \textbf{$H^2(Q_{n+1})$ independence.}
+  For any nonempty finite set $s \subseteq \texttt{AdamsH2Idx}$:
+  \begin{itemize}
+    \item If $s$ contains a $g$-index, let $i_{\max}$ be the largest one. The top $\xi_{n+1}$-bidegree term of $\sum_{x \in s} \mathrm{cocycle}(x)$ is $[\xi_{n+1}^{2^{i_{\max}+1}} \mid \xi_1^{2^{i_{\max}}}]$ of total degree $2^{i_{\max}+1}$, while all $(a, b)$ with $a, b \ge 1$ and all $(0, b)$ with $b \ge 2^{i_{\max}+1}$ vanish. Strong induction on $\deg_{\xi_{n+1}}(a)$ shows no $[a] \in F^1(A_{n+1}^*)$ can hit this sum modulo $F^2(A_n^*)$.
+    \item If $s$ has no $g$-indices, the sum lies in $F^2(A_n^*)$; stripping $\xi_{n+1}^{2^k}$ yields a nonempty combination of $h_j h_i$ and $g_{n,k}$ in $\delta^1(F^1(A_n^*))$, contradicting \texttt{hQn.h2\_indep}.
+  \end{itemize}
+\end{enumerate}
