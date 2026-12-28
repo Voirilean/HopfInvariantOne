@@ -1,0 +1,17 @@
+\section*{Card \texttt{M6C3B}: Single-Step Stabilization Isomorphism}
+
+\paragraph{Goal.}
+For $j < m$ and any continuous map $f : \mathbb{R}P^m \to \mathbb{R}P^{m+1}$ satisfying $\iota_{m+1} \circ f = \iota_m$ (where $\iota_n : \mathbb{R}P^n \to \mathbb{R}P^\infty$ is the canonical inclusion), the induced homomorphism
+\[
+  f^* : H^j(\mathbb{R}P^{m+1}; \mathbb{Z}_2) \longrightarrow H^j(\mathbb{R}P^m; \mathbb{Z}_2)
+\]
+is bijective.
+
+\paragraph{Proof Outline.}
+\begin{enumerate}
+  \item Since $\iota_{m+1}$ is injective, $f$ coincides with the equatorial inclusion $i_m : \mathbb{R}P^m \hookrightarrow \mathbb{R}P^{m+1}$ induced by $v \mapsto (v, 0)$ on unit spheres.
+  \item Define $\operatorname{initNorm}_m([x]) = \|(x_0, \dots, x_m)\|$ on $\mathbb{R}P^{m+1}$, and consider the thickened equator $A = \{z : \operatorname{initNorm}_m(z) \ge \tfrac{1}{2}\}$ and open neighborhood $U = \{z : \operatorname{initNorm}_m(z) > \tfrac{3}{4}\}$. Then $\overline{U} \subseteq \operatorname{int}(A)$.
+  \item On $U^c$, every sphere representative has $x_{m+1} \neq 0$, so $[x] \mapsto \operatorname{sgn}(x_{m+1})(x_0,\dots,x_m)$ defines a homeomorphism of pairs $(U^c, A \cap U^c) \cong (D^{m+1}_{3/4}, \{v : \tfrac{1}{2} \le \|v\| \le \tfrac{3}{4}\})$.
+  \item By excision and the disk--annulus relative cohomology computation (using $m \ge 1$), $H^k(\mathbb{R}P^{m+1}, A; \mathbb{Z}_2) = 0$ for all $k \neq m + 1$. Since $j < m$, both $H^j(\mathbb{R}P^{m+1}, A; \mathbb{Z}_2)$ and $H^{j+1}(\mathbb{R}P^{m+1}, A; \mathbb{Z}_2)$ vanish, so the pair long exact sequence yields a bijection $H^j(\mathbb{R}P^{m+1}; \mathbb{Z}_2) \xrightarrow{\sim} H^j(A; \mathbb{Z}_2)$.
+  \item Finally, $i_m$ factors through $A$ via a homotopy equivalence $\mathbb{R}P^m \simeq A$ (given by normalizing the first $m+1$ coordinates and scaling the last coordinate linearly to $0$), so $i_m^*$ is bijective in degree $j$.
+\end{enumerate}

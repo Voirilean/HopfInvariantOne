@@ -111,6 +111,7 @@ import HopfInvariantOne.Impl.ExtCobar.TripleCocycleRep
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Finrank.Basic.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Pow.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.SimplexFactor.Main
+import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.StepStab.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.SteenrodFormulas.Main
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
