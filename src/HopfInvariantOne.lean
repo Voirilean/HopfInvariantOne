@@ -147,6 +147,7 @@ import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.Translation
 import HopfInvariantOne.Impl.SteenrodSquares.Coboundary.Main
 import HopfInvariantOne.Impl.SteenrodSquares.CupI.Main
 import HopfInvariantOne.Specs.BottomClassAux
+import HopfInvariantOne.Specs.CartanWordChains
 import HopfInvariantOne.Specs.Chapter2Ext
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
