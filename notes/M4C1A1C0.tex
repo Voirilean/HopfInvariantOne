@@ -1,0 +1,13 @@
+\section*{M4C1A1C0: Zero-vertex boundary case of the word-action coboundary identity}
+
+We prove \texttt{WordCoboundaryZeroStatement}: for any word $s \in \mathrm{List}(\mathrm{Fin}\,4)$, degrees $p, q \in \mathbb{N}$, and cochain data $a, b : \mathrm{Finset}(\mathrm{Fin}\,1) \to \mathbb{F}_2$,
+\[
+  \sum_{v \in \mathrm{Fin}\,1} \mathrm{wordAction}(s, p, q, 0, \mathrm{restrictData}(v, a), \mathrm{restrictData}(v, b))
+  = \mathrm{boundaryAction}(s, p, q, 1, a, b).
+\]
+Both sides vanish identically over $\mathbb{F}_2$:
+\begin{enumerate}
+  \item On the left-hand side, $\mathrm{wordAction}(s, p, q, 0, \cdot, \cdot) = 0$ immediately from the guard $0 < N$ at $N = 0$.
+  \item On the right-hand side, on the $1$-vertex simplex $\mathrm{Fin}\,1$, there is a unique cut vector $t_0 \equiv 0$, every cut interval is $\{0\}$, and $\mathrm{wordUnion}(w, t_0, l)$ is $\{0\}$ if $l \in w$ and $\emptyset$ otherwise. Hence $\mathrm{wordAction}(w, p, q, 1, a, b)$ equals $C := a(\{0\})^2 b(\{0\})^2$ when $p = q = 0$, $w$ has no duplicate letters, and every $l \in \mathrm{Fin}\,4$ occurs in $w$, and $0$ otherwise.
+  \item Let $S$ be the set of indices $k \in \mathrm{Fin}(|s|)$ such that $s.\mathrm{eraseIdx}(k)$ is duplicate-free and contains all four labels. If $S$ is empty, the sum is $0$. Otherwise pick $k_1 \in S$ and set $x := s[k_1]$. Since $x \in s.\mathrm{eraseIdx}(k_1)$ and $s.\mathrm{eraseIdx}(k_1)$ is duplicate-free, $x$ occurs with multiplicity $1$ in $s.\mathrm{eraseIdx}(k_1)$ and hence with multiplicity $2$ in $s$. For any $k$, $k \in S$ if and only if $s[k] = x$: deleting any index with $s[k] \neq x$ leaves two copies of $x$, violating duplicate-freeness, while deleting any index with $s[k] = x$ yields a permutation of $s.\mathrm{eraseIdx}(k_1)$. Thus $|S| = \mathrm{count}(x, s) = 2$, so $\mathrm{boundaryAction}(s, p, q, 1, a, b) = 2C = 0$ in $\mathbb{F}_2$.
+\end{enumerate}

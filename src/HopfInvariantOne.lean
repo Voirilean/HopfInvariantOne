@@ -146,6 +146,7 @@ import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.Alternating
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.JoinBoundary
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.CupIExpansion
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.Translation
+import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.WordAssembleZero
 import HopfInvariantOne.Impl.SteenrodSquares.Coboundary.Main
 import HopfInvariantOne.Impl.SteenrodSquares.CupI.Main
 import HopfInvariantOne.Specs.BottomClassAux
