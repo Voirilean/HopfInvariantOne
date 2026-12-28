@@ -1,0 +1,59 @@
+\section*{M2B: Basis $\{h_i\}$ of $H^1(A)$ (Adams 1960, Theorem 2.5.1(1))}
+
+This card formalizes \textbf{J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics, Vol.~72, No.~1 (1960), Theorem~2.5.1(1), p.~44} in
+\texttt{HopfInvariantOne.Impl.ExtCobar.Part1.theorem\_2\_5\_1\_part1}, proving that
+$\{h_i = \{[\xi_1^{2^i}]\} \mid i \in \mathbb{N}\}$ (\texttt{hClass}) forms a $\mathbb{Z}/2$-basis
+of $H^1(A)$ (\texttt{CobarCohomology 1}):
+\[
+  \operatorname{LinearIndependent}\;(\mathbb{Z}/2)\;\texttt{hClass}
+  \quad \land \quad
+  \operatorname{span}_{\mathbb{Z}/2}(\operatorname{range}\;\texttt{hClass}) = \top.
+\]
+
+\subsection*{1. Reduction of $H^1(A)$ to Primitives of $A^*$}
+In \texttt{HopfInvariantOne.Specs.CobarComplex}, $\delta^0 = 0 : F^0(A^*) \to F^1(A^*)$, so
+$\operatorname{im}(\delta^0) = 0$ and the quotient map
+$\texttt{toCobarClass 1} : \ker(\delta^1) \to H^1(A)$ has trivial kernel. Under the left-unit
+isomorphism $F^1(A^*) = \mathbb{Z}/2 \otimes \bar{A}^* \cong \bar{A}^*$, the coboundary satisfies
+\[
+  \delta^1(1 \otimes x) = \operatorname{assoc}^{-1}(1 \otimes \bar{\varphi}^*(x)),
+\]
+identifying $\ker(\delta^1)$ with $\ker(\bar{\varphi}^* : \bar{A}^* \to \bar{A}^* \otimes \bar{A}^*)$,
+the subspace of primitive elements of the Milnor dual Hopf algebra
+$A^* = \mathbb{Z}/2[\xi_1, \xi_2, \dots]$ (Adams 1960, Theorem~2.4.1, p.~43).
+
+\subsection*{2. Linear Independence}
+Lifting $1 \otimes x \mapsto x.1 \in A^*$ across $\operatorname{im}(\delta^0) = 0$ yields a
+$\mathbb{Z}/2$-linear map $\texttt{h1ToDual} : H^1(A) \to A^*$ sending $h_i \mapsto \xi_1^{2^i}$.
+Since $i \mapsto 2^i$ is injective, the monomials $\xi_1^{2^i}$ have pairwise distinct exponents
+in $A^*$, so extracting monomial coefficients proves linear independence of $\{h_i\}_{i \ge 0}$.
+
+\subsection*{3. Characterization of Primitives and Spanning}
+Let $f \in \bar{A}^*$ satisfy $\bar{\varphi}^*(f) = 0$; then every bi-positive monomial tensor
+functional $\Phi_{m_1, m_2} = \operatorname{coeff}_{m_1} \otimes \operatorname{coeff}_{m_2}$
+($m_1, m_2 \neq 0$) vanishes on $\varphi^*(f)$ (\texttt{IsPrimWeak}).
+\begin{enumerate}
+  \item \textbf{Left-slice partial derivations:} For each $r \in \mathbb{N}_+$, the linear operator
+        $D'_r(p) = (\operatorname{coeff}_{\xi_r} \otimes \operatorname{id})(\varphi^*(p))$ satisfies
+        the Leibniz rule $D'_r(pq) = D'_r(p)q + p D'_r(q)$ (via the left counit identity
+        $(\varepsilon \otimes \operatorname{id}) \circ \varphi^* = \operatorname{id}$) and
+        $D'_r(\xi_k) = \delta_{k,r}$ (since every intermediate term $\xi_{k-i}^{2^i} \otimes \xi_i$
+        for $1 \le i < k$ has exponent $2^i \ge 2$ on the left). Hence $D'_r$ is the partial
+        derivative $\partial / \partial \xi_r$ over $\mathbb{Z}/2$. Vanishing of
+        $\operatorname{coeff}_{m'}(D'_r(f))$ for all $m' \neq 0$ implies that every monomial of $f$
+        with an odd exponent in $\xi_r$ must be the linear variable $\xi_r$ itself.
+  \item \textbf{Elimination of $\xi_r$ ($r \ge 2$) via right-slice derivation:} Subtracting
+        $c_1 \xi_1$ (which is primitive), the remainder $f_1 = f - c_1 \xi_1$ decomposes uniquely as
+        $f_1 = \sum_{r \ge 2} c_r \xi_r + g^2$. The right-slice operator
+        $D_1(p) = (\operatorname{id} \otimes \operatorname{coeff}_{\xi_1})(\varphi^*(p))$ is also a
+        $\mathbb{Z}/2$-derivation, so $D_1(g^2) = 0$ in characteristic~$2$, while
+        $D_1(\xi_r) = \xi_{r-1}^2$ for $r \ge 2$. Vanishing of non-constant coefficients of
+        $D_1(f_1)$ forces $c_r = 0$ for all $r \ge 2$, leaving $f_1 = g^2$.
+  \item \textbf{Frobenius descent:} Over $\mathbb{Z}/2$, $\Phi_{2 m_1, 2 m_2}(u^2) = \Phi_{m_1, m_2}(u)$
+        on $A^* \otimes A^*$, so $g^2$ primitive implies $g$ primitive with maximum total degree
+        at most $\lfloor B / 2 \rfloor < B$. Strong induction on the total degree bound $B$ shows
+        $g \in \operatorname{span}_{\mathbb{Z}/2}\{\xi_1^{2^i}\}$, hence
+        $f = c_1 \xi_1 + g^2 \in \operatorname{span}_{\mathbb{Z}/2}\{\xi_1^{2^i}\}$, and therefore
+        $\{h_i\}_{i \ge 0}$ spans $H^1(A)$.
+\end{enumerate}
