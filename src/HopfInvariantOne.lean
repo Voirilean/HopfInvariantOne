@@ -14,6 +14,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
 import HopfInvariantOne.Specs.CobarComplex
+import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.CupCommAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
