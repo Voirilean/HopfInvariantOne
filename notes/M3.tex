@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hg}{H^*}
+
+\title{Notes for card \texttt{M3}: Mod 2 Singular Cohomology Ring, 2-Cell Complexes and the Hopf Construction}
+\author{Voirilean formalization notes}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Source}
+
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann. of Math. (2) \textbf{72} (1960), 20--104, Chapter 1, \S1.1 (pp.~20--21).
+The singular (co)homology conventions are those of
+S.~Eilenberg and N.~E.~Steenrod, \emph{Foundations of Algebraic Topology}
+(Princeton, 1952) = Adams' reference~[15]; the classical equivalences of
+Theorem~1.1.1(a)--(d) are attributed by Adams to~[36]
+(G.~W.~Whitehead, Ann. of Math. \textbf{51} (1950), 192--237) and~[31]
+(N.~E.~Steenrod, Ann. of Math. \textbf{48} (1947), 290--320).
+
+\section*{Content of the milestone}
+
+Adams writes on p.~20 that for the remaining notations he uses ``standard
+homotopy-theory'', and in particular that $\Hg(Y;G)$ is the $m$-th singular
+cohomology group of $Y$ with coefficients in $G$ (\S1.1, citing~[15], [16]).
+Card \texttt{M3} builds exactly that missing foundation on top of the locked
+specification \texttt{HopfInvariantOne.Specs.SingularCohomology} (mod 2 singular
+cochains on Mathlib's \texttt{SimplexCategory.toTopObj}, the Alexander--Whitney
+cup product, and relative cohomology):
+
+\begin{enumerate}
+\item[(1)] the Eilenberg--Steenrod properties: homotopy invariance, the long exact
+  sequence of a pair, and excision;
+\item[(2)] the ring properties of the cup product: naturality, unit, associativity,
+  and graded commutativity over $\Z_2$;
+\item[(3)] the computations $\Hg(S^n;\Z_2)\cong \Z_2[u]/(u^2)$ for $n\ge 1$ and
+  $\Hg(S^m\cup_f E^{m+n};\Z_2)$ for $m\ge 1$, $n\ge 2$;
+\item[(4)] the \emph{Hopf construction reduction}: for $n\ge 2$, if $S^{n-1}$ is
+  an $H$-space (a continuous product with unit, Adams p.~20) then there is a map
+  $f:S^{2n-1}\to S^n$ and a class $u\in \Hg(M_f;\Z_2)$ of degree $n$ with
+  $u\smile u\neq 0$, i.e. $f$ is an element of Hopf invariant one
+  (the equivalence $S^{n-1}$ is an $H$-space $\Longleftrightarrow$ there is an
+  element of Hopf invariant one in $\pi_{2n-1}(S^n)$ of Adams' diagram, p.~21).
+\end{enumerate}
+
+\section*{Proof-carrying split of the card}
+
+Because items (1)--(4) are logically independent once the shared definitions are
+frozen, the card is split \emph{flat} into eight concurrent \texttt{PROOF} cards.
+The shared hypotheses are packaged once and for all in the immutable
+specification module \texttt{HopfInvariantOne.Specs.CohomologyBundles}; each card
+proves one \emph{bundle} (a \texttt{Prop}-valued structure), and the cards which
+need the earlier results take the corresponding bundles as \emph{explicit
+hypotheses}, so that no new card depends on another new card:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+card & bundle proved & hypotheses taken \\
+\midrule
+\texttt{M3A} & \texttt{HomotopyInvarianceBundle} & --- \\
+\texttt{M3B} & \texttt{PairExactnessBundle} & --- \\
+\texttt{M3C} & \texttt{ExcisionBundle} & --- \\
+\texttt{M3D} & \texttt{CupStructBundle} & --- \\
+\texttt{M3E} & \texttt{CupCommBundle} & --- \\
+\texttt{M3F} & \texttt{SphereCohomologyBundle} & \texttt{M3A}, \texttt{M3B}, \texttt{M3C} \\
+\texttt{M3G} & \texttt{TwoCellCohomologyBundle} & \texttt{M3A}, \texttt{M3B}, \texttt{M3C}, \texttt{M3F} \\
+\texttt{M3H} & \texttt{HopfConstructionBundle} & \texttt{M3A}--\texttt{M3G} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The parent card \texttt{M3} is then recovered by the reduction layer
+\texttt{src/HopfInvariantOne/Impl/Cohomology/Main.lean}, which instantiates the
+hypothesis-carrying bundles with the bundles proved by the sibling cards:
+\[
+\begin{aligned}
+\texttt{hiBundle} &:= \texttt{M3A.bundle},\\
+\texttt{sphBundle} &:= \texttt{M3F.bundle}(\texttt{hiBundle},\texttt{lesBundle},\texttt{excBundle}),\\
+\texttt{hopfBundle} &:= \texttt{M3H.bundle}(\texttt{hiBundle},\dots,\texttt{cellBundle}),
+\end{aligned}
+\]
+and each of the ten theorems required by \texttt{src/Targets/M3.lean} is a bare
+projection of one of these bundles. No mathematics takes place in the reduction
+layer; it is verified against the kernel with the child contracts stubbed.
+
+\section*{Mathematical skeleton of each child card}
+
+\paragraph{\texttt{M3A} (homotopy invariance, [15] Ch.~VII).}
+For a homotopy $H:f\simeq g$ one constructs the prism operator
+$P:C^n(Y;\Z_2)\to C^{n-1}(X;\Z_2)$ with
+$\delta P+P\delta=g^*-f^*$ (dual to the prism decomposition of
+$\Delta^n\times I$ into $n+1$ simplices of degree $n+1$); passing to
+cohomology gives $f^*=g^*$ in every degree.
+
+\paragraph{\texttt{M3B} (long exact sequence of a pair, [15] Ch.~I).}
+The sequence of cochain complexes
+$0\to C^n(X,A)\to C^n(X)\to C^n(A)\to 0$ is exact, the surjectivity of the
+restriction being witnessed by the canonical extension of a cochain on $A$ by
+zero outside $A$. The snake lemma produces the connecting homomorphism
+$\delta$ and the four exactness statements; the injectivity of
+$j^*:H^0(X,A)\to \Hg(X)$ at the bottom is the injectivity of the inclusion of
+cochains, since $H^0$ is a kernel and not a quotient.
+
+\paragraph{\texttt{M3C} (excision, [15] Ch.~III).}
+If $\overline{U}\subseteq\mathring{A}$, the inclusion
+$(X\setminus U,A\setminus U)\hookrightarrow(X,A)$ induces a bijection on mod 2
+singular cohomology. The classical proof passes through barycentric subdivision
+and the ``small simplex'' theorem.
+
+\paragraph{\texttt{M3D}, \texttt{M3E} (cup product, [31]).}
+Naturality and the unit laws are immediate from the Alexander--Whitney formula
+$\varphi\smile\psi(\sigma)=\varphi(\sigma\circ\mathrm{front})\,
+\psi(\sigma\circ\mathrm{back})$; associativity is a strict identity of
+cochains modulo the degree identifications $(p+q)+r=p+(q+r)$; graded
+commutativity over $\Z_2$ is the shuffle (Eilenberg--Zilber) homotopy, which
+produces a cochain homotopy between $\varphi\smile\psi$ and
+$\psi\smile\varphi$.
+
+\paragraph{\texttt{M3F} (sphere cohomology).}
+Induction on $n\ge 1$ using the pair long exact sequence of
+$(S^n,D^n_+)$, excision to replace $(S^n,D^n_+)$ by $(D^n_-,S^{n-1})$, and
+homotopy invariance to replace $D^n$ by a point.
+
+\paragraph{\texttt{M3G} (2-cell complex, Adams Theorem 1.1.1(d)).}
+$K=S^m\cup_f E^{m+n}$; the pair sequence of $(K,S^m)$ together with excision
+identifies $\Hg(K,S^m)\cong \Hg(D^{m+n},S^{m+n-1})\cong \Hg^{*-1}(S^{m+n-1})$;
+the hypothesis $n\ge 2$ kills the connecting homomorphism in degree $m$, so
+$\Hg(K)$ is $\Z_2$ in degrees $0,m,m+n$ and zero elsewhere.
+
+\paragraph{\texttt{M3H} (Hopf construction, [36], [31], [17]).}
+The multiplication $\mu:S^{n-1}\times S^{n-1}\to S^{n-1}$ with unit $e$ yields by
+the Hopf construction a map $f:S^{2n-1}\to S^n$ (using the join/pair-of-hemispheres
+description of $S^{2n-1}$); the class $u\in\Hg(M_f;\Z_2)$ restricting to the
+generator of $\Hg(S^n)$ satisfies $u\smile u=$ the generator of
+$\Hg^{2n}(M_f)$, because the Hopf invariant of the Hopf construction is the
+Euler number of $\mu$, which equals $1$ when $\mu$ has a two-sided unit. Since
+$\Hg^{2n}(M_f;\Z_2)\cong\Z_2$ by \texttt{M3G} (case $m=n$, $n\ge 2$), this is
+exactly $u\smile u\neq 0$.
+
+\section*{Remarks}
+
+The bundle module \texttt{Specs/CohomologyBundles.lean} is deliberately
+statement-only: it introduces no new mathematics and no new definitions beyond
+the eight \texttt{Prop}-valued record types, so that the eight child cards can be
+worked on concurrently and so that later waves (Steenrod squares, $K(\Z_2,n)$
+spaces) can reuse the same Eilenberg--Steenrod interface.
+\end{document}
