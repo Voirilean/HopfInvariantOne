@@ -1,0 +1,32 @@
+\section*{M3H1: Hopf Construction Map from an $H$-Space Multiplication on $S^{n-1}$}
+
+\subsection*{Goal}
+For every integer $n \ge 2$ and every continuous multiplication with unit $\mu : S^{n-1} \times S^{n-1} \to S^{n-1}$, construct a continuous map $f : S^{2n-1} \to S^n$ that is a Hopf construction of $\mu$ in the sense of G.~W.~Whitehead~\cite{Whitehead1942} and Adams~(1960, \S 1.1, p.~21): there exist homeomorphisms
+\[
+e_1 : S^{2n-1} \xrightarrow{\;\sim\;} S^{n-1} * S^{n-1}, \qquad
+e_2 : \Sigma S^{n-1} \xrightarrow{\;\sim\;} S^n
+\]
+such that $f = e_2 \circ H(\mu) \circ e_1$, where $H(\mu) : S^{n-1} * S^{n-1} \to \Sigma S^{n-1}$ is the join model $[x,y,t] \mapsto [\mu(x,y), t]$.
+
+\subsection*{Construction of the Two Homeomorphisms}
+Write $m = n - 1 \ge 1$, so $n = m + 1$ and $2n - 1 = 2m + 1$. Since $S^m \subset \mathbb{R}^{m+1}$ is compact, the quotient spaces $S^m * S^m = (S^m \times S^m \times [0,1])/{\sim}$ and $\Sigma S^m = (S^m \times [0,1])/{\sim}$ are compact, while $S^{2m+1}$ and $S^{m+1}$ are Hausdorff. It therefore suffices to construct continuous bijections $\phi_1 : S^m * S^m \to S^{2m+1}$ and $\phi_2 : \Sigma S^m \to S^{m+1}$ and apply the compact-to-Hausdorff homeomorphism theorem.
+
+\paragraph{1. Join homeomorphism $\phi_1 : S^m * S^m \xrightarrow{\sim} S^{2m+1}$.}
+Define $\phi_1([x,y,t]) = (\sqrt{t}\, x,\; \sqrt{1-t}\, y) \in \mathbb{R}^{m+1} \times \mathbb{R}^{m+1} \cong \mathbb{R}^{2m+2}$.
+\begin{itemize}
+  \item \emph{Norm and well-definedness:} $\|\phi_1(x,y,t)\|^2 = t\|x\|^2 + (1-t)\|y\|^2 = 1$. At $t = 0$, $\sqrt{t} = 0$ so the image $(0, y)$ is independent of $x$; at $t = 1$, $\sqrt{1-t} = 0$ so $(x, 0)$ is independent of $y$.
+  \item \emph{Injectivity:} If $\phi_1([x,y,t]) = \phi_1([x',y',t'])$, summing the squares of the first $m+1$ coordinates yields $t = t'$. If $t = 0$, then $y = y'$ and $(x,y,0) \sim (x',y,0)$; if $t = 1$, then $x = x'$ and $(x,y,1) \sim (x,y',1)$; if $0 < t < 1$, cancelling $\sqrt{t} > 0$ and $\sqrt{1-t} > 0$ yields $x = x'$ and $y = y'$.
+  \item \emph{Surjectivity:} For $v = (v_1, v_2) \in S^{2m+1} \subset \mathbb{R}^{m+1} \times \mathbb{R}^{m+1}$, let $t = \|v_1\|^2 \in [0,1]$ so $1 - t = \|v_2\|^2$. Normalize $v_1$ when $t > 0$ and $v_2$ when $t < 1$, using a fixed basepoint $e_0 \in S^m$ at the endpoints $t \in \{0, 1\}$.
+\end{itemize}
+Setting $e_1 = \phi_1^{-1}$ (transported along $2n - 1 = 2m + 1$) yields $S^{2n-1} \cong S^{n-1} * S^{n-1}$.
+
+\paragraph{2. Suspension homeomorphism $\phi_2 : \Sigma S^m \xrightarrow{\sim} S^{m+1}$.}
+Define $\phi_2([x,t]) = (\sqrt{1 - (2t-1)^2}\, x,\; 2t - 1) \in \mathbb{R}^{m+1} \times \mathbb{R} \cong \mathbb{R}^{m+2}$.
+\begin{itemize}
+  \item \emph{Norm and well-definedness:} $\|\phi_2(x,t)\|^2 = (1 - (2t-1)^2)\|x\|^2 + (2t-1)^2 = 1$. At $t = 0$ and $t = 1$, the radical vanishes and $\phi_2$ collapses $S^m$ to the south pole $(0, -1)$ and north pole $(0, 1)$, respectively.
+  \item \emph{Injectivity:} The last coordinate recovers $2t - 1$, hence $t = t'$. At $t \in \{0, 1\}$ all points in $S^m$ are identified in $\Sigma S^m$; for $0 < t < 1$, $\sqrt{1 - (2t-1)^2} > 0$ cancels to give $x = x'$.
+  \item \emph{Surjectivity:} For $w = (w', s) \in S^{m+1} \subset \mathbb{R}^{m+1} \times \mathbb{R}$, set $t = (s+1)/2 \in [0,1]$ so $2t - 1 = s$ and $1 - (2t-1)^2 = 1 - s^2 = \|w'\|^2$. Normalize $w'$ when $\|w'\| > 0$ and use $e_0 \in S^m$ at the poles $s = \pm 1$.
+\end{itemize}
+
+\paragraph{3. Conclusion.}
+Defining $f := e_2 \circ H(\mu) \circ e_1 \in C(S^{2n-1}, S^n)$ directly witnesses \texttt{IsHopfConstruction n $\mu$ f}.
