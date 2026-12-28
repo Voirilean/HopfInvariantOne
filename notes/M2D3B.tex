@@ -1,0 +1,26 @@
+\section*{M2D3B: Spanning of pure $\xi_1$-pair cocycles in $H^2(A)$}
+
+\subsection*{Statement}
+Let $\mathrm{pureXi1Pair} = \mathrm{span}_{\mathbb{F}_2}\{[\xi_1^a \mid \xi_1^b] : a, b \ge 1\} \subseteq F^2(A^*)$ be the pure $\xi_1$-subspace of the cobar complex $F(A^*)$ of the mod $2$ dual Steenrod algebra $A^* = \mathbb{F}_2[\xi_1, \xi_2, \dots]$. For every $2$-cocycle $y \in \mathrm{pureXi1Pair}$ with $\delta^2(y) = 0$, the cohomology class $[y] \in H^2(A)$ lies in $\mathrm{span}_{\mathbb{F}_2}\{h_j h_i : i, j \in \mathbb{N}\}$, where $h_i = \{[\xi_1^{2^i}]\} \in H^1(A)$.
+
+\subsection*{Proof}
+Since $\xi_1$ is primitive ($\varphi^*(\xi_1) = \xi_1 \otimes 1 + 1 \otimes \xi_1$), the reduced coproduct on $\xi_1^n$ ($n \ge 1$) is
+\[
+\bar{\varphi}^*(\xi_1^n) = \sum_{k=1}^{n-1} \binom{n}{k} \xi_1^k \otimes \xi_1^{n-k} \pmod{2}.
+\]
+Writing $y = \sum_{a, b \ge 1} F(a, b) [\xi_1^a \mid \xi_1^b]$ with finite support and applying the $3$-fold $\xi_1$-monomial coefficient functional to $\delta^2(y) = 0$, we obtain for every total degree $N = a + b \ge 2$ and every $1 \le u < a < N$ the cocycle identity in $\mathbb{F}_2$:
+\[
+\binom{a}{u} f(a) = \binom{N - u}{a - u} f(u), \qquad f(a) := F(a, N - a).
+\]
+By Lucas's theorem mod $2$ (proved directly from $(1+X)^{2m+r} = (1+X^2)^m(1+X)^r$ in $\mathbb{F}_2[X]$), $\binom{n}{k} \equiv 1 \pmod 2$ iff every binary $1$-bit of $k$ is a $1$-bit of $n$. In particular, any $f$ satisfying the degree-$N$ cocycle identity is determined by its values on powers of $2$ strictly below $N$, because for non-powers of $2$ the lowest set bit $u = 2^r < a$ satisfies $\binom{a}{2^r} \equiv 1 \pmod 2$. Moreover:
+\begin{enumerate}
+  \item If bit $r$ of $N$ is $0$ and $m > r$ is the least set bit of $N$ above $r$ with $2^m < N$, then $\binom{2^m}{2^r} \equiv 0$ and $\binom{N - 2^r}{2^m - 2^r} \equiv 1 \pmod 2$, forcing $f(2^r) = 0$.
+  \item If bits $r \ne s$ are both set in $N$ and $2^r + 2^s < N$, comparing $u = 2^r$ and $u = 2^s$ against $a = 2^r + 2^s$ yields $f(2^r) = f(2^r + 2^s) = f(2^s)$.
+\end{enumerate}
+Decomposing by the binary weight of $N \ge 2$:
+\begin{itemize}
+  \item \textbf{Weight $1$ ($N = 2^{m+1}$):} For $r < m$, $u = 2^r$ and $a = 2^m$ give $f(2^r) = 0$, hence $f(a) = 0$ for all $a \ne 2^m$. The degree-$N$ piece is $f(2^m)[\xi_1^{2^m} \mid \xi_1^{2^m}]$, representing $f(2^m) h_m h_m$.
+  \item \textbf{Weight $2$ ($N = 2^i + 2^j$, $i < j$):} Subtracting $f(2^i)[\xi_1^{2^i} \mid \xi_1^{2^j}] + f(2^j)[\xi_1^{2^j} \mid \xi_1^{2^i}]$ yields a degree-$N$ cocycle vanishing at $2^i$, $2^j$, and all $0$-bits of $N$, hence identically $0$.
+  \item \textbf{Weight $\ge 3$:} Letting $2^k$ be the lowest set bit of $N$, subtracting the coboundary $f(2^k)\delta^1([\xi_1^N])$ yields a degree-$N$ cocycle vanishing at $2^k$, hence at all other set bits of $N$ (by (2)) and all $0$-bits of $N$ (by (1)), hence identically $0$.
+\end{itemize}
+Summing over all degrees $N$ expresses $y = \delta^1(z) + w$, where $w$ is a $\mathbb{F}_2$-linear combination of $[\xi_1^{2^i} \mid \xi_1^{2^j}]$, so $[y] = [w] \in \mathrm{span}_{\mathbb{F}_2}\{h_j h_i\}$.
