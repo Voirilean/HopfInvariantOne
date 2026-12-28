@@ -1,0 +1,10 @@
+\section*{M2D1D: Cobar Assembly (\texttt{HasGoodB} $\implies h_j h_i \ne 0$ in $H^2(A)$)}
+
+\textbf{Target.} For all $i, j \in \mathbb{N}$, given a bilinear pairing $B : \bar{A}^* \times \bar{A}^* \to \mathbb{Z}_2$ vanishing on $\bar{\varphi}^*(a)$ for all $a \in \bar{A}^*$ and satisfying $B(\xi_1^{2^j}, \xi_1^{2^i}) = 1$, prove that $h_j h_i = \mathrm{cobarCup}\,1\,1\,h_j\,h_i \ne 0$ in $H^2(A) = \mathrm{CobarCohomology}\,2$.
+
+\textbf{Proof Outline.}
+\begin{enumerate}
+  \item Lift $B$ to a linear functional $\Phi : F^2(A^*) = (\mathbb{Z}_2 \otimes \bar{A}^*) \otimes \bar{A}^* \to \mathbb{Z}_2$ via $\Phi((z \otimes u) \otimes v) = z \cdot B(u, v)$.
+  \item For every $b \in F^1(A^*)$, induction on pure tensors $z \otimes a$ shows $\Phi(\delta^1(z \otimes a)) = z \cdot \widetilde{B}(\bar{\varphi}^*(a)) = 0$, so $\Phi$ vanishes identically on $\mathrm{im}(\delta^1)$.
+  \item If $h_j h_i = 0$ in $H^2(A)$, then its representative cocycle $(1 \otimes \xi_1^{2^j}) \otimes \xi_1^{2^i}$ equals $\delta^1 b$ for some $b \in F^1(A^*)$, giving $1 = B(\xi_1^{2^j}, \xi_1^{2^i}) = \Phi(\delta^1 b) = 0$, a contradiction.
+\end{enumerate}

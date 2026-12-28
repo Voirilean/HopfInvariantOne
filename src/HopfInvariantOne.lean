@@ -11,6 +11,7 @@ import HopfInvariantOne.Impl.Cohomology.SphereCoho.Hemispheres
 import HopfInvariantOne.Impl.Cohomology.SphereCoho.Main
 import HopfInvariantOne.Impl.ExtCobar.Part0
 import HopfInvariantOne.Impl.ExtCobar.Part1
+import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishCobar
 import HopfInvariantOne.Impl.ExtCobar.Part2NonvanishDual
 import HopfInvariantOne.Impl.ExtCobar.Part3Indep
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel1
