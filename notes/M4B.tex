@@ -1,0 +1,22 @@
+\section{Basic Steenrod Square Axioms from Cup-$i$ Products (M4B)}
+
+Given the cochain-level cup-$i$ axioms \texttt{CupIBasicBundle} and
+\texttt{CupICoboundaryBundle} on mod~$2$ singular cochains $C^*(X;\mathbb{Z}_2)$,
+we construct the Steenrod squares $\mathrm{Sq}^k : H^n(X;\mathbb{Z}_2) \to H^{n+k}(X;\mathbb{Z}_2)$
+by setting $\mathrm{Sq}^k = 0$ for $k > n$ and inducing $\mathrm{Sq}^k([\alpha]) = [\alpha \smile_{n-k} \alpha]$
+for $0 \le k \le n$.
+
+\begin{itemize}
+  \item \textbf{Linearity on cocycles.} For $k=0$, $\alpha \smile_n \alpha = \alpha$ at the cochain level.
+  For $k \ge 1$ and $i = n-k$, bilinearity gives
+  $(\alpha+\beta)\smile_i(\alpha+\beta) - \alpha\smile_i\alpha - \beta\smile_i\beta
+  = \alpha\smile_i\beta + \beta\smile_i\alpha = \delta(\alpha\smile_{i+1}\beta)$
+  by \texttt{coboundary\_succ}. Mod~$2$ homogeneity follows from $r^2 = r$ in $\mathbb{Z}_2$.
+  \item \textbf{Well-definedness on cohomology.} For a coboundary $\delta\beta$ in degree $n = m+1$
+  and $1 \le k \le n$, letting $i = n-k$: when $i = 0$, $\delta(\beta \smile_0 \delta\beta) = \delta\beta \smile_0 \delta\beta$;
+  when $i = j+1 \ge 1$, combining \texttt{coboundary\_succ} for $\beta \smile_{j+1} \delta\beta$ with the
+  coboundary formula for $\beta \smile_j \beta$ cancels the cross terms $\beta\smile_j\delta\beta + \delta\beta\smile_j\beta$
+  mod~$2$, yielding $\delta(\beta \smile_{j+1} \delta\beta + \beta \smile_j \beta) = \delta\beta \smile_{j+1} \delta\beta$.
+  \item \textbf{Basic axioms.} Naturality follows from \texttt{hb.natural}, $\mathrm{Sq}^0 = 1$ from
+  \texttt{hb.sq\_zero\_cochain}, instability by definition, and $\mathrm{Sq}^n x = x \smile x$ from \texttt{hb.aw}.
+\end{itemize}
