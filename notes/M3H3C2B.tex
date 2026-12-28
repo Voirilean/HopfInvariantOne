@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Card \texttt{M3H3C2B}: Nonvanishing of the Relative Cup Product on $D^n \times D^n$}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Statement}
+For every integer $m \ge 1$ (setting $n = m + 1 \ge 2$) and any nonzero relative mod-$2$ singular cohomology classes
+\[
+  \alpha \in H^n(D^n \times D^n,\, D^n \times \partial D^n;\, \mathbb{Z}_2), \qquad
+  \beta \in H^n(D^n \times D^n,\, \partial D^n \times D^n;\, \mathbb{Z}_2),
+\]
+their relative Alexander--Whitney cup product
+\[
+  \alpha \smile \beta \in H^{2n}\!\bigl(C^*(D^n \times D^n, D^n \times \partial D^n) \cap C^*(D^n \times D^n, \partial D^n \times D^n);\, \mathbb{Z}_2\bigr)
+\]
+is nonzero.
+
+\section{Proof Architecture}
+The formalization in \texttt{DiskCup/} is organized into five modules:
+\begin{enumerate}
+  \item \texttt{Aux.lean}: Defines the unit cube $I^d = [0,1]^d$, open collar faces $U_i = \{x \in I^d : x_i < 1/4 \text{ or } x_i > 3/4\}$, closed faces $F_i = \{x \in I^d : x_i \in \{0,1\}\}$, finite-family relative cohomology $H^*(\bigcap_i C^*(X, F_i); \mathbb{Z}_2)$, and the explicit coordinate $1$-cocycles $\omega_i = \delta(\mathbf{1}_{x_i < 1/4})$ and iterated cup product $\Phi_d = \omega_0 \smile \cdots \smile \omega_{d-1}$.
+  \item \texttt{KuhnCup.lean}: Shows via the intermediate value theorem that $\omega_i$ vanishes on $U_i$, so $\Phi_d$ is a cocycle in $\bigcap_i C^*(I^d, U_i)$. Introduces the Kuhn triangulation $\{\sigma_\pi\}_{\pi \in S_d}$ of $I^d$, proves mod-$2$ boundary cancellation $\sum_{\pi \in S_d} (\delta\psi)(\sigma_\pi) = 0$ for every $\psi \in \bigcap_i C^{d-1}(I^d, F_i)$ (outer faces lie in $F_i$; interior faces pair via adjacent transpositions $\pi \mapsto \pi \cdot (r{-}1\;\; r)$), and evaluates $\sum_{\pi \in S_{2n}} (\pi_2^*\Phi_n \smile \pi_1^*\Phi_n)(\sigma_\pi) = 1 \ne 0$ (uniquely nonzero at the half-swap permutation).
+  \item \texttt{MultiOpenSmall.lean}: Generalizes the barycentric subdivision and Lebesgue-number small-chains argument from \texttt{Excision} to any finite open family $U : \mathrm{Fin}\,d \to \mathrm{Set}\,X$, proving that $H^k(X, \bigcup_i U_i; \mathbb{Z}_2) \to H^k(\bigcap_i C^*(X, U_i); \mathbb{Z}_2)$ is bijective.
+  \item \texttt{CubePair.lean}: Constructs the radial $L^\infty \leftrightarrow L^2$ homeomorphism $I^n \simeq D^n$ mapping $\partial I^n \leftrightarrow S^{n-1}$ and proves via contractibility of $I^n \times I^n$, the pair long exact sequence, homotopy invariance, and $H^m(S^m;\mathbb{Z}_2) \cong \mathbb{Z}_2$ that both $H^n(I^n \times I^n, I^n \times \partial I^n; \mathbb{Z}_2)$ and $H^n(I^n \times I^n, \partial I^n \times I^n; \mathbb{Z}_2)$ have $\mathbb{Z}_2$-dimension $1$.
+  \item \texttt{Main.lean}: Lifts $[\Phi_n]$ to $H^n(I^n, \bigcup_i U_i; \mathbb{Z}_2)$, pulls back along $\mathrm{snd}$ and $\mathrm{fst}$ to obtain classes $u_R, u_L$, verifies $u_R \smile u_L \ne 0$ by comparing with $\pi_2^*\Phi_n \smile \pi_1^*\Phi_n$ via the Leibniz rule on $I^{2n}$ and evaluating on the Kuhn triangulation, deduces $u_R \ne 0$ and $u_L \ne 0$, uses $\dim_{\mathbb{Z}_2} = 1$ to identify any nonzero $(\alpha', \beta')$ with $(u_R, u_L)$, and transports the result to $D^n \times D^n$ via the pair homeomorphism.
+\end{enumerate}
+
+\end{document}
