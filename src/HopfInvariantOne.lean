@@ -5,3 +5,4 @@ import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SteenrodAlgebra
+import HopfInvariantOne.Specs.TripleIndex
