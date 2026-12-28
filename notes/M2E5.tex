@@ -1,0 +1,28 @@
+\section*{M2E5: Separation of Equal-Degree Surviving Triple Products in $H^3(A)$}
+
+This card proves the degree-wise separation part of J.~F.~Adams,
+\emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics \textbf{72} (1960), Theorem~2.5.1(3) (p.~45):
+distinct surviving triple products $s \neq t$ in \texttt{TripleIdx}
+(in particular, equal-weight pairs $h_b h_a^2$ and $h_{b-1}^2 h_{a+1}$ with $b \ge a + 5$)
+define distinct classes in $H^3(A)$.
+
+\subsection*{Reduction Architecture (Adams 1960, \S 2.5, Lemmas 2.5.2--2.5.6)}
+The proof is decomposed into three parallel sub-cards over the filtration
+$A_n^* = \mathbb{Z}_2[\xi_1, \dots, \xi_n] \subseteq A^*$ (dual to the quotients $Q_n$):
+\begin{enumerate}
+  \item \textbf{M2E5A} (\texttt{SubCobarExhaustion}): proves $F^2(A^*) = \bigcup_{n \ge 1} F^2(A_n^*)$
+  (Adams \S 2.5, p.~49).
+  \item \textbf{M2E5B} (\texttt{SubCobarBaseQ1}): establishes the base case \texttt{AdamsQnInvariant 1}
+  for $Q_1$ ($A_1^* = \mathbb{Z}_2[\xi_1]$).
+  \item \textbf{M2E5C} (\texttt{SubCobarStepQn}): establishes the inductive step
+  $\texttt{AdamsQnInvariant } n \implies \texttt{AdamsQnInvariant } (n+1)$ for all $n \ge 1$
+  via Adams's Lemmas~2.5.2--2.5.6.
+\end{enumerate}
+
+In \texttt{Part3Separation.lean}, induction on $n \ge 1$ yields \texttt{AdamsQnInvariant n} for all
+$n \ge 1$. Given $s \neq t$ in \texttt{TripleIdx} with $\texttt{tripleClass } s = \texttt{tripleClass } t$,
+the difference of their representative $3$-cocycles equals $\delta^2 u$ for some $u \in F^2(A^*)$.
+By \textbf{M2E5A}, $u \in F^2(A_n^*)$ for some $n \ge 1$, contradicting the linear independence clause
+\texttt{h3\_indep} of \texttt{AdamsQnInvariant n} applied to the two-element set
+$\{\texttt{AdamsH3Idx.triple } s, \texttt{AdamsH3Idx.triple } t\}$.

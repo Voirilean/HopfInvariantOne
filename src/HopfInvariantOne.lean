@@ -70,6 +70,7 @@ import HopfInvariantOne.Impl.ExtCobar.Part3Indep
 import HopfInvariantOne.Impl.ExtCobar.Part3NonzeroCaseA
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel1
 import HopfInvariantOne.Impl.ExtCobar.Part3Rel2
+import HopfInvariantOne.Impl.ExtCobar.Part3Separation
 import HopfInvariantOne.Impl.ExtCobar.Part3WeightMult
 import HopfInvariantOne.Impl.ExtCobar.PartComm
 import HopfInvariantOne.Impl.ExtCobar.SubCobarBaseQ1
