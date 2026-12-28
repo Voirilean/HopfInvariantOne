@@ -69,6 +69,11 @@ import HopfInvariantOne.Impl.ExtCobar.SubCobarExhaustion
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.Cocycles.Main
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H1H2Indep.DegreeCoeff
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H1H2Indep.Main
+import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.Descent
+import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.Main
+import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.NoF
+import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.NoGH
+import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.Triples
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.Relations.Main
 import HopfInvariantOne.Impl.ExtCobar.TripleCocycleRep
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable

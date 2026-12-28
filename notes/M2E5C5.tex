@@ -1,0 +1,36 @@
+\section{Card M2E5C5: Linear Independence in $H^3(Q_{n+1})$}
+
+This note summarizes the formal proof of \texttt{AdamsStepH3Indep} (Adams 1960, Lemmas 2.5.5--2.5.6(i))
+implemented under \texttt{HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep}.
+
+\subsection{Architecture}
+Given $n \ge 1$, the inductive hypothesis \texttt{AdamsQnInvariant n}, transgressive cocycles,
+and the $Q_n$-relations, suppose a nonempty finite set $s \subseteq \mathrm{AdamsH3Idx}$ satisfies
+\[
+  \sum_{x \in s} c_{n+1}(x) = \delta^2(w), \qquad w \in C^2(Q_{n+1}).
+\]
+The proof proceeds in three stages:
+\begin{enumerate}
+  \item \textbf{Stage 1 (\texttt{NoF.lean}, $E_2^{2,1}$)}: Using the symmetric trilinear functional
+    $\phi_{\mathrm{sym}}(n, i)$ extracting the coefficient of $\xi_{n+1}^{2^{i+1}} \otimes \xi_{n+1}^{2^{i+1}} \otimes \xi_1^{2^{i+1}}$,
+    we show $\phi_{\mathrm{sym}}(n, i)(\delta^2 w) = 0$ for all $w \in C^2(Q_{n+1})$, while
+    $\phi_{\mathrm{sym}}(n, i)(f_{n+1, j}) = \delta_{ij}$ and it vanishes on all $g_{n+1, j} h_a$ and triple products.
+    Hence $f_{n+1, i} \notin s$ for all $i$.
+  \item \textbf{Stage 2 (\texttt{NoGH.lean}, $E_2^{1,2}$)}: Using the linear projection $\pi_{\mathrm{sym}}(n, k)$
+    into $C^2(Q_{n+1})$ intertwining $\delta^2$ with $\delta^1 \circ \psi_{\mathrm{sym}}(n, k)$,
+    we descend a maximal-index surviving $g_{n+1, j} h_i$ ($2 \le n$ or $i \ne j+1$) to a nontrivial coboundary
+    relation in $H^2(Q_{n+1})$, contradicting $H^2$-independence from \texttt{AdamsStepH1H2Indep}.
+  \item \textbf{Stage 3 (\texttt{Descent.lean} \& \texttt{Triples.lean}, $E_2^{0,3}$)}:
+    We first prove the general descent theorem \texttt{subCobar2\_descent}: any $w \in C^2(Q_{n+1})$ with
+    $\delta^2 w \in C^3(Q_n)$ satisfies $\delta^2 w = \delta^2 w_0 + \sum_{x \in S} c_n(x)$ for some
+    $w_0 \in C^2(Q_n)$ and $S$ containing no triple products, proved by induction on the total $\xi_{n+1}$-degree $D$.
+    \begin{itemize}
+      \item For $n \ge 2$, every $x \in s$ is a triple product, so $s$ is disjoint from $S$ and
+        $s \cup S$ contradicts \texttt{h3\_indep} for $Q_n$.
+      \item For $n = 1$, every $x \in s$ is either a triple product or $g_{2, j} h_{j+1}$.
+        Using $g_{2, j} h_{j+1} \equiv h_{j+2}^2 h_j \pmod{\operatorname{im} \delta^2}$ on $C^2(Q_2)$
+        and descending to $C^2(Q_1)$, if any $g_{2, j_0} h_{j_0+1}$ occurs then applying the polynomial
+        functional $\phi_3$ on $C^3(Q_1)$ and extracting the monomial $x_{j_0} x_{j_0+2}^2$ yields $1 = 0$;
+        otherwise $s$ contradicts \texttt{h3\_indep} for $Q_1$.
+    \end{itemize}
+\end{enumerate}
