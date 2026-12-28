@@ -124,6 +124,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondegenerate
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
 import HopfInvariantOne.Impl.SteenrodSquares.AdemNotPowTwo.Main
 import HopfInvariantOne.Impl.SteenrodSquares.Basic.Main
+import HopfInvariantOne.Impl.SteenrodSquares.CupI.Main
 import HopfInvariantOne.Specs.BottomClassAux
 import HopfInvariantOne.Specs.Chapter2Ext
 import HopfInvariantOne.Specs.CobarComplex

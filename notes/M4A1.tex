@@ -1,0 +1,67 @@
+\section{Steenrod cup-$i$ products: explicit formula, normalization, naturality (M4A1)}
+
+We prove \texttt{HopfInvariantOne.Specs.SteenrodSquares.CupIBasicBundle} for the explicit
+Steenrod cup-$i$ construction \texttt{cupI} of
+\texttt{HopfInvariantOne.Specs.SteenrodSquaresCupI}.
+
+\paragraph{References.}
+N. E. Steenrod, \emph{Products of cocycles and extensions of mappings},
+Ann. of Math. \textbf{48} (1947), p.~293 (the explicit $i$-regular face decomposition);
+A. M. Medina-Mardones, \emph{An axiomatic characterization of Steenrod's cup-$i$ products},
+arXiv:1810.06505, \S 9.1 (Steenrod's original formula) and \S 2.1 (the coboundary identity,
+treated on card M4A2). The four fields of \texttt{CupIBasicBundle} are the basic
+cochain-level normalizations and functoriality of Steenrod's cup-$i$ product.
+
+\paragraph{Main declaration.}
+\begin{center}
+\texttt{HopfInvariantOne.Impl.SteenrodSquares.CupI.cupIBasicBundle :
+HopfInvariantOne.Specs.SteenrodSquares.CupIBasicBundle}.
+\end{center}
+
+\paragraph{Proof outline.}
+\begin{itemize}
+  \item \textbf{Alexander--Whitney normalization (\texttt{aw}).}
+  For $i=0$ and $s:\mathrm{Fin}\,1\to\mathrm{Fin}\,(n+1)$ we have
+  $\mathrm{cupIFirstSet}\,0\,n\,s = \{x \mid x\le s_0\} = \mathrm{Iic}(s_0)$ and
+  $\mathrm{cupISecondSet}\,0\,n\,s = \{x \mid s_0\le x\} = \mathrm{Ici}(s_0)$
+  (\texttt{cupIFirstSet\_zero\_eq\_Iic}, \texttt{cupISecondSet\_zero\_eq\_Ici}).
+  By \texttt{Fin.card\_Iic} and \texttt{Fin.card\_Ici}, the two cardinality
+  conditions $|A|=p+1$, $|B|=q+1$ force $(s_0)_{0}=p$ and $(s_0)_{0}=p$ respectively;
+  thus the only contributing $s$ is the constant tuple $s_0\equiv p$.
+  \texttt{Finset.orderEmbOfFin\_unique} identifies the face maps of
+  $\mathrm{Iic}(s_0)$ and $\mathrm{Ici}(s_0)$ with the front and back
+  Alexander--Whitney inclusions (\texttt{faceOfSubset\_eq\_front},
+  \texttt{faceOfSubset\_eq\_back}), so the sum collapses to
+  $\varphi(\sigma\circ\mathrm{front})\psi(\sigma\circ\mathrm{back})$.
+  \item \textbf{Naturality (\texttt{natural}).}
+  Both sides are sums over the same increasing tuples with the same cardinality
+  conditions. Pulling back along $f$ replaces $\sigma$ by $f\circ\sigma$; the
+  two summands agree by associativity of continuous-map composition
+  (\texttt{ContinuousMap.comp\_assoc}).
+  \item \textbf{Degree normalization (\texttt{sq\_zero\_cochain}).}
+  Here $i=p=q=n$, so the target degree is $n+n-n=n$. Since any strictly increasing
+  self-map of $\mathrm{Fin}(k+1)$ is the identity
+  (\texttt{strictMono\_fin\_self}, proved by injectivity, bijectivity and comparing
+  sums of vertex labels), every strictly increasing
+  $s:\mathrm{Fin}(n+1)\to\mathrm{Fin}((n+n-n)+1)$ equals the canonical cast
+  identity $s_0$ (\texttt{strictMono\_fin\_cast\_eq}). For $s_0$, a parity check
+  shows $\mathrm{cupIFirstSet}\,n\,(n+n-n)\,s_0 = \mathrm{univ}$ (the set consists
+  of $\{0\}$, the intervals $[j,j+1]$ for odd $j<n$, and $\{n\}$ if $n$ is odd)
+  and similarly $\mathrm{cupISecondSet}\,n\,(n+n-n)\,s_0 = \mathrm{univ}$
+  (\texttt{cupIFirstSet\_id\_univ}, \texttt{cupISecondSet\_id\_univ}).
+  Both cardinality conditions hold, the face of the full vertex set is the
+  transported identity (\texttt{faceOfSubset\_eq\_cast}), and the summand is
+  $\varphi(\sigma)\cdot\varphi(\sigma)=\varphi(\sigma)$ because $a^2=a$ in
+  $\mathbb{Z}/2$ (\texttt{square\_self\_zmod\_two}). All other summands vanish
+  by uniqueness of $s_0$.
+  \item \textbf{Vanishing above total degree (\texttt{zero\_of\_gt}).}
+  If $p+q<i$, then $p+q-i=0$ and $\mathrm{Fin}(p+q-i+1)=\mathrm{Fin}\,1$.
+  Since $i\ge 1$, there is no strictly increasing map
+  $\mathrm{Fin}(i+1)\to\mathrm{Fin}\,1$ (comparing the images of $0$ and $1$),
+  hence every summand is zero.
+\end{itemize}
+
+All helper lemmas are private to
+\texttt{src/HopfInvariantOne/Impl/SteenrodSquares/CupI/Main.lean}; the file imports
+only \texttt{HopfInvariantOne.Specs.SteenrodSquaresCupI} and is fully checked by
+the Lean kernel (see the axiom audit in the project acceptance check).
