@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{M6C2: Nonzero Cup Powers in Finite Real Projective Spaces $\mathbb{R}P^n$}
+\author{Voirilean Formalization}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Main Result}
+
+\begin{theorem}[Adams 1960, \S4.5; Hatcher \S3.2]
+For all integers $n \ge 1$ and $0 \le t \le n$, and every nonzero cohomology class
+$y \in H^1(\mathbb{R}P^n; \mathbb{Z}_2)$, the $t$-fold cup power $y^t \in H^t(\mathbb{R}P^n; \mathbb{Z}_2)$ is nonzero.
+\end{theorem}
+
+\section{Proof Outline}
+
+\begin{enumerate}
+  \item \textbf{Base degrees $t = 0, 1$ and monotonicity.}
+  For $t = 0$, $y^0 = 1 \in H^0(\mathbb{R}P^n; \mathbb{Z}_2)$ is nonzero because $\mathbb{R}P^n$ is nonempty.
+  For $t = 1$, $y^1 = y \smile 1 = y \ne 0$ by the unit property of the cup product.
+  For $2 \le t \le n$, if $y^t = 0$ then by induction $y^n = 0$; hence it suffices to prove $y^n \ne 0$ for all $n \ge 2$.
+
+  \item \textbf{Elementary covering lift for $p : S^n \to \mathbb{R}P^n$.}
+  Cover $\mathbb{R}P^n$ by the coordinate charts $V_j = \{[x] \in \mathbb{R}P^n : x_j \ne 0\}$ ($0 \le j \le n$),
+  each admitting a continuous positive-coordinate section $s_j : V_j \to S^n$.
+  By compactness of the standard simplex $\Delta^m$ and the Lebesgue number lemma, any singular simplex
+  $\sigma : \Delta^m \to \mathbb{R}P^n$ lifts uniquely to $\tilde\sigma : \Delta^m \to S^n$ with a prescribed value at vertex $v_0$,
+  constructed by radial stepping along segments from $v_0$ to $x \in \Delta^m$.
+
+  \item \textbf{Canonical $1$-cocycle $\alpha_n$ and uniqueness in $H^1(\mathbb{R}P^n; \mathbb{Z}_2)$.}
+  Fix a set-theoretic section $s : \mathbb{R}P^n \to S^n$ satisfying $s([e_k]) = +e_k$ for every standard basis vector $e_k \in S^n$.
+  Define $\alpha_n \in C^1(\mathbb{R}P^n; \mathbb{Z}_2)$ by lifting $\sigma : \Delta^1 \to \mathbb{R}P^n$ with $\tilde\sigma(v_0) = s(\sigma(v_0))$
+  and setting $\alpha_n(\sigma) = 0$ if $\tilde\sigma(v_1) = s(\sigma(v_1))$ and $1$ if $\tilde\sigma(v_1) = -s(\sigma(v_1))$.
+  Lifting $2$-simplices shows $\delta \alpha_n = 0$.
+  For $n \ge 2$, $H^1(S^n; \mathbb{Z}_2) = 0$, so the pullback $p^*\beta$ of any $1$-cocycle $\beta$ on $\mathbb{R}P^n$
+  is $\delta g$ for a $0$-cochain $g$ on $S^n$.
+  Since $p^*\beta$ is antipode-invariant and $S^n$ is connected by normalized chords, $g(-x) + g(x) = c \in \mathbb{Z}_2$ is constant,
+  yielding $[\beta] = c[\alpha_n]$. Thus every nonzero $y \in H^1(\mathbb{R}P^n; \mathbb{Z}_2)$ equals $[\alpha_n]$.
+
+  \item \textbf{Octahedral fundamental $n$-cycle and evaluation $\alpha_n^n(z_n) = 1$.}
+  For $\varepsilon \in \{\pm 1\}^n$ (extended by $\varepsilon_n = +1$), let $\tilde\sigma_\varepsilon : \Delta^n \to S^n$ be the normalized
+  linear map sending $v_j \mapsto \varepsilon_j e_j$, and set $\sigma_\varepsilon = p \circ \tilde\sigma_\varepsilon$.
+  In $z_n = \sum_{\varepsilon} \sigma_\varepsilon$, the $j$-th face ($j < n$) is invariant under flipping $\varepsilon_j$, while the
+  equatorial face ($j = n$) is invariant under negating all $\varepsilon_0, \dots, \varepsilon_{n-1}$; hence $\sum_\varepsilon (\delta\beta)(\sigma_\varepsilon) = 0$
+  for every $(n-1)$-cochain $\beta$.
+  Finally, the $n$-fold Alexander--Whitney cup product $\alpha_n^n(\sigma_\varepsilon) = \prod_{r=0}^{n-1} \alpha_n(\sigma_\varepsilon|_{[v_r, v_{r+1}]})$
+  equals $1$ if and only if $\varepsilon_r = -\varepsilon_{r+1}$ for all $0 \le r < n$. Since $\varepsilon_n = +1$ is fixed,
+  there is a unique alternating $\varepsilon^*$, so $\alpha_n^n(z_n) = 1 \in \mathbb{Z}_2$ and therefore $[\alpha_n]^n \ne 0$.
+\end{enumerate}
+
+\end{document}
