@@ -11,6 +11,7 @@ import HopfInvariantOne.Impl.ExtCobar.PartComm
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CohomologyBundles
+import HopfInvariantOne.Specs.CupCommAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SteenrodAlgebra
