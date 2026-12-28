@@ -42,6 +42,7 @@ import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.C
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.Lift.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.UnitalSlice.SliceModel.Main
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.Map.Main
 import HopfInvariantOne.Impl.Cohomology.PairLES.Main
 import HopfInvariantOne.Impl.Cohomology.SphereCoho.Basic

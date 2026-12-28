@@ -1,0 +1,87 @@
+\section{Card \texttt{M3H}: Hopf Construction Reduction}
+
+\subsection{Literature Reference}
+J. F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics \textbf{72} (1960), \S 1.1, p.\ 21 (diagram of implications
+between ``$S^{n-1}$ is an $H$-space'' and ``there is an element of Hopf invariant
+one in $\pi_{2n-1}(S^n)$''; the implication formalized here is attributed there to
+G. W. Whitehead [36], \emph{On the homotopy groups of spheres}, Annals of
+Mathematics \textbf{51} (1950), 192--237, and to N. E. Steenrod [31],
+\emph{Products of cocycles and extensions of mappings}, Annals of Mathematics
+\textbf{48} (1947), 290--320; the Hopf invariant goes back to H. Hopf [17],
+\emph{\"Uber die Abbildungen der dreidimensionalen Sph\"are auf die Kugelfl\"ache},
+Fundamenta Mathematicae \textbf{25} (1935), 427--440).
+See also A. Hatcher, \emph{Algebraic Topology}, \S 3.2 (cup product) and \S 4.B
+(the Hopf invariant and the Hopf construction).
+
+\subsection{Target Contract}
+The immutable target \texttt{src/Targets/M3H.lean} requires, given the seven
+Eilenberg--Steenrod/cup-product/cohomology bundles
+\texttt{HomotopyInvarianceBundle}, \texttt{PairExactnessBundle}, \texttt{ExcisionBundle},
+\texttt{CupStructBundle}, \texttt{CupCommBundle}, \texttt{SphereCohomologyBundle} and
+\texttt{TwoCellCohomologyBundle}, a proof of
+\texttt{HopfInvariantOne.Specs.CohomologyBundles.HopfConstructionBundle}:
+\[
+  \forall n \ge 2,\quad
+  \text{IsHSpace}(S^{n-1}) \;\Longrightarrow\;
+  \exists f : S^{2n-1} \to S^n,\; \exists u \in H^n(M_f; \mathbb{Z}_2),\;
+  u \smile u \neq 0 .
+\]
+This is the classical implication ``$S^{n-1}$ is an $H$-space $\Rightarrow$ there is a
+map of Hopf invariant one $S^{2n-1} \to S^n$'' of Adams (1960), p.\ 21.
+
+\subsection{The Join/Suspension Model}
+The auxiliary specification \texttt{src/HopfInvariantOne/Specs/HopfConstructionAux.lean}
+introduces:
+\begin{itemize}
+  \item the join $X * Y = (X \times Y \times [0,1])/\!\sim$ with
+        $(x,y,0) \sim (x',y,0)$ and $(x,y,1) \sim (x,y',1)$;
+  \item the unreduced suspension $\Sigma X = (X \times [0,1])/(X \times \{0\}, X \times \{1\})$;
+  \item the join model of the Hopf construction
+        $\mathrm{hopfConstructionJoin}\,\mu : X * X \to \Sigma X$,
+        $[x,y,t] \mapsto [\mu(x,y),t]$;
+  \item the predicate $\mathrm{IsHopfConstruction}\,n\,\mu\,f$: there exist homeomorphisms
+        $e_1 : S^{2n-1} \simeq S^{n-1} * S^{n-1}$ and $e_2 : \Sigma S^{n-1} \simeq S^n$
+        such that $f = e_2 \circ \mathrm{hopfConstructionJoin}\,\mu \circ e_1$;
+  \item the predicate $\mathrm{RestrictsToBottomCell}\,n\,f\,u$:
+        $(i_f)^*(u) \neq 0$ in $H^n(S^n; \mathbb{Z}_2)$, where
+        $i_f = \mathrm{mappingConeInr}\,f : S^n \hookrightarrow M_f$.
+\end{itemize}
+
+\subsection{Reduction Proof (Parent Assembly)}
+In \texttt{src/HopfInvariantOne/Impl/Cohomology/HopfConstruction/Main.lean} (namespace
+\texttt{HopfInvariantOne.Impl.Cohomology.HopfConstruction}), \texttt{bundle} is proved by
+flat assembly of the three independent children:
+\begin{enumerate}
+  \item from the $H$-space structure extract a continuous product with unit
+        $\mu : S^{n-1} \times S^{n-1} \to S^{n-1}$;
+  \item \texttt{M3H1} (\texttt{Map.exists\_hopfConstruction}) produces the Hopf
+        construction map $f : S^{2n-1} \to S^n$ with
+        $\mathrm{IsHopfConstruction}\,n\,\mu\,f$;
+  \item \texttt{M3H2} (\texttt{BottomClass.exists\_bottomClass}) produces
+        $u \in H^n(M_f; \mathbb{Z}_2)$ with $\mathrm{RestrictsToBottomCell}\,n\,f\,u$;
+  \item \texttt{M3H3} (\texttt{CupSquare.cupSquare\_ne\_zero}) computes
+        $u \smile u \neq 0$.
+\end{enumerate}
+Accordingly, \texttt{HopfInvariantOne.Impl.Cohomology.HopfConstruction.bundle} is the
+required witness of \texttt{HopfConstructionBundle}, i.e. of the Hopf construction
+reduction.
+
+\subsection{Flat Direct Children}
+\begin{itemize}
+  \item \texttt{M3H1} (\texttt{.../HopfConstruction/Map/}): construction of the Hopf
+        construction map $f : S^{2n-1} \to S^n$ from $\mu$ via the join model and the
+        homeomorphisms $S^{2n-1} \cong S^{n-1} * S^{n-1}$,
+        $\Sigma S^{n-1} \cong S^n$.
+  \item \texttt{M3H2} (\texttt{.../HopfConstruction/BottomClass/}): existence of a class
+        $u \in H^n(M_f; \mathbb{Z}_2)$ whose restriction to the bottom cell $S^n \subset M_f$
+        is nonzero, by the long exact sequence of the pair $(M_f, S^n)$, excision, and
+        the vanishing of $H^n(M_f, S^n)$ and $H^{n+1}(M_f, S^n)$.
+  \item \texttt{M3H3} (\texttt{.../HopfConstruction/CupSquare/}): the computation
+        $u \smile u \neq 0$ for the Hopf construction: the Hopf invariant
+        $\langle u \smile u, [M_f] \rangle$ equals the degree of the diagonal composite
+        $S^{2n-1} \xrightarrow{f} S^n \xrightarrow{\Delta} S^n \times S^n \to S^n \wedge S^n \cong S^{2n-1}$,
+        which equals the product of the bidegrees of $\mu$; a two-sided unit forces both
+        bidegrees to be $1$, so the Hopf invariant is $1$ (i.e. the Euler number of
+        $\mu$ is $1$).
+\end{itemize}
