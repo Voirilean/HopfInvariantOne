@@ -1,0 +1,14 @@
+\section{Adem Decomposability of $\mathrm{Sq}^n$ (\texttt{M1F})}
+
+We prove that for every $n \ge 1$ which is not a power of $2$, $\mathrm{Sq}^n \in \texttt{steenrodDecomposable}(n)$ (Adams 1960, \S 1.2, pp.~21--22).
+
+\subsection{Proof Summary}
+Let $i = \lfloor \log_2 n \rfloor$, $b = 2^i$, and $a = n - 2^i$. Since $n \neq 2^i$, we have $0 < a < b < 2b$ and $a + b = n$. In $\mathbb{F}_2[X]$, Frobenius iteration gives $(X+1)^{2^i} = X^{2^i} + 1$, so $\binom{2^i}{k} \equiv 0 \pmod{2}$ for $0 < k < 2^i$. By Pascal's identity and induction on $a < 2^i$, $\binom{2^i - 1}{a} \equiv 1 \pmod{2}$.
+
+Applying the Adem relation \texttt{sq\_adem} to $(a, b)$ and splitting off the $c = 0$ term yields
+\[
+  \mathrm{Sq}^a \mathrm{Sq}^b
+  = \mathrm{Sq}^n + \sum_{c=1}^{\lfloor a/2 \rfloor}
+    \binom{b - c - 1}{a - 2c} \mathrm{Sq}^{n - c} \mathrm{Sq}^c.
+\]
+Solving for $\mathrm{Sq}^n$ writes it as a $\mathbb{F}_2$-linear combination of products $\mathrm{Sq}^{n-c}\mathrm{Sq}^c$ with $0 < c < n$ and $\mathrm{Sq}^a \mathrm{Sq}^b$, all of which belong to $\texttt{steenrodDecomposable}(n)$.
