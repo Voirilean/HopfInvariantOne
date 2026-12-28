@@ -1,0 +1,24 @@
+\section{M6B: Cohomology Ring of $\mathbb{C}P^\infty$ over $\mathbb{Z}_2$}
+
+\subsection{Architecture}
+We construct the infinite complex projective space $\mathbb{C}P^\infty = \varinjlim_n \mathbb{C}P^n$ and prove that its $\mathbb{Z}_2$-singular cohomology ring satisfies
+\[
+  \dim_{\mathbb{Z}_2} H^{2k}(\mathbb{C}P^\infty; \mathbb{Z}_2) = 1, \qquad
+  H^{2k+1}(\mathbb{C}P^\infty; \mathbb{Z}_2) = 0, \qquad
+  y^t \neq 0 \quad (\forall t \in \mathbb{N}),
+\]
+where $y \in H^2(\mathbb{C}P^\infty; \mathbb{Z}_2)$ is the unique nonzero class.
+
+The proof is organized into six modules under \texttt{HopfInvariantOne.Impl.ProjectiveSpaces.CPInf}:
+\begin{enumerate}
+  \item \texttt{Model.lean}: Defines the finite complex projective spaces $\mathbb{C}P^n = S^{2n+1}/S^1$ with inclusions $i_n : \mathbb{C}P^n \hookrightarrow \mathbb{C}P^{n+1}$, and $\mathbb{C}P^\infty$ as the sequential colimit equipped with the weak (inductive-limit) topology. Proves compactness-driven singular simplex factorization: every continuous map $\Delta^r \to \mathbb{C}P^\infty$ factors through some finite stage $\mathbb{C}P^m$.
+  \item \texttt{Colimit.lean}: Proves the abstract sequential colimit cohomology stabilization theorem: if $i_m^* : H^k(X_{m+1}) \to H^k(X_m)$ and $i_m^* : H^{k-1}(X_{m+1}) \to H^{k-1}(X_m)$ are bijective for all $m \ge n$, then $\iota_n^* : H^k(X_\infty) \to H^k(X_n)$ is bijective.
+  \item \texttt{FinAdditive.lean}: Computes $H^*(\mathbb{C}P^n; \mathbb{Z}_2)$ inductively via the open collar decomposition $(\mathbb{C}P^{n+1}, U_n)$ with $U_n \simeq \mathbb{C}P^n$ and $(D^{2n+2}, \partial D^{2n+2}) \to (\mathbb{C}P^{n+1}, U_n)$ inducing an excision isomorphism on relative cohomology, establishing $\dim H^{2k}(\mathbb{C}P^n) = 1$ ($k \le n$), $H^{2k+1}(\mathbb{C}P^n) = 0$, $H^k(\mathbb{C}P^n) = 0$ ($k > 2n$), and bijectivity of $i_n^*$ in degrees $\le 2n$.
+  \item \texttt{AsymDiskCup.lean}: Proves the asymmetric polydisk relative cup product non-vanishing theorem: for $a, b \ge 1$, the relative cup product
+  \[
+    H^a(D^a \times D^b, \partial D^a \times D^b; \mathbb{Z}_2) \otimes H^b(D^a \times D^b, D^a \times \partial D^b; \mathbb{Z}_2) \longrightarrow H^{a+b}(D^a \times D^b, \partial(D^a \times D^b); \mathbb{Z}_2)
+  \]
+  is non-degenerate on nonzero classes (proved via the open-triad Mayer--Vietoris / relative cup product machinery and induction/suspension on disk dimensions).
+  \item \texttt{CupStep.lean}: Establishes the inductive cup-product step on $\mathbb{C}P^{m+2}$: lifting $y \in H^2(\mathbb{C}P^{m+2})$ and $y^{m+1} \in H^{2m+2}(\mathbb{C}P^{m+2})$ to complementary coordinate-support opens $U \simeq \mathbb{C}P^0$ and $V \simeq \mathbb{C}P^m$ with $U \cup V \simeq \mathbb{C}P^{m+1}$, pulling back along a unit-norm polydisk chart $\Phi : D^2 \times D^{2m+2} \to \mathbb{C}P^{m+2}$ whose slices restrict to the top-cell cap charts of $\mathbb{C}P^1$ and $\mathbb{C}P^{m+1}$, and applying \texttt{AsymDiskCup} to deduce $y^{m+2} \neq 0$.
+  \item \texttt{Main.lean}: Combines finite-stage stabilization, the colimit theorem, and the inductive cup-product step to construct \texttt{cpInfRing}, satisfying \texttt{ComplexProjectiveRingAxioms}.
+\end{enumerate}
