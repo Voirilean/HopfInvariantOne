@@ -1,0 +1,11 @@
+\section{Relative Lift of the Nonzero Cup Square in Degree $2n$ (\texttt{M3H3C3})}
+
+\subsection*{Goal}
+Establish \texttt{RelativeLiftBundle}: for every $n \ge 2$, every continuous map $f : S^{2n-1} \to S^n$, and every class $u \in H^n(M_f; \mathbb{Z}_2)$ satisfying $u \smile u \neq 0$, there exists a relative class $v \in H^{2n}(M_f, S^n; \mathbb{Z}_2)$ such that $j^*(v) = u \smile u$ and $v \neq 0$, where $j^* = \mathrm{relToAbsMap}$ is the natural map from relative to absolute cohomology.
+
+\subsection*{Proof}
+By the bottom-cell collapse isomorphism proved in \texttt{M3H3A} (\texttt{BottomCollapseBundle}), for $n \ge 2$ the $\mathbb{Z}_2$-linear map
+\[
+  j^* : H^{n+n}(M_f, S^n; \mathbb{Z}_2) \longrightarrow H^{n+n}(M_f; \mathbb{Z}_2)
+\]
+is bijective. Surjectivity yields $v \in H^{n+n}(M_f, S^n; \mathbb{Z}_2)$ with $j^*(v) = u \smile u$. Since $j^*$ is linear, $v = 0$ would imply $u \smile u = j^*(0) = 0$, contradicting $u \smile u \neq 0$. Hence $v \neq 0$.
