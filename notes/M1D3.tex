@@ -1,0 +1,18 @@
+\section*{Card \texttt{M1D3}: Triangular Milnor Pairing is Perfect}
+
+\subsection*{Target Declaration and Literature Alignment}
+\begin{itemize}
+  \item \textbf{Main theorem:} \texttt{HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.Perfect.milnor\_pairing\_bijective\_of\_triangular} (verified by \texttt{verify\_m1d3\_milnor\_pairing\_bijective\_of\_triangular} in \texttt{src/Targets/M1D3.lean}).
+  \item \textbf{Literature reference:} J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one}, Ann.\ of Math.\ (2) \textbf{72} (1960), Theorem~2.4.1; J.~Milnor, \emph{The Steenrod algebra and its dual}, Ann.\ of Math.\ (2) \textbf{67} (1958), Lemma~8 and Theorem~2 (at $p = 2$).
+\end{itemize}
+
+\subsection*{Proof Outline}
+Fix a degree $n \in \mathbb{N}$ and let $\Phi : A^*_n \to \operatorname{Hom}_{\mathbb{Z}_2}(A_n, \mathbb{Z}_2)$ be the linear map $p \mapsto P(p, \cdot)|_{A_n}$.
+\begin{enumerate}
+  \item \textbf{Strict linear order on degree-$n$ exponents:}
+    We show that right-padding by zeros leaves out-of-bounds default lookups unchanged (\texttt{getElem!\_padRightZeros}), yielding a characterization of \texttt{lexLtFromRight} independent of padding length (\texttt{lexLtFromRight\_iff}). From this we prove irreflexivity, transitivity, and totality on sequences without trailing zeros (\texttt{admissibleSeq\_no\_trailing\_zero}, \texttt{lexLtFromRight\_total\_of\_no\_trailing}).
+  \item \textbf{Injectivity of $\Phi$:}
+    Using the monomial basis equivalence $A^*_n \simeq (\mathrm{ExpIdx}\, n \to \mathbb{Z}_2)$, any nonzero $p \in \ker \Phi$ has a nonempty finite support of degree-$n$ Milnor exponents. Choosing the minimal exponent $s$ in the support with respect to \texttt{lexLtFromRight} on $I(\cdot)$, every $r \neq s$ in the support satisfies $I(s) < I(r)$ and hence $P(\xi^r, \mathrm{Sq}^{I(s)}) = 0$ by \texttt{MilnorPairingTriangular.below}, leaving $\operatorname{coeff}_s(p) \cdot P(\xi^s, \mathrm{Sq}^{I(s)}) = 0$. Since the diagonal entry is $1$, $\operatorname{coeff}_s(p) = 0$, a contradiction.
+  \item \textbf{Dimension equality and bijectivity:}
+    Injectivity of $\Phi$ gives $\dim_{\mathbb{Z}_2} A^*_n \le \dim_{\mathbb{Z}_2} (A_n)^* = \dim_{\mathbb{Z}_2} A_n$. Conversely, Serre--Cartan spanning (\texttt{AdmissibleSpan.steenrod\_admissible\_span}) provides a surjection $(\mathrm{AdmissibleSeq}\, n \to \mathbb{Z}_2) \twoheadrightarrow A_n$, so $\dim_{\mathbb{Z}_2} A_n \le |\mathrm{AdmissibleSeq}\, n| = |\mathrm{ExpIdx}\, n| = \dim_{\mathbb{Z}_2} A^*_n$ via \texttt{MilnorAdmissibleCorrespondence}. Hence $\dim_{\mathbb{Z}_2} A^*_n = \dim_{\mathbb{Z}_2} (A_n)^*$, and injectivity of $\Phi$ implies surjectivity.
+\end{enumerate}
