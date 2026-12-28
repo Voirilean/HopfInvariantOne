@@ -1,0 +1,28 @@
+\section*{M1C: Existence of the Milnor Hopf Pairing (Adams 1960, Theorem 2.4.1(ii)--(iii))}
+
+We construct the $\mathbb{Z}/2$-bilinear pairing $P : A^* \to_{\mathbb{Z}/2} A \to_{\mathbb{Z}/2} \mathbb{Z}/2$
+via the convolution algebra $\mathrm{MilnorConv} = \mathrm{Hom}_{\mathbb{Z}/2}(A^*, \mathbb{Z}/2)$:
+\begin{enumerate}
+  \item \textbf{Convolution algebra:} Multiplication $(f * g)(p) = (f \otimes g)(\varphi^*(p))$ with
+        unit $\varepsilon = \texttt{milnorCounit}$ defines a $\mathbb{Z}/2$-algebra structure on
+        $\mathrm{MilnorConv}$, using coassociativity (\texttt{milnorComul\_coassoc}) and counit
+        identities of $\varphi^*$.
+  \item \textbf{Generators and two-variable homomorphism $\Phi$:} Define
+        $\mathrm{sqConv}(k)(p) = \mathrm{coeff}_{k e_1}(p)$ so $\mathrm{sqConv}(0) = \varepsilon$.
+        Under $\Phi = (\mathrm{eval}_s \otimes \mathrm{eval}_t) \circ \varphi^* : A^* \to \mathbb{Z}/2[s,t]$,
+        $(\mathrm{sqConv}(a) * \mathrm{sqConv}(b))(p)$ is the coefficient of $s^a t^b$ in $\Phi(p)$,
+        and $\Phi(\xi_1) = s + t$, $\Phi(\xi_2) = s^2 t$, $\Phi(\xi_k) = 0$ for $k \ge 3$.
+  \item \textbf{Adem relations:} On each monomial $\xi_1^m \xi_2^n$, the Adem relation for
+        $0 < a < 2b$ reduces to the mod-$2$ binomial identity
+        \[
+          \binom{A+B}{A} \equiv \sum_{j=0}^{\lfloor A/2 \rfloor}
+            \binom{B-1-j}{A-2j}\binom{A+B}{j} \pmod{2}
+          \qquad (A < 2B,\ B \ge 1),
+        \]
+        proved by strong induction on $A+B$ using binary parity (mod-$2$ Lucas congruences) and
+        Pascal's identity.
+  \item \textbf{Lift and compatibility:} Lifting $\mathrm{sqConv}$ via \texttt{RingQuot.liftAlgHom}
+        produces $P(p, a) = \mathrm{steenrodToConv}(a)(p)$, satisfying \texttt{coprod},
+        \texttt{sq\_prod}, \texttt{monomial\_sq}, and degree orthogonality (\texttt{graded}, since
+        $\varphi^*$ preserves Milnor weighted degree).
+\end{enumerate}
