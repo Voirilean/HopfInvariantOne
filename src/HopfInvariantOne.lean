@@ -87,6 +87,7 @@ import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.NoF
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.NoGH
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.Triples
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.Relations.Main
+import HopfInvariantOne.Impl.ExtCobar.SubCobarStepQn
 import HopfInvariantOne.Impl.ExtCobar.TripleCocycleRep
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
