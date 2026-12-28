@@ -1,0 +1,60 @@
+\section{Excised Pair Identification (\texttt{M3H2C5})}
+
+\subsection*{Reference}
+J.~F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics \textbf{72} (1960), \S 1.1, p.~21 (citing
+Eilenberg--Steenrod [15]); A.~Hatcher, \emph{Algebraic Topology},
+Proposition~2.22 (excision step for attaching a cell).
+
+\subsection*{Target Declaration}
+\texttt{HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.ExcisedPair.excisedPairEquiv}
+(verified by \texttt{verify\_m3h2c5} in \texttt{src/Targets/M3H2C5.lean}):
+for every $n \in \mathbb{N}$, attaching map $f \in C(S^{2n-1}, S^n)$, and degree
+$k \in \mathbb{N}$, assuming the Eilenberg--Steenrod excision bundle
+\texttt{hEXC : ExcisionBundle},
+\[
+  H^k(M_f \setminus U_f,\; C_f \setminus U_f;\, \mathbb{Z}_2)
+  \;\cong_{\mathbb{Z}_2}\;
+  H^k(D^{2n},\; C_D;\, \mathbb{Z}_2),
+\]
+where $D^{2n} = \mathrm{ClosedBall}(\mathrm{coneDiskDim}\, n)$,
+$C_D = \mathrm{diskCollar}\, n = \{x \in D^{2n} \mid \|x\| \ge \tfrac{1}{2}\}$,
+$U_D = \mathrm{diskOpen}\, n = \{x \in D^{2n} \mid \|x\| > \tfrac{3}{4}\}$,
+$C_f = \mathrm{coneCollar}\, n\, f$, and $U_f = \mathrm{coneOpen}\, n\, f$.
+
+\subsection*{Proof Summary}
+\begin{enumerate}
+  \item \textbf{Quotient relation on $M_f$.}
+  Using the explicit equivalence relation \texttt{ConeEqv} on
+  $D^{2n} \sqcup S^n$ and \texttt{Quot.eqvGen\_exact}, any point
+  $x \in D^{2n} \setminus U_D$ satisfies $\|x\| \le \tfrac{3}{4} < 1$, so it
+  does not lie in the boundary sphere $S^{2n-1}$ and is never identified with
+  any other disk point or any point of $S^n$.
+  \item \textbf{Homeomorphism of excised pairs.}
+  The characteristic map $\mathrm{mappingConeInl}\, f$ restricts to a
+  continuous bijection
+  $\varphi : D^{2n} \setminus U_D \to M_f \setminus U_f$.
+  For every closed $C \subseteq D^{2n} \setminus U_D$, the preimage of
+  $\mathrm{mappingConeInl}\, f(C)$ under $\mathrm{Quot.mk}$ is $C \sqcup \emptyset$,
+  which is closed in $D^{2n} \sqcup S^n$; hence $\varphi$ is a closed map and
+  therefore a homeomorphism (\texttt{excisedHomeo}). Moreover, $\varphi$ carries
+  $C_D \setminus U_D$ onto $C_f \setminus U_f$.
+  \item \textbf{Induced relative cohomology equivalence.}
+  By contravariant functoriality of \texttt{relCohomologyMap}
+  (\texttt{relCohomologyMap\_id}, \texttt{relCohomologyMap\_comp}),
+  $\varphi$ and $\varphi^{-1}$ induce mutually inverse $\mathbb{Z}_2$-linear
+  maps between $H^k(M_f \setminus U_f, C_f \setminus U_f; \mathbb{Z}_2)$ and
+  $H^k(D^{2n} \setminus U_D, C_D \setminus U_D; \mathbb{Z}_2)$.
+  \item \textbf{Disk-side excision.}
+  Since $x \mapsto \|x\|$ is continuous on $D^{2n}$,
+  \[
+    \overline{U_D}
+    \subseteq \{x \in D^{2n} \mid \|x\| \ge \tfrac{3}{4}\}
+    \subseteq \{x \in D^{2n} \mid \|x\| > \tfrac{1}{2}\}
+    \subseteq \mathrm{int}(C_D).
+  \]
+  Applying \texttt{hEXC.excision} yields a $\mathbb{Z}_2$-linear equivalence
+  $H^k(D^{2n} \setminus U_D, C_D \setminus U_D; \mathbb{Z}_2) \cong
+  H^k(D^{2n}, C_D; \mathbb{Z}_2)$.
+  Composing the two equivalences completes the proof.
+\end{enumerate}
