@@ -1,0 +1,22 @@
+\section{Inductive Step for $H^2$ Spanning of $Q_{n+1}$ (\texttt{M2E5C4})}
+
+\subsection{Target Statement}
+This note documents the Lean 4 formalization of Adams (1960), Lemma~2.5.6(ii) (\texttt{step\_h2\_span : AdamsStepH2Span}): for every $n \ge 1$, assuming the inductive invariant \texttt{AdamsQnInvariant n} together with \texttt{AdamsTransgressiveCocycles} and \texttt{AdamsQnRelations}, every $2$-cocycle $z \in F^2(A_{n+1}^*)$ with $\delta^2 z = 0$ is cohomologous in $F^*(A_{n+1}^*)$ to a finite $\mathbb{Z}_2$-linear combination of the generators
+\[
+  g_{n+1,i} \quad (i \ge 0), \qquad h_j h_i \quad (i \le j,\; j \neq i+1).
+\]
+
+\subsection{Architecture of the Proof}
+The formalization under \texttt{src/HopfInvariantOne/Impl/ExtCobar/SubCobarStep/H2Span/} is organized into five modules:
+\begin{enumerate}
+  \item \texttt{GradedCobar.lean}: defines the associated graded coproduct $\mathrm{grComul}_n$ on $A_{n+1}^* = A_n^* \otimes \mathbb{Z}_2[\xi_{n+1}]$ (leaving $A_n^*$ with the Milnor coproduct and making $\xi_{n+1}$ primitive) and the associated graded cobar differentials $\mathrm{grDiff1}_n$, $\mathrm{grDiff2}_n$, together with $\xi_{n+1}$-degree projections \texttt{polyDegProj}, \texttt{augDegProj}, and \texttt{cobar\{1,2,3\}DegProj}.
+  \item \texttt{Filtration.lean}: constructs the $\xi_{n+1}$-degree filtration submodules \texttt{cobar\{1,2,3\}Le n D}, proves exhaustion (\texttt{exists\_cobar2Le\_of\_mem\_subCobar2}) and single-step descent (\texttt{sub\_cobar2DegProj\_mem\_cobar2Le\_pred}), and shows that the cobar differentials $\delta^1, \delta^2$ preserve the filtration with leading homogeneous parts $\mathrm{grDiff1}_n, \mathrm{grDiff2}_n$.
+  \item \texttt{KunnethH2.lean}: decomposes $\overline{A}_{n+1}^* = V_A \oplus V_B \oplus V_{AB}$ via idempotent projections \texttt{augProjK}, proves the block structure of $\mathrm{grBarComul}_n$, constructs the splitting homotopy \texttt{muMap n} killing the $(A,B)$-block modulo $\mathrm{grDiff1}_n$, and establishes the 5-step domino reduction (\texttt{proj2\_domino}) killing all five blocks involving $V_{AB}$.
+  \item \texttt{KunnethNormalForm.lean}: classifies the remaining $(B,A)$- and $(B,B)$-blocks of a $\xi_{n+1}$-homogeneous $2$-cocycle of degree $D \ge 1$ using \texttt{extractA}, the base case \texttt{theorem\_base\_q1} transported along $\xi_{n+1} \leftrightarrow \xi_1$, and \texttt{hn.h1\_span}, yielding \texttt{kunneth\_h2\_normal\_form}: modulo $\mathrm{grDiff1}_n(\mathrm{cobar1Le}_n(D))$, every homogeneous $2$-cocycle is a sum of mixed terms $[\xi_{n+1}^{2^j} \mid \xi_1^{2^i}]$ ($2^j = D$) and pure terms $[\xi_{n+1}^{2^k} \mid \xi_{n+1}^{2^j}]$ ($j \le k$, $2^k + 2^j = D$).
+  \item \texttt{Main.lean}: performs downward induction on the $\xi_{n+1}$-degree $D$:
+  \begin{itemize}
+    \item \emph{Leading-term lifts}: $[\xi_{n+1}^{2^{i+1}} \mid \xi_1^{2^i}]$ is lifted by the $2$-cocycle $g_{n+1,i}$; $[\xi_{n+1}^{2^i} \mid \xi_{n+1}^{2^i}]$ is lifted by \texttt{fWitness n i} (with $\delta^2 = f_{n,i} \in F^3(A_n^*)$); and $[\xi_{n+1}^{2^j} \mid \xi_1^{2^i}]$ ($j \neq i+1$) has $\delta^2 = g_{n,j} h_i \in F^3(A_n^*)$.
+    \item \emph{Exclusion of strict pairs}: for $j < k$, a shuffle projection $\Psi_k : F^3 \to F^2$ kills $F^3(A_n^*)$, maps $\delta^2(\mathrm{cobar2Le}_n(2^k))$ into $\delta^1(F^1(A_n^*))$, and maps $\delta^2([\xi_{n+1}^{2^k} \mid \xi_{n+1}^{2^j}])$ to $g_{n,j}$. Peeling from $2^k + 2^j$ down to $2^k$ (\texttt{peel\_to\_pow2}) and applying \texttt{hn.h2\_indep} rules out all strict pairs (\texttt{no\_strict\_pair}).
+    \item \emph{Final assembly}: after peeling to $D = 0$ (\texttt{peel\_to\_zero}), applying $\delta^2$ and \texttt{hn.h3\_indep} forces the coefficients of $f_{n,i}$ and $g_{n,j} h_i$ ($j \neq i+1$) to vanish, leaving a $2$-cocycle $r_0 \in F^2(A_n^*)$. Applying \texttt{hn.h2\_span} to $r_0$ and absorbing $g_{n,i} = \delta^1[\xi_{n+1}^{2^i}]$ into $u \in F^1(A_{n+1}^*)$ completes \texttt{step\_h2\_span}.
+  \end{itemize}
+\end{enumerate}
