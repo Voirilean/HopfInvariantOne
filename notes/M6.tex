@@ -1,0 +1,13 @@
+\section{M6: Cohomology Ring and Steenrod Squares of $\mathbb{C}P^\infty$ and $\mathbb{R}P^\infty$}
+
+This milestone is reduced into three independent parallel sub-cards following J.~F.~Adams (1960), \S 4.5 (p.~97):
+\begin{itemize}
+  \item \textbf{M6A} (\texttt{SteenrodFormulasStatement}): derives the Steenrod square formulas
+  $\mathrm{Sq}^{2k}(y^t) = \binom{t}{k} y^{t+k}$, $\mathrm{Sq}^{2k+1}(y^t) = 0$ on $\mathbb{C}P^\infty$ and
+  $\mathrm{Sq}^k(x^t) = \binom{t}{k} x^{t+k}$ on $\mathbb{R}P^\infty$ purely from
+  \texttt{SteenrodSquaresAxioms} and the cohomology ring structure (\texttt{ComplexProjectiveRingAxioms},
+  \texttt{RealProjectiveRingAxioms}) via induction on $t$ and the Cartan formula.
+  \item \textbf{M6B} (\texttt{CPInf}): constructs a model of $\mathbb{C}P^\infty$ with $y \in H^2(\mathbb{C}P^\infty; \mathbb{Z}_2)$ satisfying \texttt{ComplexProjectiveRingAxioms}.
+  \item \textbf{M6C} (\texttt{RPInf}): constructs a model of $\mathbb{R}P^\infty$ with $x \in H^1(\mathbb{R}P^\infty; \mathbb{Z}_2)$ satisfying \texttt{RealProjectiveRingAxioms}.
+\end{itemize}
+\texttt{Impl/ProjectiveSpaces/Main.lean} assembles \texttt{ProjectiveSpacesStatement} directly from M6A, M6B, and M6C.
