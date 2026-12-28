@@ -1,0 +1,9 @@
+\section*{M6C3A: Compactness factorization of singular simplices in $\mathbb{R}P^\infty$}
+
+We prove that every singular $d$-simplex $\sigma : \Delta^d \to \mathbb{R}P^\infty$ factors continuously through the canonical inclusion $\mathrm{rpFinToInf}_m : \mathbb{R}P^m \to \mathbb{R}P^\infty$ for some $m \in \mathbb{N}$:
+\begin{enumerate}
+  \item The standard topological simplex $\Delta^d = \{f : \mathrm{Fin}(d+1) \to \mathbb{R}_{\ge 0} \mid \sum_i f_i = 1\}$ is a closed subset of the compact cube $[0,1]^{d+1}$, hence compact; therefore $K = \operatorname{im}(\sigma) \subseteq \mathbb{R}P^\infty$ is compact.
+  \item A subset $C \subseteq \mathbb{R}P^\infty$ is closed iff its preimage in every Euclidean sphere $S^r$ is closed. Using compactness of $S^m$ and Hausdorffness of $S^r$, each $\mathrm{rpFinToInf}_m : \mathbb{R}P^m \to \mathbb{R}P^\infty$ is a continuous injective closed map, hence a closed topological embedding.
+  \item If $K$ were not contained in any $\operatorname{im}(\mathrm{rpFinToInf}_m)$, we recursively pick a sequence $(y_k)_{k \in \mathbb{N}}$ in $K$ with strictly increasing stage indices $M_k$ such that $y_k \notin \operatorname{im}(\mathrm{rpFinToInf}_{M_k})$. Every subset of $S = \{y_k\}$ meets each $S^r$ in a finite (hence closed) set, so every subset of $S$ is closed in $\mathbb{R}P^\infty$. The open cover $\{(S \setminus \{y_k\})^c\}_{k \in \mathbb{N}}$ of $K$ then admits no finite subcover, contradicting compactness of $K$.
+  \item Since $\operatorname{im}(\sigma) \subseteq \operatorname{im}(\mathrm{rpFinToInf}_m)$ and $\mathrm{rpFinToInf}_m$ is a closed embedding, $\sigma$ lifts to a continuous map $\tau : \Delta^d \to \mathbb{R}P^m$ with $\sigma = \mathrm{rpFinToInf}_m \circ \tau$.
+\end{enumerate}
