@@ -1,0 +1,14 @@
+\section*{M2A: Proof of $H^0(A) = \mathbb{Z}/2 \cdot 1$ (Adams 1960, Theorem 2.5.1(0))}
+
+In the cobar complex $F(A^*)$ formalized in \texttt{HopfInvariantOne.Specs.CobarComplex},
+the $0$-th cohomology group is $H^0(A) = \ker(\delta^0 : \mathbb{Z}/2 \to F^1(A^*))$,
+and the unit class is \texttt{cobarOne} $= \langle 1, \delta^0(1) = 0 \rangle$.
+
+\begin{itemize}
+  \item \textbf{Linear independence:} Since $1 \neq 0$ in $\mathbb{Z}/2$, \texttt{cobarOne} $\neq 0$
+        (\texttt{cobarOne\_ne\_zero}), so the singleton family indexed by \texttt{Unit} is linearly
+        independent over the field $\mathbb{Z}/2$.
+  \item \textbf{Spanning:} For any $x \in \ker(\delta^0)$, its underlying scalar $x.1 \in \mathbb{Z}/2$
+        satisfies $x.1 \cdot \texttt{cobarOne} = x$ by $x.1 \cdot 1 = x.1$, hence
+        $x \in \operatorname{span}_{\mathbb{Z}/2}\{\texttt{cobarOne}\}$.
+\end{itemize}

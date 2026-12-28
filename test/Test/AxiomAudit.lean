@@ -50,7 +50,8 @@ private def voirileanCheckAxioms (env : Environment) (allowed : NameHashSet) (cl
 private def voirileanAuditMain : IO Unit := do
   initSearchPath (← findSysroot)
   let imports : Array Import := #[
-    { module := voirileanMkName ["HopfInvariantOne"] }
+    { module := voirileanMkName ["HopfInvariantOne"] },
+    { module := voirileanMkName ["Targets"] }
   ]
   let env ← importModules imports {} (trustLevel := 0)
   let allowed : NameHashSet := (#[voirileanMkName ["propext"], voirileanMkName ["Classical", "choice"], voirileanMkName ["Quot", "sound"]]).foldl (·.insert ·) {}
