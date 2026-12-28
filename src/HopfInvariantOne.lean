@@ -22,6 +22,7 @@ import HopfInvariantOne.Specs.CohomologyBundles
 import HopfInvariantOne.Specs.CupCommAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
 import HopfInvariantOne.Specs.MilnorPairingMatrix
+import HopfInvariantOne.Specs.MilnorSeqFacts
 import HopfInvariantOne.Specs.ReversePrism
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SteenrodAlgebra
