@@ -1,0 +1,25 @@
+\section*{M2D3ABA: Inclusion $F^2(A_1^*) \subseteq \texttt{pureXi1Pair}$}
+
+\subsection*{Target}
+We prove \texttt{HopfInvariantOne.Impl.ExtCobar.Part2ReduceHomogXi1.subCobar2\_one\_le\_pureXi1Pair}:
+every $2$-cochain $z \in \texttt{subCobar2}\,1 = F^2(A_1^*)$ lies in
+$\texttt{pureXi1Pair} = \mathrm{span}_{\mathbb{Z}_2}\{[\xi_1^{m+1} \mid \xi_1^{n+1}] : m, n \in \mathbb{N}\}$.
+
+\subsection*{Literature Alignment}
+This formalizes the base stage $A_1^* = \mathbb{Z}_2[\xi_1]$ (dual to $Q_1$) of the
+Milnor sub-Hopf algebra filtration on the cobar complex $F(A^*)$ in J.~F.~Adams,
+\emph{On the non-existence of elements of Hopf invariant one}, Ann.\ of Math.\ 72 (1960),
+\S\S2.4--2.5 (pp.~43--45).
+
+\subsection*{Proof Strategy}
+\begin{enumerate}
+  \item By \texttt{Algebra.adjoin\_induction}, the subalgebra
+        $\texttt{milnorSubalg}\,1 = \mathbb{Z}_2[\xi_1]$ is contained in the
+        $\mathbb{Z}_2$-linear span of the powers $\{\xi_1^k : k \in \mathbb{N}\}$.
+  \item Applying the augmentation projection $\texttt{augProj} : A^* \to \bar{A}^*$
+        sends $\xi_1^0 = 1$ to $0$ and $\xi_1^{m+1}$ to $\texttt{xi1Pow}\,m$, so every
+        $a \in \bar{A}^*$ with $a \in A_1^*$ lies in $\mathrm{span}\{\texttt{xi1Pow}\,m\}$.
+  \item Bilinearity of the tensor product (via \texttt{Submodule.span\_induction} on
+        both factors and on the generators of $\texttt{subCobar2}\,1$) yields
+        $F^2(A_1^*) \subseteq \texttt{pureXi1Pair}$.
+\end{enumerate}
