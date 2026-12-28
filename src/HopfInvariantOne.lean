@@ -11,6 +11,7 @@ import HopfInvariantOne.Impl.Cohomology.Excision.Small
 import HopfInvariantOne.Impl.Cohomology.HomotopyInvariance.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.DiskRel.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Embedding.Main
+import HopfInvariantOne.Impl.Cohomology.HopfConstruction.CupSquare.BottomCollapse.Main
 import HopfInvariantOne.Impl.Cohomology.HopfConstruction.Map.Main
 import HopfInvariantOne.Impl.Cohomology.PairLES.Main
 import HopfInvariantOne.Impl.Cohomology.SphereCoho.Basic
