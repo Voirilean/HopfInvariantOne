@@ -37,6 +37,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.Triangular
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularBelow
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularDiag
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
+import HopfInvariantOne.Specs.BottomClassAux
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CobarReduceLead
