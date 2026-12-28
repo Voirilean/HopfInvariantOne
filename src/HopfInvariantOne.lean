@@ -23,6 +23,7 @@ import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.SeqFacts
+import HopfInvariantOne.Impl.SteenrodMilnor.MilnorNondeg.TriangularDiag
 import HopfInvariantOne.Impl.SteenrodMilnor.MilnorPairing
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2

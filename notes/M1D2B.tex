@@ -1,0 +1,16 @@
+\section*{Card \texttt{M1D2B}: Diagonal Milnor Pairings $P(\xi^R, \mathrm{Sq}^{I(R)}) = 1$}
+
+\textbf{Source.} J.~Milnor, \emph{The Steenrod algebra and its dual}, Ann.\ of Math.\ (2) \textbf{67} (1958), Lemma~8 (pp.~160--161) and Appendix~1 (p.~171), at $p = 2$.
+
+\textbf{Formalized Result.} In \texttt{src/HopfInvariantOne/Impl/SteenrodMilnor/MilnorNondeg/TriangularDiag.lean}, we prove \texttt{milnor\_pairing\_diag}:
+\[
+  P(\xi^R, \mathrm{Sq}^{I(R)}) = 1 \qquad \forall R : \mathbb{N}_+ \to_0 \mathbb{N}.
+\]
+
+\textbf{Proof Outline.}
+\begin{enumerate}
+  \item Define the $\xi_1^d$-slice operator $\mathrm{slice}_d(p) := (\mathrm{coeff}_{\xi_1^d} \otimes \mathrm{id})(\varphi^*(p))$. Using \texttt{hP.monomial\_sq} and \texttt{hP.coprod}, peeling a left factor $\mathrm{Sq}^d$ gives $P(p, \mathrm{Sq}^d \cdot b) = P(\mathrm{slice}_d(p), b)$.
+  \item By \texttt{MvPolynomial.coeff\_mul} and the bijection $\mathrm{range}(d+1) \cong \mathrm{antidiagonal}(\mathrm{single}\,1\,d)$, the slice operator satisfies the convolution identity $\mathrm{slice}_d(p q) = \sum_{a=0}^d \mathrm{slice}_a(p)\,\mathrm{slice}_{d-a}(q)$.
+  \item On generators $\xi_i$, $\mathrm{slice}_d(\xi_i) = 0$ for $d > 2^{i-1}$ and $\mathrm{slice}_{2^{i-1}}(\xi_i) = \xi_{i-1}$ (with $\xi_0 = 1$). By induction on $R$, $\mathrm{slice}_d(\xi^R) = 0$ for $d > I_1(R)$ and $\mathrm{slice}_{I_1(R)}(\xi^R) = \xi^{R'}$, where $R'(j) = R(j+1)$.
+  \item Inducting on $m = \mathrm{milnorMaxIndex}(R)$: for $m = 0$ we have $R = 0$ and $P(1, \mathrm{Sq}^0) = 1$; for $m + 1$ we have $I(R) = I_1(R) :: I(R')$ with $\mathrm{milnorMaxIndex}(R') = m$, so $P(\xi^R, \mathrm{Sq}^{I(R)}) = P(\mathrm{slice}_{I_1(R)}(\xi^R), \mathrm{Sq}^{I(R')}) = P(\xi^{R'}, \mathrm{Sq}^{I(R')}) = 1$.
+\end{enumerate}
