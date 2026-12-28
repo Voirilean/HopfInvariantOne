@@ -1,0 +1,31 @@
+\section{Serre--Cartan Basis Theorem: Linear Independence of Admissible Monomials (\texttt{M1E})}
+
+We prove the linear independence half of the Serre--Cartan basis theorem for the mod~$2$ Steenrod algebra $\mathcal{A}$ (J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one}, Ann.\ of Math.\ (2) \textbf{72} (1960), 20--104, \S 1.2, pp.~21--22, and \S 2.4, pp.~42--44), formalized as \texttt{HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis.steenrod\_admissible\_linearIndependent} (verifying \texttt{verify\_m1e\_admissible\_linearIndependent}).
+
+\subsection{Statement}
+Fix $n \in \mathbb{N}$. Assume we are given a bilinear pairing $P : \mathcal{A}^* \to_{\mathbb{F}_2} \mathcal{A} \to_{\mathbb{F}_2} \mathbb{F}_2$ satisfying \texttt{MilnorPairingProps} such that for every degree $m$, the induced map $\mathcal{A}^*_m \to (\mathcal{A}_m)^*$ is bijective (\texttt{M1D}), and assume that the admissible monomials $\{\mathrm{Sq}^I \mid I \in \texttt{AdmissibleSeq}(n)\}$ span $\mathcal{A}_n$ (\texttt{M1B}). Then the family $\{\mathrm{Sq}^I \mid I \in \texttt{AdmissibleSeq}(n)\}$ is $\mathbb{F}_2$-linearly independent in $\mathcal{A}_n$.
+
+\subsection{Proof Summary}
+\begin{enumerate}
+  \item \textbf{Bijection between admissible sequences and Milnor monomials.}
+  Let $\texttt{MonomialIdx}(n) = \{m : \mathbb{N}_{>0} \to_0 \mathbb{N} \mid \sum_{p} m(p)(2^p - 1) = n\}$ index the degree-$n$ monomials in $\mathcal{A}^* = \mathbb{F}_2[\xi_1, \xi_2, \dots]$. Following Milnor (Adams 1960, \S 2.4), we construct an explicit bijection $\texttt{AdmissibleSeq}(n) \simeq \texttt{MonomialIdx}(n)$:
+  \begin{itemize}
+    \item \texttt{fromList} sends an admissible sequence $I = [i_1, \dots, i_k]$ to the exponent vector $r_j = i_j - 2 i_{j+1}$ for $1 \le j < k$ and $r_k = i_k$.
+    \item \texttt{toList} recursively reconstructs $I$ from $m$ by peeling off $m(1)$ and unshifting $m \mapsto (p \mapsto m(p+1))$, terminating by strict decrease of the Milnor weight $\sum_p m(p)(2^p - 1)$.
+  \end{itemize}
+  Using the identity $2^{p+1} - 1 = 2 \cdot 2^{p-1} + (2^p - 1)$, induction verifies that $\texttt{toList}(m)$ is admissible, has sum equal to the Milnor weight of $m$, and is two-sided inverse to \texttt{fromList} on admissible lists.
+
+  \item \textbf{Finiteness and dimension of $\mathcal{A}^*_n$.}
+  For any $m \in \texttt{MonomialIdx}(n)$, every $p \in \operatorname{supp}(m)$ satisfies $p \le 2^p - 1 \le n$ and $m(p) \le n$, yielding an injection $\texttt{MonomialIdx}(n) \hookrightarrow (\mathrm{Fin}\,n \to \mathrm{Fin}\,(n+1))$, so both $\texttt{MonomialIdx}(n)$ and $\texttt{AdmissibleSeq}(n)$ are finite of the same cardinality. Evaluating coefficients on $\texttt{MonomialIdx}(n)$ gives an $\mathbb{F}_2$-linear equivalence $\mathcal{A}^*_n \simeq_{\mathbb{F}_2} (\texttt{MonomialIdx}(n) \to \mathbb{F}_2)$, hence $\dim_{\mathbb{F}_2} \mathcal{A}^*_n = |\texttt{MonomialIdx}(n)|$.
+
+  \item \textbf{Dimension count and linear independence.}
+  Since $\texttt{AdmissibleSeq}(n)$ is finite and spans $\mathcal{A}_n$, the $\mathbb{F}_2$-vector space $\mathcal{A}_n$ is finite-dimensional. The bijectivity of the Milnor pairing yields $\mathcal{A}^*_n \simeq_{\mathbb{F}_2} (\mathcal{A}_n)^*$, so
+  \[
+    |\texttt{AdmissibleSeq}(n)|
+    = |\texttt{MonomialIdx}(n)|
+    = \dim_{\mathbb{F}_2} \mathcal{A}^*_n
+    = \dim_{\mathbb{F}_2} (\mathcal{A}_n)^*
+    = \dim_{\mathbb{F}_2} \mathcal{A}_n.
+  \]
+  A spanning family of a finite-dimensional vector space whose cardinality equals the dimension is linearly independent (\texttt{linearIndependent\_of\_top\_le\_span\_of\_card\_eq\_finrank}).
+\end{enumerate}
