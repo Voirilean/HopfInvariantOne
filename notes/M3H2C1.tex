@@ -1,0 +1,70 @@
+\section{M3H2C1: Thickening Isomorphism $H^*(X,A) \simeq H^*(X,B)$}
+
+\subsection*{Target Declaration}
+\begin{itemize}
+  \item Module: \texttt{HopfInvariantOne.Impl.Cohomology.HopfConstruction.BottomClass.Thicken.Main}
+  \item Main theorem: \texttt{thickenRelEquiv}
+  \item Statement: For a topological space $X$, subspaces $A, B \subseteq X$ with
+  \texttt{CohoInclBijective A B} (the inclusion $A \hookrightarrow B$ induces bijections on mod $2$
+  singular cohomology in every degree), a homotopy invariance bundle $h_{\mathrm{HI}}$ and a pair
+  exactness bundle $h_{\mathrm{LES}}$, and any degree $k$,
+  \texttt{Nonempty (RelSingCohomology X A k $\simeq_l$[ZMod 2] RelSingCohomology X B k)}.
+\end{itemize}
+
+\subsection*{Literature Alignment}
+This is the general ``thickening/collar'' step of the excision argument for
+$H^*(M_f, S^n; \mathbb{Z}_2) \cong H^*(D^{2n}, S^{2n-1}; \mathbb{Z}_2)$:
+\begin{itemize}
+  \item A.~Hatcher, \emph{Algebraic Topology}, Proposition~2.22 (the collar
+  $A \subseteq B$ with $A \hookrightarrow B$ a cohomology isomorphism, so that the pair
+  $(X,A)$ may be replaced by the thickened pair $(X,B)$ without changing relative cohomology).
+  \item S.~Eilenberg and N.~Steenrod, \emph{Foundations of Algebraic Topology} [15], Ch.~I:
+  the long exact sequence of a pair (ES property~2) and the cochain-level short exact sequence
+  $0 \to C^*(X,B) \to C^*(X,A) \to C^*(B,A) \to 0$.
+  \item J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+  Annals of Mathematics 72 (1960), \S 1.1, p.~21.
+\end{itemize}
+
+\subsection*{Proof Outline}
+Write $A' := \texttt{subOf A B} = \{x : B \mid (x : X) \in A\}$ for $A$ viewed as a subspace of $B$.
+
+\begin{enumerate}
+  \item \textbf{Transfer of the cohomology isomorphism} (\texttt{Vanish.subtypeIncl\_subOf\_bijective}).
+  The continuous re-indexing maps \texttt{subDown} : $A \to A'$ and \texttt{subUp} : $A' \to A$ are
+  mutually inverse, and $\mathrm{subtypeIncl}_{A'} \circ \mathrm{subDown} = \mathrm{subIncl}_{A \subseteq B}$.
+  Using functoriality \texttt{cohomologyMap\_comp} and \texttt{cohomologyMap\_id}
+  (\texttt{Specs.ConeRelAux}), the hypothesis \texttt{CohoInclBijective A B} implies that
+  $i^* : H^n(B;\mathbb{Z}_2) \to H^n(A';\mathbb{Z}_2)$ is bijective in every degree $n$.
+  \item \textbf{Vanishing of $H^*(B,A';\mathbb{Z}_2)$} (\texttt{Vanish.relCohomology\_subOf\_eq}).
+  Let $\delta$ be the connecting homomorphism supplied by the pair exactness bundle for the pair
+  $(B, A')$. Bijectivity of $i^*$ gives $\ker i^* = 0$ and $\operatorname{im} i^* = H^n(A')$, hence
+  $\operatorname{im} \delta = \ker i^* = 0$ and $\ker \delta = \operatorname{im} i^* = H^n(A')$,
+  i.e. $\delta = 0$; therefore $j^* : H^n(B,A') \to H^n(B)$ is injective with
+  $\operatorname{im} j^* = \ker i^* = 0$. Thus $H^n(B,A';\mathbb{Z}_2) = 0$ for all $n \ge 0$.
+  \item \textbf{The cochain-level short exact sequence} (\texttt{Restrict.relRestrict}).
+  Restriction of cochains gives a surjective linear map
+  $R_n : C^n(X,A;\mathbb{Z}_2) \to C^n(B,A';\mathbb{Z}_2)$, a right inverse being the extension by
+  zero \texttt{PairLES.extendCochain}; it commutes with coboundaries
+  ($\delta_B R_n = R_{n+1} \delta_A$) and its kernel is exactly $C^n(X,B;\mathbb{Z}_2)$
+  (\texttt{relRestrict\_eq\_zero\_iff}).
+  \item \textbf{Killing lemmas} (\texttt{Restrict.relCochain\_sub\_of\_subsingleton},
+  \texttt{Restrict.relCochain\_sub\_succ\_of\_subsingleton}). If a relative cocycle $\varphi$ of
+  $(X,A)$ has cocycle restriction $R\varphi$, then by step~2 $R\varphi$ is a coboundary
+  $\delta_B\gamma$; lifting $\gamma = R\beta$ and replacing $\varphi$ by $\varphi - \delta\beta$
+  produces a cocycle vanishing on all simplices with image in $B$, i.e. a relative cocycle of
+  $(X,B)$ (in degree $0$ one directly gets $R\varphi = 0$).
+  \item \textbf{Bijectivity of the natural map} (\texttt{thickenMap}).
+  Since $C^n(X,B) \subseteq C^n(X,A)$ there is a natural homomorphism
+  $H^n(X,B;\mathbb{Z}_2) \to H^n(X,A;\mathbb{Z}_2)$ (literally the inclusion of kernels in degree
+  $0$, and the induced map on quotients in higher degrees). Surjectivity is step~4; injectivity
+  is step~4 applied to the difference of two representatives
+  (\texttt{relCocycle\_mem\_range\_of\_incl}). \texttt{LinearEquiv.ofBijective} (and symmetry, since
+  the target asks for $H^k(X,A) \simeq H^k(X,B)$) finishes the proof.
+\end{enumerate}
+
+\subsection*{Remarks}
+The hypothesis $h_{\mathrm{HI}}$ (homotopy invariance) is part of the interface fixed by the target
+statement but is not needed for this particular argument: only functoriality of
+\texttt{cohomologyMap} and the long exact sequence of the pair are used. All three modules of the
+card (\texttt{Vanish}, \texttt{Restrict}, \texttt{Main}) are free of \texttt{sorry},
+\texttt{axiom} and other prohibited constructs.
