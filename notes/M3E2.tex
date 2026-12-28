@@ -1,0 +1,22 @@
+\section*{M3E2: reverse-prism cochain homotopy}
+
+This card follows A.~Hatcher, \emph{Algebraic Topology}, \S3.2, Theorem~3.11
+(the prism operator in the proof of graded commutativity of the cup product),
+specialised to coefficients in \(\mathbb{Z}/2\).
+
+The locked target is \texttt{ReverseHomotopyBundle}: there exists a degree
+\(-1\) operator \(H\) on mod~2 singular cochains with
+\[
+  \delta H + H\delta = \rho^* + \mathrm{id}.
+\]
+The shared reverse-prism maps and the dual operator \(H\) are recorded in
+\texttt{Specs/ReversePrism.lean}. The identity is split into two independent
+degree blocks:
+\begin{itemize}
+  \item \texttt{M3E2A}: the identity on \(1\)-cochains
+    (\texttt{DegreeOneReverseHomotopy});
+  \item \texttt{M3E2B}: the identity on cochains of degree at least \(2\)
+    (\texttt{HigherReverseHomotopy}).
+\end{itemize}
+The present file instantiates \(H\) by the dual reverse-prism operator and
+invokes the two child contracts.
