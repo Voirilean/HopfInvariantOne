@@ -72,6 +72,7 @@ import HopfInvariantOne.Specs.HopfConstructionAux
 import HopfInvariantOne.Specs.HopfCupSquareAux
 import HopfInvariantOne.Specs.HopfInvariantOneGoal
 import HopfInvariantOne.Specs.M2D1Aux
+import HopfInvariantOne.Specs.MayFiltration
 import HopfInvariantOne.Specs.MilnorPairingMatrix
 import HopfInvariantOne.Specs.MilnorSeqFacts
 import HopfInvariantOne.Specs.ReversePrism
