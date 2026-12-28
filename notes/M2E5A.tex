@@ -1,0 +1,10 @@
+\section*{M2E5A: Cobar Exhaustion $A^* = \bigcup_{n \ge 1} A_n^*$ for 2-Cochains}
+
+\textbf{Target.} For every 2-cochain $u \in F^2(A^*) = (\mathbb{Z}_2 \otimes \bar{A}^*) \otimes \bar{A}^*$, there exists $n \ge 1$ such that $u \in F^2(A_n^*)$, where $A_n^* = \mathbb{Z}_2[\xi_1, \dots, \xi_n] \subseteq A^*$ is the Milnor Hopf subalgebra dual to $Q_n$ (Adams 1960, \S 2.5, p.~49).
+
+\textbf{Proof Outline.}
+\begin{enumerate}
+  \item \emph{Monotonicity:} For $m \le n$, the generating set $\{\xi_1, \dots, \xi_m\}$ is contained in $\{\xi_1, \dots, \xi_n\}$, giving $A_m^* \subseteq A_n^*$ and hence $F^2(A_m^*) \subseteq F^2(A_n^*)$.
+  \item \emph{Polynomial exhaustion:} By structural induction on $p \in \mathbb{Z}_2[\xi_1, \xi_2, \dots]$ (\texttt{MvPolynomial.induction\_on}), constants lie in $A_0^*$, sums lie in $A_{\max(n_1,n_2)}^*$ by monotonicity, and multiplying $p \in A_n^*$ by $\xi_k$ lands in $A_{\max(n,k)}^*$.
+  \item \emph{Tensor exhaustion:} By nested \texttt{TensorProduct.induction\_on} on $u \in (\mathbb{Z}_2 \otimes \bar{A}^*) \otimes \bar{A}^*$, pure tensors $(r \otimes a) \otimes b = r \cdot ((1 \otimes a) \otimes b)$ lie in $F^2(A_{\max(1, n_1, n_2)}^*)$, and finite sums are absorbed via monotonicity and taking maxima of indices.
+\end{enumerate}
