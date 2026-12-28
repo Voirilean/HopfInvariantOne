@@ -2,6 +2,7 @@
 import HopfInvariantOne.Impl.Cohomology.CupComm.CupReverse
 import HopfInvariantOne.Impl.Cohomology.CupComm.Descent
 import HopfInvariantOne.Impl.Cohomology.CupComm.PrismDegreeOne
+import HopfInvariantOne.Impl.Cohomology.CupComm.PrismHigher
 import HopfInvariantOne.Impl.Cohomology.CupComm.ReverseChain
 import HopfInvariantOne.Impl.Cohomology.CupStruct.Main
 import HopfInvariantOne.Impl.Cohomology.Excision.Algebra

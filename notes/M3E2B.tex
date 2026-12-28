@@ -1,0 +1,58 @@
+\section*{M3E2B: Higher-Degree Reverse-Prism Cochain Homotopy}
+
+\textbf{Target.} For every topological space $X$, every $n\ge 0$ and every mod~2 singular cochain
+$\varphi \in C^{n+2}(X;\mathbb{Z}_2)$,
+\[
+  \rho^{n+2}\varphi + \varphi
+    = \delta^{n+1}\bigl(H^{n+1}\varphi\bigr)
+      + H^{n+2}\bigl(\delta^{n+2}\varphi\bigr),
+\]
+where $\rho$ is vertex reversal and $H^k$ is the dual reverse-prism operator from
+\texttt{Specs/ReversePrism.lean}. This is the degree $\ge 2$ block of the mod~2 specialization of
+Hatcher, \emph{Algebraic Topology}, \S3.2, Theorem~3.11, whose chain-level prism identity is
+$\partial P + P\partial = \rho - 1$ (all signs are $1$ in $\mathbb{Z}/2$).
+
+\textbf{Formal proof outline.}
+\begin{enumerate}
+  \item \emph{Vertices and affineness.}
+        For the standard simplex $\Delta^m$ we define its vertices
+        $\mathrm{vtx}\,m\,j\in \Delta^m$ ($j\in \mathrm{Fin}(m+1)$) and prove that
+        face maps send vertices to vertices via $\mathrm{succAbove}$
+        ($\mathrm{faceMap}_i(\mathrm{vtx}\,r)=\mathrm{vtx}(i.\mathrm{succAbove}\,r)$),
+        while the reverse-prism affine map $\mathrm{revPrism}_k:\Delta^{m}\to\Delta^{m-1}$
+        acts on vertices by
+        \[
+          v_r\longmapsto
+          \begin{cases}
+            v_r, & r<k,\\
+            v_k, & r=k \text{ or } r=m,\\
+            v_{m-1+k-r}, & k<r\le m-1.
+          \end{cases}
+        \]
+        Both maps are affine in barycentric coordinates, and affineness is preserved by composition.
+        Hence two composites of face and reverse-prism maps are equal as soon as their vertex
+        actions agree (\texttt{affine\_faceMap}, \texttt{affine\_revPrismMap},
+        \texttt{Aff.comp}, \texttt{eq\_of\_vtx\_eq}).
+  \item \emph{Composite vertex identities (Hatcher's cancellation).}
+        Writing $A(i,k)=\mathrm{faceMap}_i\circ\mathrm{revPrism}_k$ and
+        $B(j,a)=\mathrm{revPrism}_j\circ\mathrm{faceMap}_a$, vertex comparison gives
+        \begin{align*}
+          A(i,k) &= B(k+1,i) &&\text{if } i\le k,\\
+          A(i,k) &= B\bigl(k,\;n+3+k-i\bigr) &&\text{if } k<i,\\
+          B(j,j) &= B(j-1,n+3) &&\text{if } j\ge 1,\\
+          B(0,0) &= \mathrm{reverseMap}_{n+2},\\
+          B(n+2,n+3) &= \mathrm{id}_{\Delta^{n+2}}.
+        \end{align*}
+  \item \emph{Sum cancellation in $\mathbb{Z}/2$.}
+        Evaluating on a singular $(n+2)$-simplex $\sigma$ and expanding the two coboundary/prism
+        sums produces the double sums over $A(i,k)$ and $B(j,a)$. Splitting the $A$-sum according to
+        $i\le k$ or $k<i$ and the $B$-sum into the four regions $a<j$, $j<a<n+3$, $a=j$, $a=n+3$,
+        the identities above identify the first two pieces with the corresponding $B$-pieces, pair
+        the diagonal $B(j,j)$ with $B(j-1,n+3)$, and leave only the two unpaired endpoints
+        $B(0,0)=\rho$ and $B(n+2,n+3)=\mathrm{id}$. Since each paired contribution cancels in
+        characteristic $2$, the total equals $\varphi(\sigma\circ\mathrm{rev}_{n+2})+\varphi(\sigma)$.
+\end{enumerate}
+
+All steps are formalized in
+\texttt{src/HopfInvariantOne/Impl/Cohomology/CupComm/PrismHigher.lean}, with main theorem
+\texttt{PrismHigher.identity}.
