@@ -1,0 +1,19 @@
+\section*{M3E1: Vertex Reversal Is a Mod 2 Cochain Map}
+
+We prove \texttt{ReverseChainMapBundle}, showing that the dual vertex-reversal operator
+$\rho^n : C^n(X;\mathbb{Z}_2) \to C^n(X;\mathbb{Z}_2)$, $(\rho^n\varphi)(\sigma) = \varphi(\sigma \circ \mathrm{rev}_n)$,
+commutes with the mod~2 singular coboundary $\delta^n$.
+
+\paragraph{Key geometric identity.}
+On standard simplices, the face map $d_i : \Delta^n \to \Delta^{n+1}$ induced by
+$\mathrm{succAbove}(i)$ satisfies
+\[
+  \mathrm{rev}_{n+1}(i.\mathrm{succAbove}(a)) = i.\mathrm{rev}.\mathrm{succAbove}(a.\mathrm{rev})
+\]
+for all $i \in \mathrm{Fin}(n+2)$ and $a \in \mathrm{Fin}(n+1)$. Reindexing the barycentric
+coordinate sum by $\mathrm{Fin.revPerm}$ yields
+\[
+  d_i \circ \mathrm{rev}_n = \mathrm{rev}_{n+1} \circ d_{i.\mathrm{rev}}.
+\]
+Summing over $i \in \mathrm{Fin}(n+2)$ and reindexing by $\mathrm{Fin.revPerm}$ gives
+$\delta^n(\rho^n \varphi) = \rho^{n+1}(\delta^n \varphi)$.
