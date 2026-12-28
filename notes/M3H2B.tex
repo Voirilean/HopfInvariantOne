@@ -1,0 +1,20 @@
+\section*{M3H2B: Vanishing of $H^n(D^{2n}, S^{2n-1}; \mathbb{Z}_2)$ and $H^{n+1}(D^{2n}, S^{2n-1}; \mathbb{Z}_2)$}
+
+\subsection*{Goal}
+Given the Eilenberg--Steenrod homotopy invariance (\texttt{hHI}), pair long exact sequence (\texttt{hLES}), and sphere cohomology (\texttt{hSPH}) bundles, prove that for every $n \ge 2$,
+\[
+H^n(D^{2n}, \partial D^{2n}; \mathbb{Z}_2) = 0 \qquad\text{and}\qquad H^{n+1}(D^{2n}, \partial D^{2n}; \mathbb{Z}_2) = 0,
+\]
+where $D^{2n} = \texttt{ClosedBall (2n - 1 + 1)}$ and $\partial D^{2n} = \operatorname{range}(\texttt{sphereToClosedBall (2n - 1)})$.
+
+\subsection*{Proof}
+\begin{enumerate}
+  \item \emph{Point cohomology:} For every $k \ge 0$, the space $\texttt{PUnit}$ has a unique singular $k$-simplex $\sigma_k$, and the mod~2 coboundary satisfies $(\delta^k \varphi)(\sigma_{k+1}) = (k + 2)\,\varphi(\sigma_k)$ in $\mathbb{Z}_2$. When $k + 1$ is odd, $k + 3$ is odd so every $(k+1)$-cocycle vanishes; when $k + 1$ is even, $k + 2$ is odd so every $(k+1)$-cocycle is the coboundary of a constant $k$-cochain. Hence $H^{k+1}(\texttt{PUnit}; \mathbb{Z}_2) = 0$ for all $k \ge 0$.
+  \item \emph{Contractibility of the closed ball:} The straight-line homotopy $H(t, x) = (1 - t)x$ contracts $D^{2n}$ to $0$, so \texttt{hHI} implies $H^{k+1}(D^{2n}; \mathbb{Z}_2) = 0$ for all $k \ge 0$.
+  \item \emph{Boundary identification:} The map $\texttt{sphereToClosedBall (2n - 1)}$ corestricts to a continuous bijection from the compact sphere $S^{2n-1}$ onto the Hausdorff subspace $\partial D^{2n} \subset D^{2n}$, hence a homeomorphism $S^{2n-1} \cong \partial D^{2n}$.
+  \item \emph{Pair long exact sequence:} For $m \in \{n - 1, n\}$, since $n \ge 2$ we have $1 \le m < 2n - 1$, so \texttt{hSPH} gives $H^m(\partial D^{2n}; \mathbb{Z}_2) \cong H^m(S^{2n-1}; \mathbb{Z}_2) = 0$. Exactness of
+  \[
+  H^m(\partial D^{2n}; \mathbb{Z}_2) \xrightarrow{\;\delta\;} H^{m+1}(D^{2n}, \partial D^{2n}; \mathbb{Z}_2) \longrightarrow H^{m+1}(D^{2n}; \mathbb{Z}_2) = 0
+  \]
+  forces $H^{m+1}(D^{2n}, \partial D^{2n}; \mathbb{Z}_2) = 0$. Taking $m = n - 1$ and $m = n$ yields both vanishings.
+\end{enumerate}
