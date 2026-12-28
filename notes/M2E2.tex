@@ -1,0 +1,51 @@
+\section*{M2E2: Cobar Identity $h_{i+2}^2 h_i = 0$ in $H^3(A)$ (Adams 1960, Theorem 2.5.1(3))}
+
+\subsection*{Delivered Declaration}
+\begin{itemize}
+  \item \texttt{HopfInvariantOne.Impl.ExtCobar.Part3Rel2.theorem\_rel2}:
+  for every $i \in \mathbb{N}$,
+  \[
+    \operatorname{cobarCup}\; 1\; 2\; (h_{i+2})\; (\operatorname{cobarCup}\; 1\; 1\; (h_{i+2})\; (h_i)) = 0
+    \quad \text{in } H^3(A).
+  \]
+\end{itemize}
+
+\subsection*{Proof Summary}
+Following J.\,F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), Theorem 2.5.1(3), p.\,45, we work in the mod $2$ cobar
+complex $F(A^*)$ on the augmentation ideal $\bar{A}^*$ of the Milnor dual Steenrod algebra.
+For $k \in \mathbb{N}$, write
+\[
+  x_k = \xi_1^{2^k}, \qquad y_k = \xi_2^{2^k}, \qquad z_k = \xi_3^{2^k} \in \bar{A}^*.
+\]
+Because the ground field is $\mathbb{Z}/2$, raising the Milnor coproduct formulas to the
+$2^k$-th power yields the reduced coproducts:
+\begin{align*}
+  \bar{\varphi}^*(x_k) &= 0, \\
+  \bar{\varphi}^*(y_k) &= x_{k+1} \otimes x_k, \\
+  \bar{\varphi}^*(z_k) &= y_{k+1} \otimes x_k + x_{k+2} \otimes y_k.
+\end{align*}
+Using the algebra homomorphism property of $\varphi^*$ together with $x_{i+1}^2 = x_{i+2}$,
+we compute the reduced coproducts of the products $x_{i+1} x_i$ and $x_{i+1} y_i$:
+\begin{align*}
+  \bar{\varphi}^*(x_{i+1} x_i) &= x_{i+1} \otimes x_i + x_i \otimes x_{i+1}, \\
+  \bar{\varphi}^*(x_{i+1} y_i) &= x_{i+2} \otimes x_i + x_{i+1} \otimes y_i + y_i \otimes x_{i+1} + x_{i+1} \otimes (x_{i+1} x_i).
+\end{align*}
+Define the explicit $2$-cochain $b \in F^2(A^*)$ by
+\[
+  b = [x_{i+2} \mid x_{i+1} y_i] + [y_{i+1} \mid y_i] + [z_i \mid x_{i+1}] + [y_{i+1} \mid x_{i+1} x_i].
+\]
+Applying the cobar differential $\delta^2([u \mid v]) = [\bar{\varphi}^*(u) \mid v] + [u \mid \bar{\varphi}^*(v)]$
+to each of the four summands gives:
+\begin{align*}
+  \delta^2([x_{i+2} \mid x_{i+1} y_i]) &= [x_{i+2} \mid x_{i+2} \mid x_i] + [x_{i+2} \mid x_{i+1} \mid y_i] + [x_{i+2} \mid y_i \mid x_{i+1}] + [x_{i+2} \mid x_{i+1} \mid x_{i+1} x_i], \\
+  \delta^2([y_{i+1} \mid y_i]) &= [x_{i+2} \mid x_{i+1} \mid y_i] + [y_{i+1} \mid x_{i+1} \mid x_i], \\
+  \delta^2([z_i \mid x_{i+1}]) &= [y_{i+1} \mid x_i \mid x_{i+1}] + [x_{i+2} \mid y_i \mid x_{i+1}], \\
+  \delta^2([y_{i+1} \mid x_{i+1} x_i]) &= [x_{i+2} \mid x_{i+1} \mid x_{i+1} x_i] + [y_{i+1} \mid x_{i+1} \mid x_i] + [y_{i+1} \mid x_i \mid x_{i+1}].
+\end{align*}
+Summing the four equations in characteristic $2$, every term except $[x_{i+2} \mid x_{i+2} \mid x_i]$
+appears exactly twice and cancels, leaving
+\[
+  \delta^2(b) = [x_{i+2} \mid x_{i+2} \mid x_i].
+\]
+Hence the cocycle representing $h_{i+2}^2 h_i$ is a coboundary, so $h_{i+2}^2 h_i = 0$ in $H^3(A)$.
