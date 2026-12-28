@@ -1,0 +1,8 @@
+\section{M2E3C2: May $E_2^{s=2}$ Vanishing in Internal Degrees $2^i + 2^j + 2^k$ ($j \ge i+3$)}
+
+We formalize \texttt{MayE2VanishingBundle} in \texttt{src/HopfInvariantOne/Impl/ExtCobar/MayE2Vanishing/Main.lean}.
+
+\begin{enumerate}
+  \item \textbf{Weight $4$ non-membership}: Every weight-$4$ generator pair in $\mathrm{MayE1}_2$ has the form $s(h_{2,r}, h_{1,s})$, whose $d_1$-image is the triple $\{h_{1,s}, h_{1,r+1}, h_{1,r}\}$ containing two adjacent indices. For an admissible triple $t = (i,j,k)$ with $i + 3 \le j$, no two of $\{i, j, k\}$ differ by $1$, so the coefficient of $\mathrm{mayTripleClass}(t)$ in $d_1(z)$ is always $0 \ne 1$.
+  \item \textbf{Weight $p \ge 5$ exactness}: Using $\deg(h_{n,r}) = 2^{n+r} - 2^r$, a direct $2$-adic classification of $(2^{v_1} - 2^{u_1}) + (2^{v_2} - 2^{u_2}) = 2^i + 2^j + 2^k$ ($i + 3 \le j \le k$, $k \ne j + 1$) shows that no weight-$p \ge 5$ pairs exist when $j < k$, while when $j = k$ the only candidates are $q_0 = s(h_{2,i-1}, h_{j+2-i, i-1})$ (at weight $2(j-i)+6$ for $i > 0$) and $q_1 = s(h_{2,i}, h_{j-i, i+1})$, $q_2 = s(h_{j+1-i,i}, h_{1,i+1})$ (at weight $2(j-i)+2$). Evaluating $d_1(z)$ on explicit test triples $T_0, T_1, T_2$ forces $z = 0$, so $u = 0$ witnesses exactness.
+\end{enumerate}
