@@ -1,0 +1,20 @@
+\section*{Outer cup-$i$ expansion}
+
+The implemented declaration is
+\texttt{cartanTerm1\_eq\_quadrupleSum}. It identifies the outer cup-$i$
+term with the explicit sum over the outer faces $U,V$ and the two inner
+cup-$0$ face pairs $(A_0,B_0)$ and $(A_1,B_1)$.
+
+\paragraph{Reference.} A. M. Medina-Mardones, \emph{An effective proof of
+the Cartan formula: the even prime}, arXiv:1907.12113, \S 3.1, Lemma 4,
+equation (7). The paper evaluates $(23)F(\widetilde{x}_i)$ on
+$\alpha\otimes\alpha\otimes\beta\otimes\beta$ as
+$(\alpha\smile_0\beta)\smile_i(\alpha\smile_0\beta)$.
+
+\paragraph{Formal proof.} Unfolding \texttt{cupIComb} exposes the outer
+regular-pair condition and the two inner regular-pair sums. Distributing the
+product of finite sums with \texttt{Fintype.sum\_mul\_sum} produces the six
+face indices. The conjunction of their cardinality and regular-pair
+conditions is exactly \texttt{CartanQuadrupleValid}; commutativity and
+associativity of multiplication in $\mathbb{Z}/2$ identify the coefficient
+products. No cocycle hypotheses are needed for this finite-sum identity.
