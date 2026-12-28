@@ -1,0 +1,9 @@
+\section*{M3H3C2A: Small-Chains Isomorphism for Open Triads}
+
+We prove \texttt{OpenTriadSmallBundle}: for any topological space $X$, open subsets $U, V \subseteq X$, and degree $k \in \mathbb{N}$, the inclusion of cochain complexes $C^*(X, U \cup V; \mathbb{Z}_2) \hookrightarrow C^*(X, U; \mathbb{Z}_2) \cap C^*(X, V; \mathbb{Z}_2)$ induces an isomorphism in cohomology:
+\[
+  \mathrm{relSumToRelMap}_k : H^k(X, U \cup V; \mathbb{Z}_2) \xrightarrow{\;\sim\;} H^k(C^*(X, U) \cap C^*(X, V); \mathbb{Z}_2).
+\]
+
+\paragraph{Method.}
+Using the barycentric subdivision operator $S$, chain homotopy $T$, iterated homotopy $D_m$, and Lebesgue-number shrinking lemma \texttt{barySubdiv\_small\_cover} from \texttt{HopfInvariantOne.Impl.Cohomology.Excision}, we assign to each singular simplex $\sigma : \Delta^n \to X$ a face-monotone subdivision index $m(\sigma)$ that vanishes whenever $\mathrm{im}(\sigma) \subseteq U$ or $\mathrm{im}(\sigma) \subseteq V$, and guarantees that $S^{m(\sigma)}(\sigma)$ is $(U, V)$-small whenever $\mathrm{im}(\sigma) \subseteq U \cup V$. The resulting chain map $\rho : C_*(X) \to C_*(X)$ and chain homotopy $D : C_*(X) \to C_{*+1}(X)$ satisfy $\partial D + D \partial = \mathrm{id} + \rho$, preserve $C_*(U \cup V)$, vanish (for $D$) on $C_*(U)$ and $C_*(V)$, and map $C_*(U \cup V)$ into $C_*(U) + C_*(V)$. Dualizing yields a cochain homotopy inverse to the inclusion on both complexes, hence bijectivity on $H^k$ for all $k \ge 0$.
