@@ -1,0 +1,49 @@
+\section*{Flatten table-word actions into indexed valid cuts}
+
+The implemented declaration is
+\texttt{trFSum\_eq\_tableRedCutSum}: for all $p,q,K\in\mathbb{N}$ and
+coefficient functions
+$a,b : \mathcal{P}(\mathrm{Fin}(p+q+K+1)) \to \mathbb{Z}/2\mathbb{Z}$,
+\[
+  \operatorname{trFSum} p q K a b = \operatorname{tableRedCutSum} p q K a b .
+\]
+
+\paragraph{Definitions.}
+On the left, $\operatorname{trFSum}$ is the sum of
+$\operatorname{wordAction} s\,p\,q\,(p+q+K+1)\,a\,b$ over the list of
+table-reduction words $\operatorname{trFWords}(p+q-K)$, with the additive
+structure of $\mathbb{Z}/2\mathbb{Z}$.  On the right,
+$\operatorname{tableRedCutSum}$ is the finite sum over the sigma type
+$\operatorname{TableRedCutData} p q K$ of pairs $(j,t)$ where
+$j : \mathrm{Fin}\,(\operatorname{trFWords}(p+q-K)).\mathrm{length}$ indexes a
+word and $t$ is a valid cut vector satisfying
+$\operatorname{tableRedCutValid}$, weighted by
+$\operatorname{tableRedQuadrupleWeight}$ evaluated on the four faces
+$\operatorname{wordUnion} s\,t\,f_0,\ldots,f_3$.  The index $j$ records the
+position in the word list rather than membership, so list multiplicities are
+preserved.
+
+\paragraph{Reference.} A. M. Medina-Mardones, \emph{An effective proof of the
+Cartan formula: the even prime}, arXiv:1907.12113, Lemma 4, equation (7);
+this is the finite-sum expansion stage of the table-reduction computation.
+
+\paragraph{Formal proof.}
+\begin{enumerate}
+  \item \texttt{list\_sum\_map\_eq\_fin\_sum} converts the list sum
+  $(l.\mathrm{map}\,g).\mathrm{sum}$ into the finset sum
+  $\sum_{j : \mathrm{Fin}\,l.\mathrm{length}} g(l.\mathrm{get}\,j)$ by
+  induction on $l$ and \texttt{Fin.sum\_univ\_succ}.
+  \item For $N=p+q+K+1>0$, \texttt{wordAction\_eq} removes the positivity
+  guard of \texttt{wordAction} and identifies its validity condition with
+  \texttt{tableRedCutValid}: the endpoint equations in $\mathrm{Fin}\,N$ are
+  rewritten as value equalities via \texttt{Fin.ext\_iff}, and the remaining
+  conditions coincide definitionally.  Then
+  \texttt{sum\_ite\_eq\_subtype} rewrites the conditional sum over cut
+  functions as a sum over the subtype of valid cut vectors.
+  \item \texttt{fintype\_sum\_sigma} splits the sum over
+  $\operatorname{TableRedCutData}$ into the outer word index and the inner
+  valid cut subtype.  Unfolding \texttt{tableRedWord},
+  \texttt{tableRedCutQuadruple} and \texttt{tableRedQuadrupleWeight}
+  identifies the summands with those produced by \texttt{wordAction}.
+\end{enumerate}
+No cocycle hypotheses are needed: this is a purely finite-sum identity.
