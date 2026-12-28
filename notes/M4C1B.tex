@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Notes for card M4C1B: Analytic translation of the Cartan formula}
+\author{Hopf Invariant One project}
+\date{}
+
+\begin{document}
+\maketitle
+
+\paragraph{Paper references.}
+This card formalizes the analytic translation step in the effective proof of the
+Cartan formula for Steenrod squares:
+\begin{itemize}
+  \item A. M. Medina-Mardones, \emph{An effective proof of the Cartan formula:
+  the even prime}, J. Pure Appl. Algebra 224 (2020), arXiv:1907.12113,
+  Theorem 10 (cochain-level Cartan coboundary).
+  \item N. E. Steenrod, \emph{Products of cocycles and extensions of mappings},
+  Ann. of Math. 48 (1947), p.~293 (the explicit $i$-regular pairs defining
+  the cup-$i$ products).
+\end{itemize}
+
+\section*{Statement}
+
+The file
+\texttt{src/HopfInvariantOne/Impl/SteenrodSquares/Cartan/Coboundary/Translation.lean}
+proves
+\[
+  \texttt{HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.comb\_to\_coboundary}
+  : \mathsf{CombCartanWitnessStatement} \longrightarrow \mathsf{CartanCoboundaryStatement}.
+\]
+Here
+\begin{itemize}
+  \item $\mathsf{CombCartanWitnessStatement}$ (in
+  \texttt{Specs/SteenrodSquaresCartanComb.lean}) states that for every
+  $p,q,K$ with $K \le p+q$ and $p+q+K > 0$, the combinatorial Cartan defect
+  $\mathsf{cartanDefectComb}$ on $\mathrm{Fin}(p+q+K+1)$ admits a local
+  witness function $F$ on the cocycle data of a single
+  $(p+q+K-1)$-simplex;
+  \item $\mathsf{CartanCoboundaryStatement}$ (in
+  \texttt{Specs/SteenrodSquaresCartan.lean}) states that for every
+  cocycle pair $(\alpha,\beta)$ of degrees $p,q$, the cochain-level Cartan
+  defect $\mathsf{cartanDefect}$ in degree $p+q+K$ is a coboundary in
+  degree $p+q+K-1$.
+\end{itemize}
+The bundles \texttt{CupIBasicBundle} and \texttt{CupICoboundaryBundle} are
+simply passed through: the cochain-level defect is phrased with the explicit
+\texttt{cupI} and \texttt{cupCochain} formulas, and the translation uses only
+the cocycle equations $\delta \alpha = \delta \beta = 0$.
+
+\section*{Proof outline}
+
+\begin{enumerate}
+  \item \emph{Face data and cocycle relations.}
+  For a simplex $\tau$ of degree $N$, a cochain $\varphi$ of degree $r$ and a
+  vertex subset $S \subseteq \mathrm{Fin}(N+1)$ of cardinal $r+1$, define
+  \[
+    \mathrm{faceData}(r,\varphi,\tau)(S)
+      = \varphi\bigl(\tau \circ \mathrm{faceOfSubset}(S)\bigr).
+  \]
+  The simplicial cocycle equation for $\varphi$ implies that
+  $\mathrm{faceData}(r,\varphi,\tau)$ satisfies
+  $\mathsf{IsCocycleData}$ in \texttt{Specs/SteenrodSquaresCartanComb.lean}.
+  This is used to feed the witness $F$ with valid cocycle data for the
+  $p$- and $q$-cochains separately.
+
+  \item \emph{Expansion of \texttt{cupI} into $i$-regular pairs.}
+  We prove a face-level expansion:
+  \[
+    \mathrm{cupI}(i,r,s,\varphi,\psi)
+      \bigl(\sigma \circ \mathrm{faceOfSubset}(W)\bigr)
+    = \mathrm{cupIComb}\bigl(i,r,s,\mathrm{faceData}(r,\varphi,\sigma),
+        \mathrm{faceData}(s,\psi,\sigma),W\bigr).
+  \]
+  The proof uses the set-theoretic characterization of $i$-regular pairs
+  $\mathsf{IsRegularPair}$ (the same characterization as
+  \texttt{isRegular\_iff} in
+  \texttt{Impl/SteenrodSquares/Coboundary/Main.lean}) together with the
+  compatibility of subset faces under order embeddings and face maps
+  (\texttt{faceMap\_comp\_faceOfSubset},
+  \texttt{faceOfSubset\_comp\_faceOfSubset},
+  \texttt{castSimplex\_comp\_faceOfSubset}).
+
+  \item \emph{The pointwise analytic--combinatorial identity.}
+  Evaluating both sides at a simplex $\sigma$ of degree $p+q+K$, we prove
+  \[
+    \mathsf{cartanDefect}(p,q,K,\alpha,\beta)(\sigma)
+    = \mathsf{cartanDefectComb}\bigl(p,q,K,
+        \mathrm{faceData}(p,\alpha,\sigma),
+        \mathrm{faceData}(q,\beta,\sigma)\bigr).
+  \]
+  The first summand is handled by the face expansion applied to the outer
+  cup-$i$ product; the second summand uses the identification of the front
+  and back faces of $\sigma$ with the filtered vertex subsets
+  $\{x : x \le p+t\}$ and $\{x : p+t \le x\}$ appearing in
+  $\mathsf{cartanDefectComb}$.  The reparametrizations along degree identities
+  are handled by the order-equivariance of \texttt{cupIComb}.
+
+  \item \emph{Assembly.}
+  Let $n = p+q+K-1$ and choose a proof $n+1 = p+q+K$.  For a simplex $\tau$
+  of degree $n$, define
+  \[
+    D(\tau) = F\bigl(
+      \mathrm{restrictFaceData}(p,\alpha,\tau),
+      \mathrm{restrictFaceData}(q,\beta,\tau)\bigr),
+  \]
+  where $\mathrm{restrictFaceData}$ identifies the vertices of $\tau$ with
+  $\mathrm{Fin}(p+q+K)$ via the canonical equality of finite sets.  The face
+  compatibility lemma
+  $\mathrm{restrictFaceData}(\sigma \circ \delta_v)
+    = \mathrm{restrictData}(v)(\mathrm{faceData}(\sigma))$
+  shows that
+  \[
+    (\delta D)(\sigma)
+      = \sum_v F\bigl(\mathrm{restrictData}(v)(\mathrm{faceData}(\alpha,\sigma)),
+         \mathrm{restrictData}(v)(\mathrm{faceData}(\beta,\sigma))\bigr).
+  \]
+  The witness property of $F$ identifies this alternating sum with
+  $\mathsf{cartanDefectComb}$, and the pointwise identity above identifies it
+  with $\mathsf{cartanDefect}(\sigma)$.  Thus $D$ is the required coboundary.
+\end{enumerate}
+
+\paragraph{Verification status.}
+The module compiles cleanly under the project's Lean~4.16 toolchain; the
+project source check, module check, full build of \texttt{Targets.M4C1B},
+and the axiom audit all passed, with no \texttt{sorry}, \texttt{admit},
+\texttt{axiom}, or \texttt{native\_decide}.
+
+\end{document}
