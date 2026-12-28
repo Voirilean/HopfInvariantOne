@@ -143,6 +143,7 @@ import HopfInvariantOne.Specs.MilnorPairingMatrix
 import HopfInvariantOne.Specs.MilnorSeqFacts
 import HopfInvariantOne.Specs.ProjectiveSpaces
 import HopfInvariantOne.Specs.ProjectiveSpacesSplit
+import HopfInvariantOne.Specs.RPInf
 import HopfInvariantOne.Specs.ReversePrism
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SteenrodAlgebra
