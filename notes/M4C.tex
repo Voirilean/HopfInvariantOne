@@ -1,0 +1,78 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb}
+\title{Card M4C: the Cartan formula for Steenrod squares from cup-$i$ products}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Statement.}
+Given \texttt{hb : CupIBasicBundle}, \texttt{hc : CupICoboundaryBundle},
+\texttt{S : SteenrodSquareOperations} and
+\texttt{hS : SqAgreesWithCupI hc S}, we prove
+\texttt{SteenrodCartanAxiom S}:
+\[
+  Sq^K([\alpha][\beta])
+  = \sum_{a+b=K} Sq^a([\alpha])\,Sq^b([\beta])
+  \qquad (\deg\alpha = p,\ \deg\beta = q).
+\]
+
+\paragraph{Literature alignment.}
+The route follows A.~M.~Medina-Mardones, \emph{An effective proof of the Cartan
+formula: the even prime}, J. Pure Appl. Algebra 224 (2020), 106444,
+arXiv:1907.12113 (Theorem 10, Lemmas 4 and 5), together with Steenrod's original
+cup-$i$ products (N.~E.~Steenrod, \emph{Products of cocycles and extensions of
+mappings}, Ann. of Math. 48 (1947), 290--320) and the coboundary identities of
+Medina-Mardones, arXiv:1810.06505, \S2.1, \S9.1. The local copy of the former
+paper is \texttt{docs/shared/papers/MedinaMardones2019-EffectiveCartanFormula.pdf};
+the explicit subset formula is formalised in
+\texttt{Specs/SteenrodSquaresCupI.lean}.
+
+\paragraph{Reduction.}
+Write $x = [\alpha]$, $y = [\beta]$ with $\alpha \in Z^p(X;\mathbb{Z}_2)$,
+$\beta \in Z^q(X;\mathbb{Z}_2)$ (surjectivity of \texttt{toCohomologyClass}).
+By \texttt{hS} and \texttt{hb.aw},
+\[
+  Sq^K(xy) = \big[(\alpha\smile_0\beta)\smile_{p+q-K}(\alpha\smile_0\beta)\big]
+\]
+when $K \le p+q$, while $Sq^K(xy)=0$ for $K>p+q$. For $a+b=K$, the term
+$Sq^a(x)\,Sq^b(y)$ is represented by
+\[
+  \big[(\alpha\smile_{p-a}\alpha)\smile_0(\beta\smile_{q-b}\beta)\big]
+\]
+when $a\le p$ and $b\le q$, and vanishes otherwise by the above-degree clause
+of \texttt{SqAgreesWithCupI} and bilinearity of the cup product. Hence it
+remains to express the Cartan defect
+\[
+  (\alpha\smile_0\beta)\smile_{p+q-K}(\alpha\smile_0\beta)
+  + \sum_{\substack{a+b=K\\ a\le p,\ b\le q}}
+     (\alpha\smile_{p-a}\alpha)\smile_0(\beta\smile_{q-b}\beta)
+\]
+as the coboundary of a cochain in degree $p+q+K-1$. This is the content of the
+flat child card \texttt{M4C1} (\texttt{CartanCoboundaryStatement} in
+\texttt{Specs/SteenrodSquaresCartan.lean}). The present file proves the
+cohomological assembly: it derives the vanishing of the class of the defect
+from the child statement, identifies both sides with cohomology classes of the
+above cochains, and separates the degree-zero case $p=q=K=0$ (where the defect
+vanishes pointwise inside $\mathbb{Z}_2$, using \texttt{hb.sq\_zero\_cochain}
+and \texttt{hb.aw}).
+
+\paragraph{Degree bookkeeping.}
+All degree transports are handled by \texttt{cochainCast} and
+\texttt{cohomologyCast}; the key bookkeeping lemma
+\texttt{cohomologyCast\_toCohomologyClass} commutes the latter with
+\texttt{toCohomologyClass}. The defect definition uses the same casts as the
+right-hand side of \texttt{SteenrodCartanAxiom}, so the term-by-term
+comparison is definitional.
+
+\paragraph{Child cards.}
+\begin{itemize}
+\item \texttt{M4C1}: \texttt{CartanCoboundaryStatement}, i.e.\ existence of the
+  cochain Cartan coboundary $D$ with
+  $\delta D = (\alpha\smile_0\beta)\smile_{p+q-K}(\alpha\smile_0\beta)
+  + \sum_{a+b=K}(\alpha\smile_{p-a}\alpha)\smile_0(\beta\smile_{q-b}\beta)$.
+  The required construction is the explicit one of Medina-Mardones
+  (arXiv:1907.12113, Theorem 10; the explicit examples of Appendix A give the
+  values in low degrees), transcribed to the subset formula \texttt{cupI}.
+\end{itemize}
+
+\end{document}

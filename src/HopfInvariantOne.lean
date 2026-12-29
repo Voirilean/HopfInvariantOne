@@ -168,6 +168,7 @@ import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.WordAssemble
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.WordAssemblePositive
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.WordAssembleZero
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.WordCoboundary
+import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Main
 import HopfInvariantOne.Impl.SteenrodSquares.Coboundary.Main
 import HopfInvariantOne.Impl.SteenrodSquares.CupI.Main
 import HopfInvariantOne.Specs.BottomClassAux
