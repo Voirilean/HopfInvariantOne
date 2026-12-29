@@ -1,0 +1,107 @@
+\section*{Existence and parity of the two switch blocks and membership of the candidate word}
+
+The implemented declaration is
+\texttt{SurjBlockPart.surj\_block}: for all $p,q,K\in\mathbb{N}$ with
+$K\le p+q$ and $0<p+q+K$, every quadruple
+$Q=(U,V,A_0,A_1,B_0,B_1):\operatorname{CartanQuadrupleData}(\mathrm{NN}\,p\,q\,K)$
+which is compatible and satisfies $\operatorname{SurjStructure} p q K Q$ also
+satisfies $\operatorname{SurjBlock} p q K Q$.
+
+\paragraph{Definitions.}
+Write $D=\mathrm{DD}\,p\,q\,K=p+q-K$ and $N=\mathrm{NN}\,p\,q\,K=p+q+K+1$,
+and let $I=U\cap V=\operatorname{interFaces} p q K Q$.  The embedding
+$\operatorname{interEmb}:\mathrm{Fin}(D+1)\hookrightarrow\mathrm{Fin}(N)$
+enumerates $I$ increasingly whenever $|I|=D+1$ (the `card_inter' field of
+`SurjStructure').  The boundary map
+$\operatorname{bnd}:\mathrm{Fin}(D+3)\to\mathrm{Fin}(N)$ sends $0$ to $0$,
+$s\in\{1,\dots,D+1\}$ to $\operatorname{interEmb}(s-1)$, and $D+2$ to $N-1$;
+the $t$-th block ($t:\mathrm{Fin}(D+2)$) is the closed interval with endpoints
+$\operatorname{blockStart} t=\operatorname{bnd} t$ and
+$\operatorname{blockEnd} t=\operatorname{bnd}(t+1)$.  The two splitting points
+are $\operatorname{firstSplit}\in A_0\cap B_0$ and
+$\operatorname{secondSplit}\in A_1\cap B_1$.  The switch blocks
+$\operatorname{splitBlock0}$ and $\operatorname{splitBlock1}$ are the chosen
+even, respectively odd, block containing these points.  The bit string
+$\operatorname{bits}:\mathrm{List}\,\mathrm{Bool}$ of length $D$ has a
+\texttt{true} entry exactly at the two values of the switch blocks, and
+$\operatorname{candWord}=\operatorname{trFWord}(\operatorname{bits})$ is the
+candidate table-reduction word.  Finally $\operatorname{wordIdx}$ chooses an
+occurrence of $\operatorname{candWord}$ in $\operatorname{trFWords} D$.
+
+The conclusion `SurjBlock' collects:
+\begin{itemize}
+\item $(s_0)\bmod 2=0$ and $(s_1)\bmod 2=1$ for the two switch blocks;
+\item $\operatorname{blockStart} t\le \operatorname{firstSplit}\le
+  \operatorname{blockEnd} t$ for $t=\operatorname{splitBlock0}$ and the
+  analogous containment of $\operatorname{secondSplit}$ for
+  $t=\operatorname{splitBlock1}$;
+\item $\operatorname{bits}\in\operatorname{trFGoodBits} D$;
+\item $\operatorname{tableRedWord} p q K (\operatorname{wordIdx} p q K Q)
+  = \operatorname{candWord} p q K Q$;
+\item $|\operatorname{candWord} p q K Q|=D+4$.
+\end{itemize}
+
+\paragraph{Reference.}
+A.~M. Medina-Mardones, \emph{An effective proof of the Cartan formula: the
+even prime}, J. Pure Appl. Algebra 224 (2020), arXiv:1907.12113, Lemma~4
+and equation~(7), together with the explicit table-reduction word family of
+Appendix~A.  The finite combinatorics of the alternating blocks around the
+ordered intersection $U\cap V$ is the combinatorial input to the surjectivity
+step of Lemma~4.
+
+\paragraph{Formal proof.}
+\begin{enumerate}
+\item \emph{Block decomposition.}  Since `card_inter' gives $|I|=D+1$,
+  $\operatorname{interEmb}$ is the increasing enumeration of $I$
+  (`Finset.orderEmbOfFin') and is strictly monotone.  For every
+  $x:\mathrm{Fin}(N)$ set $k(x)=|I\cap(-\infty,x)|$.  Because
+  $\operatorname{interEmb}$ is the ordered enumeration, for every
+  $r:\mathrm{Fin}(D+1)$ one has
+  $\operatorname{interEmb} r<x\iff r<k(x)$; consequently the block of index
+  $k(x)$ contains $x$ (the endpoint cases $k=0$ and $k=D+1$ are handled by
+  the boundary values $0$ and $N-1$).  If $x\in I$, say $x=\operatorname{interEmb} r$,
+  then both blocks $r$ and $r+1$ contain $x$, and these two indices have
+  opposite parity.
+\item \emph{Switch blocks.}  By `first_mem' and `mem_U', the first splitting
+  point either belongs to $I$, in which case one of the two consecutive
+  blocks $r,r+1$ is even and contains it, or it does not belong to $I$ and
+  $|I\cap(-\infty,x)|$ is even, in which case the block of that even index
+  contains it.  An identical argument using `second_mem' and `mem_V' gives an
+  odd block containing the second splitting point.  Unfolding the definitions
+  of `splitBlock0'/'splitBlock1' as choices from these existential statements
+  yields the parity and containment fields.
+\item \emph{Good bits.}  The two switch-block values have opposite parity,
+  hence are distinct.  Whether each value is $<D$ or $\ge D$, the list
+  $\operatorname{bits}=\mathrm{ofFn}$ of the predicate
+  $j=a\lor j=b$ is respectively the all-false string `zero', a single-true
+  string `singles', or a two-true string with true positions of opposite
+  parity, i.e.\ a member of the `pairs' family; in every case it belongs to
+  $\operatorname{trFGoodBits} D$.
+\item \emph{Word index.}  Membership of $\operatorname{bits}$ in
+  $\operatorname{trFGoodBits} D$ implies
+  $\operatorname{candWord}=\operatorname{trFWord}\operatorname{bits}\in
+  \operatorname{trFWords} D=(\operatorname{trFGoodBits} D).\mathrm{map}\,
+  \operatorname{trFWord}$; the definition of `wordIdx' as a choice among
+  occurrences therefore gives
+  $\operatorname{tableRedWord} p q K \operatorname{wordIdx}
+  =\operatorname{candWord}$ (the two index types agree as
+  $p+q-K=D$).
+\item \emph{Word length.}  A general lemma on `trFWord' is proved: if a bit
+  string has at most two `true' entries, then
+  $|\operatorname{trFWord}\operatorname{bits}|=|\operatorname{bits}|+4$.
+  Processing the bit string left to right along the alternating rows
+  `trRow', every `false' step appends one letter and leaves the removed set
+  unchanged, while every `true' step removes the first remaining letter of
+  the current row and appends two letters.  The removed set therefore has
+  cardinal equal to the number of `true' bits so far (at most two), so the
+  filtered current row always has at least two letters; the accumulated list
+  has length $k+\#\text{true}$ after $k$ steps, and the final row contributes
+  $4-\#\text{true}$ letters, giving total length $|\operatorname{bits}|+4$.
+  For the concrete $\operatorname{bits}$ the number of `true' entries is at
+  most two because their positions are among the two switch-block values;
+  hence $|\operatorname{candWord}|=D+4$.
+\end{enumerate}
+The proof is purely finite-set-theoretic and list-theoretic; `hQ' is only
+needed through the structural information already packaged in
+`SurjStructure' (and the hypotheses $K\le p+q$, $0<p+q+K$ are inherited from
+the target statement).
