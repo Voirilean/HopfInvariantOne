@@ -1,0 +1,18 @@
+\section{M10H\_ALG: Algebraic Indecomposability of \texorpdfstring{$\mathrm{Sq}^{2^{k+1}}$}{Sq\^{}\{2\^{}\{k+1\}\}} and \texorpdfstring{$\mathbb{C}P^\infty$}{CP\^{}\infty} Common Domain}
+
+We prove \texttt{AlgebraicReductionStatement} in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4Relation/Alg/Basic.lean}:
+\begin{enumerate}
+  \item By strong induction on $0 < d < 2^{k+1}$ using the Adem decomposability of
+        $\mathrm{Sq}^d$ for non-powers of two (\texttt{sq\_mem\_decomposable\_of\_not\_pow\_two}),
+        every element $x \in A_d$ annihilates any cohomology class $u$ satisfying
+        $\mathrm{Sq}^{2^r} u = 0$ for $0 \le r \le k$. Consequently, every $c \in A_{2^{k+1}}$
+        acts on such classes as $\lambda \cdot \mathrm{Sq}^{2^{k+1}} u$ for some
+        $\lambda \in \mathbb{Z}_2$.
+  \item On any model of $\mathbb{C}P^\infty$ satisfying \texttt{ComplexProjectiveSpaceAxioms},
+        $\mathrm{Sq}^1(y^{2^k}) = 0$ by odd-degree vanishing and
+        $\mathrm{Sq}^{2^{r'+1}}(y^{2^k}) = \binom{2^k}{2^{r'}} y^{2^k + 2^{r'}} = 0$ for
+        $r' < k$ since $(X + 1)^{2^k} = X^{2^k} + 1$ in $\mathbb{Z}_2[X]$. Thus $y^{2^k}$
+        lies in the common domain $\mathrm{InDomain}\ S\ j\ (2 \cdot 2^k)$ for every
+        $(i, j) \in \mathrm{PairIdx}\ k$.
+\end{enumerate}
