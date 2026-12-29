@@ -1,0 +1,17 @@
+\section*{Card \texttt{M4C1A2B2CD}: Validity of the constructed table-reduction cut vector}
+
+\subsection*{Literature reference}
+A.~M.~Medina-Mardones, \emph{An effective proof of the Cartan formula: the even prime}, \texttt{arXiv:1907.12113}, Lemma~4, equation~(7) (surjectivity of the correspondence between table-reduction words with valid cut vectors and compatible quadruples of faces).
+
+\subsection*{Formalized declaration}
+\begin{itemize}
+  \item \texttt{HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.SurjCutPart.surj\_cut\_valid} (verifying \texttt{CutValidClaim p q K Q} in \texttt{src/Targets/M4C1A2B2CD.lean}).
+\end{itemize}
+
+\subsection*{Proof outline}
+Let $D = p + q - K$, $N = p + q + K + 1$, $s = \mathrm{tableRedWord}(p, q, K, \mathrm{wordIdx})$, and $t = \mathrm{tableCutCand}(p, q, K, Q)$.
+\begin{enumerate}
+  \item \textbf{Block decomposition and monotonicity}: Every index $k < D + 4$ uniquely decomposes as $k = \mathrm{blockPos}(b) + r$ for a block $b \in \{0, \dots, D+1\}$ and $r < |\mathrm{blockLetters}(b)| \le 2$. On each non-split block the cut step goes from $\mathrm{blockStart}(b)$ to $\mathrm{blockEnd}(b)$, while on $\mathrm{splitBlock}_0$ (resp.\ $\mathrm{splitBlock}_1$) it splits at $\mathrm{firstSplit}$ (resp.\ $\mathrm{secondSplit}$). Combining monotonicity of $\mathrm{bnd}$ with the containment bounds in \texttt{SurjBlock} shows $t(k) \le t(k+1)$ for all $k$, hence $\mathrm{Monotone}\,t$, with endpoints $t(0) = \mathrm{bnd}(0) = 0$ and $t(D+4) = \mathrm{bnd}(D+2) = N - 1$.
+  \item \textbf{Disjointness of equal-letter intervals}: Within any single block, all letters are distinct, and letters $0, 2$ occur only in even blocks while $1, 3$ occur only in odd blocks. Hence two distinct positions $j \ne j'$ with $s(j) = s(j')$ lie in distinct blocks $b, b'$ of the same parity. Assuming $b < b'$, we have $1 \le b + 1 < b' \le D + 1$, so strict monotonicity of $\mathrm{interEmb}$ gives $\mathrm{blockEnd}(b) = \mathrm{bnd}(b+1) < \mathrm{bnd}(b') = \mathrm{blockStart}(b')$, forcing the closed intervals $\mathrm{cutInterval}(t, j)$ and $\mathrm{cutInterval}(t, j')$ to be disjoint.
+  \item \textbf{Block characterization and face cardinalities}: Using the order embedding $\mathrm{interEmb}$ of $U \cap V$ of size $D + 1$, a vertex $x \notin U \cap V$ lies in $[ \mathrm{blockStart}(b), \mathrm{blockEnd}(b) ]$ if and only if $b = |\{y \in U \cap V : y < x\}|$, while every $x \in U \cap V$ is shared by an adjacent even and odd block. Thus $U$ (resp.\ $V$) is the union of the even (resp.\ odd) blocks. Splitting even blocks at $\mathrm{firstSplit} \in [\mathrm{blockStart}(s_0), \mathrm{blockEnd}(s_0)]$ and odd blocks at $\mathrm{secondSplit} \in [\mathrm{blockStart}(s_1), \mathrm{blockEnd}(s_1)]$ identifies the four $\mathrm{wordUnion}$ sets for $f_0, f_1, f_2, f_3$ with $A_0, A_1, B_0, B_1$, respectively, yielding the four cardinality conditions $p+1, p+1, q+1, q+1$.
+\end{enumerate}
