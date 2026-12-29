@@ -1,11 +1,11 @@
 # Adams (1960) *On the Non-Existence of Elements of Hopf Invariant One* — Reference Index & Formalization Roadmap
-
+2: 
 ## Primary Reference
-
+4: 
 - **Paper**: J. F. Adams, *On the non-existence of elements of Hopf invariant one*, **Annals of Mathematics**, 2nd Ser., Vol. 72, No. 1 (July 1960), pp. 20–104.
 - **Local copy in project**: `docs/shared/papers/Adams1960-HopfInvariantOne.pdf` (86 pages including title page; paper page $p$ corresponds to PDF page $p - 18$).
 - **Note on Theorem 4.4.1**: The paper includes an **Addendum** (pp. 100–103, PDF pp. 82–85) giving a self-contained cohomological proof (attributed to Liulevicius/Browder) of Theorem 4.4.1 ($\Psi(u) = u^3$ for $u \in H^2(X; \mathbb{Z}_2)$ with $\mathrm{Sq}^1 u = 0$), which avoids Toda's homotopy calculation $\pi_6(SP^4)$ from §4.4.
-
+8: 
 ---
 
 ## Theorem & Section Cross-Reference
@@ -49,3 +49,40 @@ Wave 1 launches three fully parallel milestones with disjoint `Impl/` ownership:
   - Chapter 3: Universal examples, canonical fiberings, stable secondary cohomology operations (Axioms 1–5, **Theorems 3.6.1, 3.6.2, 3.7.1, 3.7.2, 3.9.4**).
 - **Wave 4 & `TERMINAL`**:
   - Chapter 4: $\Psi$, $\Phi_{i,j}$, **Lemmas 4.3.1–4.3.4**, **Theorem 4.4.1** (via Addendum), **Theorem 4.5.1**, **Theorem 4.6.1**, and assembly of **Theorem 1.1.1** (`HopfInvariantOneHSpaceStatement` and Theorem 1.1.1(d)).
+
+---
+
+## Errata & Corrections (machine-checked)
+
+### `Specs/Chapter2Ext.lean` :: `Theorem262Statement` is FALSE (do not use)
+
+Card `M5` ("Chapter 2 Completion: Minimal Resolution Cycles & Theorem 2.6.2") was rolled back with
+`MACHINE_REFUTED`: `HopfInvariantOne.Specs.Chapter2Ext.Theorem262Statement` requires the
+representative `pre1` of the class $(i_2^*)^{-1} h_{k-1}^{(2)}$ to lie in internal degree
+$2^{k-1}$, forgetting that the dual basis element $m_2^* \in M(k)^*$ has degree $2^k$.  Since
+$i + j = 2^{k-1}$ forces $i = 0$ (only $m_1^*$ has degree $< 2^k$), that piece is spanned by
+cochains $m_1^* \otimes w$, all killed by $i_2^*$, whereas the preimage equation demands
+$i_2^*(\text{pre1}) = m_2^* \otimes [\xi_1^{2^{k-1}}] \ne 0$ (and $i_2^* d^0 = 0$).
+
+**Corrected statement**: `src/HopfInvariantOne/Specs/Chapter2ExtCorrected.lean`
+(`Theorem262StatementCorrected`, a structure of conditions `Theorem262Conditions` on
+`Theorem262Data`), which keeps every other component of Adams's Theorem 2.6.2 and only shifts the
+internal degrees by $\deg m_2^* = 2^k$:
+
+| class | total internal degree in `C^*(M(k)^*)` |
+| --- | --- |
+| $(i_2^*)^{-1} h_{k-1}^{(2)}$ | $2^{k-1} + 2^k = 3\cdot 2^{k-1}$ |
+| $(i_2^*)^{-1}(h_i h_{k-1})^{(2)}$ | $2^i + 2^{k-1} + 2^k$ |
+| $(i_2^*)^{-1}(h_{k-2} h_k)^{(2)}$ | $2^{k-2} + 2^{k+1}$ |
+
+All three are still $< 3\cdot 2^k$, so Adams's hypothesis "in dimensions $t < 3\cdot 2^k$" (p. 51)
+is respected.  The file also carries the non-degeneracy witnesses: the corrected degree piece does
+contain $m_2^* \otimes [\xi_1^{2^{k-1}}]$ (and the preimage equation is compatible with it), the
+refuted degree $2^{k-1}$ does **not**, and the conditions force `pre1 != 0`.
+
+**Replacements for `M5`** (split from `GENESIS`): `M7` = minimal resolution cycles $z_{i,j}$
+(SS2.2, SS4.2; `Impl/MinimalResolution`), `M8` = Theorem 2.6.2 with the corrected degrees
+(`Impl/Chapter2Ext`).  `Specs/Chapter2Ext.lean` itself stays in the mainline (its
+`PartialMinimalResolutionStatement`, `Theorem262Data`, `ext1Family`, `ext2Family`,
+`mCochainPiece`, `mCobarDiff`, `jStarCochain`, `i2StarCochain`, ... are all still used); only its
+`Theorem262Statement` is refuted and must not be proved.
