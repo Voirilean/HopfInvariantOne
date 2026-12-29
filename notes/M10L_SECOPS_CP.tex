@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Card M10L\_SECOPS\_CP}
+
+\paragraph{Target declaration.}
+The card proves
+\[
+  \texttt{HopfInvariantOne.Specs.Chapter4V2SecOpsAux.CPActionStatement}
+\]
+in the file
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4V2/SecOps/CPAction/Basic.lean},
+as the theorem
+\[
+  \texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.CPAction.cpAction}.
+\]
+
+\paragraph{Literature reference.}
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), \S4.5, pp.~97--98 (Lemma~4.3.3).
+
+\paragraph{Statement.}
+For every Milnor pairing $P$ satisfying \texttt{MilnorPairingProps}, every family
+$S$ of mod~2 Steenrod squares satisfying \texttt{SteenrodSquaresAxioms}, and every
+graded left action $\alpha$ satisfying \texttt{SteenrodActionProps}:
+\begin{enumerate}
+\item for $k\ge 3$, $a\in A_{2^k}$, and any model $\mathbb{CP}^\infty$ satisfying
+  \texttt{ComplexProjectiveSpaceAxioms},
+  \[
+    \alpha(a)\bigl(y^{\,2^k+2^{k-1}}\bigr)
+      = P(\xi_1^{2^k},a)\cdot y^{\,2^{k+1}} ;
+  \]
+\item for $k\ge 1$, $0<e<2^{k+1}$, $b\in A_e$, one has
+  \[
+    \alpha(b)\bigl(y^{\,2^k}\bigr)=0 .
+  \]
+\end{enumerate}
+
+\paragraph{Proof outline.}
+\begin{itemize}
+\item \emph{Binomial coefficients mod 2.}
+  From the polynomial identity
+  $(X+1)^{2^i}=X^{2^i}+1$ in $\mathbb{Z}_2[X]$ one obtains the coefficient
+  formula
+  $(X+1)^{2^k+2^{k-1}}
+     =X^{2^k+2^{k-1}}+X^{2^k}+X^{2^{k-1}}+1$.
+  This gives $\binom{2^k+2^{k-1}}{2^{k-1}}\equiv1\pmod 2$ and
+  $\binom{2^k+2^{k-1}}{s}\equiv0\pmod2$ for $0<s<2^{k-1}$, as well as
+  $\binom{2^k}{s}\equiv0\pmod2$ for $0<s<2^k$ (Lucas' theorem).
+\item \emph{First computation.}
+  For $u=y^{2^k+2^{k-1}}$, every single square $Sq^d$ with
+  $0<d<2^k$ kills $u$: odd $d$ is handled by \texttt{sq\_odd}, and even
+  $d=2s$ by \texttt{sq\_even} together with the vanishing
+  $\binom{2^k+2^{k-1}}{s}\equiv0\pmod2$.  Induction on monomials in the
+  spanning set of $A_d$ gives that every positive-degree element of degree
+  $<2^k$ annihilates $u$.
+  For a monomial $Sq^I$ of total degree $2^k$ with at least two positive entries,
+  the tail has degree in $(0,2^k)$ and acts by zero, hence the whole monomial acts
+  by zero; the primitive coproduct
+  $\Delta(\xi_1^{2^k})=\xi_1^{2^k}\otimes1+1\otimes\xi_1^{2^k}$
+  and \texttt{MilnorPairingProps.monomial\_sq} show that
+  $P(\xi_1^{2^k},Sq^I)=0$ as well.  Finally, for $Sq^{2^k}$ the axiom
+  \texttt{sq\_even} gives
+  $Sq^{2^k}(y^{2^k+2^{k-1}})
+     =\binom{2^k+2^{k-1}}{2^{k-1}}y^{2^{k+1}}=y^{2^{k+1}}$,
+  while $P(\xi_1^{2^k},Sq^{2^k})=1$ by \texttt{monomial\_sq}.
+  Additivity/linearity of $\alpha$, $P$, and the cohomology cast yields the
+  result on all of $A_{2^k}$.
+\item \emph{Second vanishing.}
+  For $u=y^{2^k}$, the axioms \texttt{sq\_odd} and \texttt{sq\_even} imply
+  $Sq^{2^r}u=0$ for all $0\le r\le k$.  A strong induction on $d<2^{k+1}$
+  for the decomposability of $Sq^d$ (using
+  \texttt{sq\_mem\_decomposable\_of\_not\+\_\+pow\_two} for $d$ not a power of two)
+  gives $\alpha(x)u=0$ for all $x\in A_d$ and all $0<d<2^{k+1}$.
+\end{itemize}
+
+\paragraph{Verification.}
+The module type-checks with the project toolchain (Lean 4.16.0), the target
+\texttt{Targets.M10L\_SECOPS\_CP} builds, and the axiom audit passes.
+
+\end{document}
