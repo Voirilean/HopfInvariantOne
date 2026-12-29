@@ -190,6 +190,7 @@ import HopfInvariantOne.Impl.SteenrodSquares.Main
 import HopfInvariantOne.Specs.BottomClassAux
 import HopfInvariantOne.Specs.CartanWordChains
 import HopfInvariantOne.Specs.Chapter2Ext
+import HopfInvariantOne.Specs.Chapter2ExtCorrected
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CobarReduceLead
