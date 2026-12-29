@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Card \texttt{M10L\_SECOPS\_ALG}: Adams \S4.2/\S4.6 algebraic syzygy}
+
+We prove \texttt{AlgSyzygyStatement}: for every $k\ge 3$ there exist standard minimal
+cycles $Z_p$ ($p=(i,j)\in\mathrm{PairIdx}\,k$, $0\le i\le j\le k$, $j\ne i+1$) of
+internal degree $2^i+2^j$ together with coefficients
+$a_p\in A_{2^{k+1}+1-(2^i+2^j)}$ such that $\sum_p a_p Z_p=0$ and
+$\langle \xi_1^{2^k}, a_{0,k}\rangle=1$.
+
+The proof is decomposed into four proof-carrying children of this card:
+\begin{itemize}
+\item \texttt{M10L\_SECOPS\_ALG\_SPAN}: the top-coefficient spanning lemma
+  (\texttt{TopCoefficientSpanning}). If $b\in A_d$ and
+  $b\,\mathrm{Sq}^{2^J}$ lies in the degree-$d+2^J$ part of the left ideal generated
+  by $\mathrm{Sq}^{2^0},\dots,\mathrm{Sq}^{2^{J-1}}$, then $b$ expands through
+  $\mathrm{Sq}^{2^i}$ with $i\le J$, $i\ne J-1$ (Adams \S4.2, Lemma 2.2.1); the
+  $J=0$ case is the elementary identity $\ker(\cdot\mathrm{Sq}^1)=A\mathrm{Sq}^1$.
+\item \texttt{M10L\_SECOPS\_ALG\_SQGEN}: the special expansion of
+  $\mathrm{Sq}^{2^J+1}$ through $\mathrm{Sq}^{2^i}$, $i\le J-2$, for $J\ge 3$
+  (no $\mathrm{Sq}^{2^{J-1}}$ or $\mathrm{Sq}^{2^J}$ term is needed).
+\item \texttt{M10L\_SECOPS\_ALG\_NORM}: the Milnor pairing normalization: if
+  $\mathrm{Sq}^{2^k+1}=\sum_{i\le k-2} a_i\mathrm{Sq}^{2^i}$ with
+  $a_i\in A_{2^k+1-2^i}$, then any Milnor pairing $P$ satisfying
+  \texttt{MilnorPairingProps} gives $P(\xi_1^{2^k},a_0)=1$.
+  This follows from the coproduct formula
+  $P(\xi_1^N, a\,\mathrm{Sq}^{m}) = \binom{N}{N-m} P(\xi_1^{N-m},a)$,
+  which gives $P(\xi_1^{2^k+1}, a_i\mathrm{Sq}^{2^i})=0$ for $1\le i\le k-2$
+  (Lucas) and $P(\xi_1^{2^k+1},a_0\mathrm{Sq}^1)=P(\xi_1^{2^k},a_0)$.
+\item \texttt{M10L\_SECOPS\_ALG\_MAIN}: assembles the three lemmas above with
+  the cycles $z_{i,j}$ of card \texttt{M7}
+  (\texttt{partialMinimalResolution}) into
+  \texttt{AlgSyzygyStatement}: top-coefficient spanning gives exactness of the
+  partial minimal resolution by induction on the support index, the special
+  expansion handles the top index $k$ without a $Z_{k,k}$ coefficient, and adding
+  $\mathrm{Sq}^1$ at $Z_{k,k}$ produces the syzygy; the Milnor normalization is
+  supplied by \texttt{PairNormIdentity}.
+\end{itemize}
+
+The parent card reduces \texttt{AlgSyzygyStatement} directly to the four child
+targets in \texttt{Impl/SecondaryOps/Chapter4V2/SecOps/Alg/Basic.lean}.
+\end{document}

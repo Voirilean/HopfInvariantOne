@@ -149,6 +149,7 @@ import HopfInvariantOne.Impl.SecondaryOps.Chapter4Relation.Alg.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4Relation.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4Relation.SecOps.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.Alg.Basic
+import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.Alg.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgMain.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgNorm.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSpanP2Bridge.Basic
