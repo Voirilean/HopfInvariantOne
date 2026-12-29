@@ -1,0 +1,36 @@
+\section{Adams \S4.6 (Theorem 4.6.1): Non-vanishing on $\mathbb{C}P^\infty$}
+
+We prove `HopfInvariantOne.Specs.Chapter4V2SecOpsAux.NonVanishingStatement`: for every $k \ge 3$,
+every Milnor-normalized syzygy $d$ of standard cycles, and every model `CP` of $\mathbb{C}P^\infty$,
+\[
+  \mathrm{linSum}(y^{2^k}) \notin \mathrm{linIndet}(2 \cdot 2^k).
+\]
+
+\subsection{Step 1: Vanishing of the Total Indeterminacy}
+
+For each pair $p = (i, j) \in \mathrm{PairIdx}(k)$, `indeterminacy` in degree $2 \cdot 2^k$ is
+spanned by elements $\mathrm{coefActLow}(Z_p, r, w)$ for $2^r \le \mathrm{pairDeg}(p)$ and
+$w \in H^{2 \cdot 2^k + 2^r - 1}(\mathbb{C}P^\infty; \mathbb{Z}_2)$:
+\begin{itemize}
+  \item If $r \ge 1$, then $2 \cdot 2^k + 2^r - 1$ is odd, so $H^{2 \cdot 2^k + 2^r - 1}(\mathbb{C}P^\infty; \mathbb{Z}_2)$
+        is subsingleton (`odd_subsingleton`) and $w = 0$.
+  \item If $r = 0$, then $w \in H^{2 \cdot 2^k}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ is a $\mathbb{Z}_2$-multiple
+        of $y^{2^k}$ (since $\mathrm{finrank} = 1$ and $y^{2^k} \ne 0$), and $Z_p(0) \in A_e$ with
+        $e = \mathrm{pairDeg}(p) - 1$ satisfying $1 \le e < 2^{k+1}$. Every generator $\mathrm{Sq}^m$
+        ($1 \le m < 2^{k+1}$) annihilates $y^{2^k}$ (by `sq_odd` for odd $m$, and by `sq_even`
+        with $2 \mid \binom{2^k}{q}$ for even $m = 2q$ with $1 \le q < 2^k$). Since $\alpha$ is a
+        left action, every monomial of degree $1 \le e < 2^{k+1}$ and hence every $b \in A_e$
+        annihilates $y^{2^k}$.
+\end{itemize}
+Hence every summand of `linIndet` vanishes, i.e., `linIndet = \bot`.
+
+\subsection{Step 2: Non-vanishing of the Linear Combination}
+
+By `CPValue`, every term in `linSum` with $p \ne (0, k)$ vanishes, leaving only the $(0, k)$-term:
+\[
+  a_{0,k} \cdot \Phi_{0,k}(y^{2^k})
+  = a_{0,k} \cdot y^{2^k + 2^{k-1}}
+  = \langle \xi_1^{2^k}, a_{0,k} \rangle \cdot y^{2^{k+1}}
+  = y^{2^{k+1}} \ne 0
+\]
+by `MilnorActionCP`, `MilnorNormalized`, and `pow_ne_zero`. Thus `linSum(y^{2^k}) \notin \bot = linIndet`.
