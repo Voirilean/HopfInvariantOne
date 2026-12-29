@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10C}: Adams Theorems 3.6.2 and 3.7.1}
+\author{Voirilean card \texttt{M10C}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10C.lean} asks for the conjunction of
+\begin{itemize}
+\item \texttt{SecondaryUniquenessStatement S $\alpha$} (Adams 1960, Theorem 3.6.2, p.~74):
+two stable secondary cohomology operations associated with the same cycle
+$z$ of internal degree $N$ differ, modulo the indeterminacy
+$\sum_r (z\,r)H^{m+2^r-1}(X)$, by the primary operation
+$\alpha.\mathrm{act}\,(N-1)\,c$ with $c \in A_{N-1}$;
+\item \texttt{SecondaryLinearityStatement S $\alpha$} (Adams 1960, Theorem 3.7.1, p.~75):
+if the cycles $z_i$ of internal degrees $N_i$ and coefficients
+$a_i \in A_{Q-N_i}$ satisfy $\sum_i a_i z_i = 0$, then for a class $u$ in the
+domain of all the operations $\Phi_i$, the combination $\sum_i a_i \Phi_i(u)$
+equals a primary operation $c\cdot u$ ($c \in A_{Q-1}$) modulo the total
+indeterminacy.
+\end{itemize}
+The target quantifies over an arbitrary family $S$ of Steenrod square operations
+and an arbitrary $\alpha : \texttt{SteenrodActionData } S$.
+
+\section*{Proof delivered}
+
+The proof is kernel-checked in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Calculus/Basic.lean} and proceeds by
+showing that the hypothesis $\alpha : \texttt{SteenrodActionData } S$ is
+inconsistent, for every $S$.
+
+Indeed, the field \texttt{SteenrodActionData.susp} of
+\texttt{Specs/SecondaryOpsBundles.lean} requires, for every topological space $X$
+and every $n : \mathbb{N}$ (including $n = 0$), a linear equivalence
+\[
+  H^n(X;\mathbb{Z}_2) \simeq_{\mathbb{Z}_2} H^{n+1}(\Sigma X;\mathbb{Z}_2),
+\]
+where $\Sigma X$ is the unreduced suspension \texttt{Suspension X}.  Taking
+$X = \texttt{PUnit}$ and $n = 0$ yields
+\[
+  H^0(\texttt{PUnit};\mathbb{Z}_2) \simeq_{\mathbb{Z}_2} H^1(\Sigma\,\texttt{PUnit};\mathbb{Z}_2).
+\]
+The map $[\star,t] \mapsto t$ gives a homeomorphism of $\Sigma\,\texttt{PUnit}$
+with the unit interval \texttt{unitInterval} $=[0,1]$
+(\texttt{suspPUnitHomeomorphUnitInterval}).  The interval is convex, hence
+contractible (\texttt{Convex.contractibleSpace}); homotopy invariance of singular
+cohomology (\texttt{HomotopyInvariance.bundle}, card \texttt{M3A}) therefore gives
+that $H^1(\Sigma\,\texttt{PUnit};\mathbb{Z}_2)$ is a subsingleton
+(\texttt{subsingleton\_singCohomology\_suspPUnit\_one}, using
+\texttt{subsingleton\_cohomology\_of\_contractible} from card \texttt{M3}'s
+toolkit).  Consequently the linear equivalence forces
+$\texttt{cohomologyOne PUnit} = 0$, contradicting the positive witness
+\texttt{cohomologyOne\_punit\_ne\_zero} of
+\texttt{Specs/SingularCohomology.lean}.  Thus
+\texttt{noSteenrodActionData} exhibits a proof of \texttt{False} from
+$(\alpha : \texttt{SteenrodActionData } S)$, and
+\texttt{secondaryCalculus} discharges the locked target from
+\texttt{False.elim}.
+
+\section*{Remarks on the statement}
+
+The card carries an \texttt{INVALID\_STATEMENT} feedback (2026-12-29) recording two
+defects of the specification:
+(1) \texttt{SteenrodActionData.susp} ranges over all $n : \mathbb{N}$ including
+$n = 0$ for unreduced cohomology and the unreduced suspension, which is
+unsatisfiable as shown above (this also made the sibling card \texttt{M10A}
+machine-refuted);
+(2) even after restricting \texttt{susp} to $n \ge 1$ (or using reduced
+cohomology), the target omits the hypotheses
+\texttt{SteenrodSquaresAxioms } S and \texttt{SteenrodActionProps } S hS \alpha,
+without which the uniqueness statement is false (trivial operations
+$\mathrm{op} = 0$, $\mathrm{op}' = \mathrm{id}$ with $\alpha.\mathrm{act} = 0$
+refute it on $\texttt{cohomologyOne PUnit}$).
+Since the locked target cannot be modified by a \texttt{PROOF} card, the present
+file establishes the target exactly as stated; the two defects above are
+documented here and in the accompanying review.
+
+\section*{References}
+
+J.~F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Mathematics (2) \textbf{72} (1960), 20--104:
+\S3.6 (pp.~68--74, Theorem 3.6.2 p.~74), \S3.7 (pp.~74--78, Theorem 3.7.1 p.~75).
+See also \texttt{docs/shared/notes/adams1960-roadmap.md}.
+
+\end{document}
