@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M4C1A2B2C: surjectivity of the table-reduction reindexing}
+
+This card completes the converse/surjectivity part of the reindexing in
+Medina-Mardones, \emph{An effective proof of the Cartan formula: the even prime},
+arXiv:1907.12113, Lemma~4, equation~(7).
+
+Given a compatible quadruple $(U,V,A_0,A_1,B_0,B_1)$ on $\mathrm{Fin}(p+q+K+1)$,
+write $I = U\cap V$ of cardinality $d+1 = p+q-K+1$. The regularity of the
+outer pair $(U,V)$ makes $U$ and $V$ alternate along the complement of $I$;
+$A_0$ and $B_0$ (respectively $A_1$ and $B_1$) are the prefixes and suffixes of
+$U$ (respectively $V$) cut at the unique elements $m_0\in A_0\cap B_0$ and
+$m_1\in A_1\cap B_1$. Ordering $I$ splits the vertex interval into $d+2$
+alternating $U$/$V$ blocks; $m_0$ lies in a unique even block $t_0$, $m_1$ in a
+unique odd block $t_1$.
+
+The word $s$ is the concatenation of the blocks: even blocks carry $0$ before
+$t_0$, $02$ at $t_0$ and $2$ after; odd blocks carry $1$ before $t_1$, $13$ at
+$t_1$ and $3$ after. It is exactly the table reduction word of the bit string
+marking $t_0,t_1$, hence an entry of \texttt{trFWords d}. Splitting the boundary
+interval of each block at $m_0$ or $m_1$ produces a monotone cut vector whose
+label unions are precisely $A_0,A_1,B_0,B_1$, and whose opposite unions are $U$
+and $V$.
+
+The proof is decomposed into five flat lemmas (structure of compatible
+quadruples, existence and parity of switch blocks, block expansion of the
+table-reduction word, validity of the cut, and reconstruction of the faces),
+assembled in \texttt{Surjective.lean}.
+\end{document}
