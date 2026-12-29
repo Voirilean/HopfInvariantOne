@@ -147,6 +147,7 @@ import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.BoundaryDecomp
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.CutDiagonal
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.JoinBoundary
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.CupIExpansion
+import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.Flatten
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.Forward
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.Injective
