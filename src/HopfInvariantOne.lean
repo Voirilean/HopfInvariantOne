@@ -251,6 +251,7 @@ import HopfInvariantOne.Specs.RPInf
 import HopfInvariantOne.Specs.RPInfFinrankAux
 import HopfInvariantOne.Specs.ReversePrism
 import HopfInvariantOne.Specs.SecOpsAlgSpan
+import HopfInvariantOne.Specs.SecOpsAlgSpanPart2
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
 import HopfInvariantOne.Specs.SecondaryOpsV2
