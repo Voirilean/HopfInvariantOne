@@ -237,6 +237,7 @@ import HopfInvariantOne.Specs.RPInfFinrankAux
 import HopfInvariantOne.Specs.ReversePrism
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
+import HopfInvariantOne.Specs.SecondaryOpsV2
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SpanTwoBundle
 import HopfInvariantOne.Specs.SteenrodAlgebra
