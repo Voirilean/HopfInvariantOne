@@ -258,6 +258,7 @@ import HopfInvariantOne.Specs.RPInfFinrankAux
 import HopfInvariantOne.Specs.ReversePrism
 import HopfInvariantOne.Specs.SecOpsAlgSpan
 import HopfInvariantOne.Specs.SecOpsAlgSpanDualCalc
+import HopfInvariantOne.Specs.SecOpsAlgSpanNsqJetAux
 import HopfInvariantOne.Specs.SecOpsAlgSpanNsqPlan
 import HopfInvariantOne.Specs.SecOpsAlgSpanPart2
 import HopfInvariantOne.Specs.SecOpsAlgSpanPart2Dual
