@@ -1,0 +1,17 @@
+\section{Card M10L\_ALG: Algebraic Reduction for Adams Theorem 4.6.1 (Left Action)}
+
+We prove \texttt{HopfInvariantOne.Specs.Chapter4V2Split.AlgebraicReductionStatement}
+for the left-action interface \texttt{SecondaryOpsV2} (Adams 1960, \S4.6, p.~99):
+\begin{enumerate}
+  \item For $k \ge 3$ and any homogeneous element $c \in A_{2^{k+1}}$, there exists
+        $\lambda \in \mathbb{Z}_2$ such that on every cohomology class $u \in H^m(X;\mathbb{Z}_2)$
+        ($m \ge 1$) with $\mathrm{Sq}^{2^r} u = 0$ ($0 \le r \le k$),
+        $\alpha(c)(u) = \lambda \cdot \mathrm{Sq}^{2^{k+1}} u$.
+        The proof uses strong induction on degree $0 < d < 2^{k+1}$ together with Adem
+        decomposability (\texttt{sq\_mem\_decomposable\_of\_not\_pow\_two}) and the left-action
+        property $(x \cdot y) \cdot u = x \cdot (y \cdot u)$.
+  \item On any $\mathbb{C}P^\infty$ model satisfying \texttt{ComplexProjectiveSpaceAxioms},
+        the class $y^{2^k} \in H^{2 \cdot 2^k}(\mathbb{C}P^\infty;\mathbb{Z}_2)$ satisfies
+        $\mathrm{Sq}^{2^r}(y^{2^k}) = 0$ for all $0 \le r \le j \le k$, via the mod~2
+        binomial identity $\binom{2^k}{2^{r-1}} \equiv 0 \pmod{2}$ ($0 < 2^{r-1} < 2^k$).
+\end{enumerate}
