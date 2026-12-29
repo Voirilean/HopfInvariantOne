@@ -1,0 +1,60 @@
+\section{$H^3(A)$ Kernel Computation for the $M_2^*$/$M_3^*$ Summands of $C^*(M(k)^*)$ (\texttt{M8G2})}
+
+This card proves \texttt{HopfInvariantOne.Specs.SpanTwoBundle.H3KernelStatement k}
+for all $k \ge 2$ (Adams 1960, Theorem 2.5.1(3), pp.~45--46, and the kernel computation
+in the exact sequence of p.~52), implemented by
+\texttt{HopfInvariantOne.Impl.Chapter2Ext.SpanTwoH3.h3KernelStatement}.
+
+\subsection*{Statement}
+Let $k \ge 2$, $s_X < 2^{k+1}$, $s_Y < 2^k$, and let $c,d : \mathrm{AdmPair} \to_{\mathrm{fs}}
+\mathbb{F}_2$ be supported on pairs $(a,b)$ with $a \le b$, $b \ne a+1$ of weights
+$2^a + 2^b = s_X$ (resp.\ $s_Y$). If $u \in F^2(A^*)$ satisfies
+\[
+  \delta u \;=\;
+  \Bigl(\sum_{p \in c} c_p\,[\xi_1^{2^{p_1}} \mid \xi_1^{2^{p_2}}]\Bigr) \otimes \xi_1^{2^k}
+  \;+\;
+  \Bigl(\sum_{q \in d} d_q\,[\xi_1^{2^{q_1}} \mid \xi_1^{2^{q_2}}]\Bigr) \otimes \xi_1^{2^{k+1}},
+\]
+then $d = 0$ and every $p \in \operatorname{supp}(c)$ satisfies
+$p_2 = k-1$ or $(p_1, p_2) = (k-2, k)$.
+
+\subsection*{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Words and adjacent transpositions.} For $a,b,c$ set
+        $\mathrm{word}(a,b,c) := [\xi_1^{2^a} \mid \xi_1^{2^b} \mid \xi_1^{2^c}] \in F^3(A^*)$.
+        Using $\bar\varphi^*(\xi_1^{2^a}\xi_1^{2^b}) = \xi_1^{2^a}\otimes \xi_1^{2^b}
+        + \xi_1^{2^b}\otimes \xi_1^{2^a}$ we prove the chain-level coboundary identities
+        \[
+          \mathrm{word}(a,b,c) + \mathrm{word}(b,a,c) = \delta\bigl([\xi_1^{2^a}\xi_1^{2^b} \mid \xi_1^{2^c}]\bigr),
+        \]
+        \[
+          \mathrm{word}(a,b,c) + \mathrm{word}(a,c,b) = \delta\bigl([\xi_1^{2^a} \mid \xi_1^{2^b}\xi_1^{2^c}]\bigr).
+        \]
+        Hence the class of a word depends only on the multiset $\{a,b,c\}$; in particular,
+        for an admissible triple $t \in \mathrm{TripleIdx}$,
+        $[\mathrm{word}(t_1,t_2,t_3)] = \texttt{tripleClass}(t)$.
+  \item \textbf{Cup products and the Adams relations.} Unfolding the chain-level cup product
+        gives $\mathrm{cobarCup}\,1\,2(h_c)(\mathrm{cobarCup}\,1\,1(h_b)(h_a))
+        = [\mathrm{word}(c,b,a)]$. The first relation of Theorem 2.5.1(3)
+        ($h_{i+2}h_i^2 = h_{i+1}^3$) yields
+        $[\mathrm{word}(i,i,i+2)] = \texttt{tripleClass}(i+1,i+1,i+1)$;
+        the primitives of \texttt{NullPair} and \texttt{NullTriple} give
+        $[\mathrm{word}(a,k-1,k)] = 0$ and $[\mathrm{word}(k-2,k,k)] = 0$.
+  \item \textbf{Weight bounds and case analysis.} From $2^a + 2^b < 2^{k+1}$ we get $b \le k$,
+        and from $2^a + 2^b < 2^k$ we get $b \le k-1$. The words contributing non-zero
+        triple classes are partitioned by two functions \texttt{tripleOfX} and
+        \texttt{tripleOfY} into six families:
+        $(a,b,k)$ with $b \le k-2$; $(k-1,k-1,k-1)$; $(a,k,k)$ with $a \le k-3$;
+        $(a,b,k+1)$ with $b \le k-2$; $(k,k,k)$; and $(a,k-1,k+1)$ with $a \le k-3$.
+        These admissible triple indices are pairwise distinct and the images of
+        \texttt{tripleOfX} and \texttt{tripleOfY} are disjoint (proved by arithmetic case
+        analysis on the six normal forms).
+  \item \textbf{Linear independence.} The differential equation expresses
+        $[\mathrm{word}(p,k)] + [\mathrm{word}(q,k+1)] = 0$ as a finite $\mathbb{F}_2$-linear
+        relation among pairwise distinct $\texttt{tripleClass}$ elements. By
+        \texttt{Impl.ExtCobar.Main.theorem\_2\_5\_1\_part3} the family
+        $\texttt{tripleClass} : \mathrm{TripleIdx} \to H^3(A)$ is linearly independent,
+        so all coefficients vanish: this forces $d = 0$ and eliminates the forbidden
+        $M_2^*$ pairs $(a,b,k)$ with $b \le k-2$ or $(a,k) = (k-2,k)$, leaving exactly
+        $p_2 = k-1$ and $(p_1,p_2) = (k-2,k)$.
+\end{enumerate}
