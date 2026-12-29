@@ -220,6 +220,7 @@ import HopfInvariantOne.Specs.M2D1Aux
 import HopfInvariantOne.Specs.MayFiltration
 import HopfInvariantOne.Specs.MilnorPairingMatrix
 import HopfInvariantOne.Specs.MilnorSeqFacts
+import HopfInvariantOne.Specs.PowerOfTwoDecomposability
 import HopfInvariantOne.Specs.ProjectiveSpaces
 import HopfInvariantOne.Specs.ProjectiveSpacesSplit
 import HopfInvariantOne.Specs.RPInf
