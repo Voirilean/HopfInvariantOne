@@ -1,0 +1,17 @@
+\section*{Card M10L\_SECOPS\_ALG\_SPAN\_P2 (split into dual exactness and bridge)}
+
+The statement \texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.TopCoefficientSpanningPart2}
+(Adams 1960, \S4.2, top-coefficient exactness of the partial minimal resolution of
+$\mathbb{Z}_2$ over the Steenrod algebra) is reduced to two independent proof cards:
+\begin{enumerate}
+  \item \texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D}: in the Milnor dual $A^*=\mathbb{Z}_2[\xi_1,\xi_2,\dots]$,
+        the contractions $\partial_r$ dual to right multiplication by $\mathrm{Sq}^{2^r}$
+        satisfy the exactness property \texttt{DualSpanningExactness}: every $\partial_J$-cycle
+        in degree $d$ annihilated by $\partial_r$ ($r\le J-2$) lifts along $\partial_J$ to a
+        common kernel of $\partial_0,\dots,\partial_{J-1}$ in degree $d+2^J$.
+  \item \texttt{M10L\_SECOPS\_ALG\_SPAN\_P2B}: the Milnor-pairing bridge translating
+        \texttt{DualSpanningExactness} into the spanning clause
+        \texttt{TopCoefficientSpanningPart2}.
+\end{enumerate}
+The assembly in \texttt{AlgTopPart2/Basic.lean} is the direct application of the bridge to
+the dual exactness theorem.
