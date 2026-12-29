@@ -1,0 +1,37 @@
+\section{Jet Lifting for $J = 1$ (\texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET\_BASE})}
+
+\subsection{Goal}
+Given the divided-power calculus \texttt{DualCalc}, monomial calculus \texttt{MonoCalc}, Koszul contractibility \texttt{NsqKosz}, and Frobenius calculus \texttt{NsqFrob} on the Milnor dual $A^* = \mathbb{Z}_2[\xi_1, \xi_2, \dots]$ (with $\deg(\xi_j) = 2^j - 1$), we prove the $J = 1$ base case of the jet lifting theorem (Adams 1960, \S 4.2, pp.\ 87--89, dual of Lemma 2.2.1): for every $d \in \mathbb{N}$ and every $q \in (A^*)_d$ with $\partial^2 q = 0$, there exists $P \in (A^*)_{d+2}$ such that $\partial^1 P = 0$ and $\partial^2 P = q$.
+
+\subsection{Change of Variables and Transported Operators}
+We introduce the degree-preserving triangular $\mathbb{Z}_2$-algebra automorphism $\varphi : A^* \xrightarrow{\sim} A^*$ with inverse $\psi$ defined on generators by
+\[
+  \varphi(X_1) = \xi_1, \qquad
+  \varphi(X_j) = \xi_j + \xi_1 \xi_{j-1}^2 \quad (j \ge 2),
+\]
+and recursively $\psi(X_1) = X_1$, $\psi(X_{j+1}) = X_{j+1} + X_1 \psi(X_j)^2$. Since $\deg(\xi_1) + 2\deg(\xi_{j-1}) = 1 + 2(2^{j-1}-1) = 2^j - 1 = \deg(\xi_j)$, both $\varphi$ and $\psi$ preserve the homogeneous pieces $(A^*)_d$.
+
+Transporting the contractions along $\varphi$ via $d_k = \psi \circ \partial^k \circ \varphi$:
+\begin{enumerate}
+  \item $d_1$ is a derivation with $d_1(X_1) = 1$ and $d_1(X_j) = 0$ for $j \ge 2$, hence $d_1 = \partial/\partial X_1$. Its kernel is the subalgebra $\mathrm{Even}_1 = \mathbb{Z}_2[X_1^2, X_2, X_3, \dots]$ of polynomials whose $X_1$-exponents are all even.
+  \item On $\mathrm{Even}_1$, $d_2$ is a derivation satisfying $d_2(X_1^2) = 1$ and $d_2(X_j) = X_1 \cdot g_j$ for $j \ge 2$, where $g_2 = 1$ and $g_j = \psi(\xi_{j-2})^4$ for $j \ge 3$. Thus $d_2 f = \partial_x f + X_1 D f$ on $\mathrm{Even}_1$, where $\partial_x = \partial/\partial(X_1^2)$ and $D = \sum_{j \ge 2} g_j \, \partial/\partial X_j$.
+  \item Because every $g_j$ is a fourth power in characteristic $2$, all exponents in $g_j$ are multiples of $4$, yielding $\partial_x^2 = 0$, $D^2 = 0$, and $\partial_x \circ D = D \circ \partial_x$ on $\mathrm{Even}_1$.
+\end{enumerate}
+
+\subsection{Explicit Closed-Form Lift}
+Write $q' = \psi(q) = q_0 + X_1 q_1$ with $q_1 = d_1 q' \in \mathrm{Even}_1$ and $q_0 = q' + X_1 q_1 \in \mathrm{Even}_1$. Since $d_2(X_1 q_1) = X_1 d_2(q_1)$, the cycle condition $d_2 q' = 0$ splits by $X_1$-parity into
+\[
+  \partial_x q_0 + X_1^2 D q_1 = 0, \qquad D q_0 + \partial_x q_1 = 0.
+\]
+Applying $D$ to the second equation gives $\partial_x(D q_1) = D(\partial_x q_1) = D^2 q_0 = 0$; applying $\partial_x$ to the first equation then gives $D q_1 = \partial_x(X_1^2 D q_1) = \partial_x^2 q_0 = 0$, and hence $\partial_x q_0 = 0$.
+
+Define the contracting homotopies
+\[
+  H_x(f) = X_1^2 \cdot \operatorname{even}_{4}(f), \qquad
+  H_D(f) = X_2 \cdot \operatorname{even}_{2}(f),
+\]
+where $\operatorname{even}_4$ retains monomials with $4 \mid s(1)$ and $\operatorname{even}_2$ retains monomials with $2 \mid s(2)$. They satisfy $\partial_x H_x + H_x \partial_x = \mathrm{id}$ on $\mathrm{Even}_1$, $D H_D + H_D D = \mathrm{id}$ on $A^*$, $D \circ H_x = H_x \circ D$, and $\partial_x \circ H_D = H_D \circ \partial_x$ on $\mathrm{Even}_1$. Setting
+\[
+  q_1' = q_1 + H_x(\partial_x q_1), \qquad P' = H_x(q_0) + H_D(q_1'), \qquad P = \varphi(P'),
+\]
+we verify $\partial_x q_1' = 0$, $D q_1' = 0$, $\partial_x P' = q_0$, $D P' = q_1$, and $P' \in \mathrm{Even}_1 \cap (A^*)_{d+2}$. Transporting back by $\varphi$ gives $P \in (A^*)_{d+2}$, $\partial^1 P = 0$, and $\partial^2 P = q$.
