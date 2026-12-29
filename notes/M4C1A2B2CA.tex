@@ -1,0 +1,74 @@
+\section*{Structure of compatible quadruples from the intersection subset}
+
+The implemented declaration is
+\texttt{SurjStructurePart.surj\_structure}: for all $p,q,K\in\mathbb{N}$ with
+$K\le p+q$ and $0<p+q+K$, every compatible quadruple
+$Q=(U,V,A_0,A_1,B_0,B_1):\operatorname{CartanQuadrupleData}(\mathrm{NN}\,p\,q\,K)$
+satisfying $\operatorname{tableRedQuadrupleValid} p q K Q$ satisfies
+$\operatorname{SurjStructure} p q K Q$.
+
+\paragraph{Definitions.}
+Here $\mathrm{NN}\,p\,q\,K=p+q+K+1$ and $\mathrm{DD}\,p\,q\,K=p+q-K$.
+Unfolding \texttt{tableRedQuadrupleValid} and \texttt{CartanQuadrupleValid}
+gives
+\[
+  |U|=|V|=p+q+1,\qquad |A_0|=|A_1|=p+1,\qquad |B_0|=|B_1|=q+1,
+\]
+together with the three set-theoretic regularity conditions
+\[
+  \operatorname{IsRegularPair}(p+q-K)\,\mathrm{univ}\,U\,V,\qquad
+  \operatorname{IsRegularPair}0\,U\,A_0\,B_0,\qquad
+  \operatorname{IsRegularPair}0\,V\,A_1\,B_1 .
+\]
+The predicates \texttt{interFaces}, \texttt{firstSplit} and \texttt{secondSplit}
+are respectively $U\cap V$, the chosen element of $A_0\cap B_0$, and the
+chosen element of $A_1\cap B_1$.  The conclusion \texttt{SurjStructure}
+records:
+\begin{itemize}
+\item $|U\cap V|=\mathrm{DD}\,p\,q\,K+1$, the membership characterizations
+  \[
+    x\in U\iff x\in U\cap V\ \vee\ \mathrm{Even}\,|(U\cap V)_{<x}|,\qquad
+    x\in V\iff x\in U\cap V\ \vee\ \mathrm{Odd}\,|(U\cap V)_{<x}|,
+  \]
+\item the prefix/suffix descriptions
+  \[
+    A_0=\{x\in U\mid x\le \mathrm{firstSplit}\},\quad
+    B_0=\{x\in U\mid \mathrm{firstSplit}\le x\},
+  \]
+  and similarly for $A_1,B_1$ on $V$ at $\mathrm{secondSplit}$,
+\item the singleton intersections $A_0\cap B_0=\{\mathrm{firstSplit}\}$,
+  $A_1\cap B_1=\{\mathrm{secondSplit}\}$, the unions
+  $A_0\cup B_0=U$, $A_1\cup B_1=V$, and the six cardinalities.
+\end{itemize}
+
+\paragraph{Reference.}
+A.~M. Medina-Mardones, \emph{An effective proof of the Cartan formula: the
+even prime}, J. Pure Appl. Algebra 224 (2020), arXiv:1907.12113, Lemma~4,
+equation~(7); and N.~E. Steenrod, \emph{Products of cocycles and extensions of
+mappings}, Ann. of Math. 48 (1947), p.~293 for the definition of $i$-regular
+pairs.  This is the combinatorial `i = 0` and general-`i` regular-pair
+analysis used in expanding the table-reduction words into compatible
+quadruples.
+
+\paragraph{Formal proof.}
+\begin{enumerate}
+\item For a $0$-regular pair $\operatorname{IsRegularPair}0\,W\,A\,B$, use
+  $|A\cap B|=1$ to obtain a singleton $A\cap B=\{m\}$ from the choosing
+  property of the split point.  For $x\in W\setminus\{m\}$ the parity
+  characterization reduces to
+  $x\in A\iff |\{m\}|_{<x}$ is even, i.e.\ $x\le m$; likewise
+  $x\in B\iff m\le x$.  This proves the prefix/suffix, intersection and union
+  fields for $(A_0,B_0)$ and $(A_1,B_1)$, as well as membership of both split
+  points in $U$ and $V$.
+\item For the outer $(p+q-K)$-regular pair $(U,V)$ on $\mathrm{univ}$, the
+  regularity characterization directly gives \texttt{mem\_U}.  Since
+  $U\cup V=\mathrm{univ}$, for $x\notin U\cap V$ we have
+  $x\in V\iff x\notin U$, and the parity clause is the negation of the even
+  clause; using $\neg\mathrm{Even}\,n\leftrightarrow\mathrm{Odd}\,n$ yields
+  \texttt{mem\_V}.
+\item The intersection cardinality, the six face cardinalities, and the unions
+  are the corresponding conjuncts of \texttt{tableRedQuadrupleValid} and of
+  the two inner regularity conditions.
+\end{enumerate}
+The proof is purely finite-set-theoretic and uses no cocycle hypothesis; the
+hypotheses $K\le p+q$ and $0<p+q+K$ are inherited from the target statement.
