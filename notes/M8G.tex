@@ -1,0 +1,92 @@
+\section{M8G: Spanning of $\mathrm{Ext}_A^{2,t}(M(k),\mathbb{Z}_2)$ in dimensions $t<3\cdot 2^k$}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), Theorem~2.6.2 (p.~51) and the exact-sequence
+argument of pp.~51--52, we prove the spanning statement
+\texttt{HopfInvariantOne.Specs.Chapter2ExtBundles.Span2Statement}:
+for every $k\ge 2$, every datum $r:\texttt{RepData }k$, every $t<3\cdot 2^k$ and every
+$2$-cocycle $z\in\texttt{mCochainPiece }k\,2\,t$ of the coefficient cobar complex
+$C^*(M(k)^*)=M(k)^*\otimes F(A^*)$, there are
+$\mu:\texttt{Ext2Idx }k\to\mathbb Z_2$ and $b\in C^1(M(k)^*)$ with
+\[
+  z=\sum_{p}\mu_p\,\mathrm{ext2Family}_k(\mathrm{packData}\,k\,r)_p+d\,b .
+\]
+The locked target is \texttt{src/Targets/M8G.lean} (\texttt{verify\_m8g}); the main
+declaration of \texttt{Impl/Chapter2Ext/SpanTwo.lean} is
+\texttt{HopfInvariantOne.Impl.Chapter2Ext.SpanTwo.span2}.
+
+\subsection*{Flat split and reduction}
+
+The card is split into two independent cohomological input statements, packaged in
+\texttt{Specs/SpanTwoBundle.lean}:
+
+\begin{itemize}
+\item \texttt{H2SpanStatement} ($\equiv$ card \texttt{M8G1}): graded spanning of
+  $H^2(A)$ at the cochain level. Every homogeneous $2$-cocycle
+  $w\in\texttt{cobarDegreePiece }2\,s$ is a $\mathbb Z_2$-linear combination of the
+  cocycles $h_i h_l=[\xi_1^{2^i}\mid\xi_1^{2^l}]$ over admissible pairs
+  $i\le l$, $l\neq i+1$ of exact weight $2^i+2^l=s$, plus a coboundary
+  $\delta b$ with $b\in\texttt{cobarDegreePiece }1\,s$.  This is the graded
+  refinement of Adams's Theorem 2.5.1(2)
+  (\texttt{Impl.ExtCobar.Main.theorem\_2\_5\_1\_part2}) obtained from the direct-sum
+  deformation \texttt{Grading.cobarDecomp} and
+  \texttt{Grading.homog\_coboundary}.
+\item \texttt{H3KernelStatement} ($\equiv$ card \texttt{M8G2}): the kernel computation
+  in $H^3(A)$ for the $M_2^*$/$M_3^*$ summands. If
+  $\delta u=\sum c_p\,h_p\otimes\xi_1^{2^k}+\sum d_q\,h_q\otimes\xi_1^{2^{k+1}}$
+  with $c$ supported in weights $s_X<2^{k+1}$ and $d$ in weights $s_Y<2^k$, then
+  $d=0$ and every $p\in\operatorname{supp}(c)$ satisfies $p_2=k-1$ or
+  $p=(k-2,k)$.  This uses Adams's Theorem 2.5.1(3)
+  (\texttt{theorem\_2\_5\_1\_part3}): the word classes
+  $[\xi_1^{2^a}\mid\xi_1^{2^b}\mid\xi_1^{2^c}]$ only depend on the multiset
+  $\{a,b,c\}$ (adjacent transpositions are explicit coboundaries), the relations
+  $h_{i+2}h_i^2=h_{i+1}^3$ and $h_{i+2}^2h_i=0$, and the linear independence of
+  the surviving triples \texttt{TripleIndex.tripleClass}.
+\end{itemize}
+
+\subsection*{Reduction argument (\texttt{span2\_of})}
+
+Let $z\in\texttt{mCochainPiece }k\,2\,t$ be a $2$-cocycle with $t<3\cdot2^k$.
+
+\begin{enumerate}
+\item \textbf{Coordinates.} Using \texttt{Grading.coord\_mem\_piece}, write
+  $z=m_1^*\otimes w_0+m_2^*\otimes w_1+m_3^*\otimes w_2$ with $w_j$ homogeneous of
+  degrees $t$, $t-2^k$, $t-2^{k+1}$.  The cocycle condition
+  $d\,z=0$ is equivalent to $\delta w_1=\delta w_2=0$ and
+  $\delta w_0=w_1\otimes\xi_1^{2^k}+w_2\otimes\xi_1^{2^{k+1}}$.
+\item \textbf{Reducing $w_1,w_2$.} Applying \texttt{H2SpanStatement} gives
+  $w_1=X+\delta b_1$, $w_2=Y+\delta b_2$ with $X,Y$ combinations of $h_i h_l$.
+  Adding the coboundary $d(m_2^*\otimes b_1+m_3^*\otimes b_2)$ replaces $z$ by a
+  cohomologous $z'$ with coordinates
+  $(w_0+b_1\otimes\xi_1^{2^k}+b_2\otimes\xi_1^{2^{k+1}},X,Y)$ and
+  $\delta(w_0+b_1\otimes\xi_1^{2^k}+b_2\otimes\xi_1^{2^{k+1}})
+   =X\otimes\xi_1^{2^k}+Y\otimes\xi_1^{2^{k+1}}$.
+\item \textbf{Killing $Y$ and restricting $X$.} Since
+  $t-2^k<2^{k+1}$ and $t-2^{k+1}<2^k$, \texttt{H3KernelStatement} yields $Y=0$
+  and shows that $X$ is supported on the pairs $(i,k-1)$ ($i\ne k-2$, i.e.\ the
+  indices of \texttt{Ext2PreIdx}) and $(k-2,k)$, whose representatives are
+  \texttt{r.p2.pre2} and \texttt{r.p3.pre2'}.
+\item \textbf{Killing the $m_3^*$-component.} After subtracting these
+  representatives from $z'$, the $m_2^*$- and $m_3^*$-coordinates vanish and the
+  result is $m_1^*\otimes w$ with $w$ a $2$-cocycle of degree $t$.  The
+  $m_3^*$-coordinate $V$ of the subtracted combination is a $2$-cocycle in
+  degree $t-2^{k+1}$: a second application of \texttt{H2SpanStatement} and
+  \texttt{H3KernelStatement} shows that $V$ is a coboundary $\delta b_V$
+  (a cocycle of degree $<2^k$ in $H^2$ of the $M_3$-summand dies in $H^3$);
+  when $t<2^{k+1}$ we have $V=0$ because all low-degree cobar pieces
+  $\texttt{cobarDegreePiece }2\,0$ vanish.  Subtracting $d(m_3^*\otimes b_V)$
+  removes the $m_3^*$-coordinate.
+\item \textbf{Spanning the $m_1^*$-part.} Now $z$ is cohomologous to
+  $S+m_1^*\otimes w$ with $w\in\texttt{cobarDegreePiece }2\,t$ a cocycle and $S$
+  the combination of \texttt{pre2}, \texttt{pre2'}.  Applying
+  \texttt{H2SpanStatement} once more gives
+  $w=\sum e_p h_p+\delta b_0$ with weights $2^{p_1}+2^{p_2}=t<3\cdot2^k$, hence
+  $p_2\le k+1$.  Pairs with $p_2\le k-1$ give the classes
+  $j^*(h_i h_l)$ of \texttt{Ext2PairIdx}; pairs with $p_2=k$ and $p_2=k+1$
+  satisfy
+  $j^*(h_a h_k)=d(m_2^*\otimes h_a(1))$ and
+  $j^*(h_a h_{k+1})=d(m_3^*\otimes h_a(1))$ by
+  \texttt{Basic.diff\_mStarTwo}/\texttt{diff\_mStarThree}, hence are
+  coboundaries.  Collecting all correction terms yields the required
+  $\mu:\texttt{Ext2Idx }k\to\mathbb Z_2$ and $b\in C^1(M(k)^*)$.
+\end{enumerate}
