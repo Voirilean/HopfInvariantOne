@@ -1,0 +1,41 @@
+\section*{M4C1A: combinatorial Cartan witness via surjection words}
+
+The card target \texttt{CombCartanWitnessStatement} asks for a local function
+$F$ of cocycle data $(a,b)$ on a $(p+q+K-1)$-simplex whose alternating face sum
+on a $(p+q+K)$-simplex is the combinatorial Cartan defect
+$\texttt{cartanDefectComb}$.  The proof is reduced to two independent children
+through the explicit Surjection-operad word model
+(\texttt{Specs.SteenrodSquaresCartanCombWitness}).
+
+For a word $s:\{1,\dots,L\}\to\{1,2,3,4\}$ and cocycle data $(a,b)$ on
+$\mathrm{Fin}(N)$ we define $\texttt{wordAction}\ s\ p\ q\ N\ a\ b$ as the sum
+over cut vectors $0=t_0\le \dots \le t_L=N-1$ of
+$a(U_0)a(U_1)b(U_2)b(U_3)$ whenever the four unions of intervals are
+internally disjoint and have the Steenrod cardinalities
+$|U_0|=|U_1|=p+1$, $|U_2|=|U_3|=q+1$; this is the action of a surjection of
+the Surjection operad on normalized cochains
+(Medina-Mardones, arXiv:1907.12113, \S4.3, formula (13)).
+
+The explicit word family \texttt{zWords i} is the table reduction
+$\mathrm{TR}(H_1+H_2)(\tilde x_i)$ of Appendix A of arXiv:1907.12113; in
+closed form it is obtained recursively by appending the alternating letter
+$3/4$ and adding the new words
+$((12)^a\cdot 13(23)^{m}4)$ respectively $((12)^{a+1}\cdot(41)^m 43)$.
+
+\paragraph{Children.}
+\begin{enumerate}
+\item \texttt{WordCoboundary}: for cocycle data, the simplicial coboundary of
+the cochain $\texttt{wordAction}\ s$ equals the action of the surjection
+boundary $\partial s=\sum_k s\circ\delta_k$.  This is the Leibniz rule for
+the Sur-algebra action on normalized cochains (arXiv:1907.12113 \S4.3), with
+the derivative terms vanishing by the cocycle relations.
+\item \texttt{BoundaryWitness}: the action of
+$\sum_{s\in\texttt{zWords}(p+q-K)}\partial s$ on cocycle data equals
+\texttt{cartanDefectComb}.  This is the combinatorial content of
+Theorem~10 and Appendix~A of arXiv:1907.12113, combined with Steenrod's
+$i$-regular pair expansion of cup-$i$ products (Steenrod 1947, p.~293;
+Medina-Mardones, arXiv:1810.06505, \S9.1).
+\end{enumerate}
+The parent reduction \texttt{CombCore.lean} chooses the witness
+$F(a',b')=\sum_{s\in\texttt{zWords}(p+q-K)}\texttt{wordAction}\ s\ p\ q\ (p+q+K)\ a'\ b'$
+and combines the two children by commuting the sums over vertices and words.
