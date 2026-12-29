@@ -1,0 +1,131 @@
+\section{Card M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET\_FROB: Divided-power / Frobenius calculus of the dual contractions on $A^*$}
+
+\paragraph{Target.}
+We prove the structure
+\[
+  \texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.NsqFrob}
+\]
+from the divided-power calculus
+$\texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.DualCalc}$ and the monomial calculus
+$\texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.MonoCalc}$.
+The delivery is the theorem
+\texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetFrob.frob}
+in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4V2/SecOps/NsqJetFrob/Basic.lean},
+which is exactly the right-hand side of the locked target
+\texttt{verify\_frob} in \texttt{src/Targets/M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET\_FROB.lean}.
+
+\paragraph{Mathematical content and source.}
+The Milnor dual is $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$ with the convention
+$\xi_0 = 1$, and the contractions $\partial^k = \texttt{dualContraction }k$ are dual to
+right multiplication by $\mathrm{Sq}^k$ in the mod 2 Steenrod algebra
+(J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ (2) \textbf{72} (1960), \S2.4 Theorem~2.4.1(ii), p.~43, and \S4.2
+pp.~87--89).  \texttt{NsqFrob} collects the calculus of these operators that is used in
+the jet form of the dual exactness for non-square cycles:
+\begin{itemize}
+  \item $\partial^0 = \mathrm{id}$ and $\partial^1$ is a derivation;
+  \item $\partial^1(f^2) = 0$ and $\partial^1\circ\partial^1 = 0$;
+  \item $\partial^{2k+1}(f^2) = 0$ and $\partial^{2k}(f^2) = (\partial^k f)^2$;
+  \item $\partial^i(\xi_j^{2^r}) = 0$ for $0 < i < 2^r$;
+  \item the $\xi_j^{2^r}$-homotopy
+    $\partial^{2^r}(\xi_j^{2^r} f) = \xi_j^{2^r}\,\partial^{2^r} f + \xi_{j-1}^{2^{r+1}} f$
+    for $j \ge 1$, which for $j = 1$ (so $\xi_0 = 1$) recovers
+    \texttt{hc.xiOne\_pow\_mul};
+  \item $\partial^k(\xi_1^{2^J} f) = \xi_1^{2^J}\,\partial^k f$ for $k < 2^J$.
+\end{itemize}
+
+\paragraph{Proof outline.}
+Throughout, $A^*$ is an algebra over $\mathbb{Z}_2$, so $x + x = 0$ for every $x \in A^*$
+(\texttt{add\_self\_zmod2}); this is the only characteristic-$2$ input besides the
+parity of binomial coefficients.
+
+\begin{itemize}
+  \item \emph{$\partial^1$ is a derivation.}  This is the divided-power Leibniz rule
+    \texttt{hc.mul\_apply} for $k = 1$:
+    $\partial^1(fg) = \partial^0 f\,\partial^1 g + \partial^1 f\,\partial^0 g$, and
+    $\partial^0 = \mathrm{id}$ by \texttt{hc.zero\_apply} (\texttt{one\_derivation}).
+  \item \emph{Squares.}  Taking $g = f$ in the derivation property gives
+    $\partial^1(f^2) = \partial^1 f\,f + f\,\partial^1 f = 0$
+    (\texttt{one\_sq}).  Applying the derivation property twice,
+    \[
+      \partial^1\partial^1(fg)
+        = \partial^1\partial^1 f\cdot g
+          + \partial^1 f\,\partial^1 g
+          + \partial^1 f\,\partial^1 g
+          + f\cdot\partial^1\partial^1 g,
+    \]
+    and the two middle terms cancel in characteristic $2$; hence
+    $D = \partial^1\circ\partial^1$ is again a derivation (\texttt{one\_one\_mul}).
+  \item \emph{$\partial^1\circ\partial^1 = 0$.}  The derivation $D$ vanishes on $1$,
+    because $\partial^1(1) = \partial^1(1\cdot 1) = \partial^1(1) + \partial^1(1)$
+    (\texttt{one\_one\_eq\_zero}), and on every Milnor generator: by the monomial
+    calculus \texttt{h.xi\_pow\_apply} with $m = k = 1$,
+    \[
+      \partial^1(\xi_j) = \binom11 \xi_j^{0}\,\xi_{j-1}^{2} = \xi_{j-1}^{2},
+    \]
+    so $D(\xi_j) = \partial^1(\xi_{j-1}^2) = 0$ by the previous item
+    (\texttt{xi\_one\_apply}, \texttt{hDxi}).  Since $D$ is additive, $\mathbb{Z}_2$-linear
+    (it is a composition of linear maps) and a derivation vanishing on $1$ and on the
+    generators, the polynomial induction \texttt{MvPolynomial.induction\_on} shows that
+    $D$ vanishes on all of $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$
+    (\texttt{one\_one\_of\_monoCalc}).
+  \item \emph{Odd and even contractions of a square.}  By \texttt{hc.mul\_apply} with
+    $p = q = f$,
+    \[
+      \partial^k(f^2) = \sum_{i=0}^{k} \partial^i f\;\partial^{k-i} f .
+    \]
+    The involution $i \mapsto k - i$ of $\{0,1,\dots,k\}$ pairs the summands:
+    since $A^*$ is commutative, the summands indexed by $i$ and $k-i$ coincide, so their
+    sum is $0$ in characteristic $2$ (\texttt{Finset.sum\_involution},
+    \texttt{sum\_range\_involution\_eq\_zero}).  If $k = 2m+1$ is odd the involution has
+    no fixed point, because $2i = 2m+1$ is impossible, and the whole sum vanishes
+    (\texttt{odd\_sq}).  If $k = 2m$ is even, the unique fixed point $i = m$ survives
+    the pairing, and after removing it with \texttt{Finset.sum\_erase\_add} the remaining
+    sum vanishes while the middle summand is
+    $\partial^m f\,\partial^m f = (\partial^m f)^2$ (\texttt{even\_sq}).
+  \item \emph{Parity of the binomial coefficients.}  In $\mathbb{Z}_2[X]$ one has
+    $(X+1)^{2^r} = X^{2^r} + 1$, by induction on $r$ using
+    $(P+Q)^2 = P^2 + Q^2$ (\texttt{X\_add\_one\_pow\_two\_pow}).  Comparing the
+    coefficient of $X^i$ through \texttt{Polynomial.coeff\_X\_add\_one\_pow} gives
+    $\binom{2^r}{i} = 0$ in $\mathbb{Z}_2$ for $0 < i < 2^r$
+    (\texttt{choose\_two\_pow\_cast\_zmod2}).
+  \item \emph{Powers of a single generator.}  Combining the parity statement with the
+    monomial calculus \texttt{h.xi\_pow\_apply} for $m = 2^r$ yields
+    \[
+      \partial^i(\xi_j^{2^r}) = \binom{2^r}{i}\,\xi_j^{\,2^r-i}\,\xi_{j-1}^{\,2i}
+        = 0 \qquad (i \neq 0,\ 2^r),
+    \]
+    where for $i > 2^r$ the coefficient vanishes by
+    \texttt{Nat.choose\_eq\_zero\_of\_lt} (\texttt{xi\_pow\_apply\_ne}), together with
+    \[
+      \partial^{2^r}(\xi_j^{2^r}) = \xi_{j-1}^{\,2\cdot 2^r} = \xi_{j-1}^{2^{r+1}}
+      \qquad (\texttt{xi\_pow\_apply\_self}),
+    \]
+    because $\binom{2^r}{2^r} = 1$ and $\xi_j^0 = 1$.  This proves the clause
+    \texttt{xi\_pow\_low}.
+  \item \emph{The $\xi_j^{2^r}$-homotopy.}  Applying \texttt{hc.mul\_apply} to the product
+    $\xi_j^{2^r}\cdot f$ and using the previous item, all the summands with
+    $i \neq 0, 2^r$ vanish, so the sum collapses to its two endpoint terms
+    (\texttt{sum\_range\_two\_ends}), namely
+    $\xi_j^{2^r}\,\partial^{2^r} f$ (from $i = 0$, using $\partial^0 = \mathrm{id}$) and
+    $\xi_{j-1}^{2^{r+1}} f$ (from $i = 2^r$), which is exactly
+    \texttt{xi\_pow\_homotopy}.  For $j = 1$ one has $\xi_0 = 1$, and the identity
+    becomes \texttt{hc.xiOne\_pow\_mul}; the present clause is the version for an
+    arbitrary $j \ge 1$ needed by the jet exactness.
+  \item \emph{Commutation with $\xi_1^{2^J}$.}  If $k < 2^J$, then every summand of
+    $\partial^k(\xi_1^{2^J} f)$ with $i \neq 0$ vanishes by
+    \texttt{xi\_pow\_apply\_ne} (here $0 < i \le k < 2^J$), so
+    \texttt{Finset.sum\_eq\_single} leaves only the $i = 0$ term
+    $\xi_1^{2^J}\,\partial^k f$ (\texttt{xi\_one\_pow\_mul\_of\_lt}).
+\end{itemize}
+
+\paragraph{Consistency remarks.}
+The identities are not independent: \texttt{odd\_sq} and \texttt{even\_sq} are the
+divided-power (i.e.\ Cartan-style) counterpart of the Frobenius identities
+\texttt{hc.frob\_of\_lt} and \texttt{hc.frob\_of\_le}, specialized to squares, while
+\texttt{xi\_pow\_homotopy} at $j = 1$ agrees with \texttt{hc.xiOne\_pow\_mul} since
+$\xi_0 = 1$.  Both are used (in the sibling cards of the split of
+\texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET}) to show that the lift $P$ produced by
+the dual exactness can be chosen in the common kernel of all the contractions
+$\partial^k$ with $1 \le k < 2^J$.
