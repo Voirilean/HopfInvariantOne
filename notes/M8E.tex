@@ -1,0 +1,94 @@
+\section{M8E: Existence of the $i_2^*$-preimage representatives}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), Theorem~2.6.2 (p.~51) and the exact-sequence
+argument of pp.~51--52, we construct the three $i_2^*$-preimage cochain families in the
+coefficient cobar complex $C^*(M(k)^*)=M(k)^*\otimes F(A^*)$ of
+\texttt{Specs/Chapter2Ext.lean}, with the internal degrees corrected as in
+\texttt{Specs/Chapter2ExtCorrected.lean} (the shift $\deg m_2^*=2^k$).
+
+The main declaration is
+\[
+  \texttt{HopfInvariantOne.Impl.Chapter2Ext.Representatives.representatives}
+  : \forall k\ge 2,\ \texttt{Basic }k \to \texttt{Grading }k \to
+    \texttt{NullPairData }k \to \texttt{NullTripleData }k \to
+    \texttt{Nonempty (RepData }k),
+\]
+which is the proof of the locked target \texttt{src/Targets/M8E.lean}
+(\texttt{verify\_m8e}).
+
+\subsection*{Explicit representatives}
+
+Let $h_i^{\mathrm{c}}$ denote the $1$-cocycle
+$h^{\mathrm{c}}_i=(1)\otimes \xi_1^{2^i}\in F^1(A^*)$ (\texttt{hCocycle}), let
+$h_{ij}=h^{\mathrm{c}}_i\,h^{\mathrm{c}}_j=[\xi_1^{2^i}\mid \xi_1^{2^j}]$
+(\texttt{hPairCocycle}), and write $w_2\in F^1(A^*)$ for \texttt{hNP.wPair} and
+$w_3\in F^2(A^*)$ for \texttt{hNT.wTriple}.  We set
+\begin{align*}
+  \mathrm{pre}_1 &= m_2^*\otimes h^{\mathrm{c}}_{k-1}+m_1^*\otimes w_2,\\
+  \mathrm{pre}_2(i) &= m_2^*\otimes h_{i,k-1}
+      +m_1^*\otimes\bigl(h^{\mathrm{c}}_i\cdot w_2\bigr),\\
+  \mathrm{pre}'_2 &= m_2^*\otimes h_{k-2,k}+m_1^*\otimes w_3 .
+\end{align*}
+These are the cochain representatives of
+$(i_2^*)^{-1}h_{k-1}^{(2)}$,
+$(i_2^*)^{-1}(h_i h_{k-1})^{(2)}$ and
+$(i_2^*)^{-1}(h_{k-2}h_k)^{(2)}$ respectively.
+
+\subsection*{Verification}
+
+\paragraph{Cocycle conditions.}
+For $s=1,2$, \texttt{Basic.diff\_mStarTwo} gives
+\[
+  d(m_2^*\otimes w)=m_1^*\otimes (w\otimes \xi_1^{2^k})+m_2^*\otimes \delta w,
+\]
+while \texttt{Basic.diff\_mStarOne} gives $d(m_1^*\otimes w)=m_1^*\otimes\delta w$.
+The identities $h^{\mathrm{c}}_i$ are cobar cocycles and
+$h_{ij}=h^{\mathrm{c}}_i\otimes\xi_1^{2^j}$ are cobar cocycles follow directly from
+\texttt{cobarDiff\_cobarMul} and primitivity
+\texttt{milnorBarComul\_xiOnePowTwo}.  Using
+$\delta w_2=h_{k-1,k}$ (the defining equation of \texttt{NullPairData}) and the
+Leibniz rule \texttt{cobarDiff\_cobarMul}, one computes
+$\delta(h^{\mathrm{c}}_i\cdot w_2)=h_{i,k-1}\otimes\xi_1^{2^k}
+= h_{i,k-1}\cdot h^{\mathrm{c}}_k$, which cancels the coaction term of
+$m_2^*\otimes h_{i,k-1}$ in characteristic $2$.  Similarly,
+$\delta w_3=h_{k-2,k}\cdot h^{\mathrm{c}}_k$ cancels the coaction term of
+$m_2^*\otimes h_{k-2,k}$.  This yields
+\texttt{IsCocycle1} for $\mathrm{pre}_1$ and \texttt{IsCocycle2} for
+$\mathrm{pre}_2(i)$ and $\mathrm{pre}'_2$.
+
+\paragraph{Corrected internal degrees.}
+Using the Milnor grading $\deg\xi_i=2^i-1$ we prove
+$h^{\mathrm{c}}_i\in\texttt{cobarDegreePiece }1\,(2^i)$ and
+$h_{ij}\in\texttt{cobarDegreePiece }2\,(2^i+2^j)$; the products with $w_2$ and
+$w_3$ remain homogeneous of degrees $2^{k-1}+2^k$ and $2^{k-2}+2^{k+1}$ because the
+cobar concatenation preserves the degree pieces.  Since
+$m_1^*\in\texttt{mStarPiece }k\,0$ and $m_2^*\in\texttt{mStarPiece }k\,(2^k)$, one gets
+\[
+  \mathrm{pre}_1\in\texttt{mCochainPiece }k\,1\,(2^k+2^{k-1}),\quad
+  \mathrm{pre}_2(i)\in\texttt{mCochainPiece }k\,2\,(2^i+2^k+2^{k-1}),
+\]
+\[
+  \mathrm{pre}'_2\in\texttt{mCochainPiece }k\,2\,(2^{k-2}+2^{k+1}),
+\]
+using $2^k+2^k=2^{k+1}$.
+
+\paragraph{$i_2^*$-images.}
+\texttt{Basic.i2Star\_mStarTwo} fixes $m_2^*\otimes w$, whereas
+\texttt{Basic.i2Star\_jStar} (equivalently the definition of $i_2^*$ as projection onto
+the $m_2^*$-coordinate) kills every $m_1^*\otimes w$.  Therefore
+\[
+  i_2^*(\mathrm{pre}_1)=m_2^*\otimes h^{\mathrm{c}}_{k-1},\qquad
+  i_2^*(\mathrm{pre}_2(i))=m_2^*\otimes h_{i,k-1},\qquad
+  i_2^*(\mathrm{pre}'_2)=m_2^*\otimes h_{k-2,k},
+\]
+which are exactly the image conditions required in \texttt{Pre1Data},
+\texttt{Pre2Data} and \texttt{Pre2PrimeData}.
+
+\subsection*{Note on the bundle arguments}
+The assertions of \texttt{RepData} only involve the elementary cochain calculus
+(\texttt{Basic}) and the null-homotopy data (\texttt{NullPairData},
+\texttt{NullTripleData}); the grading decomposition \texttt{Grading} is part of the
+bundle interface but is not needed for the existence of these three representatives.
+All helper constructions are stated for arbitrary $k$ without using the hypothesis
+$2\le k$, which is retained in the signature to match the target.
