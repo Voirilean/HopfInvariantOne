@@ -1,0 +1,38 @@
+\section*{M8C: Primitive of the Cobar Coboundary $h_{k-1} h_k = 0$ in $H^2(A)$}
+
+For every integer $k \ge 2$, we construct an explicit homogeneous $1$-cochain
+$w_{\mathrm{pair}} \in F^1(A^*)$ of internal degree $2^{k-1} + 2^k$ whose cobar
+coboundary is $h_{k-1} h_k = [\xi_1^{2^{k-1}} \mid \xi_1^{2^k}] \in F^2(A^*)$
+(Adams 1960, Theorem 2.5.1(2), p.~45).
+
+\subsection*{Explicit Witness}
+Define $a_k \in \bar{A}^*$ by
+\[
+  a_k = \xi_1^{2^{k-1}} \xi_1^{2^k} + \xi_2^{2^{k-1}} = \xi_1^{3 \cdot 2^{k-1}} + \xi_2^{2^{k-1}},
+\]
+and set $w_{\mathrm{pair}} = [a_k] \in F^1(A^*)$.
+
+\subsection*{Differential Calculation}
+Over $\mathbb{Z}_2$, the Frobenius endomorphism yields
+\[
+  \Delta(\xi_1^{2^i}) = \xi_1^{2^i} \otimes 1 + 1 \otimes \xi_1^{2^i}, \qquad
+  \Delta(\xi_2^{2^{k-1}}) = \xi_2^{2^{k-1}} \otimes 1 + \xi_1^{2^k} \otimes \xi_1^{2^{k-1}} + 1 \otimes \xi_2^{2^{k-1}}.
+\]
+Hence the reduced coproducts are
+\[
+  \bar{\Delta}(\xi_1^{2^{k-1}} \xi_1^{2^k}) = \xi_1^{2^{k-1}} \otimes \xi_1^{2^k} + \xi_1^{2^k} \otimes \xi_1^{2^{k-1}}, \qquad
+  \bar{\Delta}(\xi_2^{2^{k-1}}) = \xi_1^{2^k} \otimes \xi_1^{2^{k-1}}.
+\]
+Adding the two expressions in characteristic $2$ cancels $\xi_1^{2^k} \otimes \xi_1^{2^{k-1}}$, giving
+\[
+  \bar{\Delta}(a_k) = \xi_1^{2^{k-1}} \otimes \xi_1^{2^k},
+\]
+and therefore $\delta([a_k]) = [\xi_1^{2^{k-1}} \mid \xi_1^{2^k}] = h_{k-1} h_k$.
+
+\subsection*{Internal Degree}
+Under the Milnor grading $\deg \xi_n = 2^n - 1$, we have $\deg \xi_1 = 1$ and $\deg \xi_2 = 3$.
+Thus both $\xi_1^{2^{k-1}} \xi_1^{2^k}$ and $\xi_2^{2^{k-1}}$ are weighted-homogeneous of degree
+\[
+  2^{k-1} + 2^k = 3 \cdot 2^{k-1},
+\]
+so $a_k \in \bar{A}^*_{2^{k-1} + 2^k}$ and $w_{\mathrm{pair}} \in F^1(A^*)_{2^{k-1} + 2^k}$.
