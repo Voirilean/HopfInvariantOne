@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Internal-Degree Direct-Sum Gradings of $F(A^*)$, $M(k)^*$, and $C^*(M(k)^*)$ (M8B)}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Overview}
+This note documents the Lean~4 proof of
+\texttt{HopfInvariantOne.Specs.Chapter2ExtBundles.Grading k} for all $k \ge 2$
+(card \texttt{M8B}, Adams 1960, \S\S2.2, 2.6).
+
+The Milnor dual Hopf algebra $A^* = \mathbb{Z}_2[\xi_1, \xi_2, \dots]$ is graded by
+the Milnor weight $\deg \xi_i = 2^i - 1$ (\texttt{milnorVarDeg}), inducing an internal-degree
+grading on the augmentation ideal $\bar{A}^*$, on the cobar terms $F^s(A^*) = (\bar{A}^*)^{\otimes s}$,
+on the dual module $M(k)^*$ with basis $m_1^*, m_2^*, m_3^*$ in degrees $0, 2^k, 2^{k+1}$,
+and on the coefficient cobar complex $C^s(M(k)^*) = M(k)^* \otimes F^s(A^*)$.
+
+\section{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{General decomposition lemma} (\texttt{decompositionOfProj}):
+    Given a locally finite family of $\mathbb{Z}_2$-linear projections $\{p_t\}_{t \in \mathbb{N}}$
+    onto submodules $P_t \subseteq M$ satisfying $p_{t'}|_{P_t} = \delta_{t',t}\,\mathrm{id}_{P_t}$
+    and finite summation $\sum_{t < N} p_t(x) = x$, we construct a
+    \texttt{DirectSum.Decomposition} directly via \texttt{DFinsupp.mk}.
+  \item \textbf{Milnor weight projections on $A^*$ and $\bar{A}^*$}
+    (\texttt{polyDegProj}, \texttt{augDegProj}):
+    Using \texttt{MvPolynomial.weightedHomogeneousComponent}, we verify preservation of the
+    augmentation ideal, homogeneity of the Milnor coproduct $\phi^*$ on generators $\xi_k$ and
+    monomials, and compatibility of the reduced coproduct $\bar{\phi}^*$ with total degree.
+  \item \textbf{Recursive cobar projections} (\texttt{cobarProj}):
+    We define $p_{s,t} : F^s(A^*) \to F^s(A^*)$ inductively by
+    $p_{0,t} = \delta_{t,0}\,\mathrm{id}$ and
+    $p_{s+1,t} = \sum_{i=0}^{t} p_{s,i} \otimes \mathrm{augDegProj}_{t-i}$.
+    Induction on $s$ yields \texttt{cobarDecomp} and commutation
+    $p_{s+1,t} \circ \delta^s = \delta^s \circ p_{s,t}$, from which \texttt{homog\_coboundary}
+    follows immediately by projecting any primitive.
+  \item \textbf{Gradings of $M(k)^*$ and $C^s(M(k)^*)$}
+    (\texttt{mStarProj}, \texttt{mCochainProj}):
+    Applying the same projection builder yields \texttt{mStarDecomp} and \texttt{mCochainDecomp}.
+  \item \textbf{Coordinate decomposition} (\texttt{coord\_mem\_piece}):
+    The coordinate projections $z \mapsto w_i$ along $(m_1^*, m_2^*, m_3^*)$ express any
+    $z \in C^s(M(k)^*)$ as $m_1^* \otimes w_0 + m_2^* \otimes w_1 + m_3^* \otimes w_2$.
+    By span induction on \texttt{mCochainPiece k s t}, $w_i$ lies in degree $t - \deg m_{i+1}^*$
+    and vanishes whenever $t < \deg m_{i+1}^*$.
+\end{enumerate}
+
+\end{document}
