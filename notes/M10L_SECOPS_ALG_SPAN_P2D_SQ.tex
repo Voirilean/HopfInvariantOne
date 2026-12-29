@@ -1,0 +1,41 @@
+\section*{Dual Exactness for Square Cycles (\texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_SQ})}
+
+We prove \texttt{DualSpanningExactnessOfSquare} (in fact full \texttt{DualSpanningExactness})
+from the divided-power calculus bundle \texttt{DualCalc} on the Milnor dual
+$A^* = \mathbb{Z}_2[\xi_1, \xi_2, \dots]$ (Adams 1960, \S 4.2, Lemma~2.2.1).
+
+\begin{enumerate}
+\item \textbf{Conjugate Milnor generators $\zeta_k = \chi(\xi_k)$.}
+Define $\zeta_0 = 1$ and $\zeta_{k+1} = \sum_{i=0}^{k} \zeta_i^{2^{k+1-i}} \xi_{k+1-i}$.
+The substitution $\chi(\xi_k) = \zeta_k$ is a degree-preserving algebra automorphism of $A^*$
+with explicit recursive inverse $\chi^{-1}$. Using the Leibniz rule and the Frobenius identity
+$\partial^m(f^{2^a}) = (\partial^{m/2^a} f)^{2^a}$ (if $2^a \mid m$, else $0$) derived from
+\texttt{DualCalc}, we show that
+\[
+  \partial^m(\zeta_k) = \begin{cases}
+    \zeta_k & m = 0,\\
+    \zeta_{k-1} & m = 2^{k-1},\\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+
+\item \textbf{Kernel characterization.}
+Transporting $\partial^m$ along $\chi$ to $D^m = \chi^{-1} \circ \partial^m \circ \chi$ on
+$\mathbb{Z}_2[X_1, X_2, \dots]$, the common kernel $K_J = \bigcap_{r < J} \ker(D^{2^r})$
+consists precisely of polynomials whose monomials $m$ satisfy $2^{J+1-k} \mid m(k)$ for all
+$1 \le k \le J$. On $K_J$, $D^{2^J}$ acts as the derivation
+$D^{2^J}(p) = \sum_{k=1}^{J+1} u_{k-1} \cdot \delta_k(p)$, where $u_0 = 1$,
+$u_i = X_i^{2^{J-i}}$ ($1 \le i \le J$), and $\delta_k$ is the bit-$(J+1-k)$ partial derivative
+in $X_k$.
+
+\item \textbf{Exactness on $K_{J-1}$.}
+For any $q \in K_{J-1}$ with $D^{2^J}(q) = 0$, expanding $q$ in the $u$-bits shows that all
+terms with $\ge 2$ active $u$-bits vanish (by examining the disjoint lower bit positions
+produced by $D^{2^J}(u_i u_j) = D^{2^{J-1}}(u_i) D^{2^{J-1}}(u_j)$). Thus
+$q = \sum_{k=1}^{J+1} u_{k-1} f_k$ with $f_k \in K_J$ satisfying the characteristic-$2$
+Poincar\'e integrability equations $\delta_b f_a = \delta_a f_b$ ($a \ne b$) and
+$\delta_1 f_1 + \sum_{k=2}^{J+1} X_{k-1}^{2^{J+2-k}} \delta_k f_k = 0$.
+These force every coefficient of $f_k$ with bit $J+1-k$ set in $X_k$ to vanish, and give a
+well-defined homogeneous primitive $p \in K_J$ of degree $d + 2^J$ with $\delta_k p = f_k$ and
+hence $D^{2^J}(p) = q$. Transporting back via $\chi$ yields the required lift in $A^*$.
+\end{enumerate}

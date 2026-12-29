@@ -153,6 +153,7 @@ import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgMain.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgNorm.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSpanP2Bridge.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSpanP2DCalc.Basic
+import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSpanP2DSq.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSqGen.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.CPAction.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.Final.Basic
