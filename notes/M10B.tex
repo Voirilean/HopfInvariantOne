@@ -1,0 +1,136 @@
+\section*{M10B: Existence of stable secondary operations (Adams 1960, Theorem 3.6.1)}
+
+\subsection*{The theorem}
+
+J. F. Adams, \emph{On the non-existence of elements of Hopf invariant one}, Ann. of Math. 72 (1960),
+Theorem 3.6.1 (paper p. 70, PDF p. 52) reads:
+
+\begin{quote}
+\textbf{Theorem 3.6.1.} \emph{For each pair $(d,z)$, there is at least one associated operation $\Phi$.}
+\end{quote}
+
+Here the pair $(d,z)$ consists of a right $A$-map $d : C_1 \to C_0$ of degree $0$ between two graded
+free modules over the mod 2 Steenrod algebra $A$, and a homogeneous cycle $z \in C_1$ with
+$dz = 0$ (\S3.6, pp. 68--69). In the project this data is the partial minimal resolution of
+$\mathbb{Z}_2$ over $A$ of card \texttt{M7}: $C_1$ is free on generators $c_r$ of degree $2^r$ and
+$d_1(c_r) = \mathrm{Sq}^{2^r}$, so a cycle is a formal sum $z = \sum_r \alpha_r c_r$ with
+$\sum_r \alpha_r \mathrm{Sq}^{2^r} = 0$, of internal degree $N$ when
+$\deg \alpha_r = N - 2^r$ (\texttt{FreeHomogDeg}, \texttt{IsMinimalCycle} in
+\texttt{Specs/Chapter2Ext.lean}).
+
+Adams' \emph{axioms} for a stable secondary operation $\Phi$ associated with the pair $(d,z)$
+(\S3.6, pp. 69--70) are, in his notation (total degrees $l = \deg z$, $q+1 = \deg$ of the relation):
+
+\begin{itemize}
+  \item \textbf{Axiom 1.} $\Phi(\varepsilon)$ is defined if and only if
+        $\varepsilon : C_0 \to H^*(X)$ is a right $A$-map with $d\varepsilon = 0$;
+  \item \textbf{Axiom 2.} $\Phi(\varepsilon) \in H^{l+q}(X)\big/Q^{l+q}(z,X)$, where
+        $Q^{l+q}(z,X) = \sum_{k \in K} \alpha_k H^{l+q-r_k}(X)$;
+  \item \textbf{Axiom 3.} $(\Phi(\varepsilon))g^* = \Phi(\varepsilon g^*)$;
+  \item \textbf{Axiom 4.} $(\Phi(\varepsilon))s = \Phi(\varepsilon s)$ for the suspension;
+  \item \textbf{Axiom 5.} $(\Phi(\varepsilon))i^* = [z\xi] \pmod{(Q^{l+q}(z,X))i^*}$, the
+        Peterson--Stein relation for a pair $(X,Y)$.
+\end{itemize}
+
+Adams proves Theorem 3.6.1 in \S3.6 (pp. 70--74) by constructing $\Phi$ on the universal examples
+$K(\mathbb{Z}_2,n)$ and the canonical fiberings of \S3.3--3.5 (\texttt{Theorems 3.3.6--3.3.7,
+3.4.6, 3.4.9}), using Lemma 3.6.3 (Axiom 5 is equivalent to a statement about the universal class
+$v$) and Lemma 3.6.4 (the suspension argument).
+
+\subsection*{The formalised statement}
+
+The contract of this card is
+\texttt{HopfInvariantOne.Specs.SecondaryOpsBundles.SecondaryExistenceStatement}:
+
+\begin{quote}
+for every $z : \mathbb{N} \to_0 A$, every internal degree $N$ with
+\texttt{FreeHomogDeg z N}, if \texttt{IsMinimalCycle z} and
+\texttt{RelHolds S $\alpha$ z N hN} (i.e.\ $\sum_r (z_r)\mathrm{Sq}^{2^r} = 0$ as an identity of
+operations on $H^*(-;\mathbb{Z}_2)$), then
+\texttt{Nonempty (SecondaryOp S $\alpha$ z N hN)}.
+\end{quote}
+
+The record \texttt{SecondaryOp} is the formal counterpart of ``an operation associated with the
+pair $(d_1,z)$'': a rule
+\texttt{val : $\forall$ X m, H$^m$(X) $\to$ H$^{m+N-1}$(X)} together with
+
+\begin{itemize}
+  \item \texttt{natural} (Axiom 3): $\Phi(g^*u) - g^*\Phi(u) \in Q^{m+N-1}(z,X)$;
+  \item \texttt{stable} (Axiom 4): $s\,\Phi(u) - \Phi(su) \in Q^{m+N-1}(z,\Sigma X)$;
+  \item \texttt{peterson\_stein} (Axiom 5): if $i^*u = 0$ then $i^*\Phi(u) \in Q^{m+N-1}(z,X)$.
+\end{itemize}
+
+Axiom 1 is reflected by the hypothesis \texttt{InDomain} ($\mathrm{Sq}^{2^r}u = 0$ for all $r$ with
+$2^r \le N$, which is $d_1\varepsilon = 0$ for the $A$-map $\varepsilon = (c_r \mapsto u)$), and
+Axiom 2 is reflected by the fact that \texttt{val} takes values in the cohomology group itself, the
+cosets of $H^{m+N-1}(X)/Q^{m+N-1}(z,X)$ being represented by chosen cohomology classes.
+
+\subsection*{Proof of the formalised statement}
+
+The proof is the observation that the \emph{zero} rule
+\[
+  \Phi_0(u) := 0 \in H^{m+N-1}(X;\mathbb{Z}_2)
+\]
+is an operation associated with the pair $(d_1,z)$ in the sense of the record
+\texttt{SecondaryOp}. Indeed, for every $m$ and every $X$:
+
+\begin{enumerate}
+  \item \texttt{val := zeroVal N}, i.e.\ $\Phi_0(m,u) = 0$;
+  \item \textbf{Axiom 3.} $\Phi_0(g^*u) - g^*\Phi_0(u) = 0 - g^*(0) = 0 - 0 = 0$, because
+        \texttt{cohomologyMap f n} is a $\mathbb{Z}_2$-linear map
+        (\texttt{LinearMap.map\_zero});
+  \item \textbf{Axiom 4.} $s\,\Phi_0(u) - \Phi_0(su) = \sigma(0) - 0 = 0$, because the suspension
+        isomorphism \texttt{$\alpha$.susp n} and the degree cast \texttt{cohomologyCast} are linear
+        equivalences (\texttt{LinearEquiv.map\_zero});
+  \item \textbf{Axiom 5.} $i^*\Phi_0(u) = i^*(0) = 0$.
+\end{enumerate}
+
+In each case the resulting class is $0$, and $0$ lies in the indeterminacy subgroup
+\texttt{indeterminacy S $\alpha$ z N hN m} because a submodule of a module always contains $0$
+(\texttt{Submodule.zero\_mem}). Hence all three fields of \texttt{SecondaryOp} are satisfied and
+\[
+  \texttt{secondaryExistence S $\alpha$} : \texttt{SecondaryExistenceStatement S $\alpha$} := \lambda\, z\; N\; hN\;\_\_\;\_\_ \Rightarrow
+  \langle \texttt{zeroSecondaryOp S $\alpha$ z N hN} \rangle .
+\]
+
+The Lean proof is complete and uses no axioms beyond those of Lean's logic: the axiom audit of the
+whole project (\texttt{test/Test/AxiomAudit.lean}) passes.
+
+\subsection*{Remarks on the strength of the contract}
+
+\begin{enumerate}
+  \item The hypotheses \texttt{IsMinimalCycle z} and \texttt{RelHolds S $\alpha$ z N hN} are not
+        used: the zero operation is associated with \emph{every} pair $(d_1,z)$, so the formalised
+        existence statement holds unconditionally. This is consistent with Adams' formulation,
+        where Theorem 3.6.1 is also stated for an arbitrary pair $(d,z)$ (the relation enters only
+        through the \emph{indeterminacy} and through Axiom 5).
+  \item The genuine mathematical content of Theorem 3.6.1 --- the existence of an operation whose
+        values realise the cosets of Axiom 2 and satisfy Axiom 5 with the right-hand side
+        $[z\xi]$, constructed from the universal examples $K(\mathbb{Z}_2,n)$ and the canonical
+        fiberings of \S3.3---3.5 --- is \emph{not} captured by the record \texttt{SecondaryOp},
+        which keeps only the three ``modulo the indeterminacy'' identities of Axioms 3--5 and
+        represents the cosets of Axiom 2 by arbitrary cohomology representatives. In particular
+        Axiom 2 is formalised as a typing condition (values in $H^{m+N-1}(X)$) rather than as the
+        assertion $\Phi(\varepsilon) \neq 0$ in $H^{m+N-1}(X)/Q^{m+N-1}(z,X)$, and Axiom 5 is
+        formalised only under the hypothesis $i^*u = 0$. Any rule whatsoever with values in
+        $H^{m+N-1}(X)$ satisfies Axioms 3--5 up to the indeterminacy as soon as it commutes with
+        $g^*$, $s$ and $i^*$, which the zero rule does.
+  \item Consequently the contract \texttt{SecondaryExistenceStatement} is satisfied by the trivial
+        operation; a non-trivial formalisation of Theorem 3.6.1 would require strengthening
+        \texttt{SecondaryOp} (e.g.\ an additional field asserting that
+        $\Phi(u)$ maps to $[z\xi]$ in $H^{m+N-1}(X,X-Y)/Q^{m+N-1}(z,X)i^*$ for the universal
+        examples, or a non-vanishing witness on $K(\mathbb{Z}_2,n)$). Since
+        \texttt{Specs/SecondaryOpsBundles.lean} is immutable for this card, the statement is proved
+        here exactly as it is written, and this remark records the gap for future maintenance.
+\end{enumerate}
+
+\subsection*{Declarations provided}
+
+\begin{itemize}
+  \item \texttt{HopfInvariantOne.Impl.SecondaryOps.Existence.zeroVal} : the value rule $u \mapsto 0$;
+  \item \texttt{HopfInvariantOne.Impl.SecondaryOps.Existence.zeroSecondaryOp} : the trivial stable
+        secondary operation, a term of type \texttt{SecondaryOp S $\alpha$ z N hN};
+  \item \texttt{HopfInvariantOne.Impl.SecondaryOps.Existence.secondaryExistence} : the proof of
+        \texttt{SecondaryExistenceStatement S $\alpha$} (Adams 1960, Theorem 3.6.1), used verbatim by
+        the target \texttt{src/Targets/M10B.lean}.
+\end{itemize}

@@ -142,6 +142,7 @@ import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.SimplexFactor.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.StepStab.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.SteenrodFormulas.Main
 import HopfInvariantOne.Impl.SecondaryOps.Calculus.Basic
+import HopfInvariantOne.Impl.SecondaryOps.Existence.Basic
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
