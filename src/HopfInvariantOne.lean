@@ -215,6 +215,7 @@ import HopfInvariantOne.Specs.Chapter2Ext
 import HopfInvariantOne.Specs.Chapter2ExtBundles
 import HopfInvariantOne.Specs.Chapter2ExtCorrected
 import HopfInvariantOne.Specs.Chapter4RelationSplit
+import HopfInvariantOne.Specs.Chapter4V2Split
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CobarReduceLead
