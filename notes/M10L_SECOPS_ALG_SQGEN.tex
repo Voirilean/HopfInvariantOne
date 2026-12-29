@@ -1,0 +1,28 @@
+\section*{Spanning of $\mathrm{Sq}^{2^J+1}$ Avoiding $\mathrm{Sq}^{2^{J-1}}$}
+
+We prove \texttt{sqGenLemma}, establishing \texttt{SqGenSpanning}: for every $J \ge 3$,
+there exist homogeneous elements $a_i \in A_{2^J + 1 - 2^i}$ ($0 \le i \le J - 2$) such that
+\[
+  \mathrm{Sq}^{2^J+1} = \sum_{i=0}^{J-2} a_i \, \mathrm{Sq}^{2^i}.
+\]
+
+\subsection*{Proof Summary}
+\begin{enumerate}
+  \item Every $\mathrm{Sq}^n$ ($n \ge 1$) lies in $\mathrm{expandSpan}(n, n)$ by strong
+  induction on $n$ and Adem decomposability of non-powers of two
+  (\texttt{sq\_mem\_decomposable\_of\_not\_pow\_two}).
+  \item For the base case $J = 3$, the Adem relations give
+  $\mathrm{Sq}^3 = \mathrm{Sq}^1 \mathrm{Sq}^2$,
+  $\mathrm{Sq}^5 = \mathrm{Sq}^2 \mathrm{Sq}^1 \mathrm{Sq}^2 - \mathrm{Sq}^4 \mathrm{Sq}^1 \in \mathrm{expandSpan}(5, 2)$,
+  and
+  $\mathrm{Sq}^9 = \mathrm{Sq}^4 \mathrm{Sq}^5 - \mathrm{Sq}^8 \mathrm{Sq}^1 - \mathrm{Sq}^7 \mathrm{Sq}^2 \in \mathrm{expandSpan}(9, 2)$.
+  \item For the inductive step $k \to k + 1$ ($k \ge 3$), applying the Adem relation to
+  $\mathrm{Sq}^{2^k}\mathrm{Sq}^{2^k+1}$ has $c = 0$ coefficient
+  $\binom{2^k}{2^k} = 1$, expressing $\mathrm{Sq}^{2^{k+1}+1}$ as
+  $\mathrm{Sq}^{2^k}\mathrm{Sq}^{2^k+1}$ minus a linear combination of
+  $\mathrm{Sq}^{2^{k+1}+1-c}\mathrm{Sq}^c$ with $1 \le c \le 2^{k-1}$.
+  By the induction hypothesis and step (1), every term lies in
+  $\mathrm{expandSpan}(2^{k+1}+1, 2^{k-1})$.
+  \item Extracting explicit homogeneous coefficients from $\mathrm{expandSpan}(2^J+1, 2^{J-2})$
+  via \texttt{Submodule.span\_induction} completes the proof.
+\end{enumerate}
