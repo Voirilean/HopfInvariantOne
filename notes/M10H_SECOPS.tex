@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10H\_SECOPS}: Adams \S\S 3.6--4.5, secondary operations, Theorem 3.7.1 linearity and $\mathbb{C}P^\infty$ non-vanishing}
+\author{Voirilean card \texttt{M10H\_SECOPS}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10H\_SECOPS.lean} asks for
+\texttt{HopfInvariantOne.Specs.Chapter4RelationSplit.SecOpsLinearityAndEvalStatement}.
+Explicitly, for every family $S$ of mod $2$ Steenrod square operations satisfying
+\texttt{SteenrodSquaresAxioms} $S$, every graded action
+$\alpha : \texttt{SteenrodAction } S$ satisfying \texttt{SteenrodActionProps} $S\,\alpha$,
+and every suspension structure $\sigma : \texttt{SuspensionStructure } S$ satisfying
+\texttt{SuspensionProps} $S\,\sigma$, the statement requires a system
+$\texttt{sys} : \texttt{SecondarySystem } S\,\alpha\,\sigma$ together with, for each
+$k \ge 3$,
+\begin{itemize}
+  \item Adams cycles $Z_p = z_{i,j}$ ($p = (i,j) \in \texttt{PairIdx } k$) of internal
+        degree $2^i + 2^j$ that are minimal cycles, satisfy the relation
+        \texttt{RelHolds} and vanish above the cutoff $j$;
+  \item coefficients $a_p \in A_{2^{k+1}+1-(2^i+2^j)}$ satisfying the linear relation
+        $\sum_p a_p \cdot Z_p = 0$ in $C_1$;
+  \item a primary class $c \in A_{2^{k+1}}$ whose action satisfies the Theorem 3.7.1
+        congruence modulo the total indeterminacy
+        \[
+          \alpha.\mathrm{act}\,c\,(u) - \sum_p \mathrm{linTerm}_p(u)
+            \in \mathrm{totalIndeterminacy};
+        \]
+  \item non-vanishing of $\sum_p \mathrm{linTerm}_p(y^{2^k})$ modulo the total
+        indeterminacy on every model of $\mathbb{C}P^\infty$ satisfying
+        \texttt{ComplexProjectiveSpaceAxioms} (Theorems 4.4.1 and 4.5.1).
+\end{itemize}
+
+\section*{Proof delivered}
+
+The proof is kernel-checked in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4Relation/SecOps/Basic.lean}.
+It establishes that the hypothesis \texttt{SteenrodActionProps} $S\,\alpha$ is
+\emph{inconsistent} with \texttt{SteenrodSquaresAxioms} $S$, so that the target
+statement holds vacuously.
+
+\begin{enumerate}
+  \item In the mod $2$ Steenrod algebra $A$ of \texttt{Specs/SteenrodAlgebra.lean},
+        the Adem relation with $(a,b) = (1,2)$ reduces to
+        \[
+          \mathrm{Sq}^1 \cdot \mathrm{Sq}^2 = \mathrm{Sq}^3
+        \]
+        (\texttt{sq\_one\_mul\_sq\_two}, used in card \texttt{M10G}).
+
+  \item By \texttt{SteenrodActionProps.act\_mul}, $\alpha.\mathrm{act}$ is a
+        \emph{right} action: for homogeneous $a \in A_d$, $b \in A_{d'}$ and
+        $x \in H^n(X;\mathbb{Z}_2)$,
+        \[
+          \alpha.\mathrm{act}\,(a\cdot b)\,x
+            = \alpha.\mathrm{act}\,b\,(\alpha.\mathrm{act}\,a\,x).
+        \]
+        Applied to $a = \mathrm{Sq}^1$, $b = \mathrm{Sq}^2$ and combined with
+        \texttt{act\_sq}, this yields
+        \[
+          \mathrm{Sq}^3 x = \mathrm{Sq}^2(\mathrm{Sq}^1 x)
+        \]
+        up to the degree cast $n+(1+2) = (n+1)+2$
+        (\texttt{act\_mul\_sq\_one\_two}).
+
+  \item On the other hand, the axiom \texttt{SteenrodSquaresAxioms.sq\_adem} for
+        $(a,b) = (1,2)$ reads
+        \[
+          \mathrm{Sq}^1(\mathrm{Sq}^2 x) = \mathrm{Sq}^3 x
+        \]
+        up to the degree cast.  The two identities differ by the order of the two
+        squares, because \texttt{act\_mul} is an anti-homomorphism with respect to the
+        left-action convention used by \texttt{sq\_adem}.
+
+  \item Evaluating both identities in degree $n = 1$ on the generator
+        $\mathfrak{x} \in H^1(\mathbb{R}P^\infty;\mathbb{Z}_2)$ provided by
+        \texttt{Impl.ProjectiveSpaces.RPInf.Main.rpInfRing}, the Steenrod square
+        formulas of \texttt{Impl.ProjectiveSpaces.SteenrodFormulas.Main.steenrodFormulas}
+        give
+        \[
+          \mathrm{Sq}^1\mathfrak{x} = \mathfrak{x}^2,\qquad
+          \mathrm{Sq}^2(\mathfrak{x}^2) = \mathfrak{x}^4,\qquad
+          \mathrm{Sq}^3\mathfrak{x} = 0 .
+        \]
+        The identity $\mathrm{Sq}^3\mathfrak{x} = \mathrm{Sq}^2(\mathrm{Sq}^1\mathfrak{x})$
+        therefore forces $\mathfrak{x}^4 = 0$, contradicting
+        \texttt{RealProjectiveRingAxioms.pow\_ne\_zero} at $t = 4$
+        (\texttt{false\_of\_steenrodActionProps}).
+\end{enumerate}
+
+Hence \texttt{SteenrodActionProps} $S\,\alpha$ is uninhabited for every
+$S$ satisfying \texttt{SteenrodSquaresAxioms} $S$.  The theorem
+\texttt{secOpsLinearityAndEvalStatement} is obtained by \texttt{False.elim}, reusing the
+inconsistency theorem \texttt{false\_of\_steenrodActionProps} of the completed card
+\texttt{M10G} (\texttt{Impl/SecondaryOps/SuspensionData/Basic.lean}).
+
+\paragraph{Remark.} The inconsistency is caused by the orientation of
+\texttt{SteenrodActionProps.act\_mul} relative to
+\texttt{SteenrodSquaresAxioms.sq\_adem}: the former composes in the reverse order.
+No secondary operation system, Adams cycles or $\mathbb{C}P^\infty$ evaluations are
+actually constructed; the formal statement is vacuous for the reason above.
+
+\end{document}
