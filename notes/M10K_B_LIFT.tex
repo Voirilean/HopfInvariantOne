@@ -1,0 +1,25 @@
+\section*{M10K\_B\_LIFT: Suspension Cross-Product Lift via Pinched Suspension}
+
+We construct a class $e \in H^1(\mathrm{PinchedCircle}; \mathbb{Z}/2)$ such that for every nonempty topological space $X$, every $n \ge 1$, and every $x \in H^n(X; \mathbb{Z}/2)$, there exists $y \in H^{n+1}(\mathrm{PinchedSusp}\,X; \mathbb{Z}/2)$ satisfying:
+\begin{enumerate}
+  \item $(\mathrm{pinchedFromSusp}\,X)^*(y) = \mathrm{suspCohomMap}_n(x) \in H^{n+1}(\Sigma X; \mathbb{Z}/2)$, and
+  \item $(\mathrm{pinchedFromProd}\,X)^*(y) = \mathrm{fst}^*(x) \smile \mathrm{snd}^*(e) \in H^{n+1}(X \times \mathrm{PinchedCircle}; \mathbb{Z}/2)$.
+\end{enumerate}
+
+\subsection*{Proof Architecture}
+\begin{itemize}
+  \item \textbf{Excision isomorphism for $\mathrm{pinchedFromProd}\,X$.}
+  Let $P_X \subset \mathrm{PinchedSusp}\,X$ be the single pinched pole point ($t \in \{0, 1\}$), $U_X = P_X^c$, and $N_X = \{t < 2/3 \text{ or } t > 3/4\}$. Similarly define $P_{\mathrm{prod}} = X \times P_{\mathrm{PUnit}}$, $U_{\mathrm{prod}} = P_{\mathrm{prod}}^c$, and $N_{\mathrm{prod}} = X \times N_{\mathrm{PUnit}}$ inside $X \times \mathrm{PinchedCircle}$. The map $\mathrm{pinchedFromProd}\,X$ restricts to a homeomorphism $U_{\mathrm{prod}} \xrightarrow{\sim} U_X$ preserving the near-pole subsets. Since $\overline{P_X} = P_X \subset \operatorname{int}(N_X)$ and $\overline{P_{\mathrm{prod}}} = P_{\mathrm{prod}} \subset \operatorname{int}(N_{\mathrm{prod}})$, excision yields an isomorphism
+  \[
+    (\mathrm{pinchedFromProd}\,X)^* : H^{k}(\mathrm{PinchedSusp}\,X, N_X) \xrightarrow{\;\sim\;} H^{k}(X \times \mathrm{PinchedCircle}, N_{\mathrm{prod}}).
+  \]
+
+  \item \textbf{Relative generator on $\mathrm{PinchedCircle}$.}
+  On $U_{\mathrm{PUnit}} \cong (0, 1)$, let $g \in C^0(U_{\mathrm{PUnit}}; \mathbb{Z}/2)$ be the indicator cochain of $\{t < 2/3\}$. Because every $1$-simplex $\Delta^1$ is path-connected, any $1$-simplex landing in $U_{\mathrm{PUnit}} \cap N_{\mathrm{PUnit}}$ lies entirely in $\{t < 2/3\}$ or entirely in $\{t > 3/4\}$, so $\delta g$ vanishes on $U_{\mathrm{PUnit}} \cap N_{\mathrm{PUnit}}$ and defines a class in $H^1(U_{\mathrm{PUnit}}, U_{\mathrm{PUnit}} \cap N_{\mathrm{PUnit}})$. Pulling back along the excision isomorphism gives a relative class $e_{\mathrm{rel}} \in H^1(\mathrm{PinchedCircle}, N_{\mathrm{PUnit}})$ whose absolute image is $e \in H^1(\mathrm{PinchedCircle})$.
+
+  \item \textbf{Construction of $y$ and the product pullback.}
+  Represent $x = [\alpha]$ and $e_{\mathrm{rel}} = [\eta]$. The cup cochain $\omega = \mathrm{fst}^*(\alpha) \smile \mathrm{snd}^*(\eta)$ vanishes on $N_{\mathrm{prod}}$ (since $\eta$ vanishes on $N_{\mathrm{PUnit}}$) and is a relative $(n+1)$-cocycle in $H^{n+1}(X \times \mathrm{PinchedCircle}, N_{\mathrm{prod}})$. Let $y_{\mathrm{rel}} = ((\mathrm{pinchedFromProd}\,X)^*)^{-1}([\omega]) \in H^{n+1}(\mathrm{PinchedSusp}\,X, N_X)$ and $y = \mathrm{relToAbs}(y_{\mathrm{rel}})$. Naturality of $\mathrm{relToAbs}$ immediately gives $(\mathrm{pinchedFromProd}\,X)^*(y) = \mathrm{fst}^*(x) \smile \mathrm{snd}^*(e)$.
+
+  \item \textbf{Identification with $\mathrm{suspCohomMap}_n(x)$.}
+  In $\Sigma X$, the lower open cone $L = \{t < 2/3\}$ maps into $N_X$ under $\mathrm{pinchedFromSusp}\,X$. Comparing both sides in $H^{n+1}(U_{\mathrm{upper}}, U_{\mathrm{upper}} \cap L)$ via the excision isomorphism of $\mathrm{suspCohomMap}$ and then factoring through $U_{\mathrm{upper}} \cap N_X$ and excising the north pole $\{t = 1\}$ to $W = \{1/3 < t < 1\}$, both sides become classes in $H^{n+1}(W, W \cap N_X)$. On $W$, the pullback of $e_{\mathrm{rel}}$ agrees with the coboundary $[\delta g_W]$ of the indicator $0$-cochain $g_W$ of $\{t < 2/3\}$. Using the Leibniz rule $\delta(\alpha_W \smile g_W) = \alpha_W \smile \delta g_W$ (over $\mathbb{Z}/2$, with $\delta \alpha_W = 0$) and the explicit cochain-lift characterization of the connecting homomorphism, the two relative classes coincide on $W$, concluding $(\mathrm{pinchedFromSusp}\,X)^*(y) = \mathrm{suspCohomMap}_n(x)$.
+\end{itemize}
