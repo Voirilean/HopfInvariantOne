@@ -1,0 +1,29 @@
+\section{Adams \S4.2/\S4.6 Main Assembly (`M10L\_SECOPS\_ALG\_MAIN`)}
+
+We prove `TopCoefficientSpanning -> SqGenSpanning -> PairNormIdentity -> AlgSyzygyStatement`.
+
+\subsection{Construction}
+
+\begin{enumerate}
+  \item For each $p = (i, j) \in \mathrm{PairIdx}(k)$, extract the standard minimal cycle
+        $Z_p \in C_1$ of internal degree $2^i + 2^j$ with $Z_p(j) = \mathrm{Sq}^{2^i}$ and
+        $Z_p(r) = 0$ for $r > j$ from `partialMinimalResolution` (card `M7`).
+  \item For $k \ge 3$, apply `SqGenSpanning` to write
+        $\mathrm{Sq}^{2^k + 1} = \sum_{i = 0}^{k - 2} c_i \mathrm{Sq}^{2^i}$ with
+        $c_i \in A_{2^k + 1 - 2^i}$. By the Adem relation, $\mathrm{Sq}^1 \mathrm{Sq}^{2^k} = \mathrm{Sq}^{2^k + 1}$.
+        Hence the cycle
+        \[
+          w_1 := \mathrm{Sq}^1 \cdot Z_{k, k} + \sum_{i = 0}^{k - 2} c_i \cdot Z_{i, k}
+        \]
+        has internal degree $2^{k+1} + 1$, satisfies $d_1 w_1 = 0$, and vanishes in all
+        coordinates $r \ge k$.
+  \item By descending induction on the top support index $m \le k$ (`decompose_cycle`),
+        using `TopCoefficientSpanning` at each step ($J = 0$ via $\mathrm{Sq}^1$-annihilation,
+        $J \ge 1$ via `expandSpan`), any cycle $w$ of internal degree $N$ supported in $r \le m$
+        decomposes as $w = \sum_{p.\mathrm{snd} \le m} \mathrm{coeff}(p) \cdot Z_p$.
+  \item Applying `decompose_cycle` to $w_1$ at $m = k - 1$ and adding $\mathrm{coeff}$ to the
+        top-level coefficients produces $a : \mathrm{PairIdx}(k) \to A$ with
+        $\sum_p a_p Z_p = w_1 + w_1 = 0$ (characteristic 2).
+  \item Since $\mathrm{coeff}(0, k) = 0$ and $(0, k) \ne (k, k)$, we have $a_{0, k} = c_0$,
+        so `PairNormIdentity` yields $\langle \xi_1^{2^k}, a_{0, k} \rangle = 1$.
+\end{enumerate}
