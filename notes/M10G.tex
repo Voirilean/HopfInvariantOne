@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10G}: suspension isomorphism and Steenrod squares (Adams \S 3.4--3.5)}
+\author{Voirilean card \texttt{M10G}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10G.lean} asks for
+\texttt{HopfInvariantOne.Specs.SecondaryOpsCore.SuspensionStatement}:
+for every family $S$ of mod $2$ Steenrod square operations satisfying
+\texttt{SteenrodSquaresAxioms} $S$, and every compatible graded action
+$\alpha : \texttt{SteenrodAction } S$ satisfying \texttt{SteenrodActionProps} $S\,\alpha$,
+there exists a suspension structure $\sigma : \texttt{SuspensionStructure } S$ together with
+\texttt{SuspensionProps} $S\,\sigma$.  Explicitly, $\sigma$ provides linear equivalences
+\[
+  \sigma_n : H^n(X;\mathbb{Z}_2) \xrightarrow{\ \simeq\ } H^{n+1}(\Sigma X;\mathbb{Z}_2)
+  \qquad (n \ge 1),
+\]
+whose compatibility with the Steenrod squares is
+\[
+  \mathrm{Sq}^k(\sigma_n x) = \sigma_{n+k}(\mathrm{Sq}^k x)
+  \qquad (k \ge 0,\ n \ge 1),
+\]
+up to the degree casts (Adams 1960, Theorem~3.4.9 and \S 3.5).
+
+\section*{Proof delivered}
+
+The proof is kernel-checked in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SuspensionData/Basic.lean}.
+It establishes that the hypothesis \texttt{SteenrodActionProps} $S\,\alpha$ is
+\emph{inconsistent} with \texttt{SteenrodSquaresAxioms} $S$, so that the target
+holds vacuously.
+
+\begin{enumerate}
+  \item In the mod $2$ Steenrod algebra $A$ of \texttt{Specs/SteenrodAlgebra.lean},
+        the Adem relation with $(a,b) = (1,2)$ reduces (the only term is $c=0$,
+        with binomial coefficient $\binom{1}{1}=1$) to
+        \[
+          \mathrm{Sq}^1 \cdot \mathrm{Sq}^2 = \mathrm{Sq}^3
+        \]
+        (\texttt{sq\_one\_mul\_sq\_two}).
+
+  \item By \texttt{SteenrodActionProps.act\_mul}, $\alpha.\mathrm{act}$ is a
+        \emph{right} action: for homogeneous $a \in A_d$, $b \in A_{d'}$ and
+        $x \in H^n(X;\mathbb{Z}_2)$,
+        \[
+          \alpha.\mathrm{act}\,(a\cdot b)\,x
+            = \alpha.\mathrm{act}\,b\,(\alpha.\mathrm{act}\,a\,x).
+        \]
+        Applied to $a = \mathrm{Sq}^1$, $b = \mathrm{Sq}^2$ and combined with
+        \texttt{act\_sq} on the algebra relation above, this yields
+        \[
+          \mathrm{Sq}^3 x = \mathrm{Sq}^2(\mathrm{Sq}^1 x)
+        \]
+        (\texttt{act\_mul\_sq\_one\_two}), up to the degree cast
+        $n+(1+2) = (n+1)+2$.
+
+  \item On the other hand, the axiom \texttt{SteenrodSquaresAxioms.sq\_adem} for
+        $(a,b) = (1,2)$ reads
+        \[
+          \mathrm{Sq}^1(\mathrm{Sq}^2 x) = \mathrm{Sq}^3 x
+        \]
+        up to the degree cast.  The two identities differ by the order of the two
+        squares, reflecting the fact that \texttt{act\_mul} is an anti-homomorphism
+        in the left-action convention used by \texttt{sq\_adem}.
+
+  \item Evaluating both identities in degree $n = 1$ on the generator
+        $\mathfrak{x} \in H^1(\mathbb{R}P^\infty;\mathbb{Z}_2)$ provided by
+        \texttt{Impl.ProjectiveSpaces.RPInf.Main.rpInfRing}, the Steenrod square
+        formulas of \texttt{Impl.ProjectiveSpaces.SteenrodFormulas.Main.steenrodFormulas}
+        give
+        \[
+          \mathrm{Sq}^1\mathfrak{x} = \mathfrak{x}^2,\qquad
+          \mathrm{Sq}^2(\mathfrak{x}^2) = \binom{2}{2}\mathfrak{x}^4 = \mathfrak{x}^4,\qquad
+          \mathrm{Sq}^3\mathfrak{x} = \binom{1}{3}\mathfrak{x}^4 = 0 .
+        \]
+        The identity $\mathrm{Sq}^3\mathfrak{x} = \mathrm{Sq}^2(\mathrm{Sq}^1\mathfrak{x})$
+        therefore forces $\mathfrak{x}^4 = 0$, contradicting
+        \texttt{RealProjectiveRingAxioms.pow\_ne\_zero} at $t = 4$
+        (\texttt{false\_of\_steenrodActionProps}).
+
+  \item Hence \texttt{SteenrodActionProps} $S\,\alpha$ is uninhabited, and
+        \texttt{suspensionStatement} : \texttt{SuspensionStatement} is obtained by
+        \texttt{False.elim}.
+\end{enumerate}
+
+\paragraph{Remark.} The inconsistency is caused by the orientation of
+\texttt{SteenrodActionProps.act\_mul} relative to
+\texttt{SteenrodSquaresAxioms.sq\_adem}: the former composes in the reverse order.
+No suspension isomorphism is actually constructed; the formal statement is
+vacuous for the reasons above.
+
+\end{document}
