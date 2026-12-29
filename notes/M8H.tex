@@ -1,0 +1,22 @@
+\section*{Card M8H: Linear independence of the $\mathrm{Ext}^1$ and $\mathrm{Ext}^2$ bases modulo coboundaries}
+
+Given the cochain calculus bundle \texttt{Basic k} and the preimage representative bundle \texttt{RepData k} for $k \ge 2$, we prove linear independence modulo coboundaries in the coefficient cobar complex $C^*(M(k)^*) = M(k)^* \otimes F^*(A^*)$.
+
+\subsection*{1. $\mathrm{Ext}^1$ independence}
+Suppose $d_0(b) = \sum_{i < k} \mu_i\, j^*(h_i) + \mu_{\mathrm{pre}_1}\, \mathrm{pre}_1$ for some $b = m_1^* \otimes b_0 + m_2^* \otimes b_1 + m_3^* \otimes b_2 \in C^0(M(k)^*)$.
+Projecting onto the $m_2^*$-coordinate kills both $d_0(b)$ (since $\delta^0 = 0$) and all $j^*(h_i)$, leaving $\mu_{\mathrm{pre}_1} h_{k-1} = 0$, hence $\mu_{\mathrm{pre}_1} = 0$.
+Projecting onto the $m_1^*$-coordinate then gives $\sum_{i < k} \mu_i h_i = b_1 h_k + b_2 h_{k+1}$ in $F^1(A^*)$, and passing to $H^1(A)$ yields $\mu_i = 0$ for all $i < k$ by linear independence of $\{h_m\}_{m \ge 0}$ (Adams 1960, Theorem 2.5.1(1)).
+
+\subsection*{2. $\mathrm{Ext}^2$ independence}
+Suppose $d_1(b) = \sum_{p} \mu_p\, j^*(h_{p_1} h_{p_2}) + \sum_{i} \mu_i\, \mathrm{pre}_2(i) + \mu'\, \mathrm{pre}_2'$ for $b = m_1^* \otimes b_0 + m_2^* \otimes b_1 + m_3^* \otimes b_2 \in C^1(M(k)^*)$.
+\begin{enumerate}
+  \item Projecting onto $m_2^*$ yields $\delta^1 b_1 = \sum_{i} \mu_i\, h_i h_{k-1} + \mu'\, h_{k-2} h_k$. In $H^2(A)$, the pairs $(i, k-1)$ ($i < k$, $i \neq k-2$) and $(k-2, k)$ are distinct admissible basis pairs ($u \le v$, $v \neq u+1$), so Theorem 2.5.1(2) forces all $\mu_i = 0$ and $\mu' = 0$.
+  \item With those coefficients zero, the $m_2^*$- and $m_3^*$-projections give $\delta^1 b_1 = \delta^1 b_2 = 0$. Since $\delta^0 = 0$ and $H^1(A)$ is spanned by $\{h_j\}$, both $b_1$ and $b_2$ are finite $\mathbb{Z}_2$-linear combinations of the cocycles $h_j$.
+  \item Projecting onto $m_1^*$ and passing to $H^2(A)$ yields
+  \[
+    \sum_{p \in \mathrm{Ext2PairIdx}\, k} \mu_p\, h_{p_1} h_{p_2}
+    + \sum_j c_1(j)\, h_j h_k
+    + \sum_j c_2(j)\, h_j h_{k+1} = 0.
+  \]
+  Every nonzero basis pair arising from $h_j h_k$ or $h_j h_{k+1}$ has larger index $\ge k$, whereas every $p \in \mathrm{Ext2PairIdx}\, k$ satisfies $p_2 < k$. Linear independence of the $H^2(A)$ basis therefore forces $\mu_p = 0$ for all $p$.
+\end{enumerate}
