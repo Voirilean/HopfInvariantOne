@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Reduction of \texttt{M4C1A1}: Leibniz rule for the Surjection word action}
+\begin{document}
+\maketitle
+\section*{Statement}
+For a word $s$ (a finite list of letters in $\{0,1,2,3\}$ representing a
+surjection in the Surjection operad), degrees $p,q$ and normalized cocycle data
+$a,b$ on the vertex set $\mathrm{Fin}(N+1)$,
+\[
+  \sum_{v \in \mathrm{Fin}(N+1)}
+    \mathrm{wordAction}(s,p,q,N)(\partial_v a,\partial_v b)
+  \;=\;
+  \sum_{k} \mathrm{wordAction}(s \setminus \{k\},p,q,N+1)(a,b)
+  \qquad (\text{in } \mathbb{Z}/2),
+\]
+i.e.\ \texttt{HopfInvariantOne.Specs.SteenrodSquares.CartanCombWitness.WordCoboundaryStatement}.
+This is the cochain-level Leibniz rule for the action of the Surjection operad
+on normalized cochains (McClure--Smith, \emph{Multivariable cochain operations
+and little $n$-cubes}, arXiv:math/0106024, Proposition 2.18; Berger--Fresse,
+\emph{Combinatorial operad actions on cochains}, arXiv:math/0109158, \S 2.2).
+
+\section*{Chain-algebra formulation}
+On the vertex set $\mathrm{Fin}(M)$ let $\mathrm{Chain}(M)$ be the
+$\mathbb{Z}/2$-vector space of functions on vertex subsets (normalized: $c(\emptyset)=0$).
+We use:
+\begin{itemize}
+\item boundary $(\partial c)(U) = \sum_{x \notin U} c(U \cup \{x\})$ for $U \neq \emptyset$, $(\partial c)(\emptyset)=0$;
+\item disjoint-union convolution $((p * q)(U) = \sum_{A \subseteq U} p(A) q(U \setminus A)$, the
+  simplicial join of Brumfiel--Medina-Mardones--Morgan \S 1.1.5);
+\item augmentation $\varepsilon(c) = \sum_x c(\{x\})$;
+\item the $L$-fold interval-cut diagonal $\mathrm{cutDiag}_L$, summing over cuts of a
+  simplex into $L$ ordered pieces with consecutive pieces meeting in their boundary vertex;
+\item the tensor boundary $d^{\otimes L}$.
+\end{itemize}
+The reduction file \texttt{WordCoboundary.lean} derives the statement from three
+flat sub-cards:
+\begin{enumerate}
+\item \texttt{M4C1A1A} (\texttt{JoinBoundary.lean}):
+  $\partial(p*q) = \partial p * q + p * \partial q + \varepsilon(p)\,q + p\,\varepsilon(q)$.
+\item \texttt{M4C1A1B} (\texttt{CutDiagonal.lean}):
+  $d^{\otimes L}(\mathrm{cutDiag}_L(c)) = \mathrm{cutDiag}_L(\partial c)$
+  (the interval-cut diagonal is a chain map).
+\item \texttt{M4C1A1C} (\texttt{WordAssemble.lean}): curried assembly of the
+  Leibniz rule from the two chain identities above.
+\end{enumerate}
+
+\section*{Assembly}
+Truncate $a,b$ to normalized chains $A,B$ supported on subsets of cardinality
+$p+1$ and $q+1$. The cocycle relations are equivalent to
+$(\partial^* A)(W) = \sum_{x \in W} A(W \setminus \{x\}) = 0$ for all $W$,
+so $A\otimes A\otimes B\otimes B$ annihilates tensor boundaries
+$\partial^{\otimes 4} X$.
+
+For a cut tuple $S=(S_1,\dots,S_L)$ of a vertex set $V$ and a word $w$,
+join the pieces in each fibre of $w$ by the convolution $*$ and pair with
+$E=(A,A,B,B)$; the resulting evaluation equals $\mathrm{wordAction}$ on $V$
+(and on faces $V \setminus \{v\} \cong \mathrm{Fin}(N)$ under the order
+isomorphism \texttt{Fin.succAboveOrderEmb}). Iterating the join boundary formula
+(child \texttt{M4C1A1A}) over each fibre and reindexing the terms
+$S_j \mapsto S_j \setminus \{y\}$ gives, over $\mathbb{Z}/2$,
+\[
+  \partial^{\otimes 4}\,\mathrm{join}(\mathrm{cutDiag}_L\delta_V)
+  = \mathrm{join}\bigl(d^{\otimes L}\mathrm{cutDiag}_L\delta_V\bigr)
+    + \sum_{\text{singleton pieces } S_j} \mathrm{join}(\text{omit } S_j).
+\]
+The singleton pieces of a cut tuple are in bijection with cuts of the deleted
+words $w^{(k)}$ (remove the repeated cut point), so the singleton sum is
+$\sum_k \mathrm{join}(\mathrm{cutDiag}_{L-1}\delta_V)$ evaluated on
+$w^{(k)}$. Applying child \texttt{M4C1A1B} turns
+$d^{\otimes L}\mathrm{cutDiag}_L\delta_V$ into
+$\mathrm{cutDiag}_L(\partial \delta_V) = \sum_{v \in V}
+\mathrm{cutDiag}_L \delta_{V\setminus\{v\}}$, whose evaluation is the sum of
+the word actions on the faces. Finally, the term
+$\partial^{\otimes 4}\,\mathrm{join}(\cdots)$ pairs to zero with the cocycles
+$E$. This yields the asserted equality in $\mathbb{Z}/2$.
+\end{document}
