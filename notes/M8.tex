@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\title{Card M8: Adams (1960), Theorem 2.6.2 with corrected internal degrees}
+\author{Voirilean formalization notes}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Statement and literature alignment}
+
+This note documents the proof architecture of card \texttt{M8}, proving
+\texttt{HopfInvariantOne.Specs.Chapter2ExtCorrected.Theorem262StatementCorrected}
+(the corrected version of J.~F.~Adams, \emph{On the non-existence of elements of
+Hopf invariant one}, Ann.\ of Math.\ \textbf{72} (1960), Theorem~2.6.2, p.~51).
+The original statement in \texttt{Specs/Chapter2Ext.lean} was machine-refuted
+(card \texttt{M5}): a class $x^{(2)}$ coming from the submodule $M_2$ is represented
+in the coefficient cobar complex $C^*(M(k)^*)=M(k)^*\otimes F(A^*)$ by
+$m_2^*\otimes$ (a representative of $x$), whose total internal degree is
+$\deg x + 2^k$ since $\deg m_2^* = 2^k$; similarly $\deg m_3^*=2^{k+1}$.
+Thus the corrected degrees (all $<3\cdot 2^k$ for $k\ge 2$) are
+\[
+  \begin{aligned}
+    (i_2^*)^{-1}h_{k-1}^{(2)} &: \quad 2^{k-1}+2^k = 3\cdot 2^{k-1},\\
+    (i_2^*)^{-1}(h_i h_{k-1})^{(2)} &: \quad 2^i+2^{k-1}+2^k,\\
+    (i_2^*)^{-1}(h_{k-2}h_k)^{(2)} &: \quad 2^{k-2}+2^k+2^k = 2^{k-2}+2^{k+1}.
+  \end{aligned}
+\]
+
+Adams's proof (pp.~51--52) uses the short exact sequence
+\[
+  0\longrightarrow M_1+M_2\xrightarrow{\,i_2+i_3\,} M(k)\xrightarrow{\,j\,} M_1\longrightarrow 0
+\]
+together with Lemma~2.6.1: for a primitive $\alpha\in A_n^*$ and the module $M(\alpha)$
+with basis $m_1,m_2$ of degrees $0,n$, the connecting map is
+$\delta(x^{(2)})=(x h_\alpha)^{(1)}$.  For $M(k)$ one gets
+\[
+  \delta(x^{(2)})=(x h_k)^{(1)},\qquad \delta(x^{(3)})=(x h_{k+1})^{(1)}
+\]
+and Theorem~2.5.1 (basis of $H^1(A)$, $H^2(A)$ and the relations in $H^3(A)$)
+gives, in degrees $t<3\cdot 2^k$,
+\[
+  \begin{array}{c|c}
+    s=1,\ \operatorname{Coker}\delta & h_i^{(1)}\ (0\le i\le k-1)\\
+    s=1,\ \operatorname{Ker}\delta & h_{k-1}^{(2)}\\
+    s=2,\ \operatorname{Coker}\delta & (h_i h_l)^{(1)}\ (0\le i\le l\le k-1,\ l\ne i+1)\\
+    s=2,\ \operatorname{Ker}\delta & (h_i h_{k-1})^{(2)}\ (0\le i\le k-1,\ i\ne k-2),\
+      (h_{k-2}h_k)^{(2)} .
+  \end{array}
+\]
+
+\section{Cochan-level proof architecture}
+
+The coefficient cobar complex of \texttt{Specs/Chapter2Ext.lean} has
+$C^s(M(k)^*)=M(k)^*\otimes F^s(A^*)$ with differential
+$d(f\otimes w)=\bar\psi(f)\otimes w+f\otimes \delta w$, where
+$\bar\psi(m_2^*)=m_1^*\otimes \xi_1^{2^k}$,
+$\bar\psi(m_3^*)=m_1^*\otimes \xi_1^{2^{k+1}}$,
+$\bar\psi(m_1^*)=0$.  We write $j^*(w)=m_1^*\otimes w$,
+$i_2^*(f\otimes w)=(f\,1)\,m_2^*\otimes w$,
+$i_3^*(f\otimes w)=(f\,2)\,m_3^*\otimes w$.  Then $i_2^*,i_3^*$ kill the
+coaction term and commute with $d$ on the image:
+$i_2^*(d z)=(\mathrm{id}\otimes\delta)(i_2^* z)$ and
+$i_3^*(d z)=(\mathrm{id}\otimes\delta)(i_3^* z)$; also
+$i_2^*(d b)=0=i_3^*(d b)$ for all $b\in C^0(M(k)^*)$.  In particular the
+``modulo coboundary in the image complex'' term in the preimage equations is
+always zero, and in the corrected specification it suffices to construct
+preimages with exact $i_2^*$-image.
+
+\subsection*{The two null-homotopies}
+
+For $k\ge 2$ the following homogeneous cobar primitives exist:
+\begin{itemize}
+  \item $w_{\mathrm{pair}}\in F^1(A^*)$ of degree $2^{k-1}+2^k=3\cdot 2^{k-1}$ with
+    $\delta w_{\mathrm{pair}}=h_{k-1}h_k=[\xi_1^{2^{k-1}}|\xi_1^{2^k}]$.
+    An explicit choice is
+    \[
+      w_{\mathrm{pair}}=[\xi_1^{3\cdot 2^{k-1}}+\xi_2^{2^{k-1}}].
+    \]
+    Indeed, in characteristic $2$,
+    $\bar\Delta(\xi_1^{3\cdot 2^{k-1}})
+      =[\xi_1^{2^{k-1}}|\xi_1^{2^k}]+[\xi_1^{2^k}|\xi_1^{2^{k-1}}]$
+    because $3\cdot 2^{k-1}=2^{k-1}+2^k$, while
+    $\bar\Delta(\xi_2^{2^{k-1}})=[\xi_1^{2^k}|\xi_1^{2^{k-1}}]$.
+    Equivalently this is the $H^2(A)$ relation $h_{k-1}h_k=0$ obtained from
+    \texttt{cobarCup\_h\_succ\_h} and \texttt{cobarCup\_h\_comm}.
+  \item $w_{\mathrm{triple}}\in F^2(A^*)$ of degree $2^{k-2}+2^{k+1}$ with
+    \[
+      \delta w_{\mathrm{triple}}
+      =[\xi_1^{2^{k-2}}|\xi_1^{2^k}|\xi_1^{2^k}]
+      =\mathrm{cobarMul}\ 2\ 1\ (h_{k-2}h_k)\ h_k .
+    \]
+    This is Adams's relation $h_{k-2}h_k^2=0$ in $H^3(A)$
+    (Theorem~2.5.1(3), relation $h_{i+2}^2h_i=0$ plus graded commutativity).
+    An explicit eight-term primitive is
+    \[
+      \begin{aligned}
+      w_{\mathrm{triple}} = {}&
+        [\xi_1^{2^{k-1}}\mid \xi_3^{2^{k-2}}]
+      + [\xi_1^{2^{k-1}}\mid \xi_1^{2^{k-2}}\xi_2^{2^{k-1}}]\\
+      &+[\xi_1^{2^{k-1}}\mid \xi_1^{2^k}\xi_2^{2^{k-2}}]
+      + [\xi_1^{2^{k-1}}\mid \xi_1^{2^{k-2}+2^{k-1}+2^k}]\\
+      &+[\xi_2^{2^{k-2}}\mid \xi_2^{2^{k-1}}]
+      + [\xi_2^{2^{k-2}}\mid \xi_1^{3\cdot 2^{k-1}}]\\
+      &+[\xi_1^{2^{k-1}}\xi_2^{2^{k-2}}\mid \xi_1^{2^k}]
+      + [\xi_1^{2^{k-2}+2^k}\mid \xi_1^{2^k}],
+      \end{aligned}
+    \]
+    where $[a\mid b]=((1\otimes a)\otimes b)\in F^2(A^*)$.
+    This formula has been checked against the cobar differential for
+    $k=2,3,4$; the proof in Lean expands $\bar\Delta$ on the eight terms,
+    using the binomial/Frobenius identity for $\xi_1$-powers and
+    $\bar\Delta(\xi_2^{2^m})=[\xi_1^{2^{m+1}}|\xi_1^{2^m}]$,
+    $\bar\Delta(\xi_3^{2^m})=[\xi_2^{2^{m+1}}|\xi_1^{2^m}]
+      +[\xi_1^{2^{m+2}}|\xi_1^{2^m}]$ (from
+    $\bar\Delta(\xi_3)=\xi_2^2\otimes\xi_1+\xi_1^4\otimes\xi_1$).
+  \end{itemize}
+
+\subsection*{The representatives}
+
+Using $w_{\mathrm{pair}}$ and $w_{\mathrm{triple}}$, set
+\[
+  \begin{aligned}
+    \mathrm{pre}_1 &= m_2^*\otimes [\xi_1^{2^{k-1}}]
+      + m_1^*\otimes w_{\mathrm{pair}},\\
+    \mathrm{pre}_2(i) &= m_2^*\otimes [\xi_1^{2^i}|\xi_1^{2^{k-1}}]
+      + m_1^*\otimes [\xi_1^{2^i}\mid w_{\mathrm{pair}}]
+      \qquad (i: \mathrm{Fin}\ k,\ i\ne k-2),\\
+    \mathrm{pre}_{2'} &= m_2^*\otimes [\xi_1^{2^{k-2}}|\xi_1^{2^k}]
+      + m_1^*\otimes w_{\mathrm{triple}} .
+  \end{aligned}
+\]
+Since $d(m_2^*\otimes w)=j^*(w\otimes\xi_1^{2^k})+m_2^*\otimes\delta w$
+and $d(m_1^*\otimes w)=j^*(\delta w)$, the defining equations of
+$w_{\mathrm{pair}}$, $w_{\mathrm{triple}}$ show that all three families are
+cocycles.  Their degrees are exactly the corrected degrees, and
+$i_2^*(\mathrm{pre}_1)=m_2^*\otimes[\xi_1^{2^{k-1}}]$,
+$i_2^*(\mathrm{pre}_2(i))=m_2^*\otimes[\xi_1^{2^i}|\xi_1^{2^{k-1}}]$,
+$i_2^*(\mathrm{pre}_{2'})=m_2^*\otimes[\xi_1^{2^{k-2}}|\xi_1^{2^k}]$
+(exact equalities, since $i_2^*$ kills the $m_1^*$-term).
+
+\subsection*{Spanning and independence}
+
+The short exact sequence $0\to C^*(M_1^*)\to C^*(M(k)^*)\to Q\to0$, with
+$Q\cong C^*(A^*)\oplus C^*(A^*)$ shifted by $2^k$ and $2^{k+1}$ and connecting
+map $\delta(x^{(2)})=xh_k$, $\delta(x^{(3)})=xh_{k+1}$, reduces the
+computation of $H^1$ and $H^2$ below $3\cdot 2^k$ to Theorem~2.5.1 of card
+\texttt{M2}:
+\begin{itemize}
+  \item $H^1(A)$ has basis $h_i$ ($i\ge0$) and $H^2(A)$ has basis
+    $h_jh_i$ with $i\le j$, $j\ne i+1$, with $h_{i+1}h_i=0$
+    (\texttt{Impl.ExtCobar.Main.theorem\_2\_5\_1\_part1/part2});
+  \item in $H^3(A)$ the relations $h_{i+2}h_i^2=h_{i+1}^3$,
+    $h_{i+2}^2h_i=0$ hold
+    (\texttt{Impl.ExtCobar.Main.theorem\_2\_5\_1\_part3});
+  \item $j^*(h_k)=d(m_2^*\otimes1)$ and
+    $j^*(h_{k+1})=d(m_3^*\otimes1)$ are coboundaries in $C^*(M(k)^*)$;
+  \item internal-degree bookkeeping (the direct-sum gradings of
+    \texttt{Specs/Chapter2ExtBundles.Grading}) restricts the coefficients to
+    the indicated ranges $0\le i\le k-1$ and $t<3\cdot 2^k$, and shows that the
+    degree-$t$ components of two cohomologous cocycles are cohomologous.
+\end{itemize}
+For independence, applying $i_2^*$ and $i_3^*$ to a putative family coboundary
+$d b=\sum\mu_i f_i$ forces the coefficients of the preimage classes to vanish
+by linear independence of the distinct $h_ih_{k-1}$, $h_{k-2}h_k$ classes in
+$H^2(A)$; the remaining $j^*$-combination has degree $\le 2^k$, where
+multiplication by $h_k$ or $h_{k+1}$ cannot contribute nonzero classes
+(since $H^1(A)$ has no degree $<1$ classes).  Injectivity of $j^*$ and of
+$m_2^*\otimes-$ then gives all remaining coefficients zero.
+
+\section{Flat split of card M8}
+
+The milestone is split into eight independent \texttt{PROOF} children, each
+stated as a theorem over the shared immutable bundles in
+\texttt{Specs/Chapter2ExtBundles.lean}:
+\begin{center}
+\begin{tabular}{lll}
+  \texttt{M8A} & \texttt{Basic.lean} & \texttt{Basic k} \\
+  \texttt{M8B} & \texttt{Grading.lean} & \texttt{Grading k} \\
+  \texttt{M8C} & \texttt{NullPair.lean} & \texttt{Nonempty (NullPairData k)} \\
+  \texttt{M8D} & \texttt{NullTriple.lean} & \texttt{Nonempty (NullTripleData k)} \\
+  \texttt{M8E} & \texttt{Representatives.lean} & \texttt{Nonempty (RepData k)}\\
+  \texttt{M8F} & \texttt{SpanOne.lean} & \texttt{Span1Statement k r}\\
+  \texttt{M8G} & \texttt{SpanTwo.lean} & \texttt{Span2Statement k r}\\
+  \texttt{M8H} & \texttt{Independence.lean} & \texttt{IndependenceStatement k r}
+\end{tabular}
+\end{center}
+Here \texttt{M8E}--\texttt{M8H} take the bundles produced by the earlier children
+as explicit hypotheses (no inter-child \texttt{dependsOn} edges), and the
+reduction file \texttt{Impl/Chapter2Ext/Main.lean} instantiates them with the
+witnesses obtained from \texttt{M8A}--\texttt{M8D} to prove
+\texttt{Theorem262StatementCorrected k hk}.
+
+\end{document}

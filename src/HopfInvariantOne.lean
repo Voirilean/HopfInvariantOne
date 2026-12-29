@@ -2,6 +2,7 @@
 import HopfInvariantOne.Impl.Chapter2Ext.Basic
 import HopfInvariantOne.Impl.Chapter2Ext.Grading
 import HopfInvariantOne.Impl.Chapter2Ext.Independence
+import HopfInvariantOne.Impl.Chapter2Ext.Main
 import HopfInvariantOne.Impl.Chapter2Ext.NullPair
 import HopfInvariantOne.Impl.Chapter2Ext.NullTriple
 import HopfInvariantOne.Impl.Chapter2Ext.Representatives
