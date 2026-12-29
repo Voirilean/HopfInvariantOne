@@ -141,6 +141,9 @@ import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.SimplexFactor.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.RPInf.Stabilize.StepStab.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.SteenrodFormulas.Main
+import HopfInvariantOne.Impl.SecondaryOps.ActionV2.Basic
+import HopfInvariantOne.Impl.SecondaryOps.ActionV2.GradAlg
+import HopfInvariantOne.Impl.SecondaryOps.ActionV2.GradOp
 import HopfInvariantOne.Impl.SecondaryOps.Calculus.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4Relation.Alg.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4Relation.Basic

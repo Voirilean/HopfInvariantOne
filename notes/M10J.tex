@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\begin{document}
+\section*{M10J: Adams 1960, \S3.2--3.5 --- graded left action of the mod 2 Steenrod algebra}
+
+\subsection*{Statement}
+For every family $S$ of mod 2 Steenrod squares satisfying the standard axioms
+(\texttt{SteenrodSquaresAxioms S}) there is a graded left action $\alpha$ of the mod 2
+Steenrod algebra $A$ on mod 2 singular cohomology such that
+\begin{itemize}
+\item (\texttt{act\_sq}) $\alpha(Sq^k)=S.sq^k$,
+\item (\texttt{act\_add}) $a\mapsto \alpha(a)$ is additive,
+\item (\texttt{act\_mul}) $\alpha(a*b)\cdot x=\alpha(a)\cdot(\alpha(b)\cdot x)$ for $a\in A_d$,
+      $b\in A_{d'}$ (a \emph{left} action, matching the Adem relations),
+\item (\texttt{act\_natural}) $\alpha(a)$ commutes with maps of spaces.
+\end{itemize}
+This is \texttt{HopfInvariantOne.Impl.SecondaryOps.ActionV2.steenrodActionStatement}.
+
+\subsection*{Construction}
+\begin{enumerate}
+\item \textbf{Graded operations} (\texttt{GradOp.lean}). A graded operation of degree $d$ is a
+family of $\mathbb{Z}_2$-linear maps $H^n(X)\to H^{n+d}(X)$, functorial in $X$ and $n$.
+Composition $\mathrm{compOp}$, transport $\mathrm{castGradOp}$ along equalities of degrees,
+and their compatibilities (\texttt{castGradOp\_compOp\_left/right},
+\texttt{compOp\_assoc\_cast}) are developed.
+\item \textbf{The graded algebra} (\texttt{GradAlg.lean}). $\mathrm{GradAlg}:=(d:\mathbb{N})\to
+\mathrm{GradOp}\,d$ carries the \emph{convolution} product
+\[(f*g)\,d=\sum_{i\le d}\mathrm{castGradOp}\big(f\,i\circ g\,(d-i)\big),\]
+which is proved associative (\texttt{conv\_assoc}, via a bijection between the
+decomposition indices $(i,j)\leftrightarrow(j,i-j)$), distributive, unital and
+$\mathbb{Z}_2$-linear, and is thereby endowed with a \texttt{Semiring} and a
+$\mathbb{Z}_2$-\texttt{Algebra} structure.
+\item \textbf{The squares as a graded family} (\texttt{Basic.lean}). $Sq^k$ is realised by the
+family \texttt{sqAlg} concentrated in degree $k$ with value $S.sq^k$; the Adem relations
+\texttt{sqAlg\_adem} follow from the axiom \texttt{S.sq\_adem}, and $Sq^0=1$ from
+\texttt{S.sq\_zero}.
+\item \textbf{Descending to $A$}. By the universal property of the quotient
+$A=\mathrm{RingQuot}(\mathrm{AdemRel})$ (\texttt{RingQuot.liftAlgHom}), the assignment
+$Sq^k\mapsto \texttt{sqAlg}\,S\,k$ extends to an algebra homomorphism
+$\Phi:A\to\mathrm{GradAlg}$ (\texttt{steenrodAct}).
+\item \textbf{Grading}. By induction over the spanning monomials
+(\texttt{steenrodAct\_pt}), $\Phi(a)$ is concentrated in degree $d$ for every $a\in A_d$;
+hence $\alpha(d,a):=\Phi(a)(d)$ is a well-defined operation of degree $d$.
+\item \textbf{The four properties}. \texttt{act\_sq} is immediate from
+$\Phi(Sq^k)=\texttt{sqAlg}\,S\,k$; \texttt{act\_add} from additivity of $\Phi$;
+\texttt{act\_mul} from multiplicativity of $\Phi$ together with
+\texttt{conv\_pt} (the convolution of two concentrated families is their composite);
+\texttt{act\_natural} from the naturality axiom \texttt{S.natural} and the fact that
+naturality is preserved by composition, transport, sums and scalar multiples
+(\texttt{GradOp.natural\_compOp}, \texttt{GradOp.natural\_castGradOp}, \texttt{GradOp.natural\_sum}).
+\end{enumerate}
+
+\subsection*{Remarks}
+The composition order is the one dictated by the Adem relations: $\alpha(a*b)=\alpha(a)\circ
+\alpha(b)$, i.e. $A$ acts \emph{from the left}; this corrects the machine-refuted
+predecessor M10F, where the order was reversed.
+\end{document}
