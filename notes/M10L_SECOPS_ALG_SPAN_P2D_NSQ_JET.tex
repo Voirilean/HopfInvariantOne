@@ -1,0 +1,77 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\begin{document}
+
+\section*{Card \texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET} --- jet form of the dual
+exactness for non-square cycles}
+
+\subsection*{Statement}
+
+For every $J \ge 1$ and every cycle $q \in A^*_d = (\mathbb{Z}_2[\xi_1,\xi_2,\dots])_d$ which is
+\emph{not} a square in $A^*$, which is annihilated by $\partial_r$ for $r + 2 \le J$ and which
+satisfies $\partial_J q = 0$, there is a lift $P \in A^*_{d + 2^J}$ with $\partial_J P = q$ which
+is annihilated by \emph{every} contraction $\partial^k$ with $1 \le k < 2^J$
+(\texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.JetExactnessOfNonSquare}).
+Here $\partial^k = $ \texttt{dualContraction $k$} and $\partial_r = \partial^{2^r}$.
+Reference: J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ (2) \textbf{72} (1960), \S4.2, pp.~87--89, Lemma 2.2.1 (dual form).
+
+\subsection*{Reduction performed by this card}
+
+The card is reduced, by a plain induction on $J$, to four independent lemmas, each of which is
+proved by one child card of the split.  The induction is carried out on the \emph{unrestricted}
+statement
+\[
+\mathsf{Jet}(J):\qquad
+\forall d\ \forall q \in A^*_d,\quad
+\bigl(\forall r,\ r+2 \le J \Rightarrow \partial_r q = 0\bigr)\ \wedge\ \partial_J q = 0
+\ \Longrightarrow\
+\exists P \in A^*_{d+2^J},\ \bigl(\forall k,\ 1 \le k < 2^J \Rightarrow \partial^k P = 0\bigr)
+\wedge \partial_J P = q ,
+\]
+so that the hypothesis ``$q$ is not a square'' of \texttt{JetExactnessOfNonSquare} is simply
+discarded (the square case is handled by the sibling card
+\texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_SQ} through the Frobenius filtration).
+
+\begin{itemize}
+\item \textbf{Base case $J = 1$} (\texttt{...NSQ\_JET\_BASE}). Since $1 \le k < 2$ forces $k=1$,
+  $\mathsf{Jet}(1)$ reads: every $\partial^2$-cycle $q \in A^*_d$ is $\partial^2$ of a
+  $\partial^1$-cycle $P \in A^*_{d+2}$, i.e. $\partial^2(\ker \partial^1) = \ker \partial^2$
+  degree by degree.
+\item \textbf{Induction step $J \mapsto J+1$} (\texttt{...NSQ\_JET\_STEP}). Writing
+  $A^* = \bigoplus_{\varepsilon} R\,\xi^\varepsilon$ with $R = (A^*)^2 = \mathbb{Z}_2[\xi_1^2,\xi_2^2,\dots]$
+  and $\varepsilon$ squarefree, the even contraction $\partial^{2m}$ acts diagonally,
+  $\partial^{2m}(r\xi^\varepsilon) = \partial^{2m}(r)\,\xi^\varepsilon$, while
+  $\partial^{2m+1}(r\xi^\varepsilon) = \partial^{2m}(r)\,\partial^1(\xi^\varepsilon)$.
+  Writing $q = \sum_\varepsilon Q_\varepsilon^2 \xi^\varepsilon$ and
+  $P = \sum_\varepsilon \Pi_\varepsilon^2 \xi^\varepsilon$, the conditions on $P$ become
+  $\partial^m \Pi_\varepsilon = 0$ $(1 \le m < 2^J)$, $\partial^{2^J}\Pi_\varepsilon = Q_\varepsilon$
+  and the Koszul compatibility $\partial^1 P = 0$, i.e.
+  $\forall \varepsilon' : \sum_{j : \varepsilon'_j = 0} \Pi_{\varepsilon'+e_j}\,\xi_{j-1} = 0$.
+  The first two groups of conditions are exactly $\mathsf{Jet}(J)$ applied to each $Q_\varepsilon$,
+  and the Koszul compatibility is solved by the contractibility of the Koszul complex of the
+  sequence $(1,\xi_1,\xi_2,\dots)$, using the hypothesis $\partial^1 q = 0$ (available for $J \ge 2$).
+\end{itemize}
+
+\subsection*{Shared auxiliary contracts}
+
+The split creates the immutable shared file
+\texttt{src/HopfInvariantOne/Specs/SecOpsAlgSpanNsqJetAux.lean}, which contains the definition of
+the $\xi_1$-even part \texttt{xiEvenPart} and of the Koszul contraction
+\texttt{xiHat $f$} $= \xi_1 \cdot (\text{the $\xi_1$-even part of } f)$, together with the two
+structures \texttt{NsqKosz} (contractibility $\partial^1 \circ \texttt{xiHat} + \texttt{xiHat}
+\circ \partial^1 = \mathrm{id}$ of the Koszul complex $(A^*,\partial^1)$, which is the Koszul
+complex of the sequence $(1,\xi_1^2,\xi_2^2,\dots)$ over $R$ and hence contractible because it
+contains the unit) and \texttt{NsqFrob} (the divided-power/Frobenius calculus
+$\partial^{2k}(f^2) = (\partial^k f)^2$, $\partial^{2k+1}(f^2) = 0$, the derivation property of
+$\partial^1$, and the $\xi_j^{2^r}$-homotopy
+$\partial^{2^r}(\xi_j^{2^r} f) = \xi_j^{2^r}\partial^{2^r} f + \xi_{j-1}^{2^{r+1}} f$).
+
+\subsection*{Entry point}
+
+\texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJet.ofMonoCalc}
+takes \texttt{(hc : DualCalc)} and \texttt{(h : MonoCalc)} and produces
+\texttt{JetExactnessOfNonSquare} by instantiating the four child lemmas and running the induction
+on $J$ described above.
+
+\end{document}
