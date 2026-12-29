@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\title{Milestone $M4$: Steenrod squares on mod $2$ singular cohomology and Adem's theorem for $n \neq 2^r$}
+\author{Hopf Invariant One project}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Statement}
+
+The locked target \texttt{src/Targets/M4.lean} asks for the existence of a family of
+mod $2$ Steenrod square operations
+\[
+  \mathrm{Sq}^k \colon H^n(X;\mathbb{Z}_2) \longrightarrow H^{n+k}(X;\mathbb{Z}_2)
+  \qquad (k \ge 0,\ X \text{ a topological space})
+\]
+satisfying the standard axioms of \emph{Specs.SteenrodSquares.SteenrodSquaresAxioms}
+(naturality, $\mathrm{Sq}^0 = 1$, instability $\mathrm{Sq}^k x = 0$ for $k > \deg x$,
+$\mathrm{Sq}^{\deg x} x = x \smile x$, the Cartan formula and the Adem relations) together with
+Adem's vanishing theorem \emph{Specs.SteenrodSquares.AdemNotPowTwo}: for $n \ge 1$ not a power
+of $2$, $m \ge 1$, $f \colon S^{m+n-1} \to S^m$ and $u \in H^m(C_f;\mathbb{Z}_2)$ one has
+$\mathrm{Sq}^n(u) = 0$ (J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant
+one}, Ann.\ of Math.\ 72 (1960), \S1.2, pp.~20--24 and \S3.5).
+
+\section*{Mathematical route: cup-$i$ products}
+
+The shared specification file \texttt{src/HopfInvariantOne/Specs/SteenrodSquaresCupI.lean}
+introduces the explicit Steenrod cup-$i$ products on mod $2$ singular cochains
+(N.~E.~Steenrod, \emph{Products of cocycles and extensions of mappings}, Ann.\ of Math.\ 48
+(1947), 290--320, p.~293; cf.\ A.~M.~Medina-Mardones, \emph{An axiomatic characterization of
+Steenrod's cup-$i$ products}, arXiv:1810.06505, \S9.1). For an $(i+1)$-tuple of vertices
+$c_0 < c_1 < \dots < c_i$ of the standard $(p+q-i)$-simplex one sets
+\[
+  A = [0,c_0] \cup [c_1,c_2] \cup \dots, \qquad B = [c_0,c_1] \cup [c_2,c_3] \cup \dots,
+\]
+where the final block $[c_i, p+q-i]$ belongs to $A$ when $i$ is odd and to $B$ when $i$ is
+even. Then $(\varphi \smile_i \psi)(\sigma)$ is the sum over all strictly increasing
+$(i+1)$-tuples with $|A| = p+1$ and $|B| = q+1$ of
+$\varphi(\sigma|_A)\,\psi(\sigma|_B)$; it is linear in each variable and yields
+\[
+  \smile_i \colon C^p(X;\mathbb{Z}_2) \times C^q(X;\mathbb{Z}_2) \to C^{p+q-i}(X;\mathbb{Z}_2).
+\]
+Over $\mathbb{Z}_2$ it satisfies $\smile_0 =$ Alexander--Whitney, naturality, vanishing for
+$i > p+q$, the normalization $\varphi \smile_{\deg\varphi} \varphi = \varphi$, and the coboundary
+identity
+\[
+  \delta(\varphi \smile_{i+1} \psi)
+   = \delta\varphi \smile_{i+1} \psi + \varphi \smile_{i+1} \delta\psi
+     + \varphi \smile_i \psi + \psi \smile_i \varphi
+  \qquad (\smile_{-1} = 0).
+\]
+Consequently $\delta(\alpha \smile_{n-k} \alpha) = 0$ for every cocycle $\alpha$ of degree $n$
+(the two lower cup-$i$ terms cancel in characteristic two), and the Steenrod squares are
+\[
+  \mathrm{Sq}^k([\alpha]) = [\alpha \smile_{n-k} \alpha] \quad (0 \le k \le n), \qquad
+  \mathrm{Sq}^k = 0 \quad (k > n).
+\]
+Well-definedness on cohomology follows from the coboundary identity, using
+$\delta(\alpha \smile_i \delta\beta + \delta\beta \smile_i \alpha)
+ = \delta(\alpha \smile_i \beta + \beta \smile_i \alpha)$ and
+$\delta\beta \smile_i \delta\beta = \delta(\beta \smile_i \delta\beta
+  + \beta \smile_{i-1}\beta)$.
+
+\section*{Flat split of $M4$}
+
+The milestone is split into six independent proof cards:
+
+\begin{itemize}
+\item \texttt{M4A1} (\texttt{Impl/SteenrodSquares/CupI.lean}) proves
+  \texttt{CupIBasicBundle}: $\smile_0$ is the Alexander--Whitney product, naturality of
+  $\smile_i$, the degree normalization $\varphi \smile_n \varphi = \varphi$, and vanishing for
+  $i > p+q$.
+\item \texttt{M4A2} (\texttt{Impl/SteenrodSquares/Coboundary.lean}) proves
+  \texttt{CupICoboundaryBundle}: the coboundary identity above and the cocycle property.
+\item \texttt{M4B} (\texttt{Impl/SteenrodSquares/Basic.lean}) constructs, from these two
+  bundles, the operations $S$ satisfying naturality, $\mathrm{Sq}^0 = 1$, instability and
+  $\mathrm{Sq}^{\deg x} x = x \smile x$, together with the defining formula
+  (\texttt{SqAgreesWithCupI}).
+\item \texttt{M4C} (\texttt{Impl/SteenrodSquares/Cartan.lean}) proves the Cartan formula for
+  any $S$ agreeing with cup-$i$ products, via the cochain-level Cartan coboundaries of
+  A.~M.~Medina-Mardones, \emph{An effective proof of the Cartan formula: the even prime},
+  J.\ Pure Appl.\ Algebra (2020), arXiv:1907.12113.
+\item \texttt{M4D} (\texttt{Impl/SteenrodSquares/Adem.lean}) proves the Adem relations for any
+  such $S$, via the cochain-level Adem relations of G.~Brumfiel, A.~M.~Medina-Mardones and
+  J.~Morgan, \emph{A cochain level proof of Adem relations in the mod $2$ Steenrod algebra},
+  J.\ Homotopy Relat.\ Struct.\ 16 (2021), 517--562, arXiv:2006.09354.
+\item \texttt{M4E} (\texttt{Impl/SteenrodSquares/AdemNotPowTwo.lean}) proves Adem's vanishing
+  theorem from the Steenrod square axioms. By card \texttt{M1F},
+  $\mathrm{Sq}^n \in A_n$ is decomposable when $n$ is not a power of $2$; the Adem relations
+  and $\mathrm{Sq}^0 = 1$ turn the Steenrod algebra into an algebra of graded endomorphisms of
+  $\bigoplus_k H^k(C_f;\mathbb{Z}_2)$. Every decomposable term factors through some
+  $H^{m+a}(C_f;\mathbb{Z}_2)$ with $0 < a < n$, which vanishes by card \texttt{M3G}. Hence
+  $\mathrm{Sq}^n(u) = 0$.
+\end{itemize}
+
+\section*{Assembly}
+
+\texttt{Impl/SteenrodSquares/Main.lean} instantiates the two cup-$i$ bundles
+(\texttt{M4A1}, \texttt{M4A2}), obtains $S$ from \texttt{M4B}, packages the Cartan and Adem
+axioms from \texttt{M4C} and \texttt{M4D} into \texttt{SteenrodSquaresAxioms} via
+\texttt{SteenrodSquaresAxioms.mk'}, and concludes with \texttt{AdemNotPowTwo} from
+\texttt{M4E}. No mathematics remains in the assembly layer.
+
+\end{document}
