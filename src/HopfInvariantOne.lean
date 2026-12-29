@@ -156,6 +156,7 @@ import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExp
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.SurjStructure
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.SurjWord
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.Surjective
+import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.Valid
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.Translation
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.WordAssemble
 import HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.WordAssemblePositive

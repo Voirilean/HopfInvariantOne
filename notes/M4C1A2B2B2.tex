@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\title{Hopf Invariant One --- Card M4C1A2B2B2}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Statement}
+Assuming the word-structure bundle \texttt{WordBundle} (\texttt{Specs/SteenrodSquaresCartanWordStructure.lean}),
+every valid indexed table cut yields a compatible Cartan quadruple
+(Medina--Mardones, \emph{Effective Cartan formula}, arXiv:1907.12113, Lemma 4, equation (7), validity half):
+
+\[
+  \forall d : \texttt{TableRedCutData}\;p\;q\;K,\qquad
+  \texttt{tableRedQuadrupleValid}\;p\;q\;K\;(\texttt{tableRedCutQuadruple}\;p\;q\;K\;d).
+\]
+
+The implementation is the file
+\texttt{Impl/SteenrodSquares/Cartan/Coboundary/TableRedF/WordExpansion/Valid.lean}
+and its public declaration is
+\texttt{HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.Valid.tableRedCutQuadruple\_valid}.
+
+\section*{Proof outline}
+Write $i=p+q-K$, $N=p+q+K+1$, and let $s$ be the table word and
+$t:\mathrm{Fin}(|s|+1)\to \mathrm{Fin}(N)$ a valid cut, with
+$W_0=\texttt{wordUnion}\,s\,t\,f_0\cup \texttt{wordUnion}\,s\,t\,f_2$ and
+$W_1=\texttt{wordUnion}\,s\,t\,f_1\cup \texttt{wordUnion}\,s\,t\,f_3$.
+
+\begin{enumerate}
+\item \textbf{Word structure.}
+By \texttt{WordBundle}, $s=\texttt{niceWord}\;i\;q_0\;q_1$ for a good candidate pair
+$(q_0,q_1)$: either $q_0<q_1$ with $q_0,q_1$ odd, or $q_1<q_0$ with $q_0,q_1$ even.
+The \texttt{niceWord} parity formula gives:
+every $f_0$ occurs before every $f_2$; every $f_1$ occurs before every $f_3$;
+the first $f_2$ is at $q_0$ and is preceded by $f_0$;
+the first $f_3$ is at $q_1$ and is preceded by $f_1$;
+the side $\mathrm{side}(s_k)\in\{f_0,f_2\}\cup\{f_1,f_3\}$ changes exactly at boundaries
+$m\notin\{q_0,q_1\}$, so there are $(i+4-1)-2=i+1$ transitions.
+\item \textbf{Interval combinatorics.}
+For a monotone cut $t$ with $t_0=0$ and $t_{|s|}=N-1$, the intervals
+$[t_j,t_{j+1}]$ cover all vertices. Using the ordering of the labels:
+\[
+  \texttt{wordUnion}\;s\;t\;f_0\cap \texttt{wordUnion}\;s\;t\;f_2=\{t_{q_0}\},\qquad
+  \texttt{wordUnion}\;s\;t\;f_1\cap \texttt{wordUnion}\;s\;t\;f_3=\{t_{q_1}\}.
+\]
+Hence $|W_0| = (p+1)+(q+1)-1 = p+q+1$, and similarly $|W_1|=p+q+1$,
+and $W_0\cap W_1$ has size $|W_0|+|W_1|-N=i+1$.
+\item \textbf{Outer face.}
+The set $W_0\cap W_1$ is exactly the set of boundary values $t_{j+1}$ at the
+$i+1$ side transitions. This gives the singleton intersections above and, using the
+cardinality computation, the injectivity of the map from the $(i+1)$-element transition
+index set into $W_0\cap W_1$. A parity count along the index sequence shows that
+\[
+  \mathrm{side}(s_k)=\text{``}f_0/f_2\text{''}
+  \iff \#\{\text{transitions before }k\}\text{ is even},
+\]
+which yields the alternating condition of
+$\texttt{IsRegularPair}\;i\;\texttt{Finset.univ}\;W_0\;W_1$.
+\item \textbf{Inner faces.}
+The singleton intersections above, together with the ordering of the two label pairs,
+give $\texttt{IsRegularPair}\;0\;W_0\;(\texttt{wordUnion}\,s\,t\,f_0)\,(\texttt{wordUnion}\,s\,t\,f_2)$
+and $\texttt{IsRegularPair}\;0\;W_1\;(\texttt{wordUnion}\,s\,t\,f_1)\,(\texttt{wordUnion}\,s\,t\,f_3)$.
+Combining these with the cardinality hypotheses from \texttt{tableRedCutValid} gives
+\texttt{CartanQuadrupleValid}\;i\;p\;q\;W_0\;W_1\;\dots$, i.e.\
+\texttt{tableRedQuadrupleValid}.
+\end{enumerate}
+
+\section*{Notes on the literature}
+This is the validity half of Lemma 4, equation (7) of A. Medina--Mardones,
+\emph{The surjection operad and Steenrod's cup-i products} (arXiv:1907.12113):
+a valid table cut determines a compatible quadruple of faces.  The converse
+surjectivity statement is treated by the sibling cards M4C1A2B2C.
+\end{document}
