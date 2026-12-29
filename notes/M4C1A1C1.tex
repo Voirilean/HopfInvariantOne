@@ -1,0 +1,62 @@
+\section*{M4C1A1C1: Positive-Dimensional Word-Action Coboundary Assembly}
+
+\subsection*{Goal}
+Establish \texttt{WordCoboundaryPositiveStatement}: given the join boundary identity
+(\texttt{JoinBoundaryStatement}) and the cut-diagonal chain-map identity
+(\texttt{CutDiagonalChainMapStatement}), for any positive-length surjection word
+$w : \mathrm{Fin}\,N \to \mathrm{Fin}\,4$ ($0 < N$) and cocycles
+$a \in Z^p(K; \mathbb{F}_2)$, $b \in Z^q(K; \mathbb{F}_2)$, the dual word-action
+cochain $\Phi_w(a,b)$ satisfies
+\[
+  (\delta \Phi_w(a,b))(\sigma)
+  = \sum_{v \in \mathrm{Fin}\,N} \Phi_{w \setminus \{v\}}(a,b)(\sigma)
+\]
+for every $(M-1)$-simplex $\sigma$, where $M = \mathrm{dim}_4(w) + p + q$ (using the
+convention $d_4(w) = N - 4$ in the normalized surjection setup).
+
+\subsection*{Mathematical Background}
+This formalizes the positive-dimensional case of the cochain-level coboundary formula
+for the surjection operad action on cochains over $\mathbb{F}_2$
+(Medina-Mardones, \emph{An algebraic representation of globular sets} /
+\emph{A finitely presented $E_\infty$-prop I}, arXiv:1907.12113, \S 4.3;
+McClure--Smith, \emph{Multivariable cochain operations and little $n$-cubes}, Prop.~2.18;
+Berger--Fresse, \emph{Combinatorial operad actions on cochains}, \S 2.2).
+
+\subsection*{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Tensor Pairing and Cocycle Annihilation.}
+    Define the filtered tensor coefficient $\mathrm{filtCoeff}(p,q,a,b)$ on
+    $C(M)^{\otimes 4}$ and the $\mathbb{F}_2$-pairing $\mathrm{pair}_4$ against
+    4-fold tensor chains. Using $\delta a = 0$ and $\delta b = 0$, show that
+    $\mathrm{pair}_4$ vanishes on the 4-fold tensor differential $d_{\otimes}$
+    (\texttt{pair4\_dTensor\_eq\_zero}).
+  \item \textbf{Iterated Join Boundary.}
+    Represent the $N$-fold join of simplices as \texttt{convList} and apply
+    \texttt{JoinBoundaryStatement} inductively to obtain the Leibniz rule
+    \texttt{bdry\_convList}: deleting one factor at a time from a non-empty list
+    of simplices reproduces $\partial$ modulo the empty-factor boundary terms.
+  \item \textbf{Word Merge and Pure-Tensor Decomposition.}
+    Map $N$-fold tensor chains to $4$-fold tensor chains via \texttt{merge}
+    (grouping indices in $w^{-1}(r)$ for each $r \in \mathrm{Fin}\,4$).
+    Show that $\mathrm{pair}_4 \circ \mathrm{merge}$ commutes with the tensor
+    differential up to the face terms where a single slot becomes empty
+    (\texttt{pair4\_merge\_dTensor\_eq}).
+  \item \textbf{Augmentation Contraction and Cut-Tuple Bijection.}
+    For $n > 0$, contracting a single slot of $\mathrm{cutDiag}(n+1, M, c)$
+    by the augmentation $\epsilon$ recovers $\mathrm{cutDiag}(n, M, c)$
+    (\texttt{contractAug\_cutDiag}). Bijecting cut vectors $t$ with cut tuples
+    $S$ over $\mathrm{Finset.univ}$ and $\mathrm{Finset.univ.erase}\,v$ identifies
+    $\mathrm{pair}_4(\mathrm{merge}(w, \mathrm{cutDiag}(N, M, \mathbf{1}_{\mathrm{univ}})))$
+    with $\Phi_w(a,b)(\sigma)$ and the erased-slot terms with
+    $\Phi_{w \setminus \{v\}}(a,b)(\sigma)$.
+  \item \textbf{Assembly.}
+    Combining $\partial \mathbf{1}_{\mathrm{univ}} = \sum_v \mathbf{1}_{\mathrm{univ} \setminus \{v\}}$
+    (for $N > 0$), \texttt{CutDiagonalChainMapStatement}, and
+    \texttt{pair4\_merge\_dTensor\_eq} yields the desired coboundary identity
+    (\texttt{word\_assemble\_positive}).
+\end{enumerate}
+
+\subsection*{Formalization Notes}
+Implemented in
+\texttt{src/HopfInvariantOne/Impl/SteenrodSquares/Cartan/Coboundary/WordAssemblePositive.lean}
+with zero \texttt{sorry} and no non-standard axioms.
