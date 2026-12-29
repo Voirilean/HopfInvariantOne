@@ -1,0 +1,32 @@
+\section*{M8F: Spanning of $\operatorname{Ext}_A^{1,t}(M(k), \mathbb{Z}_2)$ for $t < 3 \cdot 2^k$}
+
+Assuming the cochain calculus bundle \texttt{Basic k}, the grading bundle \texttt{Grading k},
+and preimage representative data $r : \texttt{RepData k}$ for $k \ge 2$, we prove that every
+homogeneous $1$-cocycle $z \in C^{1,t}(M(k)^*)$ with $t < 3 \cdot 2^k$ is cohomologous to a
+$\mathbb{Z}_2$-linear combination of $j^*(h_i)$ ($0 \le i < k$) and $r.\texttt{p1}.\texttt{pre1}$
+(Adams 1960, Theorem~2.6.2, pp.~51--52).
+
+\subsection*{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Homogeneous $1$-cocycles in $F^1(A^*)$}: Since $\delta^0 = 0$ on $F^0(A^*)$,
+    the quotient map $\ker \delta^1 \to H^1(A)$ is injective. By Adams Theorem~2.5.1(1)
+    (\texttt{theorem\_2\_5\_1\_part1}) and the internal direct-sum decomposition of $F^1(A^*)$
+    (\texttt{hG.cobarDecomp 1}), every homogeneous $1$-cocycle $w \in F^{1,d}(A^*)$ is either
+    $0$ or $[\xi_1^{2^i}]$ with $d = 2^i$.
+  \item \textbf{Coordinate decomposition}: Writing
+    $z = m_1^* \otimes w_0 + m_2^* \otimes w_1 + m_3^* \otimes w_2$ with
+    $w_0 \in F^{1,t}$, $w_1 \in F^{1,t-2^k}$, $w_2 \in F^{1,t-2^{k+1}}$, the cocycle condition
+    $dz = 0$ gives $\delta w_1 = 0$, $\delta w_2 = 0$, and
+    $\delta w_0 + w_1 \otimes \xi_1^{2^k} + w_2 \otimes \xi_1^{2^{k+1}} = 0$.
+  \item \textbf{Vanishing of $w_2$}: If $w_2 = h_j$, then $t = 2^{k+1} + 2^j$ with $j < k$,
+    forcing $t - 2^k = 2^k + 2^j$ not to be a power of $2$, hence $w_1 = 0$. Then
+    $h_j h_{k+1} = 0$ in $H^2(A)$, contradicting linear independence in Theorem~2.5.1(2)
+    since $j \le k + 1$ and $k + 1 \ne j + 1$.
+  \item \textbf{Reduction of $w_1$}: If $w_1 = h_i$, then $t = 2^k + 2^i$ with $i \le k$ and
+    $h_i h_k = 0$ in $H^2(A)$, forcing $i = k - 1$. Adding $r.\texttt{p1}.\texttt{pre1}$ cancels
+    the $m_2^*$-component while staying in degree $t = 2^k + 2^{k-1} < 2^{k+1}$.
+  \item \textbf{The $m_1^*$-summand}: Any $1$-cocycle $m_1^* \otimes w_0$ of degree $t < 3 \cdot 2^k$
+    has $w_0 = 0$ or $w_0 = h_i$ with $i \le k + 1$. For $i < k$ this is $j^*(h_i)$; for
+    $i = k$ and $i = k + 1$ it is the coboundary $d(m_2^* \otimes 1)$ and $d(m_3^* \otimes 1)$,
+    respectively.
+\end{enumerate}
