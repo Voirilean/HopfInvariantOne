@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10K\_A}: bijectivity of the suspension homomorphism}
+\author{Voirilean card \texttt{M10K\_A}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10K\_A.lean} asks us to prove
+\begin{quote}
+For every topological space $X$ and every integer $n \ge 1$, the canonical suspension
+homomorphism
+\[
+  \sigma_n : H^n(X;\mathbb{Z}_2) \longrightarrow H^{n+1}(\Sigma X;\mathbb{Z}_2)
+\]
+of \texttt{HopfInvariantOne.Impl.SteenrodSquares.Adem.suspCohomMap} is bijective.
+\end{quote}
+This is Adams (1960), Theorem~3.4.9 (see also Steenrod--Epstein, Chapter~I, \S2).
+
+\section*{Proof delivered}
+
+The proof is formalized and kernel-checked in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SuspensionV2Eq/Basic.lean};
+the public declaration is
+\[
+  \texttt{HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.suspCohomMap\_bijective}.
+\]
+
+Let $U = \{\,[x,t] \in \Sigma X \mid t < 2/3\,\}$ (\texttt{suspOpenLower}),
+$V = \{\,[x,t] \in \Sigma X \mid t > 1/3\,\}$ (\texttt{suspOpenUpper}), and let
+\[
+  B = U \cap V = \{\,[x,t] \mid 1/3 < t < 2/3\,\}
+\]
+be the equatorial band, viewed as a subset of $V$ (\texttt{suspBand}).
+On positive cohomology the map \texttt{suspCohomMap} factors as
+\[
+  H^n(X;\mathbb Z_2)
+    \xrightarrow{\ \mathrm{proj}^*\ }
+  H^n(B;\mathbb Z_2)
+    \xrightarrow{\ \delta\ }
+  H^{n+1}(V,B;\mathbb Z_2)
+    \xleftarrow[\ \cong\ ]{\ \mathrm{exc}\ }
+  H^{n+1}(\Sigma X,U;\mathbb Z_2)
+    \xrightarrow{\ j^*\ }
+  H^{n+1}(\Sigma X;\mathbb Z_2),
+\]
+where $\mathrm{proj}\colon B \to X$ sends $[x,t] \mapsto x$.
+
+\begin{enumerate}
+  \item \textbf{The band projection is a cohomology bijection.}
+        Let $\mathrm{incl}\colon X \to B$, $x \mapsto [x,1/2]$.  Then
+        $\mathrm{proj}\circ \mathrm{incl} = \mathrm{id}_X$.
+        The linear interpolation in the height coordinate,
+        \[
+          H(s,[x,t]) = [\mathrm{proj}([x,t]),\, (1-s)t + s/2],
+          \qquad 0 \le s \le 1,
+        \]
+        stays inside the band $1/3 < t < 2/3$ and gives a continuous homotopy
+        \[
+          \mathrm{id}_B \simeq \mathrm{incl}\circ\mathrm{proj}
+        \]
+        (\texttt{suspBandHomotopy}).  Functoriality of singular cohomology gives
+        \[
+          \mathrm{incl}^*\circ\mathrm{proj}^* = \mathrm{id}, \qquad
+          \mathrm{proj}^*\circ\mathrm{incl}^* = \mathrm{id},
+        \]
+        using homotopy invariance (Eilenberg--Steenrod property~1,
+        \texttt{HomotopyInvariance.bundle}).  Hence
+        $\mathrm{proj}^*$ is bijective
+        (\texttt{cohomologyMap\_suspEqProj\_bijective}).
+
+  \item \textbf{The connecting map of $(V,B)$ is bijective.}
+        Both $V$ and $U$ are open hemispheres of $\Sigma X$; vertical reflection
+        gives $U \cong V$, and $U$ contracts to the south pole, so
+        $H^k(V;\mathbb Z_2)=0$ for every $k\ge 1$
+        (\texttt{subsingleton\_coho\_suspOpenUpper}).  For $n\ge 1$, the long exact
+        sequence of the pair $(V,B)$ (Eilenberg--Steenrod property~2,
+        \texttt{PairLES.bundle}) has trivial outer groups $H^n(V)$ and
+        $H^{n+1}(V)$.  Exactness therefore makes
+        \[
+          \delta\colon H^n(B;\mathbb Z_2) \to H^{n+1}(V,B;\mathbb Z_2)
+        \]
+        injective and surjective
+        (\texttt{connectingMap\_suspBand\_bijective}).
+
+  \item \textbf{Excision onto the band is bijective.}
+        Since $\overline{(\Sigma X\setminus V)} = \Sigma X\setminus V$ is contained
+        in the interior of $U$ (the two closed/open height inequalities are
+        $t \le 1/3$ and $t < 2/3$), excision (Eilenberg--Steenrod property~3,
+        \texttt{Excision.bundle}) identifies $H^{n+1}(\Sigma X,U)$ with
+        $H^{n+1}(V,B)$ (\texttt{suspExcisionEquiv}).
+
+  \item \textbf{The relative-to-absolute map for $(\Sigma X,U)$ is bijective.}
+        For $n\ge 1$, the long exact sequence of $(\Sigma X,U)$ has trivial outer
+        groups $H^n(U)$ and $H^{n+1}(U)$ because $U$ is contractible
+        (\texttt{subsingleton\_coho\_suspOpenLower}).  Exactness gives bijectivity
+        of
+        \[
+          j^*\colon H^{n+1}(\Sigma X,U;\mathbb Z_2) \to H^{n+1}(\Sigma X;\mathbb Z_2)
+        \]
+        (\texttt{relToAbsMap\_suspLower\_bijective}).
+
+  \item \textbf{Composition and the empty case.}
+        Combining the four bijections establishes bijectivity of
+        \texttt{suspCohomMap} for nonempty $X$.  If $X$ is empty, then $\Sigma X$ is
+        empty as well, and all singular cohomology groups in the statement are
+        subsingletons; bijectivity is then immediate.  The factorisation is checked
+        definitionally against the definition of \texttt{suspCohomMap}
+        (\texttt{suspCohomMap\_eq\_v2}); the final theorem is
+        \texttt{suspCohomMap\_bijective}.
+\end{enumerate}
+
+\end{document}
