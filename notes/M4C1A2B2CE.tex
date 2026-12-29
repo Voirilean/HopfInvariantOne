@@ -1,0 +1,46 @@
+\section{Card \texttt{M4C1A2B2CE}: Face Reconstruction for the Constructed Table-Reduction Cut}
+
+\subsection{Reference}
+This card formalizes the face-reconstruction step of the surjectivity argument in
+A.~M.~Medina-Mardones, \emph{An effective proof of the Cartan formula},
+\texttt{arXiv:1907.12113}, Lemma~4, equation~(7)
+(see \texttt{docs/shared/papers/MedinaMardones2019-EffectiveCartanFormula.pdf}).
+
+\subsection{Main Declaration}
+\begin{itemize}
+  \item \texttt{HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.TableRedF.WordExpansion.SurjFacesPart.surj\_faces}
+        proves \texttt{FacesClaim p q K Q} from \texttt{SurjStructure}, \texttt{SurjBlock}, and \texttt{SurjWord}.
+\end{itemize}
+
+\subsection{Proof Outline}
+Let $D = p + q - K$, $N = p + q + K + 1$, and $I = U \cap V = \texttt{interFaces}\ p\ q\ K\ Q$
+with $|I| = D + 1$ enumerated strictly increasingly by $\texttt{interEmb} : \mathrm{Fin}(D+1) \hookrightarrow_o \mathrm{Fin}\ N$.
+The $D + 2$ block intervals $[\texttt{blockStart}\ t, \texttt{blockEnd}\ t]$ partition $\mathrm{Fin}\ N$
+with consecutive blocks sharing endpoints at $\texttt{interEmb}\ k$.
+
+\begin{enumerate}
+  \item \textbf{Block characterization of $U$ and $V$.}
+        Every intersection vertex $x \in I$ is both an upper endpoint of block $k$ and a lower
+        endpoint of block $k+1$ (one even, one odd), so it belongs to both an even and an odd block.
+        Every non-intersection vertex $x \notin I$ lies in the unique block $t_x$ indexed by
+        $c = |\{y \in I : y < x\}|$, so by the parity characterization of $U$ and $V$
+        (\texttt{SurjStructure.mem\_U}, \texttt{mem\_V}),
+        $x \in U$ iff $x$ lies in some even block and $x \in V$ iff $x$ lies in some odd block.
+  \item \textbf{Strict separation of same-parity blocks.}
+        For any $t_1, t_2 \in \mathrm{Fin}(D+2)$ with $t_1 + 2 \le t_2$, strict monotonicity of
+        $\texttt{interEmb}$ gives $\texttt{blockEnd}\ t_1 < \texttt{blockStart}\ t_2$.
+  \item \textbf{Index decomposition and label evaluation.}
+        Since $\texttt{blockPos}\ (t+1) = \texttt{blockPos}\ t + |\texttt{blockLetters}\ t|$
+        and $\texttt{blockPos}\ (D+2) = D+4$, every word position $j < D+4$ decomposes as
+        $j = \texttt{blockPos}\ t + r$ with $r < |\texttt{blockLetters}\ t|$.
+        Even blocks $t < s_0$ carry label $f_0$ on $[\texttt{blockStart}\ t, \texttt{blockEnd}\ t]$,
+        block $s_0$ splits at $\texttt{firstSplit}$ into $f_0$ on $[\texttt{blockStart}\ s_0, \texttt{firstSplit}]$
+        and $f_2$ on $[\texttt{firstSplit}, \texttt{blockEnd}\ s_0]$, and even blocks $t > s_0$ carry $f_2$.
+        By same-parity separation, $\texttt{wordUnion}\ s\ t\ f_0 = \{x \in U : x \le \texttt{firstSplit}\} = A_0$
+        and $\texttt{wordUnion}\ s\ t\ f_2 = \{x \in U : \texttt{firstSplit} \le x\} = B_0$.
+        The odd-block argument around $s_1$ and $\texttt{secondSplit}$ yields
+        $\texttt{wordUnion}\ s\ t\ f_1 = A_1$ and $\texttt{wordUnion}\ s\ t\ f_3 = B_1$.
+  \item \textbf{Pairwise unions.}
+        The remaining two identities $W(f_0) \cup W(f_2) = U$ and $W(f_1) \cup W(f_3) = V$
+        follow immediately from \texttt{SurjStructure.union\_A0B0} and \texttt{SurjStructure.union\_A1B1}.
+\end{enumerate}
