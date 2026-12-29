@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10K}: Adams \S 3.4--3.5 suspension isomorphism and Steenrod squares}
+\author{Voirilean card \texttt{M10K}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10K.lean} asks for
+\texttt{HopfInvariantOne.Specs.SecondaryOpsV2.SuspensionStatement}:
+for every family $S$ of mod $2$ Steenrod square operations satisfying
+\texttt{SteenrodSquaresAxioms} $S$, there exists a suspension structure
+$\sigma : \texttt{SuspensionStructure } S$ satisfying \texttt{SuspensionProps} $S\,\sigma$.
+Concretely, this provides linear equivalences
+\[
+  \sigma_n : H^n(X;\mathbb{Z}_2) \xrightarrow{\ \simeq\ } H^{n+1}(\Sigma X;\mathbb{Z}_2)
+  \qquad (n \ge 1),
+\]
+where $\Sigma X$ is the unreduced suspension, and the compatibility condition
+\[
+  \mathrm{Sq}^k(\sigma_n x) = \sigma_{n+k}(\mathrm{Sq}^k x)
+  \qquad (k \ge 0,\ n \ge 1),
+\]
+up to the built-in degree casts (Adams 1960, Theorem 3.4.9 and \S 3.5;
+Steenrod--Epstein, \emph{Cohomology Operations}, Chapter I, Lemma 2.1).
+
+\section*{Flat split of \texttt{M10K}}
+
+The card is split into two independent parallel subcards.
+
+\begin{itemize}
+  \item \texttt{M10K\_A} (Adams \S 3.4, geometric part): the canonical suspension
+        homomorphism
+        \[
+          \texttt{suspCohomMap} : H^n(X;\mathbb{Z}_2) \to H^{n+1}(\Sigma X;\mathbb{Z}_2)
+        \]
+        of \texttt{Impl.SteenrodSquares.Adem.Reduction} is bijective for all
+        topological spaces $X$ and all $n \ge 1$.  The proof uses the existing
+        injectivity theorem \texttt{suspCohomMap\_injective}, homotopy invariance of
+        singular cohomology to prove bijectivity of the band projection, and the
+        exactness/excision isomorphisms in the open hemispheres of $\Sigma X$.
+
+  \item \texttt{M10K\_B} (Adams \S 3.5, stability part): for every family $S$ with
+        \texttt{SteenrodSquaresAxioms} $S$ and all $k \ge 0$, $n \ge 1$, $x \in
+        H^n(X;\mathbb{Z}_2)$,
+        \[
+          \mathrm{Sq}^k\bigl(\texttt{suspCohomMap}_n(x)\bigr)
+          = \texttt{suspCohomMap}_{n+k}\bigl(\mathrm{Sq}^k x\bigr)
+        \]
+        up to degree casts.  This is the classical stability of Steenrod squares,
+        proved from naturality, $\mathrm{Sq}^0=1$, instability, the square axiom,
+        the Cartan formula and the Adem relations (cf.\ Steenrod--Epstein,
+        \emph{Loc.\ cit.}, Chapter I, Lemma 1.2 and Lemma 2.1).
+\end{itemize}
+
+\section*{Assembly}
+
+In \texttt{src/HopfInvariantOne/Impl/SecondaryOps/SuspensionV2/Basic.lean},
+\texttt{M10K\_A} converts the bijectivity statement into a
+\texttt{SuspensionStructure}, and \texttt{M10K\_B} supplies the matching
+\texttt{SuspensionProps}; together they yield
+\texttt{HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.suspensionStatement}.
+
+\end{document}

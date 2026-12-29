@@ -153,6 +153,7 @@ import HopfInvariantOne.Impl.SecondaryOps.Existence.Basic
 import HopfInvariantOne.Impl.SecondaryOps.FinalDeduction.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Particular.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionData.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.CircleH2
