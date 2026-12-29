@@ -1,0 +1,18 @@
+\section*{Reduction of \texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D}}
+
+The card proves \texttt{DualSpanningExactness}, the dual (Milnor) form of
+Adams 1960, \S4.2, Lemma 2.2.1: on $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$,
+every $\partial_J$-cycle $q$ of internal degree $d$ that is annihilated by
+$\partial_r$ for $r + 2 \le J$ lifts along $\partial_J$ to a common kernel
+element $p$ of $\partial_0,\dots,\partial_{J-1}$ of degree $d + 2^J$.
+
+The statement is reduced to three independent contracts.
+\begin{enumerate}
+\item \texttt{DualCalc}: the divided-power calculus of the contractions
+$\partial^k$ on $A^*$ (Leibniz rule, values on generators, grading, the
+$\xi_1^{2^r}$-homotopy and the Frobenius compatibility).
+\item \texttt{DualSpanningExactnessOfSquare}: the case where $q$ is a square in
+$A^*$, handled by the Frobenius filtration and an induction on $J$.
+\item \texttt{DualSpanningExactnessOfNonSquare}: the complementary case.
+\end{enumerate}
+The assembly is the classical dichotomy on whether $q$ is a square.
