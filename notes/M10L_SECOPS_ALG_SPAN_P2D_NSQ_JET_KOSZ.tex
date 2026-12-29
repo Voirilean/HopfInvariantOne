@@ -1,0 +1,135 @@
+\section{Card M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET\_KOSZ: Koszul contraction homotopy for $\partial^1$ on $A^*$}
+
+\paragraph{Target.}
+We prove the structure
+\[
+  \texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.NsqKosz}
+\]
+from the divided-power calculus
+$\texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.DualCalc}$ and the monomial
+calculus $\texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.MonoCalc}$.
+The delivery is the theorem
+\texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetKosz.koszul}
+in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4V2/SecOps/NsqJetKosz/Basic.lean}.
+
+\paragraph{Mathematical content.}
+The Milnor dual is $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$ with the convention
+$\xi_0 = 1$, and the contraction $\partial^k = \texttt{dualContraction }k$ is
+dual to right multiplication by $\mathrm{Sq}^k$ in the mod~2 Steenrod algebra
+(J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ (2) \textbf{72} (1960), Theorem~2.4.1(ii), p.~43 and
+\S4.2 pp.~87--89, Lemma~2.2.1, dual form).
+The Milnor dual is graded by $\deg\xi_i = 2^i - 1$.
+
+For $f \in A^*$, let $\xi_1\text{-}\mathrm{Even}(f)$ be the sum of the monomials
+of $f$ whose $\xi_1$-exponent is even, and put
+\[
+  \texttt{xiHat}(f) \;=\; \xi_1 \cdot \texttt{xiEvenPart}(f).
+\]
+The bundle \texttt{NsqKosz} asserts:
+\begin{enumerate}
+  \item (\texttt{add}) $\texttt{xiHat}$ is additive;
+  \item (\texttt{smul}) $\texttt{xiHat}$ is $\mathbb{Z}_2$-homogeneous;
+  \item (\texttt{homotopy}) for every $f \in A^*$,
+    \[
+      \partial^1\bigl(\texttt{xiHat}\,f\bigr)
+        + \texttt{xiHat}\bigl(\partial^1 f\bigr) \;=\; f .
+    \]
+\end{enumerate}
+Conceptually, writing
+$A^* = \bigoplus_{\varepsilon\ \mathrm{squarefree}} R\cdot\xi^\varepsilon$
+with $R = \mathbb{Z}_2[\xi_1^2,\xi_2^2,\dots]$, the differential $\partial^1$
+is the Koszul differential of the sequence $(1,\xi_1^2,\xi_2^2,\dots)$ over
+$R$; because the sequence contains the unit, the complex is contractible and
+$\texttt{xiHat} = \xi_1\cdot(\xi_1\text{-even part})$ is a contracting
+homotopy.  The same calculation appears in Adams's dual exactness argument for
+non-square cycles (§4.2 pp.~87--89).
+
+\paragraph{Proof outline.}
+\begin{itemize}
+  \item \emph{Coefficient formula.}
+    Unfolding \texttt{xiEvenPart} with \texttt{MvPolynomial.as\_sum} and
+    \texttt{MvPolynomial.coeff\_monomial} gives
+    \[
+      [s]\bigl(\texttt{xiEvenPart}\,f\bigr)
+        = \begin{cases}
+            [s]f, & s(\xi_1)\ \text{is even},\\
+            0,    & s(\xi_1)\ \text{is odd},
+          \end{cases}
+    \]
+    which yields additivity and scalar homogeneity of \texttt{xiEvenPart}
+    (\texttt{xiEvenPart\_add}, \texttt{xiEvenPart\_smul}), and hence
+    \texttt{xiHat\_add} and \texttt{xiHat\_smul}.
+  \item \emph{$\xi_1$-parity and multiplication.}
+    We say $p$ has parity $i \in \mathbb{Z}_2$ at $\xi_1$
+    (\texttt{ParityXi1 i p}) if every monomial occurring in $p$ has
+    $\xi_1$-exponent congruent to $i$ modulo $2$.  Parity is preserved by
+    addition and scalar multiplication, and multiplies under multiplication:
+    $p$ of parity $i$ and $q$ of parity $j$ make $pq$ of parity $i + j$
+    (\texttt{parity\_mul}, proved from \texttt{MvPolynomial.coeff\_mul} and
+    the antidiagonal decomposition of Finsupp addition).
+    \texttt{xiEvenPart} fixes any element of parity $0$ and kills any element
+    of parity $1$ (\texttt{xiEvenPart\_eq\_self\_of\_parity\_zero},
+    \texttt{xiEvenPart\_eq\_zero\_of\_parity\_one}).
+  \item \emph{Derivation and $\xi_1$-powers.}
+    The $k=1$ Leibniz rule
+    \[
+      \partial^1(pq) = p\,\partial^1 q + \partial^1 p\,q
+    \]
+    follows by specialising \texttt{hc.mul\_apply} at $k = 1$ and using
+    \texttt{hc.zero\_apply} (\texttt{dc\_one\_mul}).
+    \texttt{MonoCalc.xi\_pow\_apply} at $k = 1$ gives
+    \[
+      \partial^1(\xi_1^m) = (m \bmod 2)\,\xi_1^{m-1},
+    \]
+    so $\partial^1(\xi_1^{2k}) = 0$ and
+    $\partial^1(\xi_1^{2k+1}) = \xi_1^{2k}$
+    (\texttt{dc\_one\_xi\_one\_pow\_even},
+    \texttt{dc\_one\_xi\_one\_pow\_odd}).
+  \item \emph{Preservation of even parity.}
+    We first show that for a monomial in the variables $\xi_j$ with $j \ge 2$
+    (i.e.\ with $\xi_1$-exponent $0$), $\partial^1$ again has even
+    $\xi_1$-parity.  The proof is by induction on the exponent Finsupp
+    (\texttt{Finsupp.induction}).  In the induction step, writing the monomial
+    as $\xi_a^b \cdot g$ with $a \ge 2$, the Leibniz rule reduces to
+    $\xi_a^b\,\partial^1 g$ and $\partial^1(\xi_a^b)\,g$; by
+    \texttt{MonoCalc.xi\_pow\_apply} the second factor is a scalar multiple of
+    $\xi_a^{b-1}\xi_{a-1}^2$, which has $\xi_1$-exponent $0$ when $a \ge 3$
+    and to $\xi_1^2$ when $a = 2$
+    (\texttt{parity\_xi\_pow\_mul\_xi\_pred\_sq}).
+    This gives \texttt{parity\_zero\_dc\_one\_free}.  For a general monomial
+    with even $\xi_1$-exponent one factors out $\xi_1^{2k}$; since
+    $\partial^1(\xi_1^{2k}) = 0$, $\partial^1$ preserves even parity on all of
+    the even $\xi_1$-subspace (\texttt{parity\_zero\_dc\_one\_monomial},
+    \texttt{parity\_zero\_dc\_one\_even}).
+  \item \emph{The homotopy on monomials.}
+    Put $P = \xi_1^a g$ with $g$ a monomial of $\xi_1$-parity $0$.
+    If $a = 2k$ is even, then $\partial^1(\xi_1\cdot P)
+      = \xi_1^{2k}\,g + \xi_1^{2k+1}\partial^1 g$ and
+    $\xi_1\cdot\partial^1 P = \xi_1^{2k+1}\partial^1 g$; the two extra terms
+    cancel in characteristic~2 (their sum is $0$
+    by \texttt{add\_self\_eq\_zero'}).
+    If $a = 2k+1$ is odd, then $\xi_1$ times the even part of $P$ vanishes,
+    while
+    $\partial^1 P = \xi_1^{2k+1}\partial^1 g + \xi_1^{2k}g$; its even part is
+    $\xi_1^{2k}g$, and multiplication by $\xi_1$ gives back $P$
+    (\texttt{L\_even}, \texttt{L\_odd}).
+  \item \emph{Assembly.}
+    The operator
+    $L(f) = \partial^1(\texttt{xiHat}\,f) + \texttt{xiHat}(\partial^1 f)$ is
+    additive and $\mathbb{Z}_2$-homogeneous
+    (\texttt{L\_add}, \texttt{L\_smul}).  By the preceding item it fixes every
+    monomial $\xi_1^a g$ with $g$ of parity $0$
+    (\texttt{L\_monomial}); since any monomial is a scalar multiple of one of
+    these and \texttt{MvPolynomial.induction\_on'} assembles the result from
+    monomials and sums, $L(f) = f$ for all $f \in A^*$
+    (\texttt{homotopy\_apply}).
+\end{itemize}
+
+\paragraph{Non-vacuity and consistency.}
+The theorem \texttt{koszul} is proved from the hypotheses
+\texttt{(hc : DualCalc)} and \texttt{(h : MonoCalc)} only, with no additional
+axioms or assumptions.  The positive witness at $f = 0$ and the definitional
+witness that \texttt{xiHat} vanishes on the odd $\xi_1$-part are recorded in
+the shared contract file \texttt{Specs/SecOpsAlgSpanNsqJetAux.lean}.
