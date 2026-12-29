@@ -81,7 +81,7 @@ contain $m_2^* \otimes [\xi_1^{2^{k-1}}]$ (and the preimage equation is compatib
 refuted degree $2^{k-1}$ does **not**, and the conditions force `pre1 != 0`.
 
 **Replacements for `M5`** (split from `GENESIS`): `M7` = minimal resolution cycles $z_{i,j}$
-(SS2.2, SS4.2; `Impl/MinimalResolution`), `M8` = Theorem 2.6.2 with the corrected degrees
+(§2.2, §4.2; `Impl/MinimalResolution`), `M8` = Theorem 2.6.2 with the corrected degrees
 (`Impl/Chapter2Ext`).  `Specs/Chapter2Ext.lean` itself stays in the mainline (its
 `PartialMinimalResolutionStatement`, `Theorem262Data`, `ext1Family`, `ext2Family`,
 `mCochainPiece`, `mCobarDiff`, `jStarCochain`, `i2StarCochain`, ... are all still used); only its
