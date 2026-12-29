@@ -1,0 +1,32 @@
+\section*{Reduction of \texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ}}
+
+The card \texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ} asks for the dual form of
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ (2) \textbf{72} (1960), \S4.2 pp.~87--89, Lemma 2.2.1, restricted to
+cycles $q \in A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$ which are \emph{not} squares:
+\[
+\partial_J q = 0,\ \partial_r q = 0\ (r+2\le J)
+\ \Longrightarrow\
+\exists P \in A^*_{d+2^J}:\ \partial_r P = 0\ (r \le J-1),\ \partial_J P = q .
+\]
+
+The card is split into two flat direct children.
+
+\paragraph*{\texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_MONO}.}
+The monomial calculus of the contractions $\partial^k = \texttt{dualContraction}\ k$:
+\[
+\partial^k(\xi_j^m) \;=\; \binom{m}{k}\,\xi_j^{\,m-k}\,\xi_{j-1}^{\,2k},
+\qquad j \ge 1,\quad \xi_0 = 1 .
+\]
+This is the engine of every computation with the $\partial^k$.
+
+\paragraph*{\texttt{M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET}.}
+The \emph{jet} form of the statement: the lift $P$ may be chosen annihilated by
+\emph{every} contraction $\partial^k$ with $1 \le k < 2^J$, and not only by the powers
+$\partial^{2^r}$ with $r \le J-1$.
+
+\paragraph*{Reduction.}
+Since $2^r < 2^J$ for $r \le J-1$, the jet form specialises to the required statement:
+from $\partial^k P = 0$ for all $1 \le k < 2^J$ we get in particular
+$\partial_r P = \partial^{2^r} P = 0$ for every $r \le J-1$, while $\partial_J P = q$
+and $P \in A^*_{d+2^J}$ are part of the jet conclusion.
