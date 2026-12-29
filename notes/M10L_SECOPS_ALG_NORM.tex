@@ -1,0 +1,66 @@
+\section{Milnor pairing normalization of expansions of $\mathrm{Sq}^{2^k+1}$ (\texttt{M10L\_SECOPS\_ALG\_NORM})}
+
+We prove \texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.PairNormIdentity}, the
+normalization step used in Adams, \emph{On the non-existence of elements of
+Hopf invariant one}, Ann.\ of Math.\ \textbf{72} (1960), \S4.2 (Lemma 2.2.2,
+pp.~88--89) and \S4.6 (p.~99).
+
+\paragraph{Statement.}
+Let $P$ be a Milnor pairing satisfying \texttt{MilnorPairingProps}, let
+$k \ge 3$, and let $a_i \in A_{2^k+1-2^i}$ ($0 \le i \le k-2$) satisfy
+\[
+  \mathrm{Sq}^{2^k+1} \;=\; \sum_{i=0}^{k-2} a_i \cdot \mathrm{Sq}^{2^i}.
+\]
+Then
+\[
+  P\bigl(\xi_1^{2^k},\, a_0\bigr) \;=\; 1
+  \qquad\text{in } \mathbb{Z}_2.
+\]
+
+\paragraph{Ingredients.}
+\begin{itemize}
+  \item \texttt{milnorComul\_xi1\_pow}: from the primitive coproduct
+        $\varphi(\xi_1) = \xi_1 \otimes 1 + 1 \otimes \xi_1$
+        (\texttt{milnorComul\_xi\_one}) and \texttt{add\_pow},
+        \[
+          \varphi(\xi_1^N) = \sum_{j=0}^{N} \binom{N}{j}\,\xi_1^j \otimes \xi_1^{N-j}.
+        \]
+  \item \texttt{P\_xi1\_pow\_sq}: by \texttt{monomial\_sq},
+        $P(\xi_1^r, \mathrm{Sq}^m) = 1$ if $r=m$ and $0$ otherwise.
+  \item \texttt{P\_xi1\_pow\_mul\_sq} (the binomial coefficient formula): for
+        $m \le N$ and any $a \in A$,
+        \[
+          P(\xi_1^N,\, a \cdot \mathrm{Sq}^m)
+            = \binom{N}{N-m} P(\xi_1^{N-m},\, a).
+        \]
+        This follows by applying \texttt{MilnorPairingProps.coprod} to
+        $\xi_1^N$ and $a\cdot\mathrm{Sq}^m$, expanding $\varphi(\xi_1^N)$,
+        and observing that the factor $P(\xi_1^{N-j},\mathrm{Sq}^m)$ is
+        nonzero precisely at $j = N-m$.
+  \item Mod~2 binomial coefficients, obtained from
+        $(X+1)^{2^k+1} = X^{2^k+1}+X^{2^k}+X+1$ in $(\mathbb{Z}/2)[X]$:
+        \[
+          \binom{2^k+1}{2^k} \equiv 1 \pmod 2,
+          \qquad
+          \binom{2^k+1}{2^k+1-2^i} \equiv 0 \pmod 2 \quad (1 \le i \le k-2).
+        \]
+\end{itemize}
+
+\paragraph{Proof of the identity.}
+Pair the expansion with $\xi_1^{2^k+1}$ (of degree $2^k+1$) rather than with
+$\xi_1^{2^k}$:
+\[
+  1 = P(\xi_1^{2^k+1},\mathrm{Sq}^{2^k+1})
+    = \sum_{i=0}^{k-2} P(\xi_1^{2^k+1},\, a_i \mathrm{Sq}^{2^i})
+    = \sum_{i=0}^{k-2} \binom{2^k+1}{2^k+1-2^i}\, P(\xi_1^{2^k+1-2^i}, a_i).
+\]
+The first equality is \texttt{monomial\_sq} for the monomial $\xi_1^{2^k+1}$.
+All terms with $i \ge 1$ vanish because their binomial coefficients are even.
+The surviving $i=0$ term has coefficient $\binom{2^k+1}{2^k} = 2^k+1 \equiv 1$
+and reads $P(\xi_1^{2^k}, a_0)$. Hence $P(\xi_1^{2^k}, a_0)=1$.
+
+\paragraph{Formalization.}
+The result is \texttt{pairNormIdentity} in
+\texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgNorm.Basic}.
+It uses only the Milnor pairing axioms (\texttt{coprod}, \texttt{monomial\_sq})
+and elementary polynomial/binomial arithmetic over $\mathbb{Z}_2$.
