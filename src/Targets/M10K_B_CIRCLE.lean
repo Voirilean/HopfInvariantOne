@@ -1,0 +1,5 @@
+import HopfInvariantOne.Specs.SuspensionV2StabAux
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.CircleH2
+open HopfInvariantOne.Specs.SuspensionV2StabAux
+theorem verify_m10k_b_circle : CircleH2ZeroStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.circle_h2_zero

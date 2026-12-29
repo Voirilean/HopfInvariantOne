@@ -152,6 +152,7 @@ import HopfInvariantOne.Impl.SecondaryOps.FinalDeduction.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Particular.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionData.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.CircleH2
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
