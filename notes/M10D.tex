@@ -1,0 +1,24 @@
+\section*{M10D: formal reduction and statement audit}
+
+The locked target is
+\texttt{SecondaryOpsBundles.ParticularOperationsStatement} for arbitrary
+$S$ and arbitrary $\alpha : \texttt{SteenrodActionData}\ S$.  The current
+\texttt{SteenrodActionData.susp} field requires, for every space $X$ and every
+$n\geq 0$, a linear equivalence
+\[
+H^n(X;\mathbb Z_2) \simeq H^{n+1}(\Sigma X;\mathbb Z_2),
+\]
+where $\Sigma X$ is the unreduced suspension.  This is impossible already for
+$X=\mathrm{PUnit}$ and $n=0$: the left side contains the nonzero unit class,
+whereas $\Sigma\mathrm{PUnit}\cong[0,1]$ is contractible and has trivial
+positive-degree cohomology.  The contradiction is formalized by
+\texttt{Impl.SecondaryOps.Calculus.noSteenrodActionData}.
+
+Accordingly, the implementation proves the exact locked target by eliminating
+its impossible parameter $\alpha$.  This is a vacuity proof, not the
+substantive Adams §4.2 Adem-reduction computation for the cycles
+$z_{i,j}$ (paper pp. 87--89; PDF pp. 69--71).  For a mathematically
+substantive statement, the action-data contract would need a corrected
+(reduced or positive-degree) suspension isomorphism and the action-compatibility
+hypotheses from Adams §3.5.  Those changes are outside this card's locked
+contract.
