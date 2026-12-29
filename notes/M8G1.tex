@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Card M8G1: graded spanning of $H^2(A)$ by the cocycles $h_i h_l$ at the cochain level}
+
+\textbf{Target.} \texttt{HopfInvariantOne.Specs.SpanTwoBundle.H2SpanStatement k} for all $k\ge 2$:
+for every \texttt{hB : Basic k}, \texttt{hG : Grading k}, $s\in\mathbb N$ and every homogeneous
+$2$-cocycle $w\in F^2(A^*)$ of internal degree $s$ ($w\in\texttt{cobarDegreePiece 2 s}$,
+$\delta w=0$) there are a finsupp $c:\mathrm{AdmPair}\to\mathbb Z_2$ and a homogeneous
+$1$-cochain $b\in\texttt{cobarDegreePiece 1 s}$ with
+\[
+  w \;=\; \sum_{p\in\mathrm{supp}\,c} c_p\,[\xi_1^{2^{p_1}}\mid \xi_1^{2^{p_2}}] \;+\; \delta b,
+  \qquad 2^{p_1}+2^{p_2}=s\ \text{for all }p\in\mathrm{supp}\,c .
+\]
+This is Adams 1960, Theorem 2.5.1(2) (p.~44), read at the cochain level and refined to the
+internal grading (the ``graded form'' needed as the flat input of card M8, Theorem 2.6.2).
+
+\textbf{File.} \texttt{src/HopfInvariantOne/Impl/Chapter2Ext/SpanTwoH2.lean}, main declaration
+\texttt{h2SpanStatement}.
+
+\subsection*{Proof}
+
+\begin{enumerate}
+\item \emph{The cocycles.} \texttt{hPairCocycle\_eq} identifies
+  $[\xi_1^{2^i}\mid\xi_1^{2^l}]= $ \texttt{hCocycle i} $\otimes$ \texttt{xiOnePowTwo l};
+  \texttt{hPairCocycle\_mem\_cobarDegreePiece} shows $h_ih_l\in cobarDegreePiece\,2\,(2^i+2^l)$
+  (via \texttt{hCocycle} $\in cobarDegreePiece\,1\,(2^i)$ and
+  $\xi_1^{2^l}\in augDegreePiece\,(2^l)$, Milnor weight $\deg\xi_1=1$);
+  \texttt{hPairCocycle\_isCocycle} uses $\delta[\xi_1^{2^i}]=0$ and the primitivity of
+  $\xi_1^{2^l}$ (\texttt{milnorBarComul\_xiOnePowTwo}). \texttt{cobarCup\_hClass} is the
+  definitional identity $h_i\cdot h_l=[\,h_ih_l\,]$ in $H^2(A)$.
+
+\item \emph{Ungraded spanning.} \texttt{exists\_pair\_sum\_and\_primitive}: by
+  \texttt{theorem\_2\_5\_1\_part2} (Adams 1960, Thm 2.5.1(2)) the classes
+  $h_{p_2}h_{p_1}$, $p_1\le p_2$, $p_2\ne p_1+1$, span $H^2(A)$; using \texttt{cobarCup\_h\_comm}
+  and \texttt{cobarCup\_hClass}, the class of $w$ equals the class of
+  $X=\sum_p c_p\,h_{p_1}h_{p_2}$; \texttt{exists\_primitive\_of\_eq} turns equality of
+  quotient classes ($\texttt{Submodule.Quotient.eq}$) into a primitive $b_0$ with
+  $\delta b_0=w+X$.
+
+\item \emph{Degree projections.} From \texttt{Grading.cobarDecomp s} (a
+  \texttt{DirectSum.Decomposition} of $F^s(A^*)$ into the pieces $cobarDegreePiece\,s\,t$)
+  we build $\mathbb Z_2$-linear projections $\pi_t=\texttt{projOf}$ (component map
+  \texttt{DirectSum.component}, reassembled by \texttt{DirectSum.lof} and
+  \texttt{DirectSum.coeLinearMap}). \texttt{projOf\_mem}: $\pi_t x$ lies in degree $t$;
+  \texttt{projOf\_eq\_of\_mem}: $\pi_{t'}x=x$ if $t'=t$ and $0$ otherwise;
+  \texttt{projOf\_cobarDiff}: $\pi_t\delta=\delta\pi_t$, proved by
+  \texttt{DirectSum.Decomposition.inductionOn} from \texttt{Basic.cobarDiff\_mem\_piece}.
+
+\item \emph{Graded refinement.} Let $c'$ be $c$ filtered to $2^{p_1}+2^{p_2}=s$
+  (\texttt{Finsupp.filter}) and $X'$ its combination, homogeneous of degree $s$. Projecting
+  $\delta b_0=w+X$ onto degree $s$ gives $\delta(\pi_s b_0)=w+X'$ since $\pi_s w=w$,
+  $\pi_s X=X'$ (\texttt{hprojX}) and $\pi_s\delta=\delta\pi_s$. Hence
+  $w=X'+\delta(\pi_s b_0)$ with $\pi_s b_0$ homogeneous of degree $s$.
+\end{enumerate}
+
+The hypothesis $2\le k$ is not needed mathematically (the statement is quantified over
+\texttt{hB}, \texttt{hG}); it is kept to match the target signature.
+\end{document}

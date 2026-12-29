@@ -6,6 +6,7 @@ import HopfInvariantOne.Impl.Chapter2Ext.NullPair
 import HopfInvariantOne.Impl.Chapter2Ext.NullTriple
 import HopfInvariantOne.Impl.Chapter2Ext.Representatives
 import HopfInvariantOne.Impl.Chapter2Ext.SpanOne
+import HopfInvariantOne.Impl.Chapter2Ext.SpanTwoH2
 import HopfInvariantOne.Impl.Cohomology.CupComm.CupReverse
 import HopfInvariantOne.Impl.Cohomology.CupComm.Descent
 import HopfInvariantOne.Impl.Cohomology.CupComm.Main
