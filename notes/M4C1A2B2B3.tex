@@ -1,0 +1,16 @@
+\section{M4C1A2B2B3: Injectivity of the Table Cut-to-Quadruple Map}
+
+We prove that assuming \texttt{WordBundle}, the map
+\[
+  \mathrm{tableRedCutQuadruple}_{p,q,K} : \mathrm{TableRedCutData}(p,q,K) \longrightarrow \mathrm{CartanQuadrupleData}(p+q+K+1)
+\]
+is injective (the injectivity half of Medina-Mardones, arXiv:1907.12113, Lemma~4, eq.~(7)).
+
+\subsection*{Proof Outline}
+Set $i = p + q - K$ and $N = p + q + K + 1$. Given a valid table-reduction word and cut vector $(j, t)$ with $s = \mathrm{trFWords}(i)[j]$, \texttt{WordBundle} gives $q_0, q_1 \in \{1, \dots, i+3\}$ satisfying \texttt{goodCandidate} with $s = \mathrm{niceWord}(i, q_0, q_1)$.
+\begin{enumerate}
+  \item \textbf{Word uniqueness:} Every bit string in $\mathrm{trFGoodBits}(i)$ maps to a distinct word in $\mathrm{trFWords}(i)$ (distinguished by the first occurrence indices of $f_2$ and $f_3$), so $\mathrm{trFWords}(i)$ has no duplicates and $s_1 = s_2$ implies $j_1 = j_2$.
+  \item \textbf{Non-change cuts:} In $\mathrm{niceWord}(i, q_0, q_1)$, all $f_0$-intervals precede $q_0$ with $s[q_0-1]=f_0$ and all $f_2$-intervals start at or after $q_0$ with $s[q_0]=f_2$. Monotonicity of $t$ yields $A_0 \cap B_0 = \{t(q_0)\}$, and symmetrically $A_1 \cap B_1 = \{t(q_1)\}$.
+  \item \textbf{Change cuts:} Let $m_0 = q_0 - 1$ (if $q_0 < q_1$) or $q_0 - 2$ (if $q_1 < q_0$), and $m_1 = q_1 - 2$ (if $q_0 < q_1$) or $q_1 - 1$ (if $q_1 < q_0$). Then $m_0$ is even, $m_1$ is odd, and the $i+1$ change indices $k(0) < \dots < k(i)$ (enumerating $\{1, \dots, i+3\} \setminus \{q_0, q_1\}$) satisfy $s[k(r)-1] = s[k(r+1)]$ for all $r < i$. Same-label disjointness forces $r \mapsto t(k(r))$ to be strictly increasing, and its image equals $U \cap V = (A_0 \cup B_0) \cap (A_1 \cup B_1)$.
+  \item \textbf{Recovering $(q_0, q_1)$ and $t$:} Because $t(k(r)) < t(q_0)$ holds for all $r < m_0 - 1$ and fails for all $r \ge m_0$, the count $c_0 = |\{x \in U \cap V : x < t(q_0)\}|$ satisfies $c_0 \in \{m_0 - 1, m_0\}$. Since $m_0$ is even, $m_0 = c_0 + (c_0 \bmod 2)$, and symmetrically $m_1 = c_1 + (1 - c_1 \bmod 2)$ since $m_1$ is odd. The pair $(m_0, m_1)$ uniquely determines $(q_0, q_1)$ (hence $s$ and $j$), and strict monotonicity of $r \mapsto t(k(r))$ onto $U \cap V$, together with $t(0)=0$, $t(i+4)=N-1$, $t(q_0)$, and $t(q_1)$, uniquely determines $t$.
+\end{enumerate}
