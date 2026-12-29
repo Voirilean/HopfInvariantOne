@@ -1,0 +1,20 @@
+\section{M10H: Reduction of Theorem 4.6.1 to Algebraic Indecomposability and \texorpdfstring{$\mathbb{C}P^\infty$}{CP\^{}\infty} Evaluation}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+\emph{Ann.\ of Math.} \textbf{72} (1960), Theorem~4.6.1 (p.~99), we split
+\texttt{Chapter4RelationStatement} into two independent flat subcards:
+\begin{enumerate}
+  \item \texttt{M10H\_ALG} (\texttt{AlgebraicReductionStatement}): every homogeneous element
+        $c \in A_{2^{k+1}}$ ($k \ge 3$) acts on classes in the common domain
+        ($\mathrm{Sq}^{2^r} u = 0$ for $0 \le r \le k$) as $\lambda \cdot \mathrm{Sq}^{2^{k+1}} u$
+        for some $\lambda \in \mathbb{Z}_2$, and $y^{2^k} \in H^{2\cdot 2^k}(\mathbb{C}P^\infty; \mathbb{Z}_2)$
+        lies in this common domain.
+  \item \texttt{M10H\_SECOPS} (\texttt{SecOpsLinearityAndEvalStatement}): existence of a
+        \texttt{SecondarySystem} together with Adams cycles $z_{i,j}$ and coefficients $a_{i,j,k}$
+        satisfying the Theorem~3.7.1 congruence $c(u) - \sum a_{i,j,k}\Phi_{i,j}(u) \in Q$ for some
+        $c \in A_{2^{k+1}}$ and non-vanishing $\sum a_{i,j,k}\Phi_{i,j}(y^{2^k}) \notin Q$ on
+        $\mathbb{C}P^\infty$.
+\end{enumerate}
+Specialising the Theorem~3.7.1 congruence to $y^{2^k}$ on the verified model of $\mathbb{C}P^\infty$
+rules out $\lambda = 0$, forcing $\lambda = 1$ and hence $c(u) = \mathrm{Sq}^{2^{k+1}} u$ on the
+entire common domain.
