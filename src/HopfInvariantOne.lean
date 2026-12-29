@@ -210,6 +210,7 @@ import HopfInvariantOne.Specs.CartanWordChains
 import HopfInvariantOne.Specs.Chapter2Ext
 import HopfInvariantOne.Specs.Chapter2ExtBundles
 import HopfInvariantOne.Specs.Chapter2ExtCorrected
+import HopfInvariantOne.Specs.Chapter4RelationSplit
 import HopfInvariantOne.Specs.CobarComplex
 import HopfInvariantOne.Specs.CobarPart2
 import HopfInvariantOne.Specs.CobarReduceLead
