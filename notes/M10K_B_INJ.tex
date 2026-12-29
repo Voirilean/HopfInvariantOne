@@ -1,0 +1,16 @@
+\section*{M10K\_B\_INJ: Injectivity of \texttt{pinchedFromProd} on $H^m$ ($m \ge 2$)}
+
+Let $Y = \mathrm{PinchedSusp}(X)$ and $Z = X \times \mathrm{PinchedCircle}$, with $f = \mathrm{pinchedFromProd}_X : Z \to Y$.
+Define the closed pole collars
+\[
+  A_Y = \{[(x, t)] \in Y : t \le 1/4 \text{ or } t \ge 3/4\}, \qquad
+  A_Z = X \times A_{\mathrm{PinchedCircle}} = f^{-1}(A_Y),
+\]
+and the smaller open pole neighbourhoods $U_Y = \{[(x, t)] \in Y : t < 1/8 \text{ or } t > 7/8\}$ and $U_Z = f^{-1}(U_Y)$.
+
+\begin{enumerate}
+  \item \textbf{Excision and homeomorphism of excised pairs.} We have $\overline{U_Y} \subseteq \operatorname{int}(A_Y)$ and $\overline{U_Z} \subseteq \operatorname{int}(A_Z)$, so excision gives bijections $H^m(Y, A_Y) \cong H^m(Y \setminus U_Y, A_Y \setminus U_Y)$ and $H^m(Z, A_Z) \cong H^m(Z \setminus U_Z, A_Z \setminus U_Z)$. On the complement of the open pole collars, $f|_{Z \setminus U_Z}$ is a homeomorphism of pairs with explicit continuous inverse $\mathrm{unpinchExc}_X$, so $f_{\mathrm{rel}}^* : H^m(Y, A_Y) \to H^m(Z, A_Z)$ is injective.
+  \item \textbf{Contractibility of $A_Y$.} A global piecewise-linear homotopy $\mathrm{shrinkSusp}_X : I \times Y \to Y$ (proved continuous via the generalized tube lemma at the pole) contracts $A_Y$ onto the pole $[(x_0, 0)]$. Since $m \ge 2$, $H^m(A_Y; \mathbb{Z}_2) = 0$, so the long exact sequence of $(Y, A_Y)$ implies $H^m(Y, A_Y) \to H^m(Y)$ is surjective.
+  \item \textbf{Homotopy retraction onto $A_Z$.} Projecting $Z \to A_Z$ via $(x, c) \mapsto (x, p_0)$ and applying $\mathrm{shrinkSusp}_{\mathrm{PUnit}}$ shows $A_Z$ is a homotopy retract of $Z$, so $H^{m-1}(Z) \to H^{m-1}(A_Z)$ is surjective. By the long exact sequence of $(Z, A_Z)$, $H^m(Z, A_Z) \to H^m(Z)$ is injective.
+  \item \textbf{Naturality.} Naturality of $\mathrm{relToAbsMap}$ yields $f^* \circ j_Y^* = j_Z^* \circ f_{\mathrm{rel}}^*$, whence $f^* : H^m(Y) \to H^m(Z)$ is injective.
+\end{enumerate}

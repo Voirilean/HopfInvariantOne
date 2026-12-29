@@ -1,0 +1,5 @@
+import HopfInvariantOne.Specs.SuspensionV2StabAux
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.ProdInj
+open HopfInvariantOne.Specs.SuspensionV2StabAux
+theorem verify_m10k_b_inj : PinchedProdInjStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.pinchedFromProd_injective
