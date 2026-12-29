@@ -1,0 +1,16 @@
+\section{M4D: Adem Relations for Steenrod Squares}
+
+We formalize the cochain-level proof of the Adem relations in the mod~$2$ Steenrod algebra following G.~Brumfiel, A.~M.~Medina-Mardones, and J.~Morgan, \emph{A Cochain Level Proof of Adem Relations in the Mod 2 Steenrod Algebra} (J.~Homotopy Relat.~Struct.~16 (2021), 517--562, \texttt{arXiv:2006.09354}).
+
+\subsection{Architecture}
+
+The proof is factored into twelve modules under \texttt{HopfInvariantOne.Impl.SteenrodSquares.Adem}:
+
+\begin{enumerate}
+  \item \textbf{Shared Definitions (\texttt{Aux.lean})}: defines the normalized Barratt--Eccles chain complex $N_*(E\Sigma_r;\mathbb{Z}_2)$, the canonical generators $\tilde{x}_d \in N_d(E\Sigma_2)$, the operadic composition \texttt{barComp22}, the symmetric Adem cycle \texttt{bmmSymCycle} (BMM Formula~3.6), \texttt{IsCoinvariantBoundary}, \texttt{BMMTheorem03}, and \texttt{BarE4ActionBundle}.
+  \item \textbf{Suspension-Stability Reduction (\texttt{Reduction.lean})}: proves \texttt{adem\_from\_bmm03} (BMM \S5.3.1), reducing the standard Adem relations $\mathrm{Sq}^a\mathrm{Sq}^b = \sum_{c=0}^{\lfloor a/2\rfloor}\binom{b-c-1}{a-2c}\mathrm{Sq}^{a+b-c}\mathrm{Sq}^c$ ($0<a<2b$) to the symmetric cohomological identity \texttt{BMMTheorem03} via iterated suspension and Lucas's theorem mod~$2$.
+  \item \textbf{Homotopy Witness in $N_*(B\Sigma_4)$ (\texttt{BarComplex.lean}, \texttt{ShuffleMaps.lean}, \texttt{TensorMaps.lean}, \texttt{Ez3Map.lean}, \texttt{ChainHomotopy.lean})}: constructs the explicit chain homotopy between the $V_4 \subset D_8 \subset \Sigma_4$ operadic compositions and proves \texttt{bmmSymCycle\_isCoinvariantBoundary} (BMM Corollary~3.3).
+  \item \textbf{Berger--Fresse Table Reduction (\texttt{TableReduction.lean}, \texttt{TableRedComp.lean})}: constructs the $\Sigma_4$-equivariant chain map \texttt{tableRed} from $N_*(E\Sigma_4)$ to the surjection chain complex \texttt{SurjChain} (\texttt{tableRed\_equivariant}, \texttt{tableRed\_diff}) and proves \texttt{tableRed\_barComp22}.
+  \item \textbf{Surjection Evaluation (\texttt{SurjEval.lean})}: connects \texttt{SurjChain} to combinatorial \texttt{wordAction} and \texttt{cupIComb}, proving $\Sigma_4$-invariance (\texttt{surjEval\_mapWordLinear}), the chain-level coboundary formula (\texttt{surjEval\_surjDiff}), and the iterated cup-$i$ evaluation identity (\texttt{surjEval\_surjComp22}) via an explicit bijection between valid interleaved surjection cuts and nested regular pairs.
+  \item \textbf{$E_4$ Operad Action and Assembly (\texttt{OperadAction.lean}, \texttt{Main.lean})}: translates \texttt{surjEval} $\circ$ \texttt{tableRed} to singular cocycles via \texttt{faceData} to construct \texttt{barE4ActionBundle} (BMM \S4, Lemma~4.1), deduces \texttt{bmmTheorem03} (BMM Theorem~0.3), and invokes \texttt{adem\_from\_bmm03} to obtain \texttt{adem\_relations}.
+\end{enumerate}
