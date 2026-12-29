@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\title{Milestone $M9$: Adams' Theorem 1.1.1(d), the non-power-of-two branch}
+\author{Hopf Invariant One project}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Statement}
+
+The locked target \texttt{src/Targets/M9.lean} asks for
+\[
+  \forall n \in \mathbb{N},\quad 2 \le n \ \longrightarrow\ \bigl(\forall r \in \mathbb{N},\ n \neq 2^r\bigr)
+  \ \longrightarrow\ \neg\, \mathrm{IsHSpace}\bigl(S^{\,n-1}\bigr),
+\]
+where $\mathrm{IsHSpace}(X)$ is the predicate of
+\emph{Specs.HopfInvariantOneGoal.IsHSpace} (a continuous multiplication
+$\mu : X \times X \to X$ with a two-sided unit) and $S^{n-1}$ is the unit sphere in
+$\mathbb{R}^{n}$. This is the non-power-of-two branch of
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ 72 (1960), Theorem 1.1.1(d), pp.~20--22; the power-of-two cases
+$n = 2, 4, 8, 16, \dots$ are deliberately left for a later wave.
+
+\section*{Ingredients}
+
+\subsection*{Milestone $M3$: the Hopf construction reduction}
+
+\texttt{HopfInvariantOne.Impl.Cohomology.Main.hopf\_construction\_reduction} states that for
+$n \ge 2$, if $S^{n-1}$ is an H-space, then there exist a continuous map
+$f : S^{2n-1} \to S^{n}$ and a class $u \in H^{n}(C_f;\mathbb{Z}_2)$ on the mapping cone
+$C_f = S^{n} \cup_{f} E^{2n}$ with
+\[
+  u \smile u \neq 0 \quad \text{in } H^{2n}(C_f;\mathbb{Z}_2).
+\]
+Here $H^{*}(-;\mathbb{Z}_2)$ is the mod $2$ singular cohomology of
+\emph{Specs.SingularCohomology.SingCohomology} and $\smile$ is its cup product.
+
+\subsection*{Milestone $M4$: Steenrod squares and Adem's vanishing theorem}
+
+\texttt{HopfInvariantOne.Impl.SteenrodSquares.Main.steenrodSquaresStatement} provides a family
+of operations $\mathrm{Sq}^{k} : H^{n}(X;\mathbb{Z}_2) \to H^{n+k}(X;\mathbb{Z}_2)$
+satisfying the axioms of \emph{Specs.SteenrodSquares.SteenrodSquaresAxioms}, in particular
+the top-square axiom
+\[
+  \mathrm{Sq}^{n}(u) = u \smile u \qquad (u \in H^{n}(X;\mathbb{Z}_2)),
+\]
+together with Adem's vanishing theorem \emph{Specs.SteenrodSquares.AdemNotPowTwo}: if
+$n \ge 1$ is \emph{not} a power of $2$, $m \ge 1$, $f : S^{m+n-1} \to S^{m}$ and
+$u \in H^{m}(C_f;\mathbb{Z}_2)$, then
+\[
+  \mathrm{Sq}^{n}(u) = 0.
+\]
+(Adams 1960, \S1.2, pp.~21--22: $\mathrm{Sq}^{n}$ is decomposable for $n \neq 2^{r}$, and all
+intermediate groups $H^{m+i}(C_f;\mathbb{Z}_2)$, $0 < i < n$, vanish.)
+
+\section*{Proof}
+
+Fix $n \ge 2$ with $n \neq 2^{r}$ for every $r \in \mathbb{N}$, and suppose for contradiction
+that $S^{n-1}$ is an H-space.
+
+\begin{enumerate}
+\item By the Hopf construction reduction ($M3$) there are $f : S^{2n-1} \to S^{n}$ and
+$u \in H^{n}(C_f;\mathbb{Z}_2)$ with $u \smile u \neq 0$.
+\item The map $f$ has exactly the shape required by Adem's theorem with $m = n$, since
+$2n - 1 = n + n - 1$. Because $n \ge 2$ we have $m = n \ge 1$ and $n \ge 1$, and $n$ is not a
+power of $2$ by hypothesis; hence ($M4$)
+\[
+  \mathrm{Sq}^{n}(u) = 0.
+\]
+\item The top-square axiom of \emph{SteenrodSquaresAxioms} gives
+$\mathrm{Sq}^{n}(u) = u \smile u$, so $u \smile u = 0$, contradicting step 1.
+\end{enumerate}
+
+Therefore $S^{n-1}$ is not an H-space. \qed
+
+\medskip
+In Lean the only non-trivial syntactic point is step 2: the map produced by $M3$ has type
+\texttt{C(Sphere (2 * n - 1), Sphere n)} while \texttt{AdemNotPowTwo} is stated for maps
+\texttt{C(Sphere (m + n - 1), Sphere m)}. The two numerals are equal (both are $2n-1$), so we
+generalize the exponent $k := 2n - 1$, instantiate $k$ with $n + n - 1$ via \texttt{subst},
+and apply Adem's theorem with $m = n$. Everything else is a one-line application of the
+two milestone theorems; no new mathematics is introduced in this module.
+
+\section*{Conclusion}
+
+Milestone $M9$ is the assembly of $M3$ and $M4$ into Adams' Theorem 1.1.1(d) for all
+exponents that are not powers of $2$: no such sphere $S^{n-1}$ ($n \ge 2$) admits the
+structure of an H-space. Together with the (later) power-of-two analysis of the secondary
+cohomology operations this yields the Hopf Invariant One Theorem, i.e.\ that
+$S^{n-1}$ is an H-space only for $n = 1, 2, 4, 8$.
+
+\end{document}
