@@ -1,0 +1,93 @@
+\section*{M8A: Cochain calculus of the coefficient cobar complex $C^*(M(k)^*)$
+(Adams 1960, \S2.2 p.~33; \S2.6 p.~51)}
+
+The card proves the interface bundle
+\texttt{HopfInvariantOne.Specs.Chapter2ExtBundles.Basic} $k$ for every $k$ (in particular for
+all $k \ge 2$), i.e. the elementary cochain calculus of the coefficient cobar complex
+$C^*(M(k)^*) = M(k)^* \otimes F(A^*)$ that computes
+$\operatorname{Ext}_A^{*,*}(M(k),\mathbb{Z}_2)$ for Adams's module $M(k)$ (\S2.6, p.~51:
+basis $m_1,m_2,m_3$ of degrees $0,2^k,2^{k+1}$ with
+$am_1 = \xi_1^{2^k}am_2$, $am_1=\xi_1^{2^{k+1}}am_3$, $am_2=0$).  Throughout
+$d = $ \texttt{mCobarDiff} $= $ the coaction term $+$ $\mathrm{id}\otimes\delta$, where
+$\delta$ = \texttt{cobarDiff} is the cobar coboundary of $F(A^*)$ (\S2.2, p.~33).
+
+\subsection*{Pure-tensor formulas}
+\begin{itemize}
+\item \texttt{mCobarDiff\_tmul}: $d(f\otimes w) = f(1)\,m_1^*\otimes(w\otimes\xi_1^{2^k})
+      + f(2)\,m_1^*\otimes(w\otimes\xi_1^{2^{k+1}}) + f\otimes\delta w$; this is the dual of the
+      $A$-action on $M(k)$ quoted above (the reduced coaction
+      $\bar\psi(m_2^*) = m_1^*\otimes\xi_1^{2^k}$,
+      $\bar\psi(m_3^*) = m_1^*\otimes\xi_1^{2^{k+1}}$, $\bar\psi(m_1^*)=0$), appended to the
+      right of $w$ as in \S2.2.
+\item \texttt{i2Star\_tmul}, \texttt{i3Star\_tmul}, \texttt{jStar\_apply}: the structure maps are
+      $i_2^*(f\otimes w) = f(1)\,m_2^*\otimes w$, $i_3^*(f\otimes w) = f(2)\,m_3^*\otimes w$,
+      $j^*(w) = m_1^*\otimes w$.
+\item \texttt{cobarDiff\_tmul\_xiOnePowTwo}: $\delta(w\otimes\xi_1^{2^i}) = \delta w\otimes
+      \xi_1^{2^i}$, i.e. the primitivity of $\xi_1^{2^i}$ (\S2.4, Theorem 2.4.1(ii)):
+      \texttt{milnorBarComul\_xiOnePowTwo}.
+\end{itemize}
+
+\subsection*{The seventeen fields of \texttt{Basic}}
+\begin{enumerate}
+\item \texttt{diff\_comp\_diff} ($d^2=0$): by the two formulas above,
+      \[
+      d\big(d(f\otimes w)\big) = f(1)\,m_1^*\otimes(\delta w\otimes\xi_1^{2^k})
+      +f(2)\,m_1^*\otimes(\delta w\otimes\xi_1^{2^{k+1}})
+      + f(1)\,m_1^*\otimes(\delta w\otimes\xi_1^{2^k})
+      +f(2)\,m_1^*\otimes(\delta w\otimes\xi_1^{2^{k+1}}) + f\otimes\delta^2 w,
+      \]
+      which vanishes in characteristic $2$ using \texttt{cobarDiff\_comp\_cobarDiff}.
+\item \texttt{diff\_mStarOne/Two/Three} and \texttt{jStar\_diff}: $d(m_1^*\otimes w) = m_1^*\otimes
+      \delta w$, $d(m_2^*\otimes w) = m_1^*\otimes(w\otimes\xi_1^{2^k}) + m_2^*\otimes\delta w$,
+      $d(m_3^*\otimes w) = m_1^*\otimes(w\otimes\xi_1^{2^{k+1}}) + m_3^*\otimes\delta w$; hence
+      $j^*$ is a cochain map.
+\item \texttt{i2Star\_diff}, \texttt{i3Star\_diff}: $i_2^*$ and $i_3^*$ annihilate the coaction
+      term (it is built from $m_1^*$, and $m_1^*(1)=m_1^*(2)=0$) and commute with
+      $\mathrm{id}\otimes\delta$.
+\item \texttt{i2Star\_jStar}, \texttt{i3Star\_jStar}, \texttt{i2Star\_diff\_zero},
+      \texttt{i3Star\_diff\_zero}: $i_2^*,i_3^*$ kill all $j^*$-cochains and all $0$-coboundaries,
+      because $d(C^0)$ is a combination of $m_1^*\otimes(\,\cdot\,)$ and $\delta^0 = 0$.
+\item \texttt{jHi\_cocycle}, \texttt{jPair\_cocycle}: $j^*(h_i)$ and $j^*(h_i h_l)$ are cocycles;
+      by the first item it suffices to show $\delta^1[\xi_1^{2^i}] = 0$ (primitivity) and
+      $\delta^2[\xi_1^{2^i}|\xi_1^{2^l}] = 0$ (Leibniz \texttt{cobarDiff\_cobarMul}, \S2.2 p.~33,
+      plus primitivity of the last factor).
+\item \texttt{i2Star\_mStarTwo}, \texttt{i3Star\_mStarThree}: $i_2^*$ (resp. $i_3^*$) fixes the
+      cochains $m_2^*\otimes w$ (resp. $m_3^*\otimes w$).
+\item \texttt{diff\_mem\_piece}, \texttt{cobarDiff\_mem\_piece} (degree homogeneity): both
+      differentials preserve the internal-degree pieces \texttt{mCochainPiece} and
+      \texttt{cobarDegreePiece}.  For $d$ one uses that the coaction terms are supported on
+      $m_1^*$ and that a homogeneous $f \in M(k)^*$ of degree $i$ has $f(1)=0$ unless $i = 2^k$,
+      $f(2)=0$ unless $i=2^{k+1}$ (\texttt{mStarPiece\_eval\_one/two}), so the coaction term has
+      the same total degree $i+j$ as $f\otimes w$.
+\end{enumerate}
+
+\subsection*{Gradedness of the Milnor coproduct}
+The only non-formal ingredient is \texttt{cobarDiff\_mem\_piece}: the term
+$\delta(a\otimes b) \ni (a\otimes b')\otimes b''$ with $\bar\psi(b) = \sum b'\otimes b''$
+requires the \emph{gradedness} of the (reduced) Milnor coproduct with respect to the weights
+$\deg\xi_r = 2^r-1$ (\S2.4, Theorem 2.4.1).  This is proved self-containedly:
+\begin{itemize}
+\item \texttt{milnorTensorPiece} $n$ (resp. \texttt{augTensorPiece} $n$) = span of the pure tensors
+      $p\otimes q$ (resp. $b\otimes c$) with $\deg p + \deg q = n$; these pieces are
+      multiplicatively graded (\texttt{milnorTensorPiece\_mul}).
+\item \texttt{milnorComul\_X\_mem}: $\phi^*(\xi_x) = \sum_{0\le i\le x}\xi_{x-i}^{2^i}\otimes
+      \xi_i$, each summand of bidegree $(2^i(2^{x-i}-1),\,2^i-1)$, of total degree
+      $2^x-1 = \deg\xi_x$.
+\item By \texttt{MvPolynomial.as\_sum} and \texttt{map\_prod} this extends to monomials
+      (\texttt{milnorComul\_monomial\_mem}) and hence to every weighted-homogeneous element
+      (\texttt{milnorComul\_mem\_milnorTensorPiece}).
+\item \texttt{augProj\_mem\_augDegreePiece}: the projection $A^*\to\bar A^*$, $p\mapsto
+      p-\varepsilon(p)\cdot 1$, preserves the internal degree; for a positive degree this uses
+      that the counit $\varepsilon$ vanishes on positive-degree pieces
+      (\texttt{milnorCounit\_eq\_zero\_of\_pos}, proved by decomposing into monomials).
+\item Composing gives \texttt{milnorBarComul\_mem\_augTensorPiece}, and reassociation
+      (\texttt{assoc\_symm\_mem\_cobarDegreePiece}) puts $\delta(a\otimes b)$ into the right
+      piece.
+\end{itemize}
+This is the cochain-level content of the fact, used throughout \S2.2--\S2.3, that $F(A^*)$ is a
+graded cobar complex with a compatible internal filtration.
+
+\subsection*Remarks}
+No hypothesis $k \ge 2$ is needed: every field of \texttt{Basic} is proved for arbitrary $k$
+(the bundle only becomes mathematically relevant for $k\ge 2$, the range of Theorem 2.6.2).
+The proof uses no axiom, \texttt{sorry} or \texttt{native\_decide}.
