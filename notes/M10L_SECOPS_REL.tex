@@ -1,0 +1,5 @@
+\section{Adams \S3.6: Minimal Cycle Relations (\texttt{M10L\_SECOPS\_REL})}
+
+We prove \texttt{RelOfStatement}: for any Steenrod square operations $S$, any compatible graded left action $\alpha$ of the mod~2 Steenrod algebra $A$ on singular cohomology, and any syzygy $d : \mathrm{SyzygyData}\, S\, \alpha\, k$, each minimal cycle $z = Z_p$ of internal degree $N = 2^i + 2^j$ satisfies $\sum_{r \in \mathrm{supp}(z)} (z_r \cdot \mathrm{Sq}^{2^r})(x) = 0$ for every $x \in H^n(X; \mathbb{Z}_2)$.
+
+For each $r \in \mathrm{supp}(z)$, homogeneity \texttt{FreeHomogDeg} gives $2^r \le N$ and $z_r \in A_{N - 2^r}$. By \texttt{act\_sq}, \texttt{act\_mul}, and graded multiplicativity of \texttt{steenrodDegreePiece}, the $r$-th term equals $\alpha.\mathrm{act}\, N\, (z_r \cdot \mathrm{Sq}^{2^r})\, n\, x$. Summing over $r \in \mathrm{supp}(z)$ via \texttt{act\_add} yields $\alpha.\mathrm{act}\, N\, (d_1 z)\, n\, x = \alpha.\mathrm{act}\, N\, 0\, n\, x = 0$ since $d_1 z = 0$ by \texttt{IsMinimalCycle}.
