@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Notes for card M4C1A2: explicit table-reduction Cartan word identity}
+\author{Hopf Invariant One project}
+\date{}
+
+\begin{document}
+\maketitle
+
+\paragraph{Paper references.}
+This card formalizes the explicit table-reduction identity in the effective
+proof of the Cartan formula for Steenrod squares:
+\begin{itemize}
+  \item A. M. Medina-Mardones, \emph{An effective proof of the Cartan formula:
+  the even prime}, J. Pure Appl. Algebra 224 (2020), arXiv:1907.12113,
+  Theorem 10 and Appendix A (Lemmas 4, 5, 11 and 13);
+  \item C. Berger and B. Fresse, \emph{Combinatorial operad actions on cochains},
+  Math. Proc. Cambridge Philos. Soc. 137 (2004), the table reduction morphism
+  $TR:\mathcal E\to\mathcal S\!ur$;
+  \item N. E. Steenrod, \emph{Products of cocycles and extensions of mappings},
+  Ann. of Math. 48 (1947), p.~293 (the $i$-regular pairs defining the cup-$i$
+  products).
+\end{itemize}
+
+\section*{Statement}
+
+The file \texttt{src/HopfInvariantOne/Impl/SteenrodSquares/Cartan/Coboundary/BoundaryWitness.lean}
+proves
+\[
+  \texttt{HopfInvariantOne.Impl.SteenrodSquares.Cartan.Coboundary.boundary\_witness}
+  : \mathsf{BoundaryWitnessStatement}.
+\]
+Here $\mathsf{BoundaryWitnessStatement}$ (in
+\texttt{Specs/SteenrodSquaresCartanCombWitness.lean}) asserts that for all
+$p,q,K$ with $K\le p+q$ and $0<p+q+K$, and all cocycle data $a,b$ on
+$\mathrm{Fin}(p+q+K+1)$,
+\[
+  \sum_{s\in \mathsf{zWords}(p+q-K)} \mathsf{boundaryAction}\,s\,p\,q\,(p+q+K+1)\,a\,b
+    = \mathsf{cartanDefectComb}\,p\,q\,K\,hK\,a\,b .
+\]
+The word family $\mathsf{zWords}$ is the explicit table reduction
+$TR(H_1+H_2)(\tilde x_i)$, matching the appendix lists
+$13234$; $132343,124143$; $1323434,1241434,1213234,1323234$.
+
+\section*{Reduction structure}
+
+The parent statement is assembled from three independent child cards via the
+auxiliary definitions in
+\texttt{Specs/SteenrodSquaresCartanCombWitnessAux.lean}:
+\begin{itemize}
+  \item \texttt{M4C1A2A} (\texttt{BoundaryDecomp.lean}):
+  the word-boundary decomposition
+  \[
+    \sum_{s\in\mathsf{zWords}(i)} \mathsf{boundaryAction}\,s
+      = \mathsf{trFSum} + \mathsf{concatSum},
+  \]
+  i.e.\ the evaluation of
+  $\partial zWords_i = TR((23)F(\tilde x_i)) + TR(G(\tilde x_i))$
+  (Lemmas 11 and 13 together with the chain-map property of $TR$ and
+  Appendix A).
+  \item \texttt{M4C1A2B} (\texttt{TableRedF.lean}):
+  the evaluation of the table-reduction words of $(23)F(\tilde x_i)$,
+  \[
+    \mathsf{trFSum} = \mathsf{cupIComb}\,(p+q-K)\,(p+q)\,(p+q)\,
+      (a\smile b)\,(a\smile b)\,(\mathrm{univ})
+      = \mathsf{cartanTerm1},
+  \]
+  which is Lemma 4, equation (7) of the paper.
+  \item \texttt{M4C1A2C} (\texttt{Alternating.lean}):
+  the evaluation of the concatenated alternating words
+  \[
+    \mathsf{concatSum}
+      = \sum_{d=0}^{i}\mathsf{wordAction}\bigl(\mathsf{alt}_{01}(d)
+          \mathbin{{+}{+}}\mathsf{alt}_{23}(i-d)\bigr)
+      = \mathsf{cartanTerm2},
+  \]
+  the cut-point expansion of the second summand of
+  $\mathsf{cartanDefectComb}$, which is Lemma 4, equation (8).
+\end{itemize}
+The auxiliary spec also records the definitional identity
+$\mathsf{cartanDefectComb} = \mathsf{cartanTerm1} + \mathsf{cartanTerm2}$.
+Combining the three child statements reproduces the parent target by a
+three-line rewriting argument.
+
+\paragraph{Verification status.}
+The split reduction in \texttt{BoundaryWitness.lean} type-checks against the
+stated child contracts; the parent theorem holds once the three child cards
+are completed.
+
+\end{document}
