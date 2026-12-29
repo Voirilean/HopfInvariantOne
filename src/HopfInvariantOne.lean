@@ -186,6 +186,7 @@ import HopfInvariantOne.Specs.SteenrodSquaresCartanCombWitnessAux
 import HopfInvariantOne.Specs.SteenrodSquaresCartanTableExpansion
 import HopfInvariantOne.Specs.SteenrodSquaresCartanTableReduction
 import HopfInvariantOne.Specs.SteenrodSquaresCartanTableReductionSurj
+import HopfInvariantOne.Specs.SteenrodSquaresCartanWordStructure
 import HopfInvariantOne.Specs.SteenrodSquaresCupI
 import HopfInvariantOne.Specs.SubCobarAdams
 import HopfInvariantOne.Specs.SubCobarStepQn
