@@ -1,0 +1,101 @@
+\section*{Canonical \texttt{niceWord} form of good table-reduction words}
+
+The implemented declaration is
+\[
+  \texttt{trFWord\_goodBundle} : \texttt{WordBundle},
+\]
+i.e.\ for every $\texttt{i} : \mathbb{N}$ and every bit string
+$\texttt{bits} \in \texttt{trFGoodBits}\ \texttt{i}$ there exist
+$q_0, q_1 : \mathbb{N}$ with $\texttt{goodCandidate}\ \texttt{i}\ q_0\ q_1$
+and
+\[
+  \texttt{trFWord}\ \texttt{bits} = \texttt{niceWord}\ \texttt{i}\ q_0\ q_1 .
+\]
+
+\paragraph{Definitions.}
+The list $\texttt{trFGoodBits}\ i$ consists of the all-false string
+$\texttt{replicate}\ i\ \texttt{false}$ (whose table-reduction word is
+computed by \texttt{trFWordMap\_false}), the single-true strings
+$j \mapsto (j == p)$ for $p < i$ (\texttt{trFWordMap\_single}), and the
+two-true strings $j \mapsto (j == p) \lor (j == q)$ for $p < q < i$ with
+$p + q$ odd (\texttt{trFWordMap\_pair}).  The auxiliary function
+\texttt{trFWordMap}\ i\ b is the word of the string
+$(\texttt{List.range}\ i).\mathrm{map}\ b$ (\texttt{trFWord\_range}).
+
+The canonical word $\texttt{niceWord}\ i\ q_0\ q_1$ has length $i+4$ and
+its $k$-th letter is determined by the parity of
+$k - [q_0 \le k] - [q_1 \le k]$ and by the comparisons $k < q_0$,
+$k < q_1$.  The predicate $\texttt{goodCandidate}\ i\ q_0\ q_1$ requires
+$1 \le q_0, q_1 \le i+3$ together with either
+$q_0 < q_1$ both odd or $q_1 < q_0$ both even.
+
+\paragraph{Reference.} A. M. Medina-Mardones, \emph{An effective proof of
+the Cartan formula: the even prime}, arXiv:1907.12113, Lemma 4,
+equation (7): the two non-change cut positions $q_0,q_1$ of the word
+structure of a good table-reduction word.
+
+\paragraph{Formal proof.}
+\begin{enumerate}
+  \item \textbf{Parity sequence algebra.}
+  \texttt{parSeq\_append} splits
+  $\texttt{parSeq}\ s\ (a+b)\ x\ y =
+   \texttt{parSeq}\ s\ a\ x\ y \mathbin{+\!\!+}
+   \texttt{parSeq}\ (s+a)\ b\ x\ y$,
+  \texttt{parSeq\_succ\_swap} gives
+  $\texttt{parSeq}\ (s+1)\ l\ y\ x = \texttt{parSeq}\ s\ l\ x\ y$,
+  \texttt{parSeq\_one} and \texttt{parSeq\_zero} evaluate the length-one
+  and length-zero cases, and \texttt{tailPair\_eq\_parSeq} identifies
+  $\texttt{tailPair}\ i$ with $\texttt{parSeq}\ i\ 2\ f_2\ f_3$.
+  \item \textbf{Segment normal forms of \texttt{niceWord}.}
+  \texttt{niceWord\_eq\_segments\_A} shows that for $q_0 < q_1$ both odd
+  (and $q_1 \le i+4$),
+  \[
+    \texttt{niceWord}\ i\ q_0\ q_1 =
+      P(0,q_0,f_0,f_1) \mathbin{+\!\!+} P(q_0,q_1-q_0,f_1,f_2)
+      \mathbin{+\!\!+} P(q_1,i+4-q_1,f_2,f_3),
+  \]
+  and \texttt{niceWord\_eq\_segments\_B} shows that for $0 < q_1 < q_0$
+  both even,
+  \[
+    \texttt{niceWord}\ i\ q_0\ q_1 =
+      P(0,q_1,f_0,f_1) \mathbin{+\!\!+} P(q_1,q_0-q_1,f_3,f_0)
+      \mathbin{+\!\!+} P(q_0,i+4-q_0,f_2,f_3),
+  \]
+  where $P(s,l,x,y)=\texttt{parSeq}\ s\ l\ x\ y$.  Both are proved by
+  \texttt{List.ext\_getElem} from \texttt{niceWord\_getElem}, splitting
+  into the three comparison cases $k<q_0$, $q_0\le k<q_1$, $q_1\le k$
+  (respectively $k<q_1$, $q_1\le k<q_0$, $q_0\le k$) and using the
+  parity of $q_0,q_1$ to evaluate the subtraction parities.
+  \item \textbf{Matching the table-reduction words.}
+  The remaining single-true and two-true cases are matched to the
+  segment normal forms:
+  \begin{itemize}
+    \item $\texttt{niceWord\_single\_even\_odd}$: $p$ even, $i$ odd,
+      $q_0=p+1$, $q_1=i+2$;
+    \item $\texttt{niceWord\_single\_odd\_even}$: $p$ odd, $i$ even,
+      $q_0=i+2$, $q_1=p+1$;
+    \item $\texttt{niceWord\_single\_odd\_odd}$: $p$ odd, $i$ odd,
+      $q_0=i+3$, $q_1=p+1$;
+    \item $\texttt{niceWord\_pair\_even\_odd}$: $p$ even, $q$ odd,
+      $q_0=p+1$, $q_1=q+2$;
+    \item $\texttt{niceWord\_pair\_odd\_even}$: $p$ odd, $q$ even,
+      $q_0=q+2$, $q_1=p+1$.
+  \end{itemize}
+  The case $p$ even, $i$ even is
+  \texttt{niceWord\_single\_even\_even} from the specification.  Each
+  proof unfolds \texttt{rowTwoStep}, \texttt{midSingle},
+  \texttt{tailSingle}, \texttt{midPair}, \texttt{afterPair},
+  \texttt{tailPair}, rewrites the word into the same building blocks
+  using the parity-sequence algebra, and closes by associativity of
+  append.  The zero-string case is
+  \texttt{niceWord\_zero\_even}/\texttt{niceWord\_zero\_odd}, using
+  $q_0=i+1, q_1=i+3$ for even $i$ and $q_0=i+3, q_1=i+1$ for odd $i$.
+  \item \textbf{Assembly.}
+  \texttt{mem\_trFGoodBits\_cases} decomposes membership in
+  \texttt{trFGoodBits}\ i into the three families above;
+  \texttt{replicate\_eq\_map\_range} converts
+  $\texttt{replicate}\ i\ \texttt{false}$ into
+  $(\texttt{range}\ i).\mathrm{map}(\mathrm{fun}\ \_\mapsto \mathrm{false})$.
+  Each branch instantiates the corresponding matching lemma and closes
+  the $\texttt{goodCandidate}$ side conditions by \texttt{omega}.
+\end{enumerate}
