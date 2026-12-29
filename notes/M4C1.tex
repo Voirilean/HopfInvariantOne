@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\title{M4C1: Cochain-level Cartan coboundaries for Steenrod's cup-$i$ products}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Target.}
+\texttt{HopfInvariantOne.Specs.SteenrodSquares.CartanCoboundaryStatement}:
+for every \texttt{hb : CupIBasicBundle}, \texttt{hc : CupICoboundaryBundle},
+degrees $p,q,K$ with $K\le p+q$, $0<p+q+K$, every space $X$ and mod~2 cocycles
+$\alpha$ (degree $p$), $\beta$ (degree $q$), there is a cochain $D$ of degree
+$p+q+K-1$ with
+\[
+  \delta D = (\alpha \smile_0 \beta)\smile_{p+q-K}(\alpha\smile_0\beta)
+    + \sum_{\substack{t\le p,\ K-t\le q}}
+      (\alpha\smile_{p-t}\alpha)\smile_0(\beta\smile_{q-(K-t)}\beta).
+\]
+
+\paragraph{Split.}
+The card is split into two flat children (no mutual dependency):
+\begin{itemize}
+\item \texttt{M4C1A} (\texttt{CombCore.lean}): the combinatorial core
+  \texttt{CartanComb.CombCartanWitnessStatement}: the combinatorial Cartan
+  defect \texttt{cartanDefectComb} on the vertex set $\mathrm{Fin}(p+q+K+1)$
+  admits a local witness function $F$ of the cocycle data on a single
+  $(p+q+K-1)$-simplex, i.e.\ the alternating sum of $F$ over the faces of a
+  $(p+q+K)$-simplex equals the defect.
+\item \texttt{M4C1B} (\texttt{Translation.lean}): the analytic translation
+  \texttt{CombCartanWitnessStatement} $\Rightarrow$
+  \texttt{CartanCoboundaryStatement}.
+\end{itemize}
+The shared definitions (\texttt{IsCocycleData}, \texttt{IsRegularPair},
+\texttt{cupIComb}, \texttt{cartanDefectComb}, \texttt{restrictData}) are frozen
+in \texttt{Specs/SteenrodSquaresCartanComb.lean}.  This module proves the target
+by \texttt{comb\_to\_coboundary comb\_cartan\_witness}.
+
+\paragraph{Literature.}
+A.~M.~Medina-Mardones, \emph{An effective proof of the Cartan formula: the even
+prime}, J. Pure Appl. Algebra 224 (2020), arXiv:1907.12113, Theorem 10 and
+Appendix A (explicit Barratt--Eccles/table-reduction formula $\zeta_i$);
+M.~Steenrod, \emph{Products of cocycles and extensions of mappings}, Ann. of
+Math. 48 (1947), p.~293; A.~M.~Medina-Mardones, arXiv:1810.06505, \S9.1.
+\end{document}
