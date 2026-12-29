@@ -1,0 +1,130 @@
+\section{Card M10L\_SECOPS\_ALG\_SPAN\_P2D\_CALC: Divided-power calculus of the dual contractions on $A^*$}
+
+\paragraph{Target.}
+We prove the bundle
+\[
+  \texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.DualCalc},
+\]
+the divided-power calculus of the contractions $\partial^k = \texttt{dualContraction } k$
+on the Milnor dual $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$
+(J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ (2) \textbf{72} (1960), \S4.2 pp.~87--89, Lemma~2.2.1, dual form;
+Milnor coproduct from Theorem~2.4.1(ii)).
+The delivery is the theorem
+\texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSpanP2DCalc.dualCalc}
+in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4V2/SecOps/AlgSpanP2DCalc/Basic.lean}.
+
+\paragraph{Mathematical content.}
+Recall from \texttt{Specs/SteenrodAlgebra.lean} that
+$\varphi^*( \xi_k ) = \sum_{i+j=k} \xi_j^{2^i} \otimes \xi_i$
+(with $\xi_0 = 1$), and that
+\[
+  \partial^k p \;=\; (\mathrm{id} \otimes [\xi_1^k])\bigl(\varphi^*(p)\bigr),
+\]
+where $[\xi_1^k](q)$ denotes the coefficient of the monomial $\xi_1^k$ in $q$.
+The bundle \texttt{DualCalc} consists of the following eight identities:
+\begin{enumerate}
+  \item (\texttt{zero\_apply}) $\partial^0 = \mathrm{id}$.
+  \item (\texttt{mul\_apply}) the divided-power Leibniz rule
+    \[
+      \partial^k(pq) = \sum_{i=0}^{k} \partial^i p \cdot \partial^{k-i} q .
+    \]
+  \item (\texttt{xi\_apply}) on the Milnor generators ($j \ge 1$),
+    \[
+      \partial^k(\xi_j) =
+        \begin{cases}
+          \xi_j, & k = 0, \\
+          \xi_{j-1}^{\,2}, & k = 1, \\
+          0, & k \ge 2.
+        \end{cases}
+    \]
+  \item (\texttt{graded}) $\partial^k$ lowers the internal degree by $k$:
+    $p \in (A^*)_n$, $k \le n$ implies $\partial^k p \in (A^*)_{n-k}$.
+  \item (\texttt{xiOne\_pow\_mul}) the $\xi_1^{2^r}$-homotopy identity
+    \[
+      \partial^{2^r}\bigl(\xi_1^{2^r} f\bigr) = f + \xi_1^{2^r}\, \partial^{2^r} f .
+    \]
+  \item (\texttt{xiOne\_pow\_mul\_of\_lt}) for $r < s$,
+    \[
+      \partial^{2^r}\bigl(\xi_1^{2^s} f\bigr) = \xi_1^{2^s}\, \partial^{2^r} f .
+    \]
+  \item (\texttt{frob\_of\_lt}) for $r < k$,
+    $\partial^{2^r}(f^{2^k}) = 0$.
+  \item (\texttt{frob\_of\_le}) for $k \le r$,
+    \[
+      \partial^{2^r}\bigl(f^{2^k}\bigr) =
+        \bigl(\partial^{2^{r-k}} f\bigr)^{2^k}.
+    \]
+\end{enumerate}
+All identities are characteristic-$2$ phenomena.  In particular
+$\varphi^*(\xi_1^{2^s}) = \xi_1^{2^s} \otimes 1 + 1 \otimes \xi_1^{2^s}$
+(Frobenius on the primitive element $\xi_1$), and the coefficient extraction from a
+$2^k$-th power sees only monomials whose exponents are all multiples of $2^k$.
+
+\paragraph{Formalization outline.}
+\begin{itemize}
+  \item \texttt{tensContr k}: the linear map
+    $\mathrm{id}\otimes[\xi_1^k]$ followed by the tensor--scalar identification,
+    so that $\texttt{dualContraction } k\,p = \texttt{tensContr } k\,(\varphi^*(p))$
+    definitionally (\texttt{dualContraction\_eq\_tensContr}),
+    with \texttt{tensContr\_tmul}: $\mathrm{tensContr}\,k(p\otimes q) = [\xi_1^k](q)\cdot p$.
+  \item \texttt{xiOneCoeff\_mul}: the convolution formula
+    $[\xi_1^k](q_1q_2) = \sum_{i=0}^k [\xi_1^i](q_1)\,[\xi_1^{k-i}](q_2)$,
+    proved from \texttt{MvPolynomial.coeff\_mul}, \texttt{Finsupp.antidiagonal\_single}
+    and \texttt{Finset.Nat.antidiagonal\_eq\_map}.
+  \item \texttt{tensContr\_mul}: multiplicativity of \texttt{tensContr} on the tensor
+    algebra in the divided-power form, by \texttt{TensorProduct.induction\_on} and
+    \texttt{Algebra.TensorProduct.tmul\_mul\_tmul}; \texttt{dualContraction\_mul\_apply}
+    follows using that $\varphi^*$ is an algebra homomorphism.
+  \item \texttt{dualContraction\_xi}: expand $\varphi^*(\xi_j)$ in
+    \texttt{milnorComul} and observe via \texttt{xiOneCoeff\_xi} that only the terms
+    $i=0$ (giving $\xi_j$ for $k=0$) and $i=1$ (giving $\xi_{j-1}^2$ for $k=1$)
+    survive.
+  \item \texttt{dualContraction\_zero\_apply}: from the $k=0$ Leibniz rule
+    ($\partial^0$ multiplicative) and $\partial^0(\xi_j)=\xi_j$,
+    $\partial^0(1)=1$, by induction on monomials using
+    \texttt{MvPolynomial.induction\_on'} and \texttt{MvPolynomial.monomial\_eq}.
+  \item \texttt{dualContraction\_graded}: the gradedness of $\varphi^*$
+    (\texttt{milnorComul\_mem\_milnorTensorPiece} from
+    \texttt{Impl/Chapter2Ext/Basic.lean}) together with the vanishing
+    \texttt{coeff\_single\_one\_eq\_zero\_of\_ne}: a weighted-homogeneous element of
+    degree $j \ne k$ has $\xi_1^k$-coefficient $0$ because
+    $\mathrm{wt}(\xi_1^k) = k \cdot \mathrm{milnorVarDeg}(1) = k$.
+  \item The characteristic-$2$ helpers \texttt{add\_sq\_zmod2},
+    \texttt{add\_pow\_two\_pow\_zmod2} and \texttt{zmod2\_pow\_two\_pow}, and
+    \texttt{milnorComul\_xi\_one\_pow\_two}:
+    $\varphi^*(\xi_1^{2^s}) = \xi_1^{2^s}\otimes 1 + 1\otimes \xi_1^{2^s}$,
+    obtained from \texttt{milnorComul\_xi\_one} via the Frobenius identity and
+    \texttt{Algebra.TensorProduct.tmul\_pow}.
+  \item \texttt{dualContraction\_xiOne\_pow\_mul\_gen}: the general formula
+    \[
+      \partial^k\bigl(\xi_1^{2^s} f\bigr) =
+        \xi_1^{2^s}\,\partial^k f +
+        \begin{cases}
+          \partial^{k-2^s} f, & 2^s \le k,\\
+          0, & \text{otherwise},
+        \end{cases}
+    \]
+    proved by expanding with \texttt{tensContr\_mul} and evaluating
+    \texttt{tensContr} on $\varphi^*(\xi_1^{2^s})$; the two homotopy clauses
+    \texttt{xiOne\_pow\_mul} and \texttt{xiOne\_pow\_mul\_of\_lt} are the
+    specializations $k = 2^r$ with $s = r$ and with $s > r$.
+  \item Frobenius compatibility: \texttt{coeff\_pow\_two\_pow\_eq}
+    $[m]\,(q^{2^k})$-type formula $[2^k\cdot m](q^{2^k}) = [m](q)$, and the off-image
+    vanishing \texttt{coeff\_pow\_two\_pow\_eq\_zero}; hence
+    \texttt{xiOneCoeff\_frob\_of\_le} and \texttt{xiOneCoeff\_frob\_of\_lt} for the
+    coefficient of $\xi_1^{2^r}$.  Applying the tensor Frobenius power rule
+    $(p\otimes q)^{2^k} = p^{2^k}\otimes q^{2^k}$ together with
+    $c^{2^k} = c$ on $\mathbb{Z}_2$ gives
+    \texttt{dualContraction\_frob\_of\_le} and \texttt{dualContraction\_frob\_of\_lt}.
+  \item \texttt{dualCalc}: assembly of the eight clauses into the structure bundle.
+\end{itemize}
+
+\paragraph{Verification.}
+The module type-checks under the project toolchain (Lean 4.16.0); the source check,
+the targeted Lean check of
+\texttt{Impl/SecondaryOps/Chapter4V2/SecOps/AlgSpanP2DCalc/Basic.lean}, and the
+\texttt{CHECK} target build together with the project axiom audit all pass
+(\texttt{Targets.M10L\_SECOPS\_ALG\_SPAN\_P2D\_CALC} builds and the axiom audit
+reports no forbidden axioms).
