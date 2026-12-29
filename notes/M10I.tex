@@ -1,0 +1,19 @@
+\section{M10I: Deduction of \texorpdfstring{$\mathrm{Sq}^{2^{k+1}}$}{Sq\^{}\{2\^{}\{k+1\}\}} Decomposability from Theorem 4.6.1}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+\emph{Ann.\ of Math.} \textbf{72} (1960), \S 1.2 (p.~22) and Theorem~4.6.1 (p.~99), we
+prove \texttt{FinalDeductionStatement} in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/FinalDeduction/Basic.lean}.
+
+Given $k \ge 3$ and a cohomology class $u \in H^m(X; \mathbb{Z}_2)$ ($m \ge 1$) such that
+$H^{m+t}(X; \mathbb{Z}_2) = 0$ for all $0 < t < 2^{k+1}$:
+\begin{enumerate}
+  \item For every pair $(i, j)$ with $0 \le i \le j \le k$ and every $0 \le r \le j$, we have
+        $0 < 2^r < 2^{k+1}$, so $H^{m + 2^r}(X; \mathbb{Z}_2)$ is trivial and
+        $\mathrm{Sq}^{2^r} u = 0$. Hence $u$ lies in the common domain of all $\Phi_{i,j}$.
+  \item Each $\Phi_{i,j}(u)$ and the indeterminacy subgroup
+        $Q^{m + 2^i + 2^j - 1}(z_{i,j}, X)$ lie in $H^{m + (2^i + 2^j - 1)}(X; \mathbb{Z}_2)$.
+        Since $1 \le 2^i + 2^j - 1 \le 2^{k+1} - 1 < 2^{k+1}$, this group is trivial, so
+        every term $a_{i,j,k}\Phi_{i,j}(u)$ and the total indeterminacy vanish.
+  \item The Theorem~4.6.1 congruence therefore collapses to $\mathrm{Sq}^{2^{k+1}} u = 0$.
+\end{enumerate}
