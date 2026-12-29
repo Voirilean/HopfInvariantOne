@@ -1,0 +1,113 @@
+\section{Minimal Resolution Cycles $z_{i,j}$ of $\mathbb{Z}_2$ over $A$ (\texttt{M7})}
+
+We prove \texttt{HopfInvariantOne.Specs.Chapter2Ext.PartialMinimalResolutionStatement}
+(J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ (2) \textbf{72} (1960), 20--104, \S 2.2, Lemmas 2.2.1--2.2.2, pp.~28--32;
+\S 4.2, pp.~87--89): for all $0 \le i \le j$ with $j \neq i+1$ there is a minimal cycle
+$z \in C_1$ of internal degree $2^i + 2^j$ in the partial minimal resolution
+$C_1 = \bigoplus_r A\cdot c_r$ of $\mathbb{Z}_2$ over the mod 2 Steenrod algebra $A$
+($\deg c_r = 2^r$, $d_1 c_r = \mathrm{Sq}^{2^r}$), namely
+\[
+  z \;=\; \mathrm{Sq}^{2^i} c_j + \sum_{r < j} b_r c_r ,
+  \qquad b_r \in A_{2^i + 2^j - 2^r},
+\]
+so that $d_1 z = 0$, every coefficient lies in the augmentation ideal
+$I(A) = \ker \varepsilon$, $z$ is homogeneous of internal degree $2^i+2^j$, $z_j = \mathrm{Sq}^{2^i}$
+and $z_r = 0$ for $r > j$.
+
+\subsection{The two ingredients}
+
+\paragraph{(1) Expansion through powers of two
+(\texttt{Impl/MinimalResolution/Basic.lean}, \texttt{mul\_sq\_mem\_expandMod}).}
+For $m \ge 1$, $w \in A_k$ and any bound $B$ with $2^r \le m \Rightarrow 2^r \le B$, the product
+$w\,\mathrm{Sq}^m$ can be written as $\sum_r b_r \mathrm{Sq}^{2^r}$ with $b_r \in A_{k+m-2^r}$
+and $b_r = 0$ unless $2^r \le B$.  This is the statement that the indecomposables of $A$ are
+the $\mathrm{Sq}^{2^r}$, i.e.\ that $I(A)$ is generated as a left ideal by the $\mathrm{Sq}^{2^r}$
+(Adams 1960, \S 1.2, pp.~21--22).  Formally we introduce the submodule
+\texttt{expandMod} $(n,B) \le A$ of the elements $x = d_1 b$ for $b : \mathbb{N} \to A$ with
+$b_r \in A_{n-2^r}$ for $2^r \le B$ and $b_r = 0$ otherwise, and prove
+$w\,\mathrm{Sq}^m \in \texttt{expandMod}(k+m,B)$ by strong induction on $m$:
+if $m = 2^r$ the term $w\,\mathrm{Sq}^{2^r}$ is itself a generator; otherwise $m$ is not a power
+of two, so $\mathrm{Sq}^m$ is decomposable (card \texttt{M1F},
+\texttt{sq\_mem\_decomposable\_of\_not\_pow\_two}), say
+$\mathrm{Sq}^m = \sum y_i \mathrm{Sq}^{b_i}$ with $1 \le b_i < m$, and the induction hypothesis
+applies to $(w y_i)\mathrm{Sq}^{b_i}$.
+
+\paragraph{(2) Two binomial parities (\texttt{Impl/MinimalResolution/Main.lean}).}
+In $\mathbb{F}_2[X]$ Frobenius gives $(X+1)^{2^i} = X^{2^i}+1$, whence
+\[
+  \textstyle\binom{2^i-1}{a} \equiv 1 \pmod 2 \quad (a < 2^i),
+  \qquad
+  \binom{m + 2^k}{2^k} \equiv 1 \pmod 2 \quad (m < 2^k),
+\]
+the second by comparing the coefficient of $X^{2^k}$ in
+$(X+1)^{m+2^k} = (X+1)^m X^{2^k} + (X+1)^m$.
+
+\subsection{The key relation (Adams 1960, \S 4.2, pp.~88--89)}
+
+Fix $i \le j$ with $j \neq i+1$ and put $N = 2^i + 2^j$.  We show
+$\mathrm{Sq}^{2^i}\mathrm{Sq}^{2^j} \in \texttt{expandMod}(N, 2^{j-1})$, i.e.\
+$\mathrm{Sq}^{2^i}\mathrm{Sq}^{2^j} = \sum_{r<j} b_r \mathrm{Sq}^{2^r}$ with
+$b_r \in A_{N-2^r}$.
+
+\emph{Case $i = j$.}  The Adem relation \texttt{sq\_adem} for $(a,b) = (2^i,2^i)$ reads
+\[
+  \mathrm{Sq}^{2^i}\mathrm{Sq}^{2^i}
+  = \sum_{0 \le c \le 2^{i-1}} \binom{2^i - c - 1}{2^i - 2c}
+    \mathrm{Sq}^{2^{i+1}-c}\mathrm{Sq}^{c} ,
+\]
+and the coefficient of $c = 0$ is $\binom{2^i-1}{2^i} = 0$.  Hence only $1 \le c \le 2^{i-1}$
+survive, and every right factor $\mathrm{Sq}^c$ has degree $c \le 2^{i-1} = 2^{j-1}$, so (1)
+applies with $B = 2^{i-1}$.
+
+\emph{Case $i < j$ (so $i \le j-2$).}  The Adem relations for
+$(a,b) = (2^i,2^j)$ and for $(a,b) = (2^{j-1},\,2^i+2^{j-1})$ both contain the term
+$\mathrm{Sq}^{N}$, with coefficients
+\[
+  \binom{2^j-1}{2^i} \equiv 1, \qquad
+  \binom{2^i + 2^{j-1} - 1}{2^{j-1}} \equiv 1 \pmod 2
+\]
+(the second because $2^i - 1 < 2^{j-1}$).  Adding the two relations, the two occurrences of
+$\mathrm{Sq}^{N}$ cancel (characteristic $2$) and one obtains the relation displayed by Adams
+on p.~89:
+\[
+  \mathrm{Sq}^{2^i}\mathrm{Sq}^{2^j}
+  = \mathrm{Sq}^{2^{j-1}}\mathrm{Sq}^{2^i + 2^{j-1}}
+    + \sum_{1 \le c \le 2^{i-1}} \binom{2^j - c - 1}{2^i - 2c}
+        \mathrm{Sq}^{N-c}\mathrm{Sq}^{c}
+    + \sum_{1 \le c \le 2^{j-2}} \binom{2^i + 2^{j-1} - c - 1}{2^{j-1} - 2c}
+        \mathrm{Sq}^{N-c}\mathrm{Sq}^{c} .
+\]
+Every right factor on the right hand side has degree $< 2^j$: indeed
+$2^i + 2^{j-1} \le 2^{j-2} + 2^{j-1} < 2^j$ and $c \le 2^{i-1} \le 2^{j-2}$.  Hence every power
+of two bounded by such a degree is at most $2^{j-1}$, and (1) applies with $B = 2^{j-1}$.
+
+\subsection{Assembly of the cycle}
+
+For $j \ge 1$ let $b$ be the cycle candidate furnished by the key relation, so that
+$d_1 b = \mathrm{Sq}^{2^i}\mathrm{Sq}^{2^j}$, $b_r \in A_{N-2^r}$ for $2^r \le 2^{j-1}$ and
+$b_r = 0$ for $2^r > 2^{j-1}$; in particular $b_j = 0$ since $2^{j-1} < 2^j$.  Set
+\[
+  z \;=\; b + \mathrm{Sq}^{2^i} c_j .
+\]
+Then:
+\begin{itemize}
+\item $d_1 z = \mathrm{Sq}^{2^i}\mathrm{Sq}^{2^j} + \mathrm{Sq}^{2^i}\mathrm{Sq}^{2^j} = 0$;
+\item each $z_r$ lies in a positive degree piece of $A$ (namely $A_{N-2^r}$ with $2^r < N$, or
+$A_{2^i}$ for $r = j$), hence $\varepsilon(z_r) = 0$ by
+\texttt{steenrodAugmentation\_eq\_zero\_of\_pos}; so $z$ is a minimal cycle;
+\item $z$ is homogeneous of internal degree $N$ and $z_r = 0$ for $2^r > N$, since
+$2^{j-1} < 2^j \le N$;
+\item $z_j = b_j + \mathrm{Sq}^{2^i} = \mathrm{Sq}^{2^i}$ and $z_r = 0$ for $r > j$.
+\end{itemize}
+The remaining case $j = 0$ forces $i = 0$; there $z = \mathrm{Sq}^1 c_0$ works because
+$\mathrm{Sq}^1\mathrm{Sq}^1 = 0$ (\texttt{sq\_one\_mul\_sq\_one}).
+
+\subsection{Remarks}
+
+The hypothesis $j \neq i+1$ is essential for the existence of the cycle: for $(i,j) = (0,1)$
+one would need $\mathrm{Sq}^3 = \mathrm{Sq}^1\mathrm{Sq}^2 \in A_2\cdot\mathrm{Sq}^1$,
+which is false since $\mathrm{Sq}^3$ and $\mathrm{Sq}^2\mathrm{Sq}^1$ are linearly independent
+members of the admissible basis of $A_3$.  By Lemma 2.2.2 the leading coefficient
+$\mathrm{Sq}^{2^i}$ of $c_j$ yields $(h_i h_j)(\theta z_{i,j}) = 1$, the input for
+Lemmas 4.3.3--4.3.4 and \S 4.6.
