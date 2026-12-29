@@ -1,0 +1,67 @@
+\section{Card M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET\_STEP: Induction step $J \mapsto J+1$ for the jet lifting statement}
+
+\paragraph{Target.}
+The locked target \texttt{src/Targets/M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_JET\_STEP.lean}
+asks for the induction step $J \mapsto J+1$ of the unrestricted jet lifting statement
+in the Milnor dual $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$:
+given
+\texttt{hc : DualCalc}, \texttt{h : MonoCalc}, \texttt{hk : NsqKosz}, \texttt{hf : NsqFrob},
+an induction hypothesis at level $J$ (for every $d'$ and every $q' \in A^*_{d'}$
+annihilated by $\partial^{2^r}$ for $r+2\le J$ and by $\partial^{2^J}$ there is a lift
+$P' \in A^*_{d'+2^J}$ annihilated by all $\partial^k$ with $1\le k<2^J$ and satisfying
+$\partial^{2^J}P'=q'$), and $q \in A^*_d$ annihilated by $\partial^{2^r}$ for
+$r+2\le J+1$ and by $\partial^{2^{J+1}}$, construct $P \in A^*_{d+2^{J+1}}$ annihilated by
+\emph{every} contraction $\partial^k$ with $1\le k<2^{J+1}$ and satisfying
+$\partial^{2^{J+1}}P = q$.
+The delivery is
+\texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetStep.step}
+in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4V2/SecOps/NsqJetStep/Basic.lean},
+together with the companion file
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4V2/SecOps/NsqJetStep/Poincare.lean}.
+
+\paragraph{Mathematical source.}
+J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ (2) \textbf{72} (1960):
+Theorem~2.4.1(ii) (the Milnor coproduct on $A^*=\mathbb{Z}_2[\xi_1,\xi_2,\dots]$ and its
+conjugation $\chi$) and \S4.2 pp.~87--89, Lemma~2.2.1 in its dual form.
+Here $\partial^k = \texttt{dualContraction }k$ is the contraction dual to right
+multiplication by $\mathrm{Sq}^k$ in the mod-$2$ Steenrod algebra, and
+$\partial_r = \texttt{dualPartial }r = \partial^{2^r}$.
+
+\paragraph{Proof outline.}
+The statement follows from the full jet exactness theorem \texttt{Poincare.jet\_exactness}:
+for every $N \ge 1$ and $q \in A^*_d$ with $\partial^{2^r}q=0$ for $r+2\le N$ and
+$\partial^{2^N}q=0$, there exists $P \in A^*_{d+2^N}$ with $\partial^k P = 0$ for all
+$1\le k<2^N$ and $\partial^{2^N}P=q$.  The induction step is the special case
+$N = J+1$; in particular the induction hypothesis is not needed (the jet lifting
+statement holds unconditionally from \texttt{DualCalc}).
+
+The full jet exactness is proved in the conjugate Milnor generators
+$\zeta_k = \chi(\xi_k)$ ($\zeta_0=1$), where the contractions act sparsely:
+\[
+  \partial^{2^k-2^i}(\zeta_k) = \zeta_i \quad (0 \le i \le k),
+  \qquad
+  \partial^m(\zeta_k) = 0 \quad\text{for } m>0 \text{ not of the form } 2^k-2^i.
+\]
+In these coordinates the kernel of all contractions $\partial^m$ with $1\le m<2^J$
+(the Frobenius filtration kernel $K_J$) has the explicit monomial description
+\[
+  q = \sum_e c_e \zeta^e \in K_J
+  \iff
+  \forall\, 1\le k\le J,\quad 2^{J+1-k} \mid e_k .
+\]
+On a monomial in $K_J$ the top contraction $\partial^{2^J}$ is computed by the
+binary-digit formula: for each $k\le J$ whose $(J-k)$-th bit of $e_k$ is $1$, shift
+$2^{J-k}$ from the exponent $e_{k+1}$ to the exponent $e_k$ (with signs disappearing in
+characteristic $2$).  The condition $\partial^{2^{J+1}}q=0$ forces the support monomials
+of $q$ to have at most one active bit at each level, so $q$ decomposes as a sum over
+active indices, and a closed Poincaré primitive
+$\sum_k \mathrm{poincarePart}_k$ (shifting the active binary digits back) solves
+$\partial^{2^J} P = q$ with $P \in K_{J+1}$.  Transporting back along $\chi$ gives the
+claimed $P$.  Since $P \in K_{J+1}$ is annihilated by every $\partial^m$ with
+$1\le m<2^{J+1}$, the conclusion is stronger than the power-of-two jet condition and
+matches the target exactly.
+
+All arguments are constructive and axiom-free; only \texttt{DualCalc} (the divided-power
+calculus of the contractions) is used.

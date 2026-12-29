@@ -160,6 +160,8 @@ import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.Final.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetBase.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetFrob.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetKosz.Basic
+import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetStep.Basic
+import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqJetStep.Poincare
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqMonoCalc.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.Rel.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Existence.Basic
