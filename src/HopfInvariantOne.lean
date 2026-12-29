@@ -221,6 +221,7 @@ import HopfInvariantOne.Specs.RPInf
 import HopfInvariantOne.Specs.RPInfFinrankAux
 import HopfInvariantOne.Specs.ReversePrism
 import HopfInvariantOne.Specs.SingularCohomology
+import HopfInvariantOne.Specs.SpanTwoBundle
 import HopfInvariantOne.Specs.SteenrodAlgebra
 import HopfInvariantOne.Specs.SteenrodMilnorFacts
 import HopfInvariantOne.Specs.SteenrodSquares
