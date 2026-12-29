@@ -1,0 +1,15 @@
+\section*{M4C1A2A: Word-boundary decomposition for the explicit table-reduction Cartan witness}
+
+We prove \texttt{boundary\_decomp}: for all $p, q, K \in \mathbb{N}$ with $K \le p + q$ and $0 < p + q + K$, and any $a, b : \mathrm{Finset}(\mathrm{Fin}(p+q+K+1)) \to \mathbb{F}_2$,
+\[
+  \sum_{s \in \mathrm{zWords}(p + q - K)} \mathrm{boundaryAction}(s, p, q, p + q + K + 1, a, b)
+  = \mathrm{trFSum}(p, q, K, a, b) + \mathrm{concatSum}(p, q, K, a, b).
+\]
+
+The proof is purely combinatorial over $\mathbb{F}_2$ for any $i = p + q - K$:
+\begin{enumerate}
+  \item \textbf{Degeneracy and Klein-$4$ symmetry of \texttt{wordAction}}: \texttt{wordAction} vanishes on any word containing adjacent equal letters (the corresponding cut intervals share a boundary vertex and fail disjointness) or missing any label in $\mathrm{Fin}\,4$ (the corresponding \texttt{wordUnion} is empty). Moreover, \texttt{wordAction} is invariant under the label involutions $\sigma_{01} = (0\,1)$ and $\sigma_{23} = (2\,3)$, hence under $\sigma = (0\,1)(2\,3)$.
+  \item \textbf{Block-wise boundary expansion}: Unrolling \texttt{zWords}$(i)$ gives $\bigsqcup_{k=0}^i \mathrm{newWords}(k) \cdot \mathrm{tailList}(k, i)$, where $\mathrm{tailList}(k, i)$ alternates $2, 3$ starting with $\mathrm{tailChar}(k+1)$. Using \texttt{wordBoundary\_append}, deleting any interior letter of $\mathrm{tailList}(k, i)$ creates adjacent equal letters, leaving only the final-letter deletion $\mathrm{newWords}(k) \cdot \mathrm{tailList}(k, i - 1)$ for $k < i$.
+  \item \textbf{Telescoping and $\sigma$-cancellation}: Expanding \texttt{wordBoundary} across the alternating blocks of $\mathrm{newWords}(k)$ yields: (a) a first-letter deletion term equal to $\sigma(\mathrm{newWords}(k-1)) \cdot \mathrm{tailList}(k, i)$ for $k > 0$, which pairs bijectively under $\sigma$ with the tail-deletion term at $k - 1$ and cancels in $\mathbb{F}_2$; (b) a telescoping interior sum whose sole survivor is $\mathrm{alt01}(k) \cdot \mathrm{alt23}(i - k)$ (up to $\sigma_{23}$ for odd $k$), summing to \texttt{concatSum}; and (c) a trailing-deletion family $\mathrm{famDWords}(i)$.
+  \item \textbf{Bijection with \texttt{trFWords}$(i)$}: Evaluating the \texttt{trStep} fold on the three classes of \texttt{trFGoodBits}$(i)$ (zero, single, and opposite-parity pair bitstrings) gives an explicit bijection onto $\{(k, a) : 0 \le k \le i,\; 0 \le a \le \lfloor k/2 \rfloor\}$ matching \texttt{famDWords}$(i)$ word for word.
+\end{enumerate}
