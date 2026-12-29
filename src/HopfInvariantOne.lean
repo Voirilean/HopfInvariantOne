@@ -156,6 +156,7 @@ import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSpanP2DCalc.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.AlgSqGen.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.CPAction.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.Final.Basic
+import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqMonoCalc.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.Rel.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Existence.Basic
 import HopfInvariantOne.Impl.SecondaryOps.FinalDeduction.Basic

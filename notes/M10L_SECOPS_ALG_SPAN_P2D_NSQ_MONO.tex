@@ -1,0 +1,89 @@
+\section{Card M10L\_SECOPS\_ALG\_SPAN\_P2D\_NSQ\_MONO: Monomial calculus of the dual contractions on $A^*$}
+
+\paragraph{Target.}
+We prove the structure
+\[
+  \texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.MonoCalc}
+\]
+from the divided-power calculus
+$\texttt{HopfInvariantOne.Specs.SecOpsAlgSpan.DualCalc}$.
+The delivery is the theorem
+\texttt{HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqMonoCalc.ofDualCalc}
+in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/Chapter4V2/SecOps/NsqMonoCalc/Basic.lean}.
+
+\paragraph{Mathematical content and source.}
+The Milnor dual is $A^* = \mathbb{Z}_2[\xi_1,\xi_2,\dots]$ with the convention
+$\xi_0 = 1$, and its coproduct is
+\[
+  \varphi^*(\xi_k) = \sum_{i+j=k} \xi_j^{2^i}\otimes \xi_i
+\]
+(J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ (2) \textbf{72} (1960), Theorem~2.4.1(ii), p.~43).
+The contraction $\partial^k = \texttt{dualContraction }k$ is
+\[
+  \partial^k p = (\mathrm{id}\otimes [\xi_1^k])\bigl(\varphi^*(p)\bigr),
+\]
+dual to right multiplication by $\mathrm{Sq}^k$ in the mod 2 Steenrod algebra
+(Adams 1960, \S4.2 pp.~87--89, Lemma~2.2.1, dual form).
+\texttt{MonoCalc} states the explicit monomial calculus on a power of a single
+Milnor generator:
+for all $j,m,k\in\mathbb{N}$ with $j\ge 1$,
+\begin{equation}\label{eq:monocalc}
+  \partial^k\bigl(\xi_j^m\bigr)
+    = \binom{m}{k}\,\xi_j^{\,m-k}\,\xi_{j-1}^{\,2k},
+\end{equation}
+where $\binom{m}{k}$ is interpreted in $\mathbb{Z}_2$ (equivalently, reduced
+modulo $2$; only its parity enters) and $\xi_{j-1}$ is read as $\xi_0=1$ when
+$j=1$.
+
+\paragraph{Proof outline.}
+The proof is a direct induction on $m$ using the divided-power Leibniz rule
+\texttt{hc.mul\_apply} and the generator values \texttt{hc.xi\_apply} of
+\texttt{DualCalc}.
+\begin{itemize}
+  \item \emph{Killing $1$.}  In characteristic $2$ one has
+    $\partial^k(1) = 0$ for $k\ge 1$.  This is proved directly from the
+    definition of \texttt{dualContraction}: $\varphi^*(1)=1\otimes 1$ and the
+    coefficient of $\xi_1^k$, $k\ge1$, in the constant polynomial $1$ vanishes
+    (\texttt{dualContraction\_one\_eq\_zero}).
+  \item \emph{Base case $m=0$.}  For $k=0$, $\partial^0(1)=1$ by
+    \texttt{hc.zero\_apply}, matching $\binom00=1$.  For $k\ge1$, both sides
+    vanish by the previous item and $\binom0k=0$
+    (\texttt{Nat.choose\_eq\_zero\_of\_lt}).
+  \item \emph{Inductive step.}  Writing $\xi_j^{m+1}=\xi_j^m\cdot \xi_j$ and
+    applying \texttt{hc.mul\_apply},
+    \[
+      \partial^k(\xi_j^{m+1})
+        = \sum_{i=0}^{k} \partial^i(\xi_j^m)\,\partial^{k-i}(\xi_j).
+    \]
+    By \texttt{hc.xi\_apply}, $\partial^{k-i}(\xi_j)$ vanishes unless
+    $k-i=0$ (value $\xi_j$) or $k-i=1$ (value $\xi_{j-1}^2$).  Hence the sum
+    collapses to
+    \[
+      \partial^k(\xi_j^m)\,\xi_j
+        + \partial^{k-1}(\xi_j^m)\,\xi_{j-1}^2
+      \qquad (k\ge1),
+    \]
+    and the case $k=0$ is immediate from $\partial^0(\xi_j^m)=\xi_j^m$.
+    Substituting the induction hypothesis and using
+    $\xi_j^{m-k}\xi_j=\xi_j^{m+1-k}$ and
+    $\xi_{j-1}^{2(k-1)}\xi_{j-1}^2=\xi_{j-1}^{2k}$ for $k\ge1$ produces
+    \[
+      \Bigl(\binom{m}{k}+\binom{m}{k-1}\Bigr)
+        \,\xi_j^{m+1-k}\,\xi_{j-1}^{2k}
+      = \binom{m+1}{k}\,\xi_j^{m+1-k}\,\xi_{j-1}^{2k},
+    \]
+    by Pascal's identity \texttt{Nat.choose\_succ\_succ} cast to
+    $\mathbb{Z}_2$.  The boundary cases $k>m$ are consistent because the
+    corresponding binomial coefficients vanish: for $k=m+1$ only the second
+    summand survives and gives $\xi_{j-1}^{2k}$, while for $k>m+1$ both
+    summands and $\binom{m+1}{k}$ vanish.
+  \item The helper lemmas
+    \texttt{mul\_pow\_succ\_right\_assoc} and
+    \texttt{pow\_two\_mul\_pred\_mul} perform the elementary exponent
+    normalisations in the commutative ring $A^*$.
+\end{itemize}
+No Lucas-theorem input is required beyond Pascal's identity: all binomial
+coefficients are handled as natural numbers and then cast to $\mathbb{Z}_2$,
+which is exactly the mod-$2$ reduction of \eqref{eq:monocalc}.
