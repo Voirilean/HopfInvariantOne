@@ -1,0 +1,20 @@
+\section{Simplicial Pullback Model for $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$}
+
+We decompose \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_MODEL} into two independent flat proof obligations mediated by the explicit pointed simplicial Bockstein map
+\[
+  \varphi = \mathrm{emBocksteinSimp23} : K(\mathbb{Z}_2, 2)_\bullet \to K(\mathbb{Z}_2, 3)_\bullet,
+\]
+defined on a normalized mod-$2$ $2$-cocycle $c \in K(\mathbb{Z}_2, 2)_m$ and a $3$-simplex $\alpha : \Delta^3 \to \Delta^m$ by
+\[
+  \varphi(c)(\alpha) = \frac{1}{2} \sum_{i=0}^{3} (-1)^i \tilde{c}(d_i \alpha) \pmod{2},
+\]
+where $\tilde{c} \in \{0, 1\} \subset \mathbb{Z}$ lifts $c$.
+
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_MODEL\_HOFIB} (\texttt{PsiLoopE2PrimeHofibComp}):
+  identifies the mod-$2$ cohomology of $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$ with the homotopy fiber sequence $\Omega K(\mathbb{Z}_2, 3) \to \mathrm{hofib}(|\varphi|) \to K(\mathbb{Z}_2, 2)$, tracking the cup product, nonvanishing of the fundamental class in $H^2(\Omega F'_2; \mathbb{Z}_2)$, compatibility with $\mathrm{Sq}^1$, and the images of $\mathrm{Sq}^1 \iota_2$ and $\mathrm{Sq}^2 \mathrm{Sq}^1 \iota_2$ on the base.
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_MODEL\_SIMPPB} (\texttt{EMPathPullbackHofibComp}):
+  for any pointed simplicial map $\varphi : K(\mathbb{Z}_2, 2)_\bullet \to K(\mathbb{Z}_2, 3)_\bullet$, compares the homotopy fiber sequence of $|\varphi|$ with the geometric realization $|K(\mathbb{Z}_2, 2)_\bullet| \to |\mathrm{emPathPullbackSimp}(\varphi)| \to |K(\mathbb{Z}_2, 2)_\bullet|$ on mod-$2$ cohomology, preserving cup products and $\mathrm{Sq}^1$ in degree $2$.
+\end{enumerate}
+
+Composing the two pairs of linear equivalences yields the full \texttt{PsiLoopE2PrimeSimpModel} contract; since $H^2(K(\mathbb{Z}_2, 2); \mathbb{Z}_2) = \{0, \iota_2\}$, nonvanishing fixes the image of \texttt{psiLoopF2PrimeClass2} to $\iota_2$, and $\mathrm{Sq}^1$-compatibility fixes the image of $\mathrm{Sq}^1(\mathrm{psiLoopF2PrimeClass2})$ to $\mathrm{Sq}^1 \iota_2$.
