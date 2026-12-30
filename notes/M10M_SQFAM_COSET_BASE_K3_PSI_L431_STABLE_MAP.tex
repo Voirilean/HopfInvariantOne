@@ -1,0 +1,18 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE\_MAP}
+
+Proves \texttt{Lemma431StableMap} (Adams 1960, \S 4.3 Lemma 4.3.1): constructs the universal
+two-stage Postnikov map $f : E_{\Psi,14} \to E_{d_2,20}$ covering $\mathrm{Sq}^4 \mathrm{Sq}^2(\iota_{14})$
+and evaluates its fiber restriction on $\varphi_{d_2,20}$.
+
+\begin{itemize}
+  \item \texttt{Adem.lean}: establishes the three Adem identities
+    $\mathrm{Sq}^1 \mathrm{Sq}^4 \mathrm{Sq}^2 = \mathrm{Sq}^4 \mathrm{Sq}^3$,
+    $\mathrm{Sq}^2 \mathrm{Sq}^4 \mathrm{Sq}^2 = \mathrm{Sq}^7 \mathrm{Sq}^1 + \mathrm{Sq}^5 \mathrm{Sq}^3 + \mathrm{Sq}^4 \mathrm{Sq}^4$,
+    $\mathrm{Sq}^4 \mathrm{Sq}^4 \mathrm{Sq}^2 = \mathrm{Sq}^6 \mathrm{Sq}^3 \mathrm{Sq}^1 + \mathrm{Sq}^7 \mathrm{Sq}^3$,
+    realization of cohomology classes on $K(\mathbb{Z}/2, m)$ by maps $K(\mathbb{Z}/2, m) \to K(\mathbb{Z}/2, q)$,
+    and the free-homotopy conjugation lemma for \texttt{evalLoop}.
+  \item \texttt{Basic.lean}: builds $g_{\mathrm{base}}$, $h_{\mathrm{fiber}}$ using H-space addition
+    \texttt{emSpaceHAddExists}, obtains the homotopy $h_{\mathrm{fiber}} \circ k_U \simeq k_V \circ g_{\mathrm{base}}$
+    via \texttt{emSpaceHomotopicOfCohomEq}, assembles $f : E_{\Psi,14} \to E_{d_2,20}$, and verifies
+    both the base projection and fiber restriction identities.
+\end{itemize}
