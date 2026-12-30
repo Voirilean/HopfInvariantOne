@@ -1,0 +1,11 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Proof of \texttt{CartanThresholdMonomialEquiv}}
+We prove that for every $q \ge 1$, the set of Cartan monomials $\mathrm{CartanMonomial}(q+1, 2q+1)$ is in bijection with $\mathrm{AdmissibleSeq}(q)$.
+\begin{enumerate}
+  \item \textbf{Degree lower bound and single-generator reduction:} By induction on $n \ge 1$, $\mathrm{cartanGenCount}(n, d) = 0$ for $d < n$. At $(n, k) = (q+1, 2q+1)$, any monomial with total exponent $\ge 2$ would have degree $\ge 2(q+1) = 2q+2 > 2q+1$, so every element of $\mathrm{CartanMonomial}(q+1, 2q+1)$ is a single generator of degree $2q+1$, giving $\mathrm{CartanMonomial}(q+1, 2q+1) \simeq \mathrm{Fin}(\mathrm{cartanGenCount}(q+1, 2q+1))$.
+  \item \textbf{Inductive admissible-sequence count:} Defining $\mathrm{excess}([]) = 0$ and $\mathrm{excess}(a :: \mathrm{rest}) = 2a - \mathrm{sum}(a :: \mathrm{rest})$, we prove by induction on $n \ge 1$ that $\mathrm{cartanGenCount}(n, d)$ equals the cardinality of $\mathrm{AdmSet}(n, d) = \{I \text{ admissible} \mid \mathrm{excess}(I) < n,\; n + \mathrm{sum}(I) = d\}$. In the step $n \to n+1$, sequences with $\mathrm{excess}(I') < n$ correspond to $r = 0$, while sequences with $\mathrm{excess}(I') = n$ factor uniquely by stripping their leading doubling prefix of length $r \ge 1$, giving $I \in \mathrm{AdmSet}(n, (d-1)/2^r)$.
+  \item \textbf{Threshold specialization:} At $(n, d) = (q+1, 2q+1)$, every admissible sequence $I$ of sum $q$ satisfies $\mathrm{excess}(I) \le \mathrm{sum}(I) = q < q+1$, so $\mathrm{AdmSet}(q+1, 2q+1) \simeq \mathrm{AdmissibleSeq}(q)$.
+\end{enumerate}
+\end{document}

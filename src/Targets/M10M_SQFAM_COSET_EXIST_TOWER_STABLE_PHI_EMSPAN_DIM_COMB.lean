@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanDimSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Comb.Basic
+
+theorem verify_m10m_sqfam_coset_exist_tower_stable_phi_emspan_dim_comb :
+    HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanDimSplit.CartanThresholdMonomialEquiv :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Comb.Basic.cartanThresholdMonomialEquiv
