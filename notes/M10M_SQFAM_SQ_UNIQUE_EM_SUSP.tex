@@ -1,0 +1,32 @@
+\section{Proof of \texttt{EMSpaceSuspMapStatement} (\texttt{M10M\_SQFAM\_SQ\_UNIQUE\_EM\_SUSP})}
+
+We prove that for every $n \ge 1$ and every cohomology class
+$\iota_{n+1} \in H^{n+1}(\mathrm{emSpace}(n+1);\,\mathbb{Z}_2)$ satisfying
+$\eta^*(\iota_{n+1}) = [\tau_{n+1}]$, there exists a continuous map
+$\varepsilon : \Sigma(\mathrm{emSpace}(n)) \to \mathrm{emSpace}(n+1)$ with
+$\varepsilon^*(\iota_{n+1}) \neq 0$.
+
+\paragraph{Construction of $\varepsilon$.}
+For every $m \ge 0$, we define the simplicial cone-cocycle suspension
+$\mathrm{suspCocycle} : \mathrm{EMCocycle}(n,m) \to \mathrm{EMCocycle}(n+1,m+1)$
+by sending an injective monotone map $\alpha : [n+1] \to [m+1]$ with
+$\alpha(n+1) = m+1$ to $x(\alpha|_{[n]})$, and all other maps to $0$.
+Paired with the continuous cone map $\mathrm{coneMap}_m : \Delta^m \times [0,1] \to \Delta^{m+1}$,
+$(t,s) \mapsto ((1-s)t, s)$, this respects the geometric-realization gluing relation via
+$\mathrm{suspHom}(\alpha)$ and collapses both $s = 0$ (where the last face of $\mathrm{suspCocycle}(x)$
+is $0$) and $s = 1$ (where $\mathrm{EMCocycle}(n+1,0)$ is a subsingleton) to the basepoint of
+$\mathrm{emSpace}(n+1)$. Continuity on the quotient product follows from Whitehead's tube lemma
+for compact $[0,1]$.
+
+\paragraph{Nonvanishing on cohomology.}
+Because $\mathrm{coneMap}_n : \Delta^n \times [0,1] \to \Delta^{n+1}$ is a continuous surjection
+from a compact space to a Hausdorff space, it is a quotient map; hence the fundamental $n$-simplex
+$c_{\mathrm{top}} \in \mathrm{EMCocycle}(n,n)$ induces a continuous singular $(n+1)$-simplex
+$\sigma_{\mathrm{top}} : \Delta^{n+1} \to \Sigma(\mathrm{emSpace}(n))$.
+Its $n+2$ faces coincide identically with those of the degenerate simplex
+$\sigma_{\mathrm{deg}}(u) = [\mathrm{pt}_0, u_{n+1}]$, so every coboundary $\delta\psi$ satisfies
+$(\delta\psi)(\sigma_{\mathrm{top}}) + (\delta\psi)(\sigma_{\mathrm{deg}}) = 0$ in $\mathbb{Z}_2$.
+On the other hand, $\varepsilon \circ \sigma_{\mathrm{top}}$ is the unit image of
+$c_{\mathrm{top},n+1}$ while $\varepsilon \circ \sigma_{\mathrm{deg}}$ is the unit image of $0$,
+so any representative cocycle $c$ of $\iota_{n+1}$ satisfies
+$c(\varepsilon \circ \sigma_{\mathrm{top}}) + c(\varepsilon \circ \sigma_{\mathrm{deg}}) = 1 \neq 0$.
