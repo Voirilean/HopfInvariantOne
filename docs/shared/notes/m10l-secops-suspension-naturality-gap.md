@@ -168,3 +168,66 @@ contradicting the non-vanishing clause (which requires `linSum(y^8) ∉ linIndet
   lemma and its components (`suspEqProj`, …) are `private`, so (c) cannot be obtained from the
   current public API without re-developing the construction.  This is why the present session
   reports the card as `INVALID_STATEMENT` rather than machine-refuting the parent.
+
+## 6. Addendum (session `477c93ef`, holding `M10L_SECOPS` after the second rollback)
+
+A refinement of §5: the parent refutation does **not** in fact need the (unproved,
+private) naturality of the canonical suspension isomorphism `suspCohomMap`.  The
+suspension structure `σ` can be chosen directly so that the needed class relation holds
+by construction.
+
+Let `W := Sphere 16 ⊔ CPn 12`, let `gen ∈ H^16(S^16; ℤ₂)` be a nonzero class,
+`a := inl^* gen`, `s := inr^* y₁₂^8` (with `y₁₂ = i^* y` for `i = cpToInf 12`), let
+`r : W → S^16` be the retraction (`r ∘ inl = id`, `r` constant on `CPn 12`), and let
+`σ₀` be the canonical suspension structure (`suspCohomMap`).  Put
+
+* `u := (Σr)^*(σ₀^{S^16} gen) ∈ H^17(ΣW)`, which is nonzero because
+  `(Σinl)^* u = σ₀^{S^16} gen ≠ 0`;
+* `ν := σ₀^W(s) = Sq^2(σ₀^W(inr^* y₁₂^7))` (using `suspCohomMap_sq`).
+
+Then `(Σinl)^*(ν) = Sq^2((Σinl)^*(σ₀^W(inr^* y₁₂^7))) = 0`, because
+`H^15(ΣS^16) ≅ H^14(S^16) = 0`; while `(Σinl)^*(u) ≠ 0`.  Since
+`dim H^17(ΣW) = dim H^16(W) = 2` and `dim H^17(ΣS^16) = dim H^16(S^16) = 1`, the map
+`(Σinl)^*` is surjective (`(Σinl)^* ∘ (Σr)^* = id`) with one-dimensional kernel, so
+`(u, ν)` is a basis of `H^17(ΣW)`.
+
+In `CPn 12`, `y₁₂^16 = 0`, hence every positive-degree square kills `H^16(W)` and, by
+`suspCohomMap_sq`, also `H^17(ΣW)`.  Therefore the square-compatibility axiom
+`SuspensionProps.susp_sq` forces `σ.susp 16 (s) = Sq^2(σ₀(y₁₂^7)) = ν` but imposes no
+upper constraint on `σ.susp 16 (a)`.  Define `σ := σ₀` away from `(W, 16)` and
+
+* `σ.susp 16 (a) := u + ν`,
+* `σ.susp 16 (s) := ν`.
+
+This is a linear isomorphism (as `{u + ν, ν}` is a basis) and satisfies
+`SuspensionProps S σ` (the remaining constraints are the ones already verified for
+`σ₀`; for `n ≤ 15, n + k = 16`, `im(Sq^k) ⊆ 𝔽₂·s` and `σ.susp 16 (s) = ν = σ₀(s)`).
+
+Now let `sys` and a `k = 3` witness be given, and let `Φ_p = sys.op (Z p) …`.  Then:
+
+1. `indet^W(16) = 0` and `indet^{CPn 12}(16) = 0` (odd degrees vanish; `z 0 ∈ A_d`,
+   `d = pairDeg p - 1 ≤ 15`, kills `y^8` because the only non-vanishing square on `y^8`
+   in `CP^∞` is `Sq^16 y^8 = y^16`, which is `0` in `CPn 12`), and
+   `indet^{ΣW}(17) = 0` (`H^{15+2^r}(W) = 0` for all `r`).
+2. Naturality along `inl`, `inr`, `cpToInf 12` gives `Φ_p^W(a) = 0` and
+   `Φ_p^W(s) = inr^*(Φ_p^{CP^∞}(y^8))` (the latter vanishes for all pairs except
+   `(0,2)` and `(0,3)`, where it is `ε_p · inr^*(y^{10})`, `ε_p · inr^*(y^{12})`).
+3. Stability at `m = 16` on `W` for the class `a` gives
+   `Φ_p^{ΣW}(u + ν) = Φ_p^{ΣW}(σ.susp 16 a) = σ₀(Φ_p^W(a)) = 0`.
+   Naturality along `Σr` gives `Φ_p^{ΣW}(u) = 0` (because
+   `H^{16+N_p}(ΣS^16) ≅ H^{15+N_p}(S^16) = 0`), hence by additivity
+   `Φ_p^{ΣW}(ν) = 0`.
+4. Stability at `m = 16` on `s` gives `σ₀(Φ_p^W(s)) = Φ_p^{ΣW}(σ.susp 16 s) = Φ_p^{ΣW}(ν) = 0`,
+   hence `Φ_p^W(s) = 0` and `ε_p = 0`.
+
+Thus `linSum(y^8) = 0 ∈ linIndet` on the `ℂP^∞` model, contradicting the non-vanishing
+clause.  So `SecOpsLinearityAndEvalStatement` is false with the current interface.
+
+The only remaining formalization cost for a machine refutation is the disjoint-union
+cohomology splitting `H^n(A ⊔ B) ≅ H^n(A) ⊕ H^n(B)` (with its naturality along
+`inl, inr, r`), the `CPn 12` square vanishings (mostly available in
+`Impl.ProjectiveSpaces.CPInf`), the Steenrod-algebra vanishing on `y^8` for degrees
+`≤ 15`, and the construction of `σ` (including the transport at `W`).  None of the
+disjoint-union material exists in the mainline, so this still exceeds a single session
+budget and remains the recommended target of a future `MAINTENANCE` fix (add naturality
+of `σ.susp` to `SuspensionProps`, then re-split).
