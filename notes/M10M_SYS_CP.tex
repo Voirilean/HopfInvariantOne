@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10M\_SYS\_CP}: from the Theorem 4.5.1 evaluations of a family of particular operations to the \texttt{CPValue} contract of the assembled system}
+\author{Voirilean card \texttt{M10M\_SYS\_CP}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10M\_SYS\_CP.lean} asks for
+\texttt{HopfInvariantOne.Specs.SecOpsCalcV3Aux.CPStatement}:
+for every Milnor pairing $P$ satisfying \texttt{MilnorPairingProps} $P$,
+every family $S$ of Steenrod square operations satisfying
+\texttt{SteenrodSquaresAxioms} $S$, every graded left action
+$\alpha$ satisfying \texttt{SteenrodActionProps} $S\,\alpha$, every
+suspension structure $\sigma$ satisfying \texttt{SuspensionPropsV3} $S\,\sigma$,
+every family $f : \texttt{PhiFamily } S\,\alpha\,\sigma$ of particular stable
+secondary operations $\Phi_{0,k}$ ($k \ge 3$), and every
+\texttt{FamilyProps} $P\,S\,\alpha\,\sigma\,f$ (Adams 1960, Theorem 4.5.1
+evaluations on $\mathbb{CP}^\infty$ together with Theorem 3.7.1 linearity),
+the assembled system
+\[
+  \texttt{assembleSystem } S\,\alpha\,\sigma\,f
+\]
+satisfies the contract \texttt{CPValue} $P\,S\,\alpha$ of
+\texttt{Specs.Chapter4V2SecOpsAux} (Adams 1960, \S4.5, Theorem 4.5.1).
+
+\paragraph{Definitions involved.}
+\begin{itemize}
+  \item \texttt{PhiFamily} $S\,\alpha\,\sigma$: a family assigning to every
+        $k \ge 3$, every minimal cycle $z$ of internal degree
+        $N = 2^k + 1$ cut off at $J = k$ and satisfying
+        \texttt{RelHolds} $S\,\alpha\,z\,N$, a secondary operation
+        $\Phi_{0,k} : \texttt{SecondaryOp } S\,\alpha\,\sigma\,z\,N\,J$
+        (Adams 1960, \S\S3.6, 4.2);
+  \item \texttt{assembleSystem} $S\,\alpha\,\sigma\,f$: the system whose
+        operation at $(z,N,J)$ is the particular operation
+        $f.\mathrm{op}$ when $3 \le J \wedge N = 2^J + 1$, and
+        \texttt{zeroSecondaryOp} otherwise;
+  \item \texttt{FamilyProps} $P\,S\,\alpha\,\sigma\,f$:
+        \texttt{cp\_value} ($\Phi_{0,k}(y^{2^k}) = y^{2^k + 2^{k-1}}$),
+        \texttt{cp\_vanish} ($\Phi_{0,k}(y^{2^{k'}}) = 0$ for $k' > k$), and
+        \texttt{lin} (the Theorem 3.7.1 linearity congruence \texttt{SysLin});
+  \item \texttt{CPValue} $P\,S\,\alpha\,\sigma\,sys$: for every $k \ge 3$,
+        every syzygy datum $d : \texttt{SyzygyData } S\,\alpha\,k$ with
+        standard minimal cycles and Milnor normalization, every model
+        $\mathbb{CP}^\infty$ and every pair $p = (i,j) : \texttt{PairIdx } k$,
+        \[
+          \bigl(\texttt{sys.op }(d.Z_p)\ (\mathrm{pairDeg}\ p)\ (d.hN_p)\ j\
+            (d.h\mathrm{cut}_p)\ (d.hz_p)\ (h\mathrm{rel}_p)\bigr).\mathrm{val}\,
+            (2\cdot 2^k)\,(y^{2^k})
+          =
+          \begin{cases}
+            y^{2^k + 2^{k-1}} & \text{if } i = 0 \text{ and } j = k,\\
+            0 & \text{otherwise},
+          \end{cases}
+        \]
+        with the cohomological degree casts of \texttt{cohomologyCast}.
+\end{itemize}
+
+\section*{Paper reference}
+
+J.~F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ \textbf{72} (1960), 20--104:
+\begin{itemize}
+  \item \S3.6 (Axioms 1--5 for stable secondary operations and the zero
+        operation);
+  \item \S4.2 (the particular operations $\Phi_{i,j}$ and their cut-off
+        $J = j$);
+  \item Theorem 4.5.1 and \S4.5, p.~97 (the evaluations
+        $\Phi_{0,k}(y^{2^k}) = y^{2^k + 2^{k-1}}$ and the vanishing of the
+        other evaluations in $\mathbb{CP}^\infty$).
+\end{itemize}
+
+\section*{Declarations}
+
+All declarations live in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SecOpsCalcV3CP/Basic.lean}
+(namespace \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CP}):
+\begin{itemize}
+  \item \texttt{cpStatement} : \texttt{CPStatement}, the target of the card
+        (the only declaration of the file, besides the module documentation).
+\end{itemize}
+
+\section*{Proof outline}
+
+Fix $P, S, \alpha, \sigma, f$ satisfying the hypotheses and let
+$sys = \texttt{assembleSystem } S\,\alpha\,\sigma\,f$.  Given $k \ge 3$,
+$d : \texttt{SyzygyData } S\,\alpha\,k$ with standard cycles and
+Milnor normalization, a model $\mathbb{CP}^\infty$ satisfying
+\texttt{ComplexProjectiveSpaceAxioms}, and a pair
+$p = (i,j) : \texttt{PairIdx } k$ (so $i \le j < k+1$ and $j \ne i+1$), write
+$N = \mathrm{pairDeg}\ p = 2^i + 2^j$ and $J = j$.  The definition of
+\texttt{assembleSystem} splits into four cases according to the two
+decidable conditions
+\[
+  3 \le j \wedge N = 2^j + 1, \qquad i = 0 \wedge j = k .
+\]
+
+\begin{enumerate}
+  \item \emph{$3 \le j$, $N = 2^j + 1$, and $i = 0$, $j = k$.}
+        Here the assembled operation is $f.\mathrm{op}$ at the index
+        $k$ and cut-off $J = j = k$ with $N = 2^k + 1$, and the right hand
+        side is the non-zero branch.  The \texttt{cp\_value} component of
+        \texttt{FamilyProps} (Adams Theorem 4.5.1) applied to
+        $z = d.Z_p$ gives exactly
+        \[
+          \Phi_{0,k}\bigl(y^{2^k}\bigr) = y^{2^k + 2^{k-1}},
+        \]
+        after identifying the proof arguments by proof irrelevance and the
+        two \texttt{cohomologyCast} proofs of the same degree equation.
+  \item \emph{$3 \le j$, $N = 2^j + 1$, and $\neg(i = 0 \wedge j = k)$.}
+        From $2^i + 2^j = 2^j + 1$ we get $2^i = 1$, hence $i = 0$
+        (injectivity of $x \mapsto 2^x$ on $\mathbb N$).  The failure of
+        $i = 0 \wedge j = k$ together with $j < k+1$ yields $j < k$.
+        Since the assembled operation is $\Phi_{0,j}$ and $k > j$, the
+        \texttt{cp\_vanish} component of \texttt{FamilyProps} (vanishing
+        clause of Adams Theorem 4.5.1, $t = 2^{k}$ even) gives
+        \[
+          \Phi_{0,j}\bigl(y^{2^k}\bigr) = 0,
+        \]
+        matching the zero branch of the right hand side.
+  \item \emph{$\neg(3 \le j \wedge N = 2^j + 1)$ and $i = 0$, $j = k$.}
+        This case is impossible: $i = 0$, $j = k \ge 3$ gives
+        $N = 2^0 + 2^k = 2^k + 1 = 2^j + 1$ and $3 \le j$.
+  \item \emph{$\neg(3 \le j \wedge N = 2^j + 1)$ and
+        $\neg(i = 0 \wedge j = k)$.}
+        The assembled operation is \texttt{zeroSecondaryOp}, whose value is
+        $0$ by definition, and the right hand side is the zero branch.
+\end{enumerate}
+
+The proof was checked by the Voirilean full build (target
+\texttt{Targets.M10M\_SYS\_CP} built successfully) and by the kernel axiom
+audit (13064 declarations, no non-standard axioms).
+
+\end{document}
