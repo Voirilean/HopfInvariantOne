@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\Ztwo}{\mathbb{Z}/2\mathbb{Z}}
+
+\title{Stable-Range K\"unneth Cohomology Splitting on $E_m \times F_m$ and $E_m \times E_m$ for $k = 2$}
+\author{Card \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_KUNNETH}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+Let $d_2$ be a standard cycle for $k = 2$ (so $d_2.N = 2^2 + 1 = 5$), and let $T$ be a geometric two-stage Postnikov tower (\texttt{KMapTowerK2}) with classifying maps
+\[
+  k_m : K(\Ztwo, m) \longrightarrow K_m := \prod_{r=0}^{d_2.J} K(\Ztwo, m + 2^r).
+\]
+For $m \ge 6$, denote by $F_m = \Omega K_m$ the based loop space of $K_m$ and by $E_m = \operatorname{hofib}(k_m)$ the homotopy fiber of $k_m$ over $b_0 = k_m(x_0)$, with canonical basepoints $e_0 \in E_m$ and $\omega_0 \in F_m$. We prove that in degree $q = m + (d_2.N - 1) = m + 4$, mod-2 singular cohomology splits additively along the coordinate axes on both $E_m \times F_m$ and $E_m \times E_m$: for every $z \in H^q(X \times Y; \Ztwo)$ (with $(X, Y) \in \{(E_m, F_m), (E_m, E_m)\}$),
+\[
+  z = \operatorname{pr}_1^*(\operatorname{inl}_{y_0}^* z) + \operatorname{pr}_2^*(\operatorname{inr}_{x_0}^* z).
+\]
+
+\section{Proof Architecture}
+The proof follows the stable-range K\"unneth / Serre induction principle (Adams 1960, \S\S3.3--3.6) and is organized into three Lean modules under \texttt{StableProps/Kunneth/}:
+
+\subsection{Connectivity (\texttt{Connectivity.lean})}
+\begin{lemma}
+For any $k \ge 1$, the Eilenberg--MacLane space $K(\Ztwo, k)$ is $(k - 1)$-connected (\texttt{IsNConnected (k - 1)}). Consequently, for $m \ge 1$:
+\begin{enumerate}
+  \item $K(\Ztwo, m)$ is $(m - 1)$-connected;
+  \item $K_m = \prod_{r=0}^{d_2.J} K(\Ztwo, m + 2^r)$ is $m$-connected (since $m + 2^r \ge m + 1$);
+  \item $F_m = \Omega K_m \cong \operatorname{PathFiber}(K_m, b_0, b_0)$ is $(m - 1)$-connected;
+  \item $E_m = \operatorname{hofib}(k_m, b_0)$ is $(m - 1)$-connected.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Items (1)--(3) follow from \texttt{emSpacePathConn}, \texttt{emSpacePiVanish}, closure of \texttt{IsNConnected} under products and homeomorphisms, and \texttt{pathFiberConnected}. For (4), path-connectedness of $E_m$ joins any $(b, \gamma) \in E_m$ first to $(b, k_m \circ \alpha)$ inside $\operatorname{PathFiber}(K_m, b_0, k_m(b))$ (where $\alpha$ is a path from $x_0$ to $b$ in $K(\Ztwo, m)$) and then shrinks $(\alpha, k_m \circ \alpha)$ to $e_0$ via path truncation. For any $f : S^r \to E_m$ with $1 \le r \le m - 1$, a null-homotopy $H$ of $\operatorname{proj} \circ f : S^r \to K(\Ztwo, m)$ lifts via reparameterization and truncated path concatenation to a homotopy from $f$ into the fiber $F_m \hookrightarrow E_m$, where it contracts because $F_m$ is $(m - 1)$-connected.
+\end{proof}
+
+\subsection{Relative Cohomology Bijectivity on $W \times Y \to W$ (\texttt{ProdCW.lean})}
+\begin{proposition}
+Let $n \ge 1$, let $Y$ be an $n$-connected space, and let $W$ be a finite reduced CW complex whose cells all have dimension $\ge n + 1$ (\texttt{IsFinReducedCW n W}). Then the projection $\operatorname{pr}_1 : (W \times Y, \{w_0\} \times Y) \to (W, \{w_0\})$ induces a bijection
+\[
+  \operatorname{pr}_1^* : H^q(W, \{w_0\}; \Ztwo) \xrightarrow{\;\sim\;} H^q(W \times Y, \{w_0\} \times Y; \Ztwo)
+\]
+for all $q \le 2n + 1$, and an injection for $q = 2n + 2$.
+\end{proposition}
+\begin{proof}
+By structural induction on \texttt{IsFinReducedCW n W}. For the base case $W = \{w_0\}$, both relative cohomology groups vanish. For a cell attachment $W' = W \cup_g D^{p+1}$ with $p \ge n$, we apply the cohomology long exact sequence of the triple $(W', W, \{w_0\})$ and its product with $Y$, together with the four-lemma diagram chases (\texttt{chase\_zero\_inj}, \texttt{chase\_four\_inj}, \texttt{chase\_four\_surj}). The cell-pair map $(W' \times Y, W \times Y) \to (W', W)$ reduces via four-step excision (open-collar thickening, excision of the complement of a closed subdisk, radial rescaling homeomorphism, and boundary-annulus thickening) to $(D^{p+1} \times Y, S^p \times Y) \to (D^{p+1}, S^p)$, which is bijective for $q \le 2n + 1$ and injective for $q = 2n + 2$ by \texttt{diskProductRelCohomology} and \texttt{connectedCohomologyVanishing} (since $q - (p + 1) \le n$ whenever $p + 1 < q \le 2n + 1$).
+\end{proof}
+
+\subsection{General Splitting and Instantiation (\texttt{Basic.lean})}
+\begin{theorem}
+Let $n \ge 1$, let $X, Y$ be $n$-connected spaces with basepoints $x_0 \in X$, $y_0 \in Y$, and let $1 \le q \le 2n + 1$. Then \texttt{ProdCohomSplit x₀ y₀ q} holds.
+\end{theorem}
+\begin{proof}
+Given $z \in H^q(X \times Y; \Ztwo)$, set
+\[
+  z' := z - \operatorname{pr}_1^*(\operatorname{inl}_{y_0}^* z) - \operatorname{pr}_2^*(\operatorname{inr}_{x_0}^* z).
+\]
+Since $q \ge 1$, constant maps induce $0$ on $H^q(-; \Ztwo)$, so $\operatorname{inl}_{y_0}^* z' = 0$ and $\operatorname{inr}_{x_0}^* z' = 0$. Moreover, for any pointed space $(Z, z_0)$ and $q \ge 1$, the pair long exact sequence yields a bijection $H^q(Z, \{z_0\}; \Ztwo) \xrightarrow{\sim} H^q(Z; \Ztwo)$. Thus $z'$ lifts to $\tilde{z}' \in H^q(X \times Y, \{(x_0, y_0)\}; \Ztwo)$.
+
+Suppose $z' \neq 0$, so $\tilde{z}' \neq 0$. Because $X \times Y$ is $n$-connected, \texttt{reducedCWDetection} yields a finite reduced CW complex $W$ (with cells in dimensions $\ge n + 1$) and a pointed map $f : (W, w_0) \to (X \times Y, (x_0, y_0))$ with $f^*(\tilde{z}') \neq 0$, hence $f^*(z') \neq 0$. Factor $f = (f_1 \times \operatorname{id}_Y) \circ \operatorname{graph}(f_2)$ and set $v := (f_1 \times \operatorname{id}_Y)^*(z') \in H^q(W \times Y; \Ztwo)$. Then $\operatorname{inl}_{y_0}^* v = 0$ and $\operatorname{inr}_{w_0}^* v = 0$. By exactness of the pair $(W \times Y, \{w_0\} \times Y)$ and surjectivity of $\operatorname{pr}_1^* : H^q(W, \{w_0\}; \Ztwo) \to H^q(W \times Y, \{w_0\} \times Y; \Ztwo)$ for $q \le 2n + 1$, we have $v = \operatorname{pr}_1^*(u_0)$ for some $u_0 \in H^q(W; \Ztwo)$. Applying $\operatorname{inl}_{y_0}^*$ gives $u_0 = \operatorname{inl}_{y_0}^* v = 0$, so $v = 0$ and therefore $f^*(z') = \operatorname{graph}(f_2)^*(v) = 0$, contradiction.
+\end{proof}
+
+Finally, for $m \ge 6$ and $d_2.N = 5$, we have $n = m - 1 \ge 5 \ge 1$ and $1 \le m + 4 \le 2(m - 1) + 1 = 2m - 1$. Applying the theorem to $(E_m, F_m)$ and $(E_m, E_m)$ establishes \texttt{StableKunnethK2}.
+
+\end{document}
