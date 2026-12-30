@@ -1,0 +1,103 @@
+\section{Adams \S4.5 (Theorem 4.5.1): Cartan-power induction on $\mathbb{C}P^\infty$
+(\texttt{M10M\_SYS\_VAL\_FAMOP\_CARTAN})}
+
+\subsection{Statement}
+
+We prove
+\texttt{HopfInvariantOne.Specs.SecOpsCalcV3FamOpAux.CartanInductionStatement}:
+for every family $S$ of Steenrod square operations with
+\texttt{SteenrodSquaresAxioms} $S$, every graded action $\alpha$ with
+\texttt{SteenrodActionProps} $S\,\alpha$, every suspension structure $\sigma$
+with \texttt{SuspensionPropsV3} $S\,\sigma$, every $k \ge 3$, every standard
+cycle $d : \mathrm{StdCycle}\ S\ \alpha\ k$ and every secondary operation
+\[
+  op : \mathrm{SecondaryOp}\ S\ \alpha\ \sigma\ d.z\ d.N\ d.hN\ d.J,
+\]
+if \texttt{BaseValue} $S\,\alpha\,\sigma\,k\,hk\,d\,op$ and
+\texttt{CartanPow} $S\,\alpha\,\sigma\,k\,hk\,d\,op$ hold, then
+\texttt{PowFormula} $S\,\alpha\,\sigma\,k\,hk\,d\,op$ holds.  Concretely, on
+every model $CP$ of $\mathbb{C}P^\infty$ (satisfying
+\texttt{ComplexProjectiveSpaceAxioms} $S$ $CP$) and every $t \ge 1$,
+\[
+  op.\mathrm{val}\,(2\cdot 2^k t)\,(y^{2^k t})
+  = \mathrm{cohomologyCast}\,\bigl((t \bmod 2)\cdot y^{2^k t + 2^{k-1}}\bigr).
+\]
+This is Adams \cite[Theorem 4.5.1]{Adams1960}, specifically the induction over
+$t = 1,2,\dots$ in \S4.5, using the Cartan formula of Theorem 3.9.4.
+
+\subsection{Proof}
+
+\begin{enumerate}
+  \item \textbf{Transport lemmas for \texttt{cohomologyCast}.}
+        We record functoriality of the degree casts
+        \texttt{cohomologyCast}: identity, composition
+        (\texttt{cohomologyCast\_trans}), inverse laws, and proof-irrelevance
+        of the degree proofs.  A secondary operation is a dependent function
+        of its input degree; dependent-function coherence
+        (\texttt{val\_cohomologyCast}) gives
+        \[
+          \mathrm{cohomologyCast}\,(\mathrm{congrArg}\,(\cdot + (N-1))\,h)
+            \,(op.\mathrm{val}\,m\,u)
+          = op.\mathrm{val}\,m'\,(\mathrm{cohomologyCast}\,h\,u)
+        \]
+        for $h : m = m'$.  This is the formal input ensuring that the
+        propositionally equal indices $2\cdot 2^k\cdot 1$ and $2\cdot 2^k$
+        occurring at $t = 1$ are identified.
+  \item \textbf{Cup-product algebra of the powers $y^a$.}
+        Using \texttt{cupProduct\_assoc} and \texttt{cupProduct\_comm} from
+        \texttt{Impl.Cohomology.Main}, together with \texttt{cupProduct\_one}
+        and the recursive definition \texttt{cupPowEven}, we prove
+        \[
+          y^a \smile y^b = \mathrm{cohomologyCast}\,(2(a+b) = 2a+2b)\,(y^{a+b})
+        \]
+        (\texttt{cupPowEven\_add}) for $y \in H^2(X;\mathbb{Z}_2)$.  The
+        proof is an induction on $a$, using the associativity of the cup
+        product to reassociate $y^{a+1}\smile y^b$ and the
+        $\mathbb{Z}_2$-linearity of \texttt{cupProduct} to pull out scalar
+        coefficients.
+  \item \textbf{Base case $t = 1$.}
+        \texttt{BaseValue} gives $op(y^{2^k}) = y^{2^k+2^{k-1}}$.  Since
+        $2^k\cdot 1 = 2^k$ is propositional (not definitional) in Lean, we
+        transport this equality along the degree equalities induced by
+        $2^k\cdot 1 = 2^k$, using \texttt{val\_cohomologyCast} and
+        \texttt{cupPowEven\_cast}, obtaining the assertion at $t = 1$ with
+        coefficient $1 \in \mathbb{Z}_2$.
+  \item \textbf{Inductive step $t \mapsto t+1$.}
+        Assume the formula for $t \ge 1$ and write
+        \[
+          c_t := op.\mathrm{val}\,(2\cdot 2^k t)\,(y^{2^k t})
+          = (t \bmod 2)\cdot y^{2^k t+2^{k-1}}.
+        \]
+        The Cartan-power formula \texttt{CartanPow} at $t$ expresses
+        $op(y^{2^k(t+1)})$ as the sum of two cup products: one involving
+        $op(y^{2^k t})$ and $y^{2^k}$, the other involving $y^{2^k t}$ and
+        $op(y^{2^k})$.  Substituting the induction hypothesis and the base
+        value, pulling the $\mathbb{Z}_2$-scalars through
+        \texttt{cupProduct} (\texttt{cupProduct\_smul\_left}) and applying the
+        cup-power law \texttt{cupPowEven\_add} to both summands gives
+        \[
+          op(y^{2^k(t+1)})
+          = \bigl((t \bmod 2) \cdot y^{2^k(t+1)+2^{k-1}}\bigr)
+            + \bigl(1 \cdot y^{2^k(t+1)+2^{k-1}}\bigr)
+          = (t+1 \bmod 2)\cdot y^{2^k(t+1)+2^{k-1}},
+        \]
+        using $\mathbb{Z}/2$-linearity (\texttt{add\_smul},
+        \texttt{Nat.cast\_add}) in characteristic $2$.  This completes the
+        induction.
+\end{enumerate}
+
+\subsection{Remarks}
+
+The proof only uses the ring axioms of the mod 2 cup product
+(associativity, graded commutativity, unit and bilinearity) together with the
+two hypotheses \texttt{BaseValue} and \texttt{CartanPow}; the Steenrod-square
+and suspension axioms are carried through the quantifiers without being
+needed for the induction itself.  The identity $y^a \smile y^b = y^{a+b}$
+for all $a,b$ is the only nontrivial cup-product computation.
+
+\begin{thebibliography}{9}
+\bibitem[Adams1960]{Adams1960}
+J.~F. Adams,
+\emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math. \textbf{72} (1960), 20--104.
+\end{thebibliography}

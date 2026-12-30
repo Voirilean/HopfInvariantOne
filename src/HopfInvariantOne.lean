@@ -177,6 +177,7 @@ import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CP.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CPVal.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamCycle.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamDiff.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CartanInduction
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.PowEval
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionData.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.Basic
