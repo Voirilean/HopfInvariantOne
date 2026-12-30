@@ -1,0 +1,10 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_MAPS\_HOMOTOPY}
+
+Proves \texttt{EMSpaceHomotopicOfCohomEq}: for all $m, q \ge 1$, any two continuous maps
+$g_1, g_2 : K(\mathbb{Z}/2, m) \to K(\mathbb{Z}/2, q)$ with $g_1^*(\iota_q) = g_2^*(\iota_q)$
+are homotopic.
+
+We precompose both maps with $\mathrm{pr}_1 : K(\mathbb{Z}/2, m) \times K(\mathbb{Z}/2, m) \to K(\mathbb{Z}/2, m)$,
+apply \texttt{emProdMapHomotopicOfCohom} from
+\texttt{CosetBaseK3.PsiExist.Op.Tower.KMap.Add.Htpy.Basic}, and restrict the resulting homotopy
+along the diagonal $x \mapsto (x, x)$.
