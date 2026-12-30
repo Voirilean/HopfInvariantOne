@@ -1,0 +1,32 @@
+\section{Compact Support of Singular Simplices in Finite Skeletons of $|S|$}
+
+We prove \texttt{SkelCompactSupportStatement}: for every simplicial set $S$ and every singular
+$m$-simplex $\sigma : \Delta^m \to |S|$, the image $\sigma(\Delta^m)$ is contained in a finite
+skeleton $\operatorname{skel}_k(|S|)$ for some $k \in \mathbb{N}$.
+
+\subsection{Eilenberg--Zilber Factorization and Normal Form}
+In \texttt{EilenbergZilber.lean}, we establish epi--mono factorization in $\Delta$, pointed
+sections for surjective morphisms, and the existence and uniqueness of the Eilenberg--Zilber
+factorization $x = \rho^*(y)$ of every simplex $x \in S_n$ into a non-degenerate simplex
+$y \in S_k^{\mathrm{nd}}$ and a surjection $\rho : [n] \twoheadrightarrow [k]$.
+
+In \texttt{NormalForm.lean}, combining support restriction on $\Delta^n$ with Eilenberg--Zilber
+factorization yields an invariant canonical normal form
+\[
+  \mathrm{nf} : |S| \longrightarrow \coprod_{k \ge 0} S_k^{\mathrm{nd}} \times \operatorname{int}(\Delta^k),
+\]
+which is injective because every point of $|S|$ is equivalent under the gluing relation to its
+normal form representative.
+
+\subsection{$T_1$ Separation and Compact Support}
+In \texttt{Basic.lean}, we show that every singleton $\{p\} \subseteq |S|$ is closed: for each
+$n$-simplex $x \in S_n$, the preimage of $\{p\}$ in $\Delta^n$ is the finite union over nonempty
+subsets $I \subseteq \{0,\dots,n\}$ of closed coordinate-sum slices determined by the
+Eilenberg--Zilber factorization of the face $x|_I$.
+
+Consequently, any subset $A \subseteq |S|$ meeting every finite skeleton $\operatorname{skel}_{n+1}(|S|)$
+in a finite set is closed in $|S|$. Since $\Delta^m$ is compact, $K = \sigma(\Delta^m)$ is compact.
+If $K$ were not contained in any finite skeleton, we inductively extract a sequence $(d_j)_{j \ge 0} \subseteq K$
+with strictly increasing minimal skeletal dimensions. Its range $D = \{d_j\}$ is infinite, meets every
+finite skeleton finitely, and therefore has the discrete closed-subset topology in $|S|$.
+Thus $D$ is a closed (hence compact) infinite discrete subspace of $K$, a contradiction.
