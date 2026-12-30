@@ -1,0 +1,34 @@
+\section{Nullhomotopy of $H^q$-trivial maps $S^q \to K(\mathbb{Z}/2, q)$}
+
+\subsection*{Target Declaration}
+\begin{itemize}
+  \item \texttt{HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit.SphereNullhomotopicInEM}
+  \item Implemented by \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistLiftNullPin.Basic.sphereNullhomotopicInEM}
+\end{itemize}
+
+\subsection*{Mathematical Statement}
+For every $q \ge 1$, every singular cohomology class $\iota_q \in H^q(\mathrm{emSpace}\, q; \mathbb{Z}/2)$ satisfying $\eta^*(\iota_q) = \tau_q \in H^q_{\mathrm{simp}}(\mathrm{emSimpSet}\, q; \mathbb{Z}/2)$, and every continuous map $f : S^q \to \mathrm{emSpace}\, q$ with $f^*(\iota_q) = 0$, the map $f$ is homotopic to the constant map at $\mathrm{emBasepoint}\, q$.
+
+\subsection*{Proof Summary}
+Rather than computing Brouwer degrees on $S^q$, we prove directly by induction on $q \ge 1$ that the free homotopy set $[S^q, \mathrm{emSpace}\, q]$ has at most two elements, and then separate the two classes using $H^q(-; \mathbb{Z}/2)$:
+\begin{enumerate}
+  \item \textbf{Cohomological nonvanishing on the fundamental sphere map} (\texttt{emFundSphereMap\_cohomologyMap\_ne\_zero}):
+  Let $u_q = \mathrm{emFundSphereMap}\, q : S^q \to \mathrm{emSpace}\, q$ be the descent of the characteristic simplex map $\Delta^q \to \mathrm{emSpace}\, q$ of $\mathrm{oneEMSimplex}\, q$.
+  From $\eta^*(\iota_q) = \tau_q$, any cocycle representative $c$ of $\iota_q$ satisfies $c(\mathrm{oneEMSimplex}\, q) - c(\mathrm{zeroEMCocycle}\, q\, q) = 1 \in \mathbb{Z}/2$, because all faces of $\mathrm{oneEMSimplex}\, q$ and $\mathrm{zeroEMCocycle}\, q\, q$ agree.
+  If $u_q^*(\iota_q) = 0$, then $u_q^*(c) = \delta b$ for a singular $(q-1)$-cochain $b$ on $S^q$; evaluating on $\sigma_1 = \mathrm{stdSimplexToSphere}\, q$ and $\sigma_0 = \mathrm{const}(\mathrm{sphereSouth}\, q)$ (whose faces all agree) yields $c(\mathrm{oneEMSimplex}\, q) - c(\mathrm{zeroEMCocycle}\, q\, q) = 0$, contradicting $1 \ne 0$ in $\mathbb{Z}/2$.
+
+  \item \textbf{Based deformation} (\texttt{based\_deform}):
+  Using path-connectedness of $\mathrm{emSpace}\,(n+1)$ (\texttt{emSpacePathConn}), any map $f : S^{n+1} \to \mathrm{emSpace}\,(n+1)$ is homotopic to a map $f'$ sending $\mathrm{southPole}\, n$ to $\mathrm{emBasePt}\,(n+1)$, constructed on $D^{n+1}$ by clamping $f \circ \mathrm{sphereCollapse}\, n$ to $\{\|w\| \le 1/2\}$ and pasting a path $\gamma$ on $\{1/2 \le \|w\| \le 1\}$.
+
+  \item \textbf{Simplicial path-fibration lifting and cylinder extension} (\texttt{lift\_based\_map}, \texttt{cylinder\_lift\_homotopy}):
+  For a based map $f' : S^{n+1} \to \mathrm{emSpace}\,(n+1)$, lifting $f' \circ \mathrm{sphereCollapse}\, n$ across $|\mathrm{pathProj}\, n| : |\mathrm{pathEM}\, n| \to \mathrm{emSpace}\,(n+1)$ and shifting by $e_0 = g(u_0)$ via $\mathrm{pathAddSk}$ yields a lift $g : D^{n+1} \to |\mathrm{pathEM}\, n|$ whose boundary restriction lands in the fiber $\mathrm{emSpace}\, n$ via a map $h : S^n \to \mathrm{emSpace}\, n$ with $h(u_0) = \mathrm{emBasePt}\, n$.
+  Given two based maps $f_1', f_2'$ whose boundary maps $h_1, h_2 : S^n \to \mathrm{emSpace}\, n$ are homotopic via $H : I \times S^n \to \mathrm{emSpace}\, n$, pasting $g_1, g_2$, and $|\mathrm{fiberIncl}\, n| \circ H$ defines a map $\Phi : \partial(I \times D^{n+1}) \to |\mathrm{pathEM}\, n|$.
+  Contractibility of $|\mathrm{pathEM}\, n|$ (\texttt{pathEM\_contractible}) extends $\Phi$ radially from $(1/2, 0)$ to $\Psi : I \times D^{n+1} \to |\mathrm{pathEM}\, n|$; projecting by $|\mathrm{pathProj}\, n|$ collapses $I \times \partial D^{n+1}$ to $\mathrm{emBasePt}\,(n+1)$ and descends along $\mathrm{id}_I \times \mathrm{sphereCollapse}\, n$ to a homotopy $f_1' \simeq f_2'$.
+
+  \item \textbf{Cardinality bound $|[S^q, \mathrm{emSpace}\, q]| \le 2$} (\texttt{emSpace\_at\_most\_two\_homotopy\_classes}):
+  For $q = 1$, $S^0 = \{+u_0, -u_0\}$ and $\mathrm{emSpace}\, 0$ injects into $\mathrm{Bool}$ via \texttt{emSpaceZeroEval}, so among any three based boundary maps $h_1, h_2, h_3 : S^0 \to \mathrm{emSpace}\, 0$ with $h_i(u_0) = \mathrm{emBasePt}\, 0$, two are equal.
+  By induction on $q \ge 1$ using \texttt{cylinder\_lift\_homotopy}, among any three maps $S^q \to \mathrm{emSpace}\, q$, at least two are homotopic.
+
+  \item \textbf{Conclusion} (\texttt{sphereNullhomotopicInEM}):
+  Applying the pigeonhole bound to $\{\mathrm{const}(\mathrm{emBasepoint}\, q), u_q, f\}$ and using homotopy invariance of $H^q(-; \mathbb{Z}/2)$ together with $(\mathrm{const})^*(\iota_q) = 0 = f^*(\iota_q)$ and $u_q^*(\iota_q) \ne 0$ forces $f \simeq \mathrm{const}(\mathrm{emBasepoint}\, q)$.
+\end{enumerate}
