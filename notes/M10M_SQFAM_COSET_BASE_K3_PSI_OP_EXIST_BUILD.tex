@@ -1,0 +1,21 @@
+\section*{Proof Notes for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_BUILD}}
+
+Given a compatible two-stage Postnikov tower \texttt{T : UniversalPsiTower S $\sigma$ $\iota$}
+for Adams's degree-$4$ secondary operation $\Psi$ associated with
+$\mathrm{Sq}^4 \mathrm{Sq}^1 + \mathrm{Sq}^2 \mathrm{Sq}^3 + \mathrm{Sq}^1 \mathrm{Sq}^4 = 0$,
+we assemble \texttt{UniversalPsiOp S $\sigma$ $\iota$} on all topological spaces $X$:
+
+\begin{itemize}
+  \item For $m \ge 1$ and $u \in H^m(X; \mathbb{Z}_2)$ in $\mathrm{InDomainPsi}$, we choose a lift
+  $g : |\mathrm{Sing}(X)| \to \mathrm{hofib}(k_m)$ along the CW-approximation counit
+  $\varepsilon_X : |\mathrm{Sing}(X)| \to X$ via \texttt{T.lift\_exists}, and set
+  $\Psi(u) := (\varepsilon_X^*)^{-1}(g^* \varphi_m) \in H^{m+4}(X; \mathbb{Z}_2)$.
+  For $m = 0$ or $u \notin \mathrm{InDomainPsi}$, we set $\Psi(u) := 0$.
+  \item Indeterminacy reflection along any cohomology-bijective map (\texttt{mem\_indetPsi\_of\_bijective})
+  and naturality/suspension invariance of \texttt{indeterminacyPsi} follow directly from the
+  Steenrod square axioms and suspension commutativity.
+  \item Compatibility with universal lifts (\texttt{compat}), naturality (\texttt{natural}),
+  additivity modulo indeterminacy (\texttt{additive\_mod}), and stability under suspension
+  (\texttt{stable}) follow from \texttt{T.lift\_unique\_mod}, \texttt{T.add\_exists},
+  \texttt{T.susp\_map}, and the cohomology bijectivity of $\varepsilon_X$ and $\Sigma\varepsilon_X$.
+\end{itemize}
