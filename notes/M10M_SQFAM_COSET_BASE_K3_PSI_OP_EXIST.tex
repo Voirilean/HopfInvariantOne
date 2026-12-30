@@ -1,0 +1,12 @@
+\section*{Reduction for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST}}
+
+The existence of Adams's universal degree-$4$ secondary cohomology operation $\Psi$
+(\texttt{UniversalPsiOpExists}) is reduced to two flat, independent obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER} (\texttt{UniversalPsiTowerExists}):
+  constructing a compatible two-stage Postnikov tower \texttt{UniversalPsiTower}
+  for $\mathrm{Sq}^4 \mathrm{Sq}^1 + \mathrm{Sq}^2 \mathrm{Sq}^3 + \mathrm{Sq}^1 \mathrm{Sq}^4 = 0$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_BUILD} (\texttt{UniversalPsiOpOfTower}):
+  assembling \texttt{UniversalPsiOp} on all topological spaces from any \texttt{UniversalPsiTower}.
+\end{enumerate}
+Combining both sub-cards yields \texttt{UniversalPsiOpExists} directly.
