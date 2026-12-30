@@ -1,0 +1,5 @@
+\section{Proof of \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_SERRE\_EMSPAN}}
+
+We prove \texttt{CosetSquaringStableSerreEMSpan}: for every $k \ge 3$ and every class $z \in H^{5 \cdot 2^{k+1}}(K(\mathbb{Z}_2, 3 \cdot 2^{k+1}); \mathbb{Z}_2)$, there exists $c \in A_{2^{k+2}}$ such that $z = c \cdot \iota_{3 \cdot 2^{k+1}}$.
+
+Since $k \ge 3$ implies $2^{k+1} \ge 16$, setting $q = 2^{k+2}$ and $m = 3 \cdot 2^{k+1}$ satisfies $1 \le q$, $q + 2 = 2 \cdot 2^{k+1} + 2 \le 3 \cdot 2^{k+1} = m$, and $m + q = 5 \cdot 2^{k+1}$. Applying \texttt{stableEMSpan} from \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN} to the degree-casted class $z$ immediately produces the required Steenrod algebra element $c \in A_{2^{k+2}}$.
