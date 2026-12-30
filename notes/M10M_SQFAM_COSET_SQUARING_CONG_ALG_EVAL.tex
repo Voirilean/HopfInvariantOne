@@ -1,0 +1,34 @@
+\section*{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_EVAL: $\mathbb{C}P^\infty$ Evaluation of $a_{0,k}$}
+
+\paragraph{Goal.}
+For $k \ge 3$, an Adem right-multiplication matrix $M : \mathrm{AdemRightMulMatrix}(k)$, standard
+cycles $d_1 : \mathrm{StdCycle}(k)$ and $d_2 : \mathrm{StdCycle}(k+1)$, and any raw cycle
+decomposition $\mathrm{raw} : \mathrm{SquaringAlgDataRaw}(k, M, d_1, d_2)$ in $C_0''$, prove that
+the leading coefficient $a_{0,k} \in A_{3 \cdot 2^k}$ satisfies
+\[
+  a_{0,k} \cdot y^{3 \cdot 2^{k-1}} = y^{3 \cdot 2^k} \in H^{3 \cdot 2^{k+1}}(\mathbb{C}P^\infty; \mathbb{Z}_2).
+\]
+
+\paragraph{Proof Structure.}
+Let $P : A^* \times A \to \mathbb{Z}_2$ be the Milnor pairing and define
+$\eta_k := \xi_1^{3 \cdot 2^k} + \xi_2^{2^k} \in A^*_{3 \cdot 2^k}$ and
+$q_k := \xi_1^{2^k}\xi_2^{2^k} \in A^*_{2^{k+2}}$.
+\begin{enumerate}
+  \item \textbf{Milnor Pairing Evaluation (\texttt{MilnorPairing.lean}).}
+    Using $\varphi^*(\xi_1^{2^s}) = \xi_1^{2^s}\otimes 1 + 1\otimes \xi_1^{2^s}$ and
+    $\varphi^*(\xi_2^{2^s}) = \xi_2^{2^s}\otimes 1 + \xi_1^{2^{s+1}}\otimes \xi_1^{2^s} + 1\otimes \xi_2^{2^s}$,
+    we compute $\varphi^*(q_k)$ and pair the $i = 0$ coordinate of $\mathrm{raw.hdecomp}$ with $q_k$
+    and the $i = k+1$ coordinate with $\xi_1^{2^{k+1}}$. Degree orthogonality kills
+    $a'_{0,k}\cdot \rho_k(d_1.z)(0)$ and all auxiliary terms with $N_j \neq 2^{k+1}+1$, while for
+    $N_j = 2^{k+1}+1$ pairing $\mathrm{raw.hw\_cyc}\ j$ with $\xi_1^{2^{k+1}+1}$ yields
+    $P(\xi_1^{2^{k+1}}, w_j(0)) = P(1, w_j(k+1))$, cancelling the two auxiliary sums mod $2$.
+    Combining with $P(\xi_1^{2^m}, d.z(0)) = 1$ ($m \in \{k, k+1\}$) and the row-$0$ Adem identity
+    $P(\xi_1^{2^{k+1}}, M_{0,0}) + P(1, M_{0,k+1}) = 1$ yields $P(\eta_k, a_{0,k}) = 1$.
+  \item \textbf{$\mathbb{C}P^\infty$ Action Formula (\texttt{CPAction.lean}).}
+    Using Lucas's theorem mod $2$ on $y^{3\cdot 2^{k-1}}$, $y^{2^{k+1}}$, and $y^{5\cdot 2^{k-1}}$
+    together with $\varphi^*(\eta_k) = \eta_k\otimes 1 + \xi_1^{2^k}\otimes\xi_1^{2^{k+1}} + 1\otimes \eta_k$,
+    induction on Steenrod monomials and linear extension to $A_{3\cdot 2^k}$ prove
+    $a \cdot y^{3\cdot 2^{k-1}} = P(\eta_k, a)\cdot y^{3\cdot 2^k}$.
+  \item \textbf{Assembly (\texttt{Basic.lean}).}
+    Substituting $P(\eta_k, a_{0,k}) = 1$ completes \texttt{squaringAlgDecompEval}.
+\end{enumerate}
