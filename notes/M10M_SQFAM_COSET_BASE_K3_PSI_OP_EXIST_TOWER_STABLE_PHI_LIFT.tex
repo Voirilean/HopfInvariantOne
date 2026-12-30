@@ -1,0 +1,22 @@
+\section{Proof of \texttt{StableSerreLiftPsi} (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_STABLE\_PHI\_LIFT})}
+
+Let $T : \mathrm{KMapTowerPsi}$ and $m \ge 6$. Set
+\[
+  K = K(\mathbb{Z}_2, m+1) \times K(\mathbb{Z}_2, m+3) \times K(\mathbb{Z}_2, m+4), \qquad k_m = T.\mathrm{kMap}(m) : K(\mathbb{Z}_2, m) \to K, \qquad y_0 = k_m(b_0).
+\]
+Consider the cohomology class $z \in H^{m+5}(K; \mathbb{Z}_2)$ defined by
+\[
+  z = \mathrm{Sq}^4(\mathrm{pr}_0^* \iota_{m+1}) + \mathrm{Sq}^2(\mathrm{pr}_1^* \iota_{m+3}) + \mathrm{Sq}^1(\mathrm{pr}_2^* \iota_{m+4}).
+\]
+\begin{enumerate}
+  \item \textbf{Pullback vanishing.} By naturality of $\mathrm{Sq}^k$ and $T.\mathrm{hkMap}$,
+  \[
+    k_m^*(z) = (\mathrm{Sq}^4 \mathrm{Sq}^1 + \mathrm{Sq}^2 \mathrm{Sq}^3 + \mathrm{Sq}^1 \mathrm{Sq}^4)(\iota_m) = 0,
+  \]
+  using the Adem relations $\mathrm{Sq}^2 \mathrm{Sq}^3 = \mathrm{Sq}^5 + \mathrm{Sq}^4 \mathrm{Sq}^1$ and $\mathrm{Sq}^1 \mathrm{Sq}^4 = \mathrm{Sq}^5$ over $\mathbb{Z}_2$.
+  \item \textbf{Evaluation on the loop fiber.} By naturality of $\mathrm{Sq}^k$ with respect to $\mathrm{evalLoop}$ and commutativity of $\sigma$ with $\mathrm{Sq}^k$,
+  \[
+    \mathrm{evalSuspLoop}(z) = \sum_{i \in \mathrm{Fin}\,3} \mathrm{Sq}^{\mathrm{psiCoefDeg}(i)}(\mathrm{psiLoopClass}_m(i)).
+  \]
+  \item \textbf{Fiber lifting.} Applying \texttt{exact\_fiber\_of\_evalSuspLoop} to $k_m$ and $z$ yields $\varphi \in H^{m+4}(\mathrm{hofib}(k_m); \mathbb{Z}_2)$ with $i_m^*(\varphi) = \mathrm{evalSuspLoop}(z)$, proving \texttt{StableSerreLiftPsi}.
+\end{enumerate}
