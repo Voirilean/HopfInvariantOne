@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{Cohomology Vanishing for $m$-Connected Spaces}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Statement}
+If $F$ is an $m$-connected topological space (path-connected, with all continuous maps
+$S^d \to F$ homotopic for $1 \le d \le m$), then $H^k(F;\mathbb{Z}_2)$ is trivial
+(\texttt{Subsingleton}) for all $1 \le k \le m$.
+
+\section*{Proof Summary}
+\begin{enumerate}
+\item \textbf{Boundary homeomorphism and radial extension (\texttt{SimplexBdry.lean}).}
+Dropping the last coordinate of $x - b_{d+1}$ (where $b_{d+1}$ is the barycenter of $\Delta^{d+1}$)
+and normalizing gives a continuous bijection $\partial\Delta^{d+1} \to S^d$, hence a homeomorphism
+since $\partial\Delta^{d+1}$ is compact and $S^d$ is Hausdorff. Any map $g : \partial\Delta^{d+1} \to F$
+whose transport to $S^d$ is nullhomotopic to $x_0$ extends to $h : \Delta^{d+1} \to F$ via
+radial projection from $b_{d+1}$, with continuity at $b_{d+1}$ following from compactness of $S^d$
+and the tube lemma.
+
+\item \textbf{Inductive cone-simplex operator (\texttt{Basic.lean}).}
+Fixing $x_0 \in F$, we build by induction on $0 \le d \le m$ an operator
+$c_d : \mathrm{Sing}_d(F) \to \mathrm{Sing}_{d+1}(F)$ such that $c_d(\sigma) \circ d_0 = \sigma$,
+$c_0(\sigma) \circ d_1 = \mathrm{const}_{x_0}$, and
+$c_{r+1}(\sigma) \circ d_{j+1} = c_r(\sigma \circ d_j)$.
+At $d=0$ this uses a path from $x_0$ to $\sigma(v_0)$; at $d=r+1 \le m$, the prescribed faces
+agree on overlaps by the simplicial identities and extend to $\Delta^{r+2}$ by step 1.
+
+\item \textbf{Vanishing in degrees $1 \le k \le m$.}
+Writing $k = n + 1 \le m$, for any cocycle $\varphi \in \ker(\delta^{n+1})$ let
+$\psi(\tau) = \varphi(c_n(\tau))$. Evaluating $\delta^{n+1}\varphi(c_{n+1}(\sigma)) = 0$
+yields $\varphi(\sigma) + \delta^n\psi(\sigma) = 0$ in $\mathbb{Z}_2$, so $\delta^n\psi = \varphi$
+and $[\varphi] = 0$ in $H^{n+1}(F;\mathbb{Z}_2)$.
+\end{enumerate}
+\end{document}
