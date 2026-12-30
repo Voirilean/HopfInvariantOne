@@ -1,0 +1,34 @@
+\section*{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_OBS: Killing the $q$-Dimensional Obstruction Cocycle}
+
+This note records the flat decomposition and verified reduction of
+\texttt{KillDimQObstructionEM} (\texttt{SecOpsCosetCartanLiftSplit.lean}), following
+standard cellular obstruction theory (e.g.\ Hatcher, \emph{Algebraic Topology}, \S4.3;
+Adams 1960, \S\S3.3--3.9).
+
+\subsection*{Target}
+Given $q \ge 1$, a fundamental class $\iota_q \in H^q(K(\mathbb{Z}_2,q);\mathbb{Z}_2)$,
+a simplicial set $S$, and $h : |S| \to K(\mathbb{Z}_2,q)$ constant at the basepoint $*$ on
+the $(q-1)$-skeleton $|S|_{q-1}$ with $h^*(\iota_q) = 0$, construct $h' \simeq h$ constant at
+$*$ on the $q$-skeleton $|S|_q$ (assuming \texttt{SphereNullhomotopicInEM}).
+
+\subsection*{Decomposition into Three Independent Subcards}
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_OBS\_HEP} (\texttt{GeomRealCellHEP}):
+    Homotopy extension property from a single skeleton dimension $k$ of $|S|$.
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_OBS\_RELNULL} (\texttt{SimplexRelNullOfSphereNull}):
+    From a free nullhomotopy of $S^q \to K(\mathbb{Z}_2,q)$ (\texttt{SphereNullhomotopicInEM}),
+    construct a nullhomotopy of $(\Delta^q,\partial\Delta^q) \to (K(\mathbb{Z}_2,q),*)$ relative
+    to $\partial\Delta^q$.
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_OBS\_COCYCLE} (\texttt{KillDimQCocycleWitness}):
+    Choose $(q-1)$-cell self-homotopies $g_\tau : I \times \Delta^{q-1} \to K(\mathbb{Z}_2,q)$
+    (constant at $*$ on $\partial(I \times \Delta^{q-1})$) realizing a normalized coboundary witness
+    $\alpha = \delta\beta$, so that any extension $H : I \times |S| \to K(\mathbb{Z}_2,q)$ yields
+    a terminal map $h_1 = H(1,-)$ inducing $0$ on $H^q$ on every $q$-simplex $\Delta^q \to S^q$.
+\end{enumerate}
+
+\subsection*{Reduction}
+Apply \texttt{KillDimQCocycleWitness} to obtain $g_1$, extend via \texttt{GeomRealCellHEP} at
+dimension $q-1$ to obtain $H_1 : h \simeq h_1$ constant on $|S|_{q-1}$ with trivial $H^q$-pullback
+on every $q$-simplex, apply \texttt{SimplexRelNullOfSphereNull} on each non-degenerate $q$-simplex
+to get rel-boundary nullhomotopies $g_2$, and extend via \texttt{GeomRealCellHEP} at dimension $q$
+to obtain $H_2 : h_1 \simeq h'$ constant on $|S|_q$. Concatenating $H_1$ and $H_2$ completes the proof.
