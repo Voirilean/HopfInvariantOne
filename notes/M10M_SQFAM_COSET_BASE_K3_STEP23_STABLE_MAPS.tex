@@ -1,0 +1,11 @@
+\section{Adams Theorem 3.7.2 Step 23: 6-Stage Postnikov Base and Fibration Maps}
+
+\subsection{Goal}
+Following Adams (1960, \emph{On the non-existence of elements of Hopf invariant one}, Theorem 3.7.2 and \S\S4.3--4.5), we construct in degree $24$:
+\begin{enumerate}
+  \item A 6-stage Postnikov base map $k'' : K(\mathbb{Z}/2, 24) \to K_6 := \prod_{i=0}^{5} K(\mathbb{Z}/2, 24 + d_i)$ with $(d_0,\dots,d_5) = (1,2,4,9,10,12)$ realizing $\mathrm{Sq}^{d_i}(\iota_{24})$.
+  \item Homotopy-fiber maps $f_1, f_2, f_3$ from $\mathrm{hofib}(k'')$ to the universal examples for $(k=2, m=24)$, $(k=2, m=32)$, and $(k=3, m=32)$ inducing $\mathrm{id}$ (for $f_1$) and $\mathrm{Sq}^8$ (for $f_2, f_3$) on the base fundamental class and pulling back the universal classes $\varphi$ on the fiber to the $\iota_2$, $\rho_2$, and $\rho_3$ Steenrod-algebra linear combinations of the six loop classes.
+\end{enumerate}
+
+\subsection{Reduction Structure}
+We construct $k''$ via simplicial representability on $K(\mathbb{Z}/2, 24)$, build explicit homotopy-fiber maps from homotopy-commutative squares (\texttt{hofibMapOfSquare}) together with their fiber-inclusion homotopy and loop-conjugation cohomology formula (\texttt{hofibMapOfSquare\_pullback\_loop}), and verify the Adem identities $\mathrm{Sq}^r \mathrm{Sq}^8$ ($r \in \{1,2,4,8\}$) and the resulting fiber pullback formulas for $f_1, f_2, f_3$, using the completed prerequisites \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_MAPS\_ADD} and \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_MAPS\_HOMOTOPY}.

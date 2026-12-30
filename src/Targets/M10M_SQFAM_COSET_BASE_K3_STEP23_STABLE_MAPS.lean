@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StableSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableMaps.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_MAPS
+
+theorem target_M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_MAPS :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StableSplit.Step23StableMaps :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableMaps.Basic.step23StableMaps
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_MAPS
