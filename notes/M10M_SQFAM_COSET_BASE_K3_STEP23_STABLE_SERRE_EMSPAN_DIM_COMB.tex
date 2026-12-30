@@ -1,0 +1,9 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN\_DIM\_COMB}
+
+We establish a bijection between $\mathrm{CartanMonomial}(16, 32)$ and $\mathrm{AdmissibleSeq}(16)$ by proving the general equivalence $\mathrm{CartanMonomial}(n, 2n) \simeq \mathrm{AdmissibleSeq}(n)$ for every $n \ge 1$:
+\begin{enumerate}
+  \item Using $\mathrm{cartanGenCount}(n, d) = |\mathrm{AdmSet}(n, d)|$, we obtain $\mathrm{cartanGenCount}(n, d) = 0$ for $d < n$ and $\mathrm{cartanGenCount}(n, n) = 1$.
+  \item Consequently, any degree-$2n$ monomial in the Cartan generators of $H^*(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$ is either the square of the unique degree-$n$ generator or a single generator of degree $2n$, giving $\mathrm{CartanMonomial}(n, 2n) \simeq \mathrm{Option}(\mathrm{Fin}(\mathrm{cartanGenCount}(n, 2n)))$.
+  \item On the Steenrod algebra side, every admissible sequence $I \in \mathrm{AdmissibleSeq}(n)$ has excess $e(I) \le n$, with equality if and only if $I = [n]$. Thus $\mathrm{Option}(\mathrm{AdmSet}(n, 2n)) \simeq \mathrm{AdmissibleSeq}(n)$.
+\end{enumerate}
+Composing these equivalences at $n = 16$ yields $\mathrm{CartanMonomial}(16, 32) \simeq \mathrm{AdmissibleSeq}(16)$.
