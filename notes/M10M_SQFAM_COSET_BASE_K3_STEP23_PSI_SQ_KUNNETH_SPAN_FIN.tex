@@ -1,0 +1,9 @@
+\section*{Reduction for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ\_KUNNETH\_SPAN\_FIN}}
+
+We decompose \texttt{Step23E8FiniteCohom} (finiteness of $H^p(E_8; \mathbb{Z}_2)$ for $p \le 20$, where $E_8 = \operatorname{hofib}(k_8 : K(\mathbb{Z}_2, 8) \to \prod_{r=0}^{J} K(\mathbb{Z}_2, 8 + 2^r))$) into two flat, independent proof obligations:
+\begin{enumerate}
+  \item \texttt{LoopEMProdFiniteCohom}: For any finite nonempty product $\prod_{r \in \mathrm{Fin}(J+1)} K(\mathbb{Z}_2, f(r))$ with $f(r) \ge 2$ and any basepoint $b_0$, the based loop space $\Omega(\prod_r K(\mathbb{Z}_2, f(r)), b_0)$ has finite mod-2 singular cohomology in every degree $q$.
+  \item \texttt{HofibSimpFiniteCohom}: For any simplicial set $S$ with finite $k$-simplices in every degree $k$, and any continuous map $k : |S| \to K$ into a path-connected space $K$ whose based loop space $\Omega(K, b_0)$ has finite mod-2 singular cohomology in degrees $\le N$, the homotopy fiber $\operatorname{hofib}(k, b_0)$ has finite mod-2 singular cohomology in degrees $\le N$.
+\end{enumerate}
+
+Applying \texttt{instFiniteEMCocycle 8} (so \texttt{emSimpSet 8} has finite $k$-simplices in every degree), \texttt{emSpacePathConn} (so $\prod_{r=0}^{J} K(\mathbb{Z}_2, 8 + 2^r)$ is path-connected), and \texttt{LoopEMProdFiniteCohom} with $f(r) = 8 + 2^r \ge 2$ directly yields \texttt{Step23E8FiniteCohom}.
