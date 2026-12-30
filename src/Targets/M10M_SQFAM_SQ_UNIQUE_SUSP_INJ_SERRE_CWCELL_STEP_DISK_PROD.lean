@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreCWCellStepAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SerreCWCellDiskProd.Basic
+
+theorem verify_m10m_sqfam_sq_unique_susp_inj_serre_cwcell_step_disk_prod :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreCWCellStepAux.DiskProductRelCohomologyStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SerreCWCellDiskProd.Basic.diskProductRelCohomology

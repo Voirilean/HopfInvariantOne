@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{Relative Mod 2 Cohomology of $(D^{p+1} \times F, S^p \times F)$}
+\author{Voirilean Formalization Note (\texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL\_STEP\_DISK\_PROD})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Target Statement}
+For every integer $p \ge 1$, every path-connected topological space $F$, and every degree $q \ge 0$, let
+$\mathrm{pr}_1 : (D^{p+1} \times F, S^p \times F) \to (D^{p+1}, S^p)$ be the first projection. We prove:
+\begin{enumerate}
+  \item $\mathrm{pr}_1^* : H^q(D^{p+1}, S^p; \mathbb{Z}_2) \to H^q(D^{p+1} \times F, S^p \times F; \mathbb{Z}_2)$ is injective;
+  \item if $q \le p + 1$, then $\mathrm{pr}_1^*$ is bijective;
+  \item if $q > p + 1$ and $H^{q-(p+1)}(F; \mathbb{Z}_2) = 0$, then $\mathrm{pr}_1^*$ is bijective.
+\end{enumerate}
+
+\section{Proof Architecture}
+The implementation is split into two modular Lean files under
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SecOpsCalcV3FamOp/SerreCWCellDiskProd/}:
+\begin{itemize}
+  \item \texttt{SphereProd.lean}: Establishes split-exactness lemmas for the pair long exact sequence
+  (\texttt{relEquivOfSurj} and \texttt{relZeroAndSuccOfSplitInj}), and computes the reduced product kernel
+  $K(p, F, q) = \ker((f \mapsto (N_p, f))^* : H^q(S^p \times F; \mathbb{Z}_2) \to H^q(F; \mathbb{Z}_2))$
+  by induction on $p$:
+  \begin{itemize}
+    \item For $p = 0$, every singular simplex in $S^0 \times F$ has constant first coordinate ($\pm 1$),
+    yielding a cochain isomorphism $C^*(S^0 \times F) \cong C^*(F) \oplus C^*(F)$ and hence
+    $K(0, F, q) \cong H^q(F; \mathbb{Z}_2)$.
+    \item For $p = m + 1$, excision of $U \times F$ (with $U$ the open northern hemisphere and
+    $A$ the thickened northern hemisphere) and contractibility of $A$ and $S^{m+1} \setminus U$
+    yield $K(m + 1, F, 0) = 0$ and $K(m + 1, F, r + 1) \cong K(m, F, r)$.
+  \end{itemize}
+  \item \texttt{Basic.lean}: Uses the radial contraction of $D^{p+1}$ and the homeomorphism
+  $S^p \times F \simeq \mathrm{pr}_1^{-1}(\partial D^{p+1})$ to identify
+  $H^q(D^{p+1} \times F, S^p \times F; \mathbb{Z}_2)$ as $0$ for $q \le p$ and
+  $H^{q-(p+1)}(F; \mathbb{Z}_2)$ for $q \ge p + 1$.
+  Injectivity follows from a basepoint section $x \mapsto (x, f_0)$.
+  Bijectivity for $q \le p$ and for $q > p + 1$ with $H^{q-(p+1)}(F; \mathbb{Z}_2) = 0$ follows from
+  vanishing of the codomain; at $q = p + 1$, both domain (via $D^{p+1} \simeq D^{p+1} \times \mathrm{PUnit}$)
+  and codomain (via path-connectedness of $F$) are linearly equivalent to $\mathbb{Z}_2$, so injectivity
+  implies bijectivity.
+\end{itemize}
+\end{document}
