@@ -1,0 +1,7 @@
+\section*{M10M\_SQFAM\_COSET\_EXIST\_LIFT\_SKEL: Collapsing the $(q-1)$-skeleton of $|S|$ in $K(\mathbb{Z}_2, q)$}
+
+\textbf{Target.}
+For every simplicial set $S$, every integer $q \ge 1$, and every continuous map $h : |S| \to \mathrm{emSpace}(q)$, there exists a continuous map $h' : |S| \to \mathrm{emSpace}(q)$ homotopic to $h$ such that $h'([d, \sigma, t]) = \mathrm{emBasepoint}(q)$ for all $d < q$, $\sigma \in S_d$, and $t \in \Delta^d$.
+
+\textbf{Proof.}
+Apply the skeletal compression component of \texttt{CosetCartanLift.Skel.Basic.skelCompressAndExtendEM} to $(S, q, h)$, yielding $h' \simeq h$ that maps $\mathrm{geomRealSkel}(S, q - 1)$ to $\mathrm{emBasepoint}(q)$. Since $q \ge 1$ and $d < q$ imply $d \le q - 1$, every point $[d, \sigma, t]$ with $d < q$ lies in $\mathrm{geomRealSkel}(S, q - 1)$, giving $h'([d, \sigma, t]) = \mathrm{emBasepoint}(q)$.
