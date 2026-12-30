@@ -1,0 +1,35 @@
+\section*{Reduction from Multi-Stage \texttt{AuxStdCycleVanish} to Two-Stage \texttt{TwoStageStdCycleVanishAt}}
+
+We prove \texttt{AuxStdFibReduceToTwoStage}: assuming \texttt{AuxStableEMSpan} and
+$\forall r \ge 2,\ \mathrm{TwoStageStdCycleVanishAt}(r)$, the multi-stage standard auxiliary
+cycle vanishing statement \texttt{AuxStdCycleVanish} holds for all $k \ge 3$, $2 \le r < k$,
+and $\mathrm{isUpper} \in \{\mathrm{false}, \mathrm{true}\}$.
+
+\begin{enumerate}
+  \item \textbf{Two-stage universal lift (\texttt{StageLift.lean}).}
+    Set $s = 2^{k+2}$ and $p = k - 1$ ($\mathrm{isUpper} = \mathrm{false}$, so
+    $n = 4\cdot 2^p + s = 3\cdot 2^{k+1}$) or $p = k$ ($\mathrm{isUpper} = \mathrm{true}$,
+    so $n = 4\cdot 2^p + s = 4\cdot 2^{k+1}$). Represent $(Sq^{2^0}, \dots, Sq^{2^r})$ on
+    $K(\mathbb{Z}_2, n)$ by a classifying map $k_z$, and apply
+    \texttt{exact\_fiber\_of\_evalSuspLoop} to the Steenrod relation for $z$ to obtain a
+    universal class $\varphi_z \in H^{n + 2^r}(E_z; \mathbb{Z}_2)$ restricting on the fiber to
+    $\sum_{j \le r} z_j \cdot \mathrm{loopClass}(j)$.
+  \item \textbf{Fibration map $f : E'' \to E_z$ (\texttt{StageMap.lean}).}
+    For $\mathrm{isUpper} = \mathrm{false}$, project $K''$ onto its first $r + 1$ factors and
+    cover $\mathrm{id}_{K(\mathbb{Z}_2, 3\cdot 2^{k+1})}$ via \texttt{hofibMapOfSquare}.
+    For $\mathrm{isUpper} = \mathrm{true}$, cover $Sq^{2^{k+1}} : K(\mathbb{Z}_2, 3\cdot 2^{k+1})
+    \to K(\mathbb{Z}_2, 4\cdot 2^{k+1})$ using the Adem right-multiplication coordinate maps
+    $c_j$ ($0 \le j \le r$). In both cases the fiber restriction of $f^* \varphi_z$ matches
+    that of $\eta_{\mathrm{univ}}$.
+  \item \textbf{Base-difference vanishing (\texttt{BaseDiff.lean}).}
+    Let $D = \eta_{\mathrm{univ}} - \mathrm{cast}(f^* \varphi_z)$ in degree
+    $3\cdot 2^{k+1} + d$, where $d = 2^r$ or $2^{k+1} + 2^r$ satisfies
+    $1 \le d \le 2^{k+2} - 1$ and $d \ne 2^{k+1}$. Since $D$ restricts to $0$ on $F''$,
+    stable-range Serre exactness places $D = (p'')^* b$, \texttt{AuxStableEMSpan} writes
+    $b = a \cdot \iota_{3\cdot 2^{k+1}}$ with $a \in A_d$, and Lucas's theorem plus instability
+    shows $A_d \cdot y^{2^k} = 0$ on $\mathbb{C}P^\infty$, hence $g^* D = 0$.
+  \item \textbf{Conclusion (\texttt{Basic.lean}).}
+    Pulling back along $g_z = f \circ g$ identifies $(p_z \circ g_z)^* \iota_n$ with
+    $\Sigma^s(y^{2^{p+1}})$ and $g_z^* \varphi_z$ with $\Sigma^s(\mathrm{cast}\,\eta)$.
+    Applying $\mathrm{TwoStageStdCycleVanishAt}(r)$ yields $\eta = 0$.
+\end{enumerate}
