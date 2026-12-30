@@ -1,0 +1,7 @@
+\section{Splitting \texttt{M10M\_SQFAM\_COSET\_EXIST\_LIFT}}
+
+In \texttt{CosetExistLift/CoordLift.lean}, we reduce CW-approximation lifting into $\mathrm{HomotopyFiber}\,U.\mathrm{kMap}$ to showing that each coordinate map $h_r : |{\rm Sing}(X)| \to \mathrm{emSpace}(m + 2^r)$ inducing $0$ on $H^{m + 2^r}$ is null-homotopic to $\mathrm{emBasepoint}(m + 2^r)$. In \texttt{CosetExistLift/Basic.lean}, we assemble this from two flat obligations defined in \texttt{Specs/SecOpsCosetExistLiftSplit.lean}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_LIFT\_SKEL}: homotoping any continuous map $h : |S| \to \mathrm{emSpace}\,q$ ($q \ge 1$) to send the $(q-1)$-skeleton of $|S|$ to $\mathrm{emBasepoint}\,q$.
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_LIFT\_NULL}: null-homotopy of any $(q-1)$-skeleton-trivial continuous map $h : |S| \to \mathrm{emSpace}\,q$ with $h^*(\iota_q) = 0$.
+\end{enumerate}
