@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_EMSPAN_DIM_CARTAN
+
+theorem target_M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_EMSPAN_DIM_CARTAN :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimSplit.EMSimpCartanDimBound16 :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Basic.emSimpCartanDimBound16
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_EMSPAN_DIM_CARTAN

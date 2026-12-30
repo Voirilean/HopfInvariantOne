@@ -1,0 +1,26 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN\_DIM\_CARTAN}}
+
+\subsection{Goal}
+Prove \texttt{EMSimpCartanDimBound16}: exhibit an injective $\mathbb{Z}_2$-linear map
+\[
+H^{32}_{\mathrm{simp}}(\texttt{emSimpSet}\,16; \mathbb{Z}_2) \hookrightarrow (\texttt{CartanMonomial}\,16\,32 \to \mathbb{Z}_2).
+\]
+
+\subsection{Decomposition}
+We establish \texttt{IsCartanPolyRing n} for all $n \ge 1$ by induction on $n$:
+\begin{enumerate}
+  \item \textbf{Base case ($n = 1$)}: imported directly from the completed card
+  \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN\_DIM\_CARTAN\_BASE}
+  ($H^*(K(\mathbb{Z}_2, 1); \mathbb{Z}_2) \cong \mathbb{Z}_2[\iota_1]$).
+  \item \textbf{Serre spectral sequence}: child card
+  \texttt{M10M\_STEP23\_EM16\_CARTAN\_SSS}
+  constructs the first-quadrant multiplicative mod $2$ Serre spectral sequence
+  \texttt{ContractibleSerreSS (emSpace (n+1)) (emSpace n)} of the contractible path-loop fibration
+  $K(\mathbb{Z}_2, n) \to P K(\mathbb{Z}_2, n+1) \to K(\mathbb{Z}_2, n+1)$ (Serre 1951).
+  \item \textbf{Borel transgression theorem}: child card
+  \texttt{M10M\_STEP23\_EM16\_CARTAN\_BOREL}
+  proves that in any such spectral sequence converging to $\mathbb{Z}_2$,
+  \texttt{IsCartanPolyRing n} implies \texttt{IsCartanPolyRing (n + 1)} (Borel 1953, Theorem 13.1).
+\end{enumerate}
+Specializing \texttt{IsCartanPolyRing 16} to degree $32$ and composing with the inverse of
+\texttt{geomRealCohomIso} yields the required $\mathbb{Z}_2$-linear injection.
