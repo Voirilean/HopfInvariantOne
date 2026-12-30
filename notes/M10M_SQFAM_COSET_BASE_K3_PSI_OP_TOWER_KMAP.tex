@@ -1,0 +1,28 @@
+\section{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_KMAP: Geometric Two-Stage Postnikov Tower for $k = 2$}
+
+\textbf{Target declaration:} \texttt{HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpTowerSplit.KMapTowerK2Exists}.
+
+\textbf{Literature reference:} J.~F.~Adams, \emph{On the Non-Existence of Elements of Hopf Invariant One}, Annals of Mathematics \textbf{72} (1960), \S\S3.3--3.6.
+
+\subsection{Construction of the Classifying Maps $k_m$}
+For each $m \ge 1$ and each $r \in \{0, \dots, d.J\}$, we represent the Steenrod square class
+$\mathrm{Sq}^{2^r}(\iota_m) \in H^{m+2^r}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$ by a simplicial map
+$\varphi : \mathrm{Sing}(|K(\mathbb{Z}_2, m)_\bullet|) \to K(\mathbb{Z}_2, m+2^r)_\bullet$ via
+\texttt{NormRep.rep\_by\_simpMap}. Precomposing with the geometric realization unit
+$\eta : K(\mathbb{Z}_2, m)_\bullet \to \mathrm{Sing}(|K(\mathbb{Z}_2, m)_\bullet|)$ and taking geometric realization
+produces a continuous coordinate map $f_{m,r} : \mathrm{emSpace}\ m \to \mathrm{emSpace}\ (m+2^r)$ satisfying
+$f_{m,r}^*(\iota_{m+2^r}) = \mathrm{Sq}^{2^r}(\iota_m)$ by injectivity of \texttt{geomRealUnitCohom}
+(\texttt{geomRealCohomIso}). Assembling the coordinates gives $k_m : \mathrm{emSpace}\ m \to \prod_{r \le d.J} \mathrm{emSpace}\ (m+2^r)$.
+
+\subsection{Decomposition into Independent Proof Obligations}
+Given the family $k_m$, constructing the remaining geometric tower data reduces to three independent flat subcards
+specified in \texttt{SecOpsCosetBaseK3PsiOpTowerKMapSplit}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_KMAP\_LIFT} (\texttt{KMapLiftExistsK2}):
+        CW-approximation lifting on $|\mathrm{Sing}(X)|$ into $\mathrm{HomotopyFiber}(k_m, k_m(b_m))$ for classes in $\mathrm{InDomain}\ S\ d.J\ m$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_KMAP\_ADD} (\texttt{KMapBaseAddExistsK2}):
+        base-level $H$-space addition on $\mathrm{HomotopyFiber}(k_m, k_m(b_m))$ for arbitrary topological spaces $Y$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_KMAP\_SUSP} (\texttt{KMapSuspTowerExistsK2}):
+        compatible suspension maps $\mathrm{suspE} : \Sigma E_m \to E_{m+1}$ and $\mathrm{suspF} : \Sigma F_m \to F_{m+1}$
+        satisfying \texttt{hsuspE\_proj}, \texttt{hsusp\_comm}, and \texttt{hsuspF\_loop}.
+\end{enumerate}
