@@ -280,6 +280,7 @@ import HopfInvariantOne.Specs.SecOpsAlgSpanPart2
 import HopfInvariantOne.Specs.SecOpsAlgSpanPart2Dual
 import HopfInvariantOne.Specs.SecOpsCalcV3Aux
 import HopfInvariantOne.Specs.SecOpsCalcV3FamAux
+import HopfInvariantOne.Specs.SecOpsCalcV3FamTransferAux
 import HopfInvariantOne.Specs.SecOpsCalcV3Std
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
