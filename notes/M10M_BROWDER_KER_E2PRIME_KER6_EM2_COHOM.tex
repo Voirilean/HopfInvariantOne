@@ -1,0 +1,27 @@
+\section{Low-Degree Mod 2 Cohomology of $\Omega K(\mathbb{Z}_2, 3)$ and $\Omega F'_2 = \Omega^2 K(\mathbb{Z}_2, 4)$}
+
+This note documents the proof of \texttt{PsiLoopE2PrimeKer6EM2Cohom} for card \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_EM2\_COHOM}.
+
+\subsection{Cohomology of $K(\mathbb{Z}_2, 2)$ (\texttt{EM2LowDeg.lean})}
+On the simplicial model $\texttt{emSpace}\ 2 = |\texttt{emSimpSet}\ 2|$ with fundamental class $\iota_2 \in H^2(\texttt{emSpace}\ 2; \mathbb{Z}_2)$:
+\begin{enumerate}
+  \item \textbf{Degree 1:} Every $1$-simplex of $\texttt{emSimpSet}\ 2$ is degenerate (zero), so the $1$-cocycle equation on the zero $2$-simplex gives $3\varphi(0) = 0 \implies \varphi = 0$, hence $H^1(\texttt{emSpace}\ 2; \mathbb{Z}_2) = 0$.
+  \item \textbf{Degree 2:} $H^2(\texttt{emSpace}\ 2; \mathbb{Z}_2) = \mathbb{Z}_2 \cdot \iota_2$ by \texttt{emSpace\_cohomology\_eq\_zero\_or\_fund}.
+  \item \textbf{Degree 3:} The $8$ simplicial $3$-simplices of $\texttt{emSimpSet}\ 2$ are indexed by $\mathrm{Fin}\ 8$. Evaluating the $3$-cocycle condition on seven explicit $4$-simplices ($t \in \{0,1,4,8,11,15,9\}$) forces $\varphi(u) = 0$ for $u \notin \{2,5\}$ and $\varphi(5) = \varphi(2)$, so $\dim_{\mathbb{Z}_2} H^3(\texttt{emSpace}\ 2; \mathbb{Z}_2) \le 1$.
+  \item \textbf{Degree 4:} $\dim_{\mathbb{Z}_2} H^4(\texttt{emSpace}\ 2; \mathbb{Z}_2) \le 1$ by \texttt{emSpace2\_deg4\_dim\_le\_one}.
+  \item \textbf{Nonvanishing and Degree-7 Independence:} Representing $u = x_1 \smile x_2 \in H^2(\mathbb{R}P^\infty \times \mathbb{R}P^\infty; \mathbb{Z}_2)$ by a map $f : |\mathrm{Sing}(\mathbb{R}P^\infty \times \mathbb{R}P^\infty)| \to \texttt{emSpace}\ 2$ yields
+  \[
+    \mathrm{Sq}^1(u) = x_1^2 x_2 + x_1 x_2^2, \qquad
+    u^2 = x_1^2 x_2^2, \qquad
+    \mathrm{Sq}^2\mathrm{Sq}^1(u) = x_1^4 x_2 + x_1 x_2^4,
+  \]
+  and therefore
+  \[
+    u^2 \smile \mathrm{Sq}^1(u) = x_1^4 x_2^3 + x_1^3 x_2^4, \qquad
+    u \smile \mathrm{Sq}^2\mathrm{Sq}^1(u) = x_1^5 x_2^2 + x_1^2 x_2^5.
+  \]
+  Linear independence of cross-product monomials (\texttt{iterMonom\_coeff\_eq\_zero}) gives $\mathrm{Sq}^1(\iota_2) \ne 0$, $\iota_2^2 \ne 0$, and linear independence of $\iota_2^2 \smile \mathrm{Sq}^1(\iota_2)$ and $\iota_2 \smile \mathrm{Sq}^2\mathrm{Sq}^1(\iota_2)$ in $H^7(\texttt{emSpace}\ 2; \mathbb{Z}_2)$.
+\end{enumerate}
+
+\subsection{Cohomology Equivalences (\texttt{CylHomeo.lean}, \texttt{LoopEquiv.lean}, \texttt{Basic.lean})}
+Using the radial cylinder-to-ball homeomorphism $D^{k+1} \times I \cong D^{k+2}$ (\texttt{cylBallHomeo}), relative ball lifting transports from any continuous map $f$ to $\Omega f$ (\texttt{loopMap\_hasBallLift}). Combined with \texttt{adjMap\_ball\_lift} and the mapping-cylinder pair compression long exact sequence (\texttt{cohomologyMap\_bijective\_of\_mappingCyl\_pairCompress}), both $\eta_2 : \texttt{emSpace}\ 2 \to \Omega K(\mathbb{Z}_2, 3)$ and $\Omega(\eta_3) \circ \eta_2 : \texttt{emSpace}\ 2 \to \Omega^2 K(\mathbb{Z}_2, 4)$ induce cohomology isomorphisms in every degree $q \ge 1$ and pull back $b_2$ and $f_2$ to $\iota_2$. Transporting the $K(\mathbb{Z}_2, 2)$ results across these isomorphisms proves \texttt{PsiLoopE2PrimeKer6EM2Cohom}.
