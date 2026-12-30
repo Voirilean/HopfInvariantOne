@@ -1,0 +1,12 @@
+\section{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_KMAP}
+
+We construct the classifying maps $k_m : K(\mathbb{Z}_2, m) \to \prod_{r \le d.J} K(\mathbb{Z}_2, m + 2^r)$
+directly via simplicial representability (\texttt{emSimpCohoAndNorm}) composed with the unit
+$\eta : \mathrm{emSimpSet}(m) \to \mathrm{Sing}(K(\mathbb{Z}_2, m))$ and \texttt{geomRealCohomIso},
+and reduce \texttt{KMapTowerExists} to two flat, independent subcards:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_KMAP\_ADD}: base-level $H$-space addition on
+  $\mathrm{HomotopyFiber}(k_m, k_m(b_0))$ for arbitrary topological spaces $Y$.
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_KMAP\_SUSP}: compatible suspension maps
+  $\mathrm{suspE} : \Sigma E_m \to E_{m+1}$ and $\mathrm{suspF} : \Sigma F_m \to F_{m+1}$.
+\end{enumerate}
