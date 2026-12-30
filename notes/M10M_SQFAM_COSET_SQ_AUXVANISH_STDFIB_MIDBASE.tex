@@ -1,0 +1,13 @@
+\section{Proof of \texttt{M10M\_SQFAM\_COSET\_SQ\_AUXVANISH\_STDFIB\_MIDBASE}}
+
+We prove \texttt{MidDegPullbackVanishAt 2}: for every $p \ge 2$, letting $N = 2^p$ (so $4 \mid N$) and $M = 2^{p-1}$ (even), for any two-stage classifying map
+\[
+  k_1 : K(\mathbb{Z}_2, 2N) \longrightarrow K(\mathbb{Z}_2, 2N + 1) \times K(\mathbb{Z}_2, 2N + 2)
+\]
+realizing $(\mathrm{Sq}^1, \mathrm{Sq}^2)$ and any lift $g_1 : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_1$ of $y^N$, every cohomology class $w \in H^{2N + 2}(E_1; \mathbb{Z}_2)$ satisfies $g_1^*(w) = 0$.
+
+\begin{enumerate}
+  \item \textbf{Lift-difference formula} (\texttt{FiberDiff.lean}): for any $m \ge 4$, any two lifts $f_1, f_2 : |S| \to E_1$ agreeing on $\iota_m$ differ on $H^{m+2}(E_1; \mathbb{Z}_2)$ by $\mathrm{Sq}^2 u_m + \mathrm{Sq}^1 u_{m+1}$.
+  \item \textbf{External lift on $\mathbb{C}P^\infty \times \mathbb{C}P^\infty$} (\texttt{Basic.lean}): since $M = 2^{p-1}$ is even, $\mathrm{Sq}^1(y^M \times y^M) = \mathrm{Sq}^2(y^M \times y^M) = 0$, giving a lift $G : |\mathrm{Sing}(\mathbb{C}P^\infty \times \mathbb{C}P^\infty)| \to E_1$ of $y^M \times y^M$.
+  \item \textbf{Swap symmetry and diagonal vanishing} (\texttt{CPProd.lean}): comparing $G$ with $G \circ |\mathrm{Sing}(T)|$ yields $T^*(z) = z + \mathrm{Sq}^2(v)$ for the desingularized class $z \in H^{2N+2}(\mathbb{C}P^\infty \times \mathbb{C}P^\infty; \mathbb{Z}_2)$. Expanding in the K\"unneth basis $e_i = y^{N+1-i} \times y^i$ ($0 \le i \le N + 1$) and summing the linear-independence relations over the lower half $0 \le i \le N/2$ cancels all $\mathrm{Sq}^2(v)$ contributions mod $2$ (since $4 \mid N$) and forces $\sum_i c_i = 0$, hence $\Delta^*(z) = 0$ and $g_1^*(w) = q^*(\Delta^*(z)) = 0$.
+\end{enumerate}

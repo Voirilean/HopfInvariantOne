@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableAuxVanishStdFibCondSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Stable.AuxVanish.StdFib.Cond.MidBase.Basic
+
+namespace Targets.M10M_SQFAM_COSET_SQ_AUXVANISH_STDFIB_MIDBASE
+
+theorem target :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableAuxVanishStdFibCondSplit.AuxStdFibMidBase :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Stable.AuxVanish.StdFib.Cond.MidBase.Basic.auxStdFibMidBase
+
+end Targets.M10M_SQFAM_COSET_SQ_AUXVANISH_STDFIB_MIDBASE
