@@ -637,6 +637,7 @@ import HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSpanSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringCongSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringSplit
+import HopfInvariantOne.Specs.SecOpsCosetSquaringU1SqCartanSplit
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
 import HopfInvariantOne.Specs.SecondaryOpsV2
