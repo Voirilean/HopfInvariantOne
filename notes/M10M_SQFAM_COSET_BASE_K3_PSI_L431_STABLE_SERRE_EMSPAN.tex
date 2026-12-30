@@ -1,0 +1,8 @@
+\section{Reduction of \texttt{Lemma431StableSerreEMSpan}}
+
+We reduce Serre's stable-range span theorem $H^{24}(K(\mathbb{Z}_2, 14); \mathbb{Z}_2) = A_{10} \cdot \iota_{14}$ to two independent obligations:
+\begin{enumerate}
+  \item \texttt{Lemma431EMActionInj}: the left action map $\Phi : A_{10} \to H^{24}(K(\mathbb{Z}_2, 14); \mathbb{Z}_2)$, $c \mapsto c \cdot \iota_{14}$, is injective.
+  \item \texttt{Lemma431EM10DimBound}: there is an injective $\mathbb{Z}_2$-linear map $H^{20}(K(\mathbb{Z}_2, 10); \mathbb{Z}_2) \hookrightarrow A_{10}$.
+\end{enumerate}
+Applying Serre--Freudenthal suspension injectivity four times ($n = 13, 12, 11, 10$, where $q = n + 11 \le 2n + 1$) composed with the suspension isomorphism $\sigma : H^{n+10}(K(\mathbb{Z}_2, n)) \xrightarrow{\sim} H^{n+11}(\Sigma K(\mathbb{Z}_2, n))$ gives an injection $H^{24}(K(\mathbb{Z}_2, 14)) \hookrightarrow H^{20}(K(\mathbb{Z}_2, 10)) \hookrightarrow A_{10}$. Composing with $\Phi$ yields an injective self-map of the finite $\mathbb{Z}_2$-vector space $A_{10}$, hence a surjection; injectivity of the post-composed map forces $\Phi$ to be surjective.
