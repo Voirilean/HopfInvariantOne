@@ -1,0 +1,9 @@
+\section{Borel Transgression Step Decomposition (\texttt{M10M\_STEP23\_EM16\_CARTAN\_BOREL})}
+
+We decompose \texttt{BorelTransgressionPolyStep} into two independent obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_STEP23\_EM16\_BOREL\_ALG} (\texttt{BorelTransgressionSimpleSys}): the purely algebraic Borel transgression theorem (Borel 1953, Theorem 13.1), stating that if a contractible mod~2 multiplicative Serre spectral sequence with $H^0(B;\mathbb{Z}_2)\cong\mathbb{Z}_2$ has a simple system of transgressive generators for $H^*(F;\mathbb{Z}_2)$ with degree counts $c(d)$ ($c(0)=0$), then $H^*(B;\mathbb{Z}_2)$ is a polynomial algebra on generators of degrees shifted by $+1$.
+  \item \texttt{M10M\_STEP23\_EM16\_BOREL\_TRANSG} (\texttt{EMPathLoopSimpleTransgressive}): existence of a contractible Serre spectral sequence for the path-loop fibration of $K(\mathbb{Z}_2, n+1)$ in which $H^*(K(\mathbb{Z}_2, n);\mathbb{Z}_2)$ admits a simple system of transgressive generators with degree counts $d \mapsto \mathrm{cartanGenCount}(n+1, d+1)$.
+\end{enumerate}
+
+The reduction file directly proves $H^0(\mathrm{emSpace}(n+1);\mathbb{Z}_2) \cong \mathbb{Z}_2$ from the fact that $\mathrm{EMCocycle}(n+1, 0)$ is a singleton for $n \ge 1$ and each standard simplex contracts linearly to its $0$-th vertex, then combines the two child theorems to obtain \texttt{IsCartanPolyRing (n + 1)}.
