@@ -1,0 +1,9 @@
+\section{Linear independence of reduced coproduct cross-terms in $H^6(\Omega E_3 \times \Omega E_3; \mathbb{Z}_2)$}
+
+We split \texttt{PsiLoopCrossIndep} into two independent flat subgoals:
+\begin{enumerate}
+  \item \texttt{CupCrossLinearIndep}: general mod~2 Eilenberg--Zilber linear independence of symmetric cross-terms $v_1 \times u + u \times v_1$ and $u \times v_2 + v_2 \times u$ in $H^{p+q}(X \times X; \mathbb{Z}_2)$ for $1 \le p, q$, $p \ne q$, $u \ne 0$, and linearly independent $v_1, v_2 \in H^p(X; \mathbb{Z}_2)$.
+  \item \texttt{PsiLoopU2SqAndFiberNeZero}: nonvanishing of $u_2^2 \in H^4(\Omega E_3; \mathbb{Z}_2)$ and the looped fiber class $e_4 \in H^4(\Omega F_3; \mathbb{Z}_2)$.
+\end{enumerate}
+
+In the parent reduction, we verify that $(p_3 \circ \mathrm{evalLoop}) \circ \Sigma(\Omega i_3)$ is constant at the basepoint $b_3 \in K(\mathbb{Z}_2, 3)$, hence $(\Omega i_3)^*(u_2) = 0$ and $(\Omega i_3)^*(u_2^2) = 0$. Since $(\Omega i_3)^*(x_4) = e_4 \ne 0$ and $u_2^2 \ne 0$, it follows that $u_2 \ne 0$ and $\{u_2^2, x_4\}$ are linearly independent in $H^4(\Omega E_3; \mathbb{Z}_2)$. Applying \texttt{CupCrossLinearIndep} with $p = 4, q = 2$ yields \texttt{PsiLoopCrossIndep}.
