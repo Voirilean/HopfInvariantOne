@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetCartanUnivSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanUniv.Fiber.Basic
+
+theorem verify_m10m_sqfam_coset_cartan_univ_fiber :
+    HopfInvariantOne.Specs.SecOpsCosetCartanUnivSplit.ProductCartanFiberLeft :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanUniv.Fiber.Basic.productCartanFiberLeft

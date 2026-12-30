@@ -1,0 +1,18 @@
+\section{Proof of \texttt{M10M\_SQFAM\_COSET\_CARTAN\_UNIV\_FIBER}}
+
+We prove \texttt{ProductCartanFiberLeft}: for $2^k + 1 < m_1, m_2$, the left fiber restriction
+$i_L^* : H^*(E_1 \times E_2; \mathbb{Z}_2) \to H^*(\Omega K_1 \times E_2; \mathbb{Z}_2)$ sends the
+universal Cartan discrepancy
+$\Delta = \Phi(u_1 \smile u_2) - (\varphi_1 \smile u_2 + u_1 \smile \varphi_2)$
+into $\mathrm{indeterminacy}(S, \alpha, d.z, d.N, m_1 + m_2)$.
+
+\begin{enumerate}
+  \item Since $p_1 \circ i_1$ is constant at $\mathrm{emBasepoint}(m_1)$ and $m_1 \ge 1$,
+        $i_L^* u_1 = 0$, whence $i_L^*(u_1 \smile u_2) = 0$ and $i_L^*(u_1 \smile \varphi_2) = 0$.
+  \item By naturality of $\Phi$ on $u_1 \smile u_2 \in \mathrm{InDomain}$ and $\Phi(0) \in \mathrm{indet}$
+        (from \texttt{additive\_mod} applied to $0 + 0$), $i_L^*(\Phi(u_1 \smile u_2)) \in \mathrm{indet}$.
+  \item By \texttt{td₁.hφ\_fiber}, $i_L^* \varphi_1 = \sum_{r=0}^{J} (d.z\ r) \cdot \mathrm{fst}^*(\mathrm{loopClass}_r)$.
+        Since $v_2 = i_L^* u_2 \in \mathrm{InDomain}(S, J, m_2)$ and $\deg(d.z\ r) = 2^k + 1 - 2^r \le 2^k = 2^J$,
+        \texttt{act\_cupProduct\_of\_inDomain} pulls every Steenrod action $d.z\ r$ outside the cup product
+        with $v_2$, showing each summand lies in $\mathrm{indet}$.
+\end{enumerate}
