@@ -1,0 +1,82 @@
+\section{Adams \S4.2 + Lemma 2.2.1: Decomposition of a Difference of Standard Cycles
+(`M10M\_SYS\_VAL\_FAMDIFF`)}
+
+\subsection{Statement}
+
+We prove
+\texttt{HopfInvariantOne.Specs.SecOpsCalcV3FamTransferAux.StdCycleDiffDecompStatement}:
+for every family $S$ of Steenrod square operations, every graded action $\alpha$ and every
+$k \ge 3$ there exists a syzygy datum $D : \mathrm{SyzygyData}\ S\ \alpha\ k$ with
+\texttt{StandardCycles} $D$ such that for any two standard cycles
+$z_1, z_2 : \mathrm{StdCycle}\ S\ \alpha\ k$ (internal degree $N = 2^k + 1$, cutoff $J = k$,
+top coefficient $z\,k = \mathrm{Sq}^1$) there are coefficients
+$\mathrm{coeff}\ p \in A_{2^k + 1 - \mathrm{pairDeg}\ p}$ indexed by the \emph{lower} pairs
+$p = (i,j)$ with $j < k$, satisfying
+\[
+  z_2(r) \;=\; z_1(r) + \sum_{p.\mathrm{snd} < k} \mathrm{coeff}(p)\cdot D.Z_p(r)
+  \qquad \text{for all } r.
+\]
+This is the algebraic form of Adams \cite[Lemma 2.2.1]{Adams1960}: the difference of two
+standard cycles $z_{0,k}$ of internal degree $2^k+1$ is a boundary in the bar construction,
+hence a linear combination of the standard cycles of strictly smaller second index.
+
+\subsection{Proof}
+
+\begin{enumerate}
+  \item \textbf{The syzygy datum.} \texttt{Impl.SteenrodMilnor.Main.pairing\_exists} gives a
+        Milnor pairing $P$ with \texttt{MilnorPairingProps} $P$, and
+        \texttt{Impl.SecondaryOps.Chapter4V2.SecOps.Alg.algSyzygy} $S\ \alpha\ P\ hP\ k\ hk$
+        gives a datum $D : \mathrm{SyzygyData}\ S\ \alpha\ k$ together with
+        \texttt{StandardCycles} $D$, i.e.
+        $D.Z_p(j) = \mathrm{Sq}^{2^i}$ for $p = (i,j)$. Crucially $D$ is chosen
+        \emph{before} the pair $(z_1,z_2)$, matching the quantifier order of
+        \texttt{CycleDiffDecomp}.
+  \item \textbf{The difference cycle.} Set $w := z_2.z + z_1.z \in C_1$. Since
+        \texttt{StdCycle} records $\mathrm{FreeHomogDeg}\ z_i.z\ z_i.N$ with $z_i.N = 2^k+1$,
+        both summands are homogeneous of internal degree $2^k+1$, so $w$ is again
+        homogeneous of internal degree $N = 2^k+1$; since $\mathrm{IsMinimalCycle}$ gives
+        $d_1 z_i.z = 0$ and $d_1$ is linear, $d_1 w = 0$.
+  \item \textbf{Cutoff at $k-1$.} Both cycles are cut off at $J = k$, so $w(r) = 0$ for
+        $r > k$. At $r = k$ the top coefficients agree,
+        $w(k) = \mathrm{Sq}^1 + \mathrm{Sq}^1 = 0$ (characteristic $2$). Hence
+        $w$ is supported in $r \le k-1$.
+  \item \textbf{Descending induction.} The chain-level exactness statement
+        (Adams \cite[\S4.2, Lemma 2.2.1]{Adams1960}) is isolated as the lemma
+        \texttt{decompose\_cycle} of
+        \texttt{Impl.SecondaryOps.Chapter4V2.SecOps.AlgMain.Basic}: any cycle $w$ of internal
+        degree $N$ with $d_1 w = 0$ and support in $r \le m$ decomposes as
+        $w = \sum_{p.\mathrm{snd} \le m} \mathrm{coeff}(p)\cdot Z_p$ with
+        $\mathrm{coeff}(p) \in A_{N - \mathrm{pairDeg}\ p}$, provided the $Z_p$ are minimal
+        cycles of internal degree $\mathrm{pairDeg}\ p$ with $Z_p(j) = \mathrm{Sq}^{2^i}$ and
+        cutoff at $j$. The induction step multiplies $w$ by the spanning property
+        \texttt{TopCoefficientSpanning} (\texttt{AlgTop.spanLemma}): the top coefficient
+        $w(m)$ is expanded through $\mathrm{Sq}^{2^i}$ ($i \le m$, $i \neq m-1$), which is
+        exactly the content of exactness of $C_2 \to C_1 \to C_0$ in degree $N$.
+        Applying it with $Z := D.Z$, $N := 2^k+1$ and $m := k-1$ (note
+        $2^{k-1} \le 2^k+1$) yields \texttt{coeff} with
+        $\mathrm{coeff}(p) = 0$ whenever $k-1 < p.\mathrm{snd}$.
+  \item \textbf{Restriction to the lower pairs.} Since every $p : \mathrm{PairIdx}\ k$
+        satisfies $p.\mathrm{snd} \le k$, the vanishing $\mathrm{coeff}(p) = 0$ for
+        $p.\mathrm{snd} \ge k$ collapses the full sum over $\mathrm{PairIdx}\ k$ onto the
+        subtype $\{p \mid p.\mathrm{snd} < k\}$ (\texttt{Finset.sum\_subtype} together with
+        \texttt{Finset.sum\_subset}). The degree bounds are those produced by
+        \texttt{decompose\_cycle} at $N = 2^k + 1$.
+  \item \textbf{Characteristic $2$.} Finally $w(r) = z_2(r) + z_1(r) = s(r)$ is converted into
+        $z_2(r) = z_1(r) + s(r)$ using $x + x = 0$ in the $\mathbb{F}_2$-algebra $A$.
+\end{enumerate}
+
+\subsection{Remarks}
+
+No hypothesis on $S$ or $\alpha$ (\texttt{SteenrodSquaresAxioms},
+\texttt{SteenrodActionProps}) is needed: the syzygy datum \texttt{SyzygyData} and the
+predicate \texttt{StandardCycles} are purely algebraic conditions on the cycles $D.Z_p$ and
+never mention the relation \texttt{RelHolds}. The full \texttt{StdCycle} hypothesis on
+$z_1, z_2$ enters only through $\mathrm{FreeHomogDeg}$, $\mathrm{IsMinimalCycle}$, the
+cutoff at $J = k$ and the normalisation $z\,k = \mathrm{Sq}^1$.
+
+\begin{thebibliography}{9}
+\bibitem[Adams1960]{Adams1960}
+J.~F. Adams,
+\emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math. \textbf{72} (1960), 20--104.
+\end{thebibliography}
