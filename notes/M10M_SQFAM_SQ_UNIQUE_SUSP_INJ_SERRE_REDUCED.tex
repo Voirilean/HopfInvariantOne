@@ -1,0 +1,14 @@
+\section*{Reduced CW Detection for $n$-Connected Spaces}
+
+We prove \texttt{ReducedCWDetectionStatement}: for $n \ge 1$, an $n$-connected space $B$, a basepoint $b_1 \in B$, and any nonzero relative cohomology class $z \in H^q(B, \{b_1\}; \mathbb{Z}_2)$, there exist a finite reduced CW complex $X$ with cells only in dimensions $\ge n + 1$ and a pointed continuous map $f : (X, x_0) \to (B, b_1)$ such that $f^* z \ne 0$ in $H^q(X, \{x_0\}; \mathbb{Z}_2)$.
+
+\begin{enumerate}
+\item \textbf{Relative cycle extraction (\texttt{CycleExtract.lean}).} Since $B$ is path-connected, $H^0(B, \{b_1\}; \mathbb{Z}_2) = 0$, so $q = m + 1$. Using $\mathbb{Z}_2$-linear duality on the relative singular chain/cochain spaces, any relative cocycle $\varphi$ not in $\operatorname{im}\delta_{\mathrm{rel}}$ evaluates nontrivially on a finite relative $\mathbb{Z}_2$-cycle $S$ of $(m+1)$-simplices in $B$.
+\item \textbf{Simplex-ball and prism-horn geometry (\texttt{SimplexBall.lean}, \texttt{PrismHornGeom.lean}, \texttt{BoundaryGlue.lean}).} We construct explicit homeomorphisms $\Delta^{p+1} \simeq D^{p+1}$ and $D^d \times I \simeq D^{d+1}$ tracking boundaries, a continuous retraction of $D^{p+1} \times I$ onto the horn $(D^{p+1} \times \{0\}) \cup (S^p \times I)$, and finite closed-cover gluing maps for $\partial \Delta^{p+1}$, $\partial(\Delta^{p+1} \times I)$, and the horn.
+\item \textbf{Inductive skeleton killing and cell attachment (\texttt{SkeletonKill.lean}).} Closing $S$ under all faces yields a finite face-closed family $F$. By induction on $k \le m + 1$:
+\begin{itemize}
+\item For $k \le n$, we keep $X = \{*\}$ and $f \equiv b_1$, contracting all $0$-simplices by path-connectedness and extending over $\Delta^{p+1} \times I$ from $\partial(\Delta^{p+1} \times I) \simeq S^{p+1}$ using $n$-connectedness of $B$.
+\item For $k = p + 1 > n$, we iterate over each simplex $\sigma \in F_{p+1}$ not landing in $\{b_1\}$, glue its lifted boundary to an attaching map $g_\sigma : S^p \to X$, form $X' = X \cup_{g_\sigma} D^{p+1}$, and extend $f$ and the homotopy $H_\sigma$ via the horn retraction.
+\end{itemize}
+\item \textbf{Prism chain homotopy (\texttt{PrismChain.lean}, \texttt{Basic.lean}).} Evaluating $\varphi$ on the standard Eilenberg--Zilber prism subdivision of $H_\sigma$ gives $\sum_{\sigma \in S} \varphi(f \circ \alpha(\sigma)) = \sum_{\sigma \in S} \varphi(\sigma) \ne 0$, which rules out $f^*\varphi = \delta_{\mathrm{rel}}\psi$ and hence proves $f^* z \ne 0$.
+\end{enumerate}
