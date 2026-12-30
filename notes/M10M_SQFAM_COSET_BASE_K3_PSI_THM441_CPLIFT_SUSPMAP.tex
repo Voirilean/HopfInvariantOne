@@ -1,0 +1,15 @@
+\section{Suspended Eilenberg--MacLane Realization Map}
+
+\subsection{Target Statement}
+For any topological space $X$ and cohomology class $u \in H^2(X; \mathbb{Z}_2)$, construct a continuous map
+$f_3 : \Sigma|\mathrm{Sing}(X)| \to K(\mathbb{Z}_2, 3)$ sending both suspension poles to $\mathrm{emBasepoint}\,3$ and satisfying
+\[
+  f_3^*(\iota_3) = \sigma(\mathrm{counit}^*\,u).
+\]
+
+\subsection{Construction and Proof}
+\begin{enumerate}
+  \item By \texttt{rep\_by\_simpMap}, represent $u$ by a simplicial map $\varphi : \mathrm{Sing}(X) \to K(\mathbb{Z}_2, 2)$ with $\varphi^*(\iota_2^{\mathrm{simp}}) = u$. Set $g = |\varphi| : |\mathrm{Sing}(X)| \to K(\mathbb{Z}_2, 2)$. By naturality and bijectivity of $\eta^*$, $g^*(\iota_2) = \mathrm{counit}^*(u)$.
+  \item Define $f_3 = \mathrm{suspEps}_2 \circ \Sigma g : \Sigma|\mathrm{Sing}(X)| \to K(\mathbb{Z}_2, 3)$. Both poles map to $\mathrm{emBasepoint}\,3$ directly from the definition of $\mathrm{suspEps}_2$.
+  \item Since $\mathrm{suspEps}_2^*(\iota_3) \neq 0$ and $H^2(K(\mathbb{Z}_2, 2); \mathbb{Z}_2) = \{0, \iota_2\}$, we have $\mathrm{suspEps}_2^*(\iota_3) = \sigma(\iota_2)$. Naturality of $\sigma$ yields $f_3^*(\iota_3) = (\Sigma g)^*(\sigma(\iota_2)) = \sigma(g^*(\iota_2)) = \sigma(\mathrm{counit}^*\,u)$.
+\end{enumerate}
