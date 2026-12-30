@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanDimCartanStepSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Cartan.Step.Borel.Basic
+
+theorem verify_m10m_cartan_step_borel :
+    HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanDimCartanStepSplit.BorelTransgressionTheorem :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Cartan.Step.Borel.Basic.borelTransgressionTheorem

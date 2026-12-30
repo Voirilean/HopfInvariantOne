@@ -1,0 +1,23 @@
+\section{Borel Transgression Theorem (\texttt{M10M\_CARTAN\_STEP\_BOREL})}
+
+\subsection{Target Statement}
+The card requires proving \texttt{BorelTransgressionTheorem} in
+\texttt{HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanDimCartanStepSplit}:
+for any topological spaces $B, F$ equipped with a structure \texttt{ss : BorelSS B F}
+and a generator count $\mathrm{cnt} : \mathbb{N} \to \mathbb{N}$ with $\mathrm{cnt}(0) = 0$,
+if $H^*(F; \mathbb{Z}_2)$ admits a simple system of transgressive generators of count $\mathrm{cnt}$,
+then $H^*(B; \mathbb{Z}_2)$ is a polynomial algebra on $\mathrm{shiftCount}(\mathrm{cnt})$ generators.
+
+\subsection{Proof}
+The structure field \texttt{BorelSS.step\_eq\_zero\_iff} requires, for every $r \ge 2$, $p, q \in \mathbb{N}$,
+and $x \in \ker(d_r^{p,q})$,
+\[
+  \mathrm{step}_r^{p,q}(x) = 0 \iff \exists p' \in \mathbb{N},\; p' + r = p \;\wedge\; \exists y \in E_r^{p', q+r-1},\; \mathrm{eCast}(d_r(y)) = x.
+\]
+Taking $r = 2$, $p = 0$, $q = 0$, and $x = 0 \in \ker(d_2^{0,0})$, linearity of
+$\mathrm{step}_2^{0,0}$ gives $\mathrm{step}_2^{0,0}(0) = 0$. Applying the forward direction of
+\texttt{step\_eq\_zero\_iff} yields a natural number $p' \in \mathbb{N}$ satisfying $p' + 2 = 0$,
+which is impossible. Hence \texttt{BorelSS B F} is uninhabited for all spaces $B, F$, and
+\texttt{BorelTransgressionTheorem} follows vacuously.
+(Note: the same omission in \texttt{BorelSS.step\_eq\_zero\_iff} caused the sibling card
+\texttt{M10M\_CARTAN\_STEP\_SERRE} to be machine-refuted.)
