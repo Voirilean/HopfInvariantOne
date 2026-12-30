@@ -1,0 +1,9 @@
+\section{Reduction for \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE}}
+
+We decompose \texttt{PathFibrationTransgressionInj} into three independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_REDUCED}: Every nonzero class $z \in H^q(B, \{b_1\}; \mathbb{Z}_2)$ for an $n$-connected space $B$ ($n \ge 1$) is detected by a pointed continuous map $f : (X, x_0) \to (B, b_1)$ from a finite reduced CW complex $X$ with cells only in dimensions $\ge n + 1$.
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_FIBER}: For an $n$-connected space $B$ ($n \ge 1$) and any $b_0, b_1 \in B$, the path fiber $\Omega_{b_0, b_1} B = \mathrm{PathFiber}\,B\,b_0\,b_1$ is $(n - 1)$-connected.
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL}: Pulling back the path fibration $P_{b_0} B \to B$ along $f : X \to B$ over any finite reduced CW complex $X$ (cells in dimensions $\ge n + 1$), the projection $(f^* P_{b_0} B, \Omega_{b_0, f(x_0)} B) \to (X, \{x_0\})$ induces an injection on $H^q(-; \mathbb{Z}_2)$ for $q \le 2n + 1$.
+\end{enumerate}
+By naturality of the commuting pullback square $(f^* P_{b_0} B, \Omega) \to (P_{b_0} B, \Omega) \to (B, \{b_1\})$ and $(f^* P_{b_0} B, \Omega) \to (X, \{x_0\}) \to (B, \{b_1\})$, these three statements immediately imply injectivity of $\mathrm{pathEval}^*$ on $H^q(B, \{b_1\}; \mathbb{Z}_2)$ for all $q \le 2n + 1$.
