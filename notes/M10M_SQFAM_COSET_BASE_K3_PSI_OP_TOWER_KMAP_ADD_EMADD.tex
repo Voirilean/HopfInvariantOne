@@ -1,0 +1,7 @@
+\section{H-Space Addition on $K(\mathbb{Z}_2, q)$ (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_KMAP\_ADD\_EMADD})}
+
+Since $\mathrm{emSimpSet}(q)$ is levelwise finite, its geometric realization $K(\mathbb{Z}_2, q) = |\mathrm{emSimpSet}(q)|$ is a Hausdorff countable colimit of compact skeleta $\mathrm{sk}_L$. By the Whitehead--Milnor product theorem for countable colimits of compact Hausdorff spaces (\texttt{ProdHomeo.lean}), the canonical map
+\[
+  |\mathrm{emSimpSet}(q) \times \mathrm{emSimpSet}(q)| \xrightarrow{\;\sim\;} K(\mathbb{Z}_2, q) \times K(\mathbb{Z}_2, q)
+\]
+is a homeomorphism. Composing its inverse with the geometric realization of pointwise cocycle addition $(c_1, c_2) \mapsto c_1 + c_2$ yields a continuous map $\mu_q : K(\mathbb{Z}_2, q) \times K(\mathbb{Z}_2, q) \to K(\mathbb{Z}_2, q)$. Naturality and bijectivity of $\mathrm{geomRealUnitCohom}$ then reduce $\mu_q^*(\iota_q) = \mathrm{pr}_1^*(\iota_q) + \mathrm{pr}_2^*(\iota_q)$ to a definitional identity on tautological simplicial $q$-cocycles.
