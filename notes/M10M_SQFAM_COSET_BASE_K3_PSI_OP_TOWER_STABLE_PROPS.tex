@@ -1,0 +1,9 @@
+\section{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_STABLE\_PROPS}
+
+We reduce `StablePhiK2Props` (stable-range lift uniqueness and additivity modulo indeterminacy for a `k = 2` standard cycle `d₂` and `m ≥ 6`) to two independent subgoals:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_KUNNETH}: mod-2 cohomology splitting on $E_m \times F_m$ and $E_m \times E_m$ in degree $m + (d_2.N - 1)$ for $m \ge 6$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_FIBER\_ACTION}: existence of the principal fiber action $\mathrm{act}: E_m \times F_m \to E_m$ with the standard cohomology restrictions and CW-approximation difference factorization on $|\mathrm{Sing}(Y)|$.
+\end{enumerate}
+
+Given these two inputs, lift uniqueness follows by pulling back $\varphi$ along $\mathrm{act} \circ \langle g_1 \circ \varepsilon_Y, \delta \rangle$, applying the Künneth splitting on $E_m \times F_m$ and the fiber formula $i^*(\varphi) \in \mathrm{indet}$, and descending along the weak equivalence $\varepsilon_Y : |\mathrm{Sing}(Y)| \to Y$. Additivity then follows by choosing a base-level H-space multiplication $\mu : E_m \times E_m \to E_m$ from `T.base_add_exists`, using lift uniqueness on $\mu \circ \mathrm{inl}$ and $\mu \circ \mathrm{inr}$ together with the Künneth splitting on $E_m \times E_m$, and pulling back along $\langle g_1, g_2 \rangle : Y \to E_m \times E_m$.

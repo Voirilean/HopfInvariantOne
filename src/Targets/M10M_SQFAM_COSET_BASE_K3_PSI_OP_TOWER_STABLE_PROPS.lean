@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpTowerSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiExist.Op.Tower.StableProps.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_op_tower_stable_props :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpTowerSplit.StablePhiK2Props :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiExist.Op.Tower.StableProps.Basic.stablePhiK2Props
