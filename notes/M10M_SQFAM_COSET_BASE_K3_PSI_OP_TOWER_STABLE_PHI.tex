@@ -1,0 +1,20 @@
+\section{Stable-Range Universal Classes $\varphi_m$ and Suspension Compatibility ($m \ge 6$)}
+
+\textbf{Target declaration:} \texttt{HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpTowerSplit.StablePhiK2Exists}.
+
+\textbf{Literature alignment:} J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one}, Ann.\ of Math.\ 72 (1960), \S\S3.3--3.6; J.-P.~Serre, \emph{Cohomologie modulo $2$ des complexes d'Eilenberg--MacLane}, Comment.\ Math.\ Helv.\ 27 (1953), Theorem~2.
+
+\subsection{Decomposition}
+For a $k = 2$ standard cycle $d_2$ ($d_2.N = 5$, $d_2.J = 2$) and a geometric two-stage Postnikov tower $T : \mathrm{KMapTowerK2}$, each base $B_m = K(\mathbb{Z}_2, m)$ and fiber $F_m = \Omega(\prod_{r=0}^2 K(\mathbb{Z}_2, m + 2^r))$ is $(m-1)$-connected. For $m \ge 6$, $m + 5 \le 2m - 1$, so the Serre exact sequence
+\[
+  H^{m+4}(B_m; \mathbb{Z}_2) \xrightarrow{p_m^*} H^{m+4}(E_m; \mathbb{Z}_2) \xrightarrow{i_m^*} H^{m+4}(F_m; \mathbb{Z}_2) \xrightarrow{\tau} H^{m+5}(B_m; \mathbb{Z}_2)
+\]
+is exact. We decompose \texttt{StablePhiK2Exists} into three independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_PHI\_LIFT} (\texttt{StableSerreLiftK2}): for each $m \ge 6$, the universal fiber cycle $\sum_{r=0}^2 (d_2.z_r)\cdot\mathrm{loopClass}_r$ transgresses to $\sum_{r=0}^2 (d_2.z_r)\mathrm{Sq}^{2^r}(\iota_m) = 0$ by $d_2.\mathrm{hrel}$, hence lifts to $\varphi_m \in H^{m+4}(E_m; \mathbb{Z}_2)$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_PHI\_EXACT} (\texttt{StableSerreKerSubImK2}): exactness at $E_m$, $\ker(i_m^*) \subseteq \operatorname{im}(p_m^*)$ in degree $m + 4$ for $m \ge 6$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_PHI\_EMDEG4} (\texttt{StableEMDeg4Span}): by Serre (1953), Theorem~2, $H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$ is spanned over $\mathbb{Z}_2$ by $\mathrm{Sq}^4 \iota_m$ and $\mathrm{Sq}^3\mathrm{Sq}^1 \iota_m$ for $m \ge 6$.
+\end{enumerate}
+
+\subsection{Reduction Proof}
+Since $k_m \circ p_m$ is nullhomotopic, $p_m^*(\mathrm{Sq}^{2^r}\iota_m) = 0$ for $r \in \{0, 1, 2\}$, so by \texttt{StableEMDeg4Span} the map $p_m^* : H^{m+4}(B_m; \mathbb{Z}_2) \to H^{m+4}(E_m; \mathbb{Z}_2)$ vanishes identically. Combined with \texttt{StableSerreKerSubImK2}, $i_m^*$ is injective in degree $m+4$. For the suspension defect $\delta_m = (\mathrm{suspE}_m)^*\varphi_{m+1} - \sigma(\varphi_m)$, compatibility of $\mathrm{suspE}_m$, $\mathrm{suspF}_m$, and $\sigma$ with $\alpha$ shows $(\Sigma i_m)^*\delta_m = 0$; desuspending and applying injectivity of $i_m^*$ yields $\delta_m = 0 \in \mathrm{indeterminacy}$.
