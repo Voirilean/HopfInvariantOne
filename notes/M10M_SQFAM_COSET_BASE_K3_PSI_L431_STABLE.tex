@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Adams \S 4.3 Lemma 4.3.1: Stable Postnikov Relation Modulo Indeterminacy}
+
+We reduce \texttt{Lemma431StableRelation} into three independent, parallel sub-lemmas
+specified in \texttt{SecOpsCosetBaseK3PsiLemma431StableSplit.lean}:
+\begin{enumerate}
+  \item \textbf{Universal Postnikov Map} (\texttt{Lemma431StableMap}):
+  Construct $f : E_{\Psi,14} \to E_{d_2,20}$ covering $\operatorname{Sq}^4 \operatorname{Sq}^2(\iota_{14})$
+  such that $\mathrm{incl}^*(f^*(\varphi_{d_2,20})) = \sum_{i=0}^2 \rho_{4,2,i}\cdot v_i$ in $H^{24}(F_{\Psi,14})$.
+  \item \textbf{Serre Lifts and Primary Factorization} (\texttt{Lemma431StableSerre}):
+  Construct $\theta_0 \in H^{15}(E_{\Psi,14})$, $\theta_1 \in H^{17}(E_{\Psi,14})$,
+  $\theta_2 \in H^{23}(E_{\Psi,14})$ restricting to $\operatorname{Sq}^1 v_0$,
+  $\operatorname{Sq}^1 v_1$, $\operatorname{Sq}^7 v_1 + \operatorname{Sq}^6 v_2$,
+  and show $\ker(\mathrm{incl}^* : H^{24}(E_{\Psi,14}) \to H^{24}(F_{\Psi,14}))
+  \subseteq \{\mathrm{proj}^*(c \cdot \iota_{14}) \mid c \in \mathcal{A}_{10}\}$.
+  \item \textbf{CW-Approximation Lift} (\texttt{Lemma431StableLift}):
+  For any space $X$ and $u \in H^2(X)$ in the domain of $\Psi$, lift $\varepsilon^*(\Sigma^{12} u)$
+  to $g : |\mathrm{Sing}(\Sigma^{12} X)| \to E_{\Psi,14}$.
+\end{enumerate}
+
+\paragraph{Reduction.}
+Set $D := f^*(\varphi_{d_2,20}) - \operatorname{Sq}^6(\varphi_{\Psi,14}) - b_0\theta_0 - b_1\theta_1 - b_2\theta_2 \in H^{24}(E_{\Psi,14})$.
+By the algebraic decomposition of $\rho_{4,2}$, $\mathrm{incl}^*(D) = 0$, so
+$D = \mathrm{proj}^*(c \cdot \iota_{14})$ for some $c \in \mathcal{A}_{10}$.
+Pulling back along $g$ kills $\theta_0,\theta_1,\theta_2$ (by vanishing of odd cohomology of $X$, hence of $|\mathrm{Sing}(\Sigma^{12} X)|$)
+and kills $c \cdot \varepsilon^*(\Sigma^{12} u)$ (since Adem relations and instability force $\mathcal{A}_{10} \cdot u = 0$ on $X$).
+Thus $(f \circ g)^*(\varphi_{d_2,20}) = \operatorname{Sq}^6(g^*(\varphi_{\Psi,14}))$.
+Combining universal compatibility, naturality along $\varepsilon$, and $12$-fold suspension stability
+yields the desired relation modulo $\mathrm{Indet}(\Phi_{d_2}) + \operatorname{Sq}^6(\mathrm{Indet}(\Psi))$ in $H^{12}(X)$.
+\end{document}
