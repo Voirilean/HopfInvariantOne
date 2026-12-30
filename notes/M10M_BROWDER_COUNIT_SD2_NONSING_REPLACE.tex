@@ -1,0 +1,12 @@
+\section{Non-singular finite simplicial set replacement (\texttt{M10M\_BROWDER\_COUNIT\_SD2\_NONSING\_REPLACE})}
+
+Given a finite simplicial set $A$, we construct a finite non-singular simplicial set $B$, a continuous map $b : |A| \to |B|$, and a simplicial map $d : B \to A$ such that $|d| \circ b \simeq \mathrm{id}_{|A|}$.
+
+\subsection{Decomposition via fat geometric realization}
+Let $\|A\|$ (\texttt{FatReal A}) be the fat geometric realization of $A$, obtained by gluing only along injective order-preserving maps $\alpha : [m] \hookrightarrow [n]$, with canonical projection $p_A : \|A\| \to |A|$ (\texttt{fatRealProj A}). Let $N(\Delta_+ \downarrow A)$ (\texttt{fatBarySimpSet A}) be the nerve of the category of simplices of $A$ with injective morphisms, equipped with the last-vertex simplicial map $d_A : N(\Delta_+ \downarrow A) \to A$ (\texttt{fatBaryLastVertex A}).
+
+The reduction proves directly in \texttt{Basic.lean} and \texttt{FinSub.lean} that:
+\begin{enumerate}
+  \item $N(\Delta_+ \downarrow A)$ is non-singular: any two vertices of a simplex with equal underlying simplex dimensions force an adjacent identity morphism and hence degeneracy.
+  \item Given $s : |A| \to \|A\|$ with $p_A \circ s \simeq \mathrm{id}_{|A|}$ (\texttt{M10M\_BROWDER\_NONSING\_FAT\_SECTION}) and $e : \|A\| \to |N(\Delta_+ \downarrow A)|$ with $|d_A| \circ e \simeq p_A$ (\texttt{M10M\_BROWDER\_NONSING\_FAT\_BARY}), the compact image of $e \circ s$ factors through a finite simplicial subset $B \subseteq N(\Delta_+ \downarrow A)$ whose inclusion preserves non-degeneracy, making $B$ finite and non-singular with $|d_A|_B| \circ g_B \simeq \mathrm{id}_{|A|}$.
+\end{enumerate}
