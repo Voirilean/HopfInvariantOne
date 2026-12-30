@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanLift.Pin.Basic
+
+theorem verify_m10m_sqfam_coset_cartan_lift_pin :
+    HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit.SphereNullhomotopicInEM :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanLift.Pin.Basic.sphereNullhomotopicInEM

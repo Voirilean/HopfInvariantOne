@@ -1,0 +1,9 @@
+\section*{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_PIN: Nullhomotopy of Maps $S^q \to K(\mathbb{Z}_2, q)$ Inducing $0$ on $H^q$}
+
+We prove \texttt{SphereNullhomotopicInEM}: for every $q \ge 1$, every fundamental class $\iota_q \in H^q(|{\mathrm{emSimpSet}}\,q|; \mathbb{Z}_2)$ satisfying $\eta^*(\iota_q) = \tau_q$, and every continuous map $f : S^q \to |{\mathrm{emSimpSet}}\,q|$ with $f^*(\iota_q) = 0$, $f$ is homotopic to the constant basepoint map.
+
+\paragraph{Proof Structure.}
+\begin{enumerate}
+  \item In \texttt{FundNonzero.lean}, we evaluate any singular cocycle $c$ representing $\iota_q$ on the characteristic $q$-simplex $\mathrm{stdSimplexToSphere}\,q$ and on the constant south-pole $q$-simplex. Since $u_q \circ \mathrm{stdSimplexToSphere}\,q$ is the fundamental non-degenerate $q$-simplex $\mathrm{oneEMSimplex}\,q$ while all boundary faces map to the south pole, subtracting the two evaluations in $\mathbb{Z}_2$ yields $1 = 0$ if $u_q^*(\iota_q) = 0$. Hence $u_q^*(\iota_q) \neq 0$.
+  \item By \texttt{emSpacePiNCellApprox}, $f \simeq u_q \circ \varphi$ for some $\varphi : S^q \to S^q$. By \texttt{emSpacePiNDegModTwo}, $u_q \circ \varphi$ is homotopic either to the constant basepoint map or to $u_q$. The latter contradicts $f^*(\iota_q) = 0$ since $u_q^*(\iota_q) \neq 0$ by homotopy invariance; path-connectedness of $|{\mathrm{emSimpSet}}\,q|$ then aligns the basepoint with \texttt{SecOpsCosetModelSplit.emBasepoint}.
+\end{enumerate}
