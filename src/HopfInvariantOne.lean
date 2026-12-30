@@ -428,6 +428,7 @@ import HopfInvariantOne.Specs.SecOpsCanonicalModel
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiEvalSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiExistSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpSplit
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23Split
 import HopfInvariantOne.Specs.SecOpsCosetModelSplit
