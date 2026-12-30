@@ -179,6 +179,7 @@ import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamCycle.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamDiff.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CartanInduction
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceCartan.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceSqInd.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.PowEval
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOpExistPowK3.Pack
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepCur.Basic
