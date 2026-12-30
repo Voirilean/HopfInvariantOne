@@ -1,0 +1,22 @@
+\section{Base Case $n = 1$: $H^*(K(\mathbb{Z}/2, 1); \mathbb{Z}/2) \cong \mathbb{Z}/2[\iota_1]$}
+
+We prove \texttt{EMSpace1CartanPoly} (\texttt{IsCartanPolyRing 1}) in three steps:
+\begin{enumerate}
+  \item \textbf{Uniqueness of non-degenerate $k$-simplices in $\mathrm{emSimpSet}\,1$}:
+        any normalized $1$-cocycle $c \in \mathrm{EMCocycle}\,1\,k$ that vanishes on some
+        adjacent edge $(p, p+1)$ factors through the degeneracy $\sigma_p$. Hence every
+        non-degenerate $k$-simplex satisfies $c(a, b) = (b - a \bmod 2)$, so there is at
+        most one non-degenerate $k$-simplex in $\mathrm{emSimpSet}\,1$. Via
+        \texttt{normSimpCohomIso} and \texttt{geomRealCohomIso},
+        $H^k(\mathrm{emSpace}\,1; \mathbb{Z}/2)$ has at most one nonzero element.
+  \item \textbf{Non-vanishing of cup powers}:
+        pulling back along a classifying simplicial map
+        $\mathrm{Sing}(\mathbb{R}P^\infty) \to \mathrm{emSimpSet}\,1$ (from
+        \texttt{emSimpCohoAndNorm}) for the degree-$1$ generator of $\mathbb{R}P^\infty$
+        (from \texttt{rpInfRing}) and using naturality of the cup product shows
+        $\iota_1^{\smile k} \neq 0$ for all $k \ge 0$.
+  \item \textbf{Polynomial basis}:
+        since $\mathrm{CartanMonomial}\,1\,k$ has a unique element $m_k$ evaluating to
+        $\iota_1^{\smile k} \neq 0$, the evaluation map
+        $\mathrm{evalCartanPoly}\,g\,k$ is a $\mathbb{Z}/2$-linear bijection for every $k$.
+\end{enumerate}
