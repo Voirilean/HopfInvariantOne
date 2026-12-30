@@ -1,0 +1,27 @@
+\section*{Faithfulness of the $A_{10}$-action on $\iota_{14} \in H^{14}(K(\mathbb{Z}_2, 14); \mathbb{Z}_2)$}
+
+\subsection*{Goal}
+We prove \texttt{Lemma431EMActionInj}: for any Steenrod square family $S$ satisfying \texttt{SteenrodSquaresAxioms S}, any compatible graded left action $\alpha$ of the mod $2$ Steenrod algebra $A$, and any fundamental class family $\iota$ on $K(\mathbb{Z}_2, n)$,
+\[
+  c \cdot \iota_{14} = 0 \implies c = 0 \qquad \text{for all } c \in A_{10}.
+\]
+
+\subsection*{Architecture}
+\begin{enumerate}
+  \item \textbf{Trivariate K\"unneth independence (\texttt{ActInj/CrossIndep.lean}):}
+  Using the K\"unneth isomorphism for mod $2$ singular cohomology of finite products of $\mathbb{R}P^\infty$ together with $\mathrm{finrank}_{\mathbb{Z}_2} H^k(\mathbb{R}P^\infty; \mathbb{Z}_2) = 1$ and $x^k \neq 0$, we show that the cross-product map
+  \[
+    \mathrm{eval3}(\mathbb{R}P^\infty, n, P) = \sum_{1 \le a,\, 1 \le b,\, a + b < n} P(a, b)\,(x_1^a \times x_2^b \times x_3^{n-a-b}) \in H^n((\mathbb{R}P^\infty)^3; \mathbb{Z}_2)
+  \]
+  is injective on strictly positive exponent triples $(a, b, n - a - b)$.
+
+  \item \textbf{Symbolic Steenrod evaluation (\texttt{ActInj/SqEval.lean}):}
+  Via the Cartan formula, naturality, and $\mathrm{Sq}^k(x^t) = \binom{t}{k} x^{t+k}$, we implement a computable list evaluator \texttt{sq3Seq} for the left action of any monomial $\mathrm{Sq}^I$ on trivariate monomials and prove soundness against $\alpha.\mathrm{act}$.
+
+  \item \textbf{Triangular separation in degree $10$ (\texttt{ActInj/Basic.lean}):}
+  By \texttt{steenrod\_admissible\_span}, $A_{10}$ is spanned by the $6$ admissible monomials
+  \[
+    \mathrm{Sq}^{10},\quad \mathrm{Sq}^9\mathrm{Sq}^1,\quad \mathrm{Sq}^8\mathrm{Sq}^2,\quad \mathrm{Sq}^7\mathrm{Sq}^3,\quad \mathrm{Sq}^7\mathrm{Sq}^2\mathrm{Sq}^1,\quad \mathrm{Sq}^6\mathrm{Sq}^3\mathrm{Sq}^1.
+  \]
+  By representability of $H^{14}(-; \mathbb{Z}_2)$ via $K(\mathbb{Z}_2, 14)$ and naturality of $\alpha$, $c \cdot \iota_{14} = 0$ implies $c \cdot u_0 = 0$ for the test class $u_0 = x_1^1 \times x_2^6 \times x_3^7 \in H^{14}((\mathbb{R}P^\infty)^3; \mathbb{Z}_2)$. Extracting the mod $2$ coefficients at the six monomial coordinates $(1,10)$, $(1,6)$, $(8,6)$, $(8,8)$, $(4,6)$, $(4,10)$ yields a unitriangular $6 \times 6$ system over $\mathbb{Z}_2$, forcing all six coefficients—and hence $c$—to vanish.
+\end{enumerate}
