@@ -1,0 +1,10 @@
+\section{CW-Approximation Lift $g_8 \colon |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_8$}
+
+We prove \texttt{Step23PsiLift}: for any $k=2$ universal two-stage Postnikov coset secondary operation $u_2$ and any model $\mathbb{C}P^\infty$, we construct a continuous lift $g_8 \colon |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_8 = \mathrm{hofib}(k_8)$ with $(p \circ g_8)^*(\iota_8) = q^*(y^4)$.
+
+\begin{enumerate}
+  \item Represent $y^4 \in H^8(\mathbb{C}P^\infty; \mathbb{Z}_2)$ on $|\mathrm{Sing}(\mathbb{C}P^\infty)|$ by a continuous map $f \colon |\mathrm{Sing}(\mathbb{C}P^\infty)| \to K(\mathbb{Z}_2, 8)$ via \texttt{emSimpCohoAndNorm} and \texttt{geomRealCohomIso}.
+  \item Verify $\mathrm{Sq}^{2^r}(y^4) = 0$ for all $0 \le r \le d_2.J \le 2$, using $\mathrm{Sq}^1(y^4) = 0$ and $\binom{4}{1} \equiv \binom{4}{2} \equiv 0 \pmod{2}$.
+  \item Conclude that each coordinate $(\mathrm{proj}_r \circ k_8) \circ f$ induces $0$ on $H^{8+2^r}$, hence is homotopic to the constant map at $(k_8(e_0))_r$ via \texttt{emSkelCollapse}, \texttt{emNullOfSkelTriv}, and \texttt{emSpacePathConn}.
+  \item Assemble the coordinate homotopies into $g_8 \colon |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_8$ satisfying $p \circ g_8 = f$.
+\end{enumerate}
