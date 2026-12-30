@@ -1,0 +1,13 @@
+\section{M10M\_SQFAM\_SQ\_UNIQUE: Steenrod--Epstein Uniqueness of Mod 2 Steenrod Squares}
+
+We reduce `SteenrodSquaresUnique` to two independent subgoals in the style of Steenrod--Epstein (1962), Ch.~I--II:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_EM\_EXIST}: existence of a family of mod~2 Eilenberg--MacLane spaces $K(\mathbb{Z}/2, n)$ ($n \ge 1$) with fundamental class $\iota_n \in H^n(K_n; \mathbb{Z}/2)$, CW-approximation representability, homotopy group characterization, and nontrivial suspension-adjoint maps $\varepsilon_n : \Sigma K_n \to K_{n+1}$.
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ}: Serre--Freudenthal injectivity of $\varepsilon_n^* : H^q(K_{n+1}; \mathbb{Z}/2) \to H^q(\Sigma K_n; \mathbb{Z}/2)$ for $q \le 2n+1$.
+\end{enumerate}
+
+Given any $S_1, S_2$ satisfying \texttt{SteenrodSquaresAxioms}, we induct on the cohomological degree $n$:
+for $n \in \{0, 1\}$ and for $k \ge n+1$, uniqueness follows immediately from \texttt{sq\_zero}, \texttt{sq\_degree\_eq\_cup}, and \texttt{sq\_instability}.
+For $n \ge 1$ and $k \le n$ in degree $n+1$, CW-approximation representability reduces $S_1.\mathrm{sq}\ k\ (n+1)\ x = S_2.\mathrm{sq}\ k\ (n+1)\ x$ to the fundamental class $\iota_{n+1} \in H^{n+1}(K_{n+1}; \mathbb{Z}/2)$.
+Since $H^{n+1}(\Sigma K_n; \mathbb{Z}/2) \cong H^n(K_n; \mathbb{Z}/2) = \{0, \iota_n\}$ via \texttt{suspCohomMap\_bijective}, any $\varepsilon_n$ with $\varepsilon_n^*(\iota_{n+1}) \ne 0$ satisfies $\varepsilon_n^*(\iota_{n+1}) = \sigma(\iota_n)$.
+Applying \texttt{suspCohomMap\_sq}, the induction hypothesis at degree $n$, and injectivity of $\varepsilon_n^*$ in degree $n + 1 + k \le 2n + 1$ completes the induction.
