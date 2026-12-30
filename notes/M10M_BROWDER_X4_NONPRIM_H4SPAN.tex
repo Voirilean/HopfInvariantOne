@@ -1,0 +1,9 @@
+\section{Reduction for \texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN}}
+
+We prove \texttt{PsiLoopH4Span} by reducing to two flat, independent child obligations (using the already-completed \texttt{PsiLoopProdKunneth} from \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER\_KER\_KUNNETH}):
+\begin{enumerate}
+  \item \texttt{PsiLoopH4ProdSplit} (\texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN\_SPLIT}): map $\Phi : |\mathrm{Sing}(\Omega E'_2)| \times Y_{4,5} \to \Omega E_3$ inducing a bijection on $H^4(-; \mathbb{Z}_2)$ and mapping $u_2$ to $(u'_2, 0)$.
+  \item \texttt{PsiLoopE2PrimeH4Span} (\texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN\_E2PRIME}): $H^4(\Omega E'_2; \mathbb{Z}_2) = \mathbb{Z}_2\{(u'_2)^2\}$.
+\end{enumerate}
+
+First, $Y_{4,5} = \Omega^2 K(\mathbb{Z}_2, 6) \times \Omega^2 K(\mathbb{Z}_2, 7)$ has $3$-connected factors with $Y_5$ $4$-connected, so $H^4(Y_{4,5}; \mathbb{Z}_2) \cong H^4(\Omega^2 K(\mathbb{Z}_2, 6); \mathbb{Z}_2) \cong H^6(K(\mathbb{Z}_2, 6); \mathbb{Z}_2) = \mathbb{Z}_2\{e_4\}$. Next, if $(\Phi \circ \mathrm{inr})^*(z) = 0$ in $H^4(\Omega E_3; \mathbb{Z}_2)$, then the degree-$4$ K\"unneth splitting together with the counit isomorphism and \texttt{PsiLoopE2PrimeH4Span} forces $z \in \mathbb{Z}_2\{u_2^2\}$. Applying this to $x_4$ (whose restriction along $\Omega i_3$ is $e_4 \neq 0$, whereas $(\Omega i_3)^*(u_2) = 0$) yields $(\Phi \circ \mathrm{inr})^*(x_4) = e_4$. Finally, for any $w \in H^4(\Omega E_3; \mathbb{Z}_2)$, subtracting $b \cdot x_4$ kills the $Y_{4,5}$-component, leaving $w + b \cdot x_4 = a \cdot u_2^2$.
