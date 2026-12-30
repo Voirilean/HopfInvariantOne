@@ -1,0 +1,20 @@
+\section{Card \texttt{M10M\_SYS\_VAL\_FAMOP\_EXIST\_POW\_K3\_PACK}: Power Formula Implies Base Value and Cartan-Power Formula}
+
+\subsection{Target Declaration}
+\begin{itemize}
+  \item \textbf{Module}: \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOpExistPowK3.Pack}
+  \item \textbf{Theorem}: \texttt{k3PowToBaseCartan}
+  \item \textbf{Reference}: J.~F.~Adams, \emph{On the Non-Existence of Elements of Hopf Invariant One}, Ann.\ of Math.\ \textbf{72} (1960), \S 4.5 (Theorem 4.5.1) and \S 3.9 (Theorem 3.9.4).
+\end{itemize}
+
+\subsection{Statement and Proof Outline}
+For any mod $2$ Steenrod square operations $S$ satisfying \texttt{SteenrodSquaresAxioms S}, Steenrod action $\alpha$ satisfying \texttt{SteenrodActionProps S $\alpha$}, suspension structure $\sigma$ satisfying \texttt{SuspensionPropsV3 S $\sigma$}, integer $k \ge 3$, standard cycle $d : \texttt{StdCycle S }\alpha\ k$, and secondary cohomology operation $\mathrm{op} : \texttt{SecondaryOp S }\alpha\ \sigma\ d.z\ d.N\ d.hN\ d.J$, the full power formula on $\mathbb{C}P^\infty$
+\[
+  \mathrm{op}(y^{2^k t}) = t \cdot y^{2^k t + 2^{k-1}} \pmod{2} \qquad (t \ge 1)
+\]
+(\texttt{PowFormula}) implies both:
+\begin{enumerate}
+  \item \texttt{BaseValue}: the $t = 1$ instance $\mathrm{op}(y^{2^k}) = y^{2^k + 2^{k-1}}$ (transported along $2^k \cdot 1 = 2^k$); and
+  \item \texttt{CartanPow}: the Cartan-power formula $\mathrm{op}(y^{2^k(t+1)}) = \mathrm{op}(y^{2^k t}) \smile y^{2^k} + y^{2^k t} \smile \mathrm{op}(y^{2^k})$ for all $t \ge 1$, obtained by substituting the instances of \texttt{PowFormula} at $t$, $1$, and $t+1$ together with the cup-power multiplication law $y^a \smile y^b = y^{a+b}$ and $(t : \mathbb{Z}_2) + 1 = (t + 1 : \mathbb{Z}_2)$.
+\end{enumerate}
+This card re-exports the existing mainline proof \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceCartan.Basic.powFormulaImply} as an independent contract.
