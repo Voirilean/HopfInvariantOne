@@ -1,0 +1,8 @@
+\section{Uniqueness of $(S, \sigma)$ (\texttt{M10M\_SQFAM\_SQ\_SUSP\_UNIQUE})}
+
+We factor \texttt{SteenrodSqSuspUnique} into two independent obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE}: Steenrod--Epstein uniqueness of the mod 2 Steenrod squares $S$ under \texttt{SteenrodSquaresAxioms} ($S_1 = S_2$).
+  \item \texttt{M10M\_SQFAM\_SUSP\_UNIQUE}: pointwise uniqueness of the natural mod 2 suspension isomorphism $\sigma$ under \texttt{SuspensionPropsV3}.
+\end{enumerate}
+Once $h_S : S_1 = S_2$ is established, substituting $h_S$ places $\sigma_1$ and $\sigma_2$ in the same type \texttt{SuspensionStructure $S_1$}, where pointwise equality of linear equivalences yields $\sigma_1 = \sigma_2$ and hence $\mathrm{HEq}\;\sigma_1\;\sigma_2$.
