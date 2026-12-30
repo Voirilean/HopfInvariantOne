@@ -1,0 +1,24 @@
+\section{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE\_LIFT}
+
+\subsection{Goal}
+Prove \texttt{Lemma431StableLift}: for any $u \in H^2(X;\mathbb{Z}_2)$ satisfying
+$\mathrm{Sq}^1 u = \mathrm{Sq}^3 u = \mathrm{Sq}^4 u = 0$, the 12-fold suspension
+$\Sigma^{12} u \in H^{14}(\Sigma^{12} X;\mathbb{Z}_2)$ lifts along the CW-approximation
+$|\mathrm{Sing}(\Sigma^{12} X)| \to \Sigma^{12} X$ to a continuous map
+$g : |\mathrm{Sing}(\Sigma^{12} X)| \to E_{\Psi,14} = \mathrm{hofib}(U.\mathrm{kMap})$
+with $(p \circ g)^*(\iota_{14}) = \varepsilon^*(\Sigma^{12} u)$.
+
+\subsection{Proof Summary}
+\begin{enumerate}
+  \item Represent $\Sigma^{12} u$ on $|\mathrm{Sing}(\Sigma^{12} X)|$ by a map
+        $f : |\mathrm{Sing}(\Sigma^{12} X)| \to K(\mathbb{Z}_2, 14)$ via
+        \texttt{emSimpCohoAndNorm} and \texttt{geomRealCohomIso}.
+  \item By iterated suspension commutativity of Steenrod squares (\texttt{iterSuspEquiv\_sq}),
+        $\mathrm{Sq}^{d_i}(\Sigma^{12} u) = 0$ for each $d_i \in \{1, 3, 4\}$.
+  \item Hence each coordinate map $(\mathrm{proj}_i \circ U.\mathrm{kMap}) \circ f$ induces
+        $0$ on $H^{14+d_i}$. Applying \texttt{emSkelCollapse}, \texttt{emNullOfSkelTriv}, and
+        \texttt{emSpacePathConn} produces a homotopy from the constant map at
+        $U.\mathrm{kMap}(b_{14})_i$ to $(\mathrm{proj}_i \circ U.\mathrm{kMap}) \circ f$.
+  \item Assembling the three coordinate homotopies yields the desired continuous lift $g$ into
+        the homotopy fiber $E_{\Psi,14}$.
+\end{enumerate}

@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiLemma431StableSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Lemma431.Stable.Lift.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_l431_stable_lift :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiLemma431StableSplit.Lemma431StableLift :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Lemma431.Stable.Lift.Basic.lemma431StableLift
