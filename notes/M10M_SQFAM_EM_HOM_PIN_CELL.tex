@@ -1,0 +1,17 @@
+\section{Cellular Approximation of $S^n \to |\mathrm{emSimpSet}(n)|$ (\texttt{M10M\_SQFAM\_EM\_HOM\_PIN\_CELL})}
+
+\subsection{Goal}
+Prove \texttt{EMSpacePiNCellApproxStatement}: for every $n \ge 1$ and continuous map
+$f : S^n \to |\mathrm{emSimpSet}(n)|$, there exists a continuous self-map
+$\varphi : S^n \to S^n$ such that $f$ is homotopic to $\mathrm{emFundSphereMap}_n \circ \varphi$.
+
+\subsection{Proof Outline}
+The formalization is split into two modular files under \texttt{Homotopy/PiNIso/CellApprox/}:
+
+\begin{enumerate}
+  \item \textbf{Skeletal pushdown (\texttt{SkelPush.lean}).}
+  Since $S^n$ is compact, $\mathrm{range}(f)$ lies in a finite skeleton $\mathrm{sk}_K(\mathrm{emSimpSet}(n))$ by \texttt{geomRealCompactSkel}. For every $k > n$, $\mathrm{emSimpSet}(n)_k$ is finite, so inducting over the finitely many non-degenerate $k$-simplices using \texttt{geomRealCellTop} and \texttt{sphereSimplexAvoid} (which applies whenever $1 \le n < k$) deforms $f$ off all open $k$-cells down into $\mathrm{sk}_{k-1}$. Iterating from $n + K$ down to $n$ yields a homotopic map $f' : S^n \to |\mathrm{emSimpSet}(n)|$ with $\mathrm{range}(f') \subseteq \mathrm{sk}_n(\mathrm{emSimpSet}(n))$.
+
+  \item \textbf{Identification of the $n$-skeleton and factorization (\texttt{Basic.lean}).}
+  For $d < n$, $\mathrm{EMCocycle}(n, d)$ contains only the zero cocycle, which collapses to $\mathrm{emBasepoint}_n$. For $d = n$, any injective monotone map $[n] \to [n]$ is the identity, so $\mathrm{EMCocycle}(n, n) = \{\mathrm{zeroEMCocycle}_{n,n},\; \mathrm{oneEMSimplex}_n\}$ with $\mathrm{oneEMSimplex}_n$ non-degenerate. Using \texttt{NormalForm} and the properties of \texttt{stdSimplexToSphere}, $\mathrm{emFundSphereMap}_n : S^n \to \mathrm{sk}_n(\mathrm{emSimpSet}(n))$ is a continuous bijection. Using \texttt{geomRealCellTop}, it is also a closed map (closed sets avoiding the south pole lift to compact subsets of $\mathring{\Delta}^n$; closed sets containing the south pole have open complements mapping to open subsets of the open $n$-cell), hence a homeomorphism $e : S^n \simeq_t \mathrm{sk}_n(\mathrm{emSimpSet}(n))$. Setting $\varphi = e^{-1} \circ f'$ gives $\mathrm{emFundSphereMap}_n \circ \varphi = f' \simeq f$.
+\end{enumerate}
