@@ -410,6 +410,7 @@ import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSquaring
 import HopfInvariantOne.Specs.SecOpsCalcV3FamTransferAux
 import HopfInvariantOne.Specs.SecOpsCalcV3Std
 import HopfInvariantOne.Specs.SecOpsCanonicalModel
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiEvalSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiExistSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Split
