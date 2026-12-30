@@ -1,0 +1,20 @@
+\section{Proof of \texttt{M10M\_BROWDER\_KER\_SPLIT\_TRIV}}
+
+We prove \texttt{PsiLoopCounitTriv} in four modular files:
+\begin{enumerate}
+  \item \texttt{Homeo.lean}: constructs the explicit continuous inverse
+  $\Omega E_3 \to \mathrm{hofib}(\psi_{\mathrm{loop}}G)$ of \texttt{psiLoopHofibToLoop},
+  showing it is a homeomorphism and hence induces bijections on mod 2 singular cohomology in all degrees.
+  \item \texttt{PathTriv.lean}: given any nullhomotopy $G : \mathrm{const}\, b_0 \simeq g$,
+  constructs the trivialization $\mathrm{trivForward}\, G : X \times \Omega(K, b_0) \to \mathrm{hofib}(g, b_0)$
+  and proves it is a homotopy equivalence (hence a cohomology isomorphism) via a single explicit
+  three-branch cancellation homotopy $P^{-1} * (P * Q) \simeq Q$ rel endpoints.
+  \item \texttt{NullTriv.lean}: proves that both coordinates of $\psi_{\mathrm{loop}}G \circ \varepsilon$
+  are nullhomotopic via \texttt{psiSuspEMNullHtpy} and Steenrod instability
+  ($\mathrm{Sq}^3 u'_2 = 0$, $\mathrm{Sq}^4 u'_2 = 0$), and pairs them with the homeomorphism
+  $Y_4 \times Y_5 \simeq \Omega(\Omega K(\mathbb{Z}_2,6) \times \Omega K(\mathbb{Z}_2,7))$.
+  \item \texttt{Basic.lean}: selects the canonical 0-cell $x_0 \in |\mathrm{Sing}(\Omega E'_2)|$
+  over the basepoint and verifies all five compatibility conditions with $u_2$, $x_4$
+  (via \texttt{doubleSusp\_swap\_cohomologyMap} and \texttt{loopSuspPrimitive}), and the fiber inclusions
+  (via \texttt{counit\_comp\_singMap} and \texttt{counit\_cohomology\_bijective}).
+\end{enumerate}
