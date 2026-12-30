@@ -1,0 +1,20 @@
+\section{Card \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EM\_ADD}}
+
+We prove \texttt{EMSpaceGroupOp} for the simplicial Eilenberg--MacLane model
+$\mathrm{emSpace}\ m = |\mathrm{emSimpSet}\ m|$ ($m \ge 1$) in two modular files:
+\begin{enumerate}
+  \item \texttt{ProdHomeo.lean}: Establishes the Milnor--Dowker weak product topology
+  property for sequential compact Hausdorff filtrations $\mathrm{skSet}\ S\ M \times \mathrm{skSet}\ T\ M$
+  of levelwise finite simplicial sets $S, T$, using the generalized Tube Lemma and normality
+  of compact Hausdorff spaces. Using \texttt{geomRealSimpProd} and \texttt{isQuotientMap\_prod\_map\_id},
+  this yields a canonical homeomorphism
+  $|S \times T| \cong |S| \times |T|$.
+  \item \texttt{Basic.lean}: Defines the continuous $\mathbb{Z}/2$ H-space addition
+  $\mathrm{emSpaceAdd}\ m : \mathrm{emSpace}\ m \times \mathrm{emSpace}\ m \to \mathrm{emSpace}\ m$
+  by transporting pointwise mod-2 addition of normalized $m$-cocycles across the product
+  homeomorphism. Left unitality and involutive cancellation follow directly from the
+  $\mathbb{Z}/2$ group laws on normalized cocycles, and primitivity
+  $\mathrm{add}^*(\iota_m) = \mathrm{pr}_1^*(\iota_m) + \mathrm{pr}_2^*(\iota_m)$
+  follows by pulling back along the product homeomorphism and applying the simplicial-to-singular
+  cohomology isomorphism \texttt{geomRealCohomIso}.
+\end{enumerate}
