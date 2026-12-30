@@ -1,0 +1,42 @@
+\section{Proof of \texttt{StableEMActInjective}}
+
+We prove that for any Steenrod square operations $S$ satisfying \texttt{SteenrodSquaresAxioms},
+any compatible Steenrod algebra action $\alpha$ (\texttt{SteenrodActionProps}), any system of
+Eilenberg--MacLane fundamental classes $\iota$, and any integers $q \ge 1$ and $m \ge q + 2$,
+the evaluation map
+\[
+  A_q \longrightarrow H^{m+q}(K(\mathbb{Z}_2, m); \mathbb{Z}_2), \qquad a \longmapsto a \cdot \iota_m
+\]
+is injective.
+
+\subsection{Architecture}
+The proof is decomposed into ten focused modules under
+\texttt{EMSpan/Indep/}:
+\begin{enumerate}
+  \item \texttt{CyclePairing.lean}: finite-support singular chains, mod-2 cycle evaluation
+        \texttt{evalCohom}, and existence of a dual cycle detecting any nonzero class in
+        $H^n(X; \mathbb{Z}_2)$.
+  \item \texttt{EZShuffle.lean}: $(p, q)$-shuffles on $\operatorname{Fin}(p+q)$ and
+        Eilenberg--Zilber shuffle simplex maps.
+  \item \texttt{EZPairing.lean}: Alexander--Whitney / Eilenberg--Zilber diagonal pairing
+        on singular chains and the cross-product pairing identity
+        $\langle x \times y, \mathrm{EZ}(c, d) \rangle = \langle x, c \rangle \langle y, d \rangle$.
+  \item \texttt{EZBoundary.lean} \& \texttt{EZCycle.lean}: the Eilenberg--Zilber boundary
+        formula and preservation of cycles ($\mathrm{EZ}(c, d)$ is a cycle whenever $c, d$ are).
+  \item \texttt{EZLeibniz.lean}: the graded Leibniz rule for the singular chain boundary on
+        Eilenberg--Zilber shuffles.
+  \item \texttt{IterProd.lean}: iterated Cartesian products $X^m$, iterated cross-product
+        monomials $u^{e_0} \times \cdots \times u^{e_{m-1}}$, and linear independence of
+        distinct monomials of fixed total degree when all cup powers $u^k$ are nonzero.
+  \item \texttt{SqCupPow.lean}: Cartan formula for $\mathrm{Sq}^k$ on cross products and
+        computation of $\mathrm{Sq}^k(u^{2^i})$ for $u \in H^1(X; \mathbb{Z}_2)$.
+  \item \texttt{MilnorSq.lean}: expansion of $\mathrm{Sq}^k\bigl(\prod_t u^{2^{i_t}}\bigr)$
+        with Milnor pairing coefficients $P\bigl(\prod_t \xi_{r_t}^{2^{i_t}}, \mathrm{Sq}^k\bigr)$.
+  \item \texttt{MilnorAction.lean}: Milnor coproduct on $\prod_t \xi_{r_t}^{2^{i_t}}$ and
+        extension of the action formula to arbitrary homogeneous elements $a \in A_d$.
+  \item \texttt{Basic.lean}: pullback from $K(\mathbb{Z}_2, m)$ to $(\mathbb{R}P^\infty)^m$,
+        extraction of all Milnor pairing coefficients via \texttt{iterMonom\_coeff\_eq\_zero},
+        surjectivity of $\mathrm{milnorMonom}(m, 0, -)$ onto degree-$q$ Milnor monomials for
+        $q \le m$, and non-degeneracy of the Milnor pairing (\texttt{pairing\_bijective}) to
+        conclude $a = 0$.
+\end{enumerate}

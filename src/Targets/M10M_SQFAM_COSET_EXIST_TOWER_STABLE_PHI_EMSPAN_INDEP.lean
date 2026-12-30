@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Indep.Basic
+
+theorem verify_m10m_sqfam_coset_exist_tower_stable_phi_emspan_indep :
+    HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanSplit.StableEMActInjective :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Indep.Basic.stableEMActInjective
