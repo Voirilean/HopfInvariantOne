@@ -1,0 +1,21 @@
+\section*{Stable-Range Serre Exactness on $E''$}
+
+This note documents the proof of
+\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_SERRE\_KER}
+(\texttt{CosetSquaringStableSerreKer}).
+
+For $k \ge 3$, let $m = 3 \cdot 2^{k+1}$ and $q = 5 \cdot 2^{k+1}$.
+The base $B = K(\mathbb{Z}/2, m)$ and target product
+$K = \prod_{j < 2(k+1)} K(\mathbb{Z}/2, m + \mathrm{degC0}''(k, j))$ are both
+$(m - 1)$-connected, with $2(m - 1) = 6 \cdot 2^{k+1} - 2 \ge 5 \cdot 2^{k+1} = q$
+since $2^{k+1} \ge 16$.
+
+Given $D \in H^q(E''; \mathbb{Z}/2)$ with $(i'')^*(D) = 0$, the factorization of
+the fiber inclusion $p^{-1}(\{x_0\}) \hookrightarrow E''$ through
+\texttt{homotopyFiberIncl} shows $D|_{p^{-1}(\{x_0\})} = 0$. By the long exact
+sequence of the pair $(E'', p^{-1}(\{x_0\}))$, $D$ lifts to a relative class
+$u \in H^q(E'', p^{-1}(\{x_0\}); \mathbb{Z}/2)$. Applying
+\texttt{homotopyFiberProj\_relCohomologyMap\_surjective} at connectivity
+$n = m - 1$ yields $v \in H^q(B, \{x_0\}; \mathbb{Z}/2)$ with $p^*(v) = u$,
+and naturality of the relative-to-absolute map gives $D = p^*(z)$ for
+$z = j^*(v) \in H^q(B; \mathbb{Z}/2)$.
