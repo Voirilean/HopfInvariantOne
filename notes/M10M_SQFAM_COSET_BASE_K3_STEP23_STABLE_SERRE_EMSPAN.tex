@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Serre Theorem 2 in stable degree 40 on $K(\mathbb{Z}_2, 24)$}
+\date{}
+\begin{document}
+\maketitle
+\paragraph{Card.}
+\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN}, proving
+$H^{40}(K(\mathbb{Z}_2, 24); \mathbb{Z}_2) = A_{16} \cdot \iota_{24}$
+(Serre 1953, Theorem 2; Adams 1960, \S 3.7).
+\paragraph{Reduction.}
+Iterating the mainline Serre--Freudenthal suspension injectivity theorem
+(\texttt{emSpaceSuspInj}) eight times in the stable range $q + 1 \le 2n + 1$
+($n = 16, \dots, 23$) yields an injective $\mathbb{Z}_2$-linear map
+$H^{40}(K(\mathbb{Z}_2, 24); \mathbb{Z}_2) \hookrightarrow H^{32}(K(\mathbb{Z}_2, 16); \mathbb{Z}_2)$.
+The card is decomposed into two flat, independent subcards:
+\begin{itemize}
+\item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN\_ACTINJ}
+  (\texttt{Step23EMActionInj}): faithfulness of the left $A_{16}$-action on
+  $\iota_{24} \in H^{24}(K(\mathbb{Z}_2, 24); \mathbb{Z}_2)$;
+\item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN\_DIM}
+  (\texttt{Step23EM16DimBound}): existence of an injective $\mathbb{Z}_2$-linear map
+  $H^{32}(K(\mathbb{Z}_2, 16); \mathbb{Z}_2) \hookrightarrow A_{16}$.
+\end{itemize}
+Since $A_{16}$ is finite-dimensional over $\mathbb{Z}_2$ (\texttt{steenrodDegreePiece\_finite 16}),
+the composite $A_{16} \hookrightarrow H^{40}(K(\mathbb{Z}_2, 24)) \hookrightarrow
+H^{32}(K(\mathbb{Z}_2, 16)) \hookrightarrow A_{16}$ is an injective linear endomorphism,
+hence surjective, forcing $A_{16} \to H^{40}(K(\mathbb{Z}_2, 24))$ to be surjective.
+\end{document}
