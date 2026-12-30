@@ -1,0 +1,28 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_PULLBACK\_LIFT}
+
+\subsection*{Goal}
+Given Steenrod squares $S$ with natural suspension structure $\sigma$, fundamental Eilenberg--MacLane classes $\iota$, a model $\mathbb{C}P^\infty$ with generator $y \in H^2(\mathbb{C}P^\infty; \mathbb{Z}_2)$, and a 6-stage universal Postnikov classifying map
+\[
+  k'' : K(\mathbb{Z}_2, 24) \longrightarrow \prod_{i=0}^{5} K(\mathbb{Z}_2, 24 + d_i),
+  \qquad (d_0,\dots,d_5) = (1, 2, 4, 9, 10, 12),
+\]
+realizing $(Sq^1, Sq^2, Sq^4, Sq^9, Sq^{10}, Sq^{12})$ on $\iota_{24}$, construct a continuous lift
+\[
+  g : |\operatorname{Sing}(\Sigma^{16}\mathbb{C}P^\infty)| \longrightarrow \operatorname{hofib}(k'', k''(*_{24}))
+\]
+such that $(p'' \circ g)^*(\iota_{24}) = \varepsilon^*(\Sigma^{16}(y^4))$, where $\varepsilon : |\operatorname{Sing}(\Sigma^{16}\mathbb{C}P^\infty)| \to \Sigma^{16}\mathbb{C}P^\infty$ is the CW-approximation counit (Adams 1960, Theorem~3.7.2 / \S4.5).
+
+\subsection*{Reduction}
+We reduce \texttt{Step23StablePullbackLift} to two flat, independent Eilenberg--MacLane nullhomotopy obligations from \texttt{SecOpsCosetExistLiftSplit}:
+\begin{enumerate}
+  \item \texttt{EMSkelCollapseStatement} (\texttt{...\_LIFT\_SKEL}): every continuous map $h : |S| \to K(\mathbb{Z}_2, q)$ ($q \ge 1$) is homotopic to one sending the $(q-1)$-skeleton of $|S|$ to the canonical basepoint $*_q$.
+  \item \texttt{EMNullOfSkelTrivStatement} (\texttt{...\_LIFT\_NULL}): every continuous map $h : |S| \to K(\mathbb{Z}_2, q)$ ($q \ge 1$) that is constant $*_q$ on the $(q-1)$-skeleton and induces $0$ on $H^q(|S|;\mathbb{Z}_2)$ is homotopic to the constant map $*_q$.
+\end{enumerate}
+
+The reduction proceeds in four steps:
+\begin{enumerate}
+  \item By \texttt{emSimpCohoAndNorm} and \texttt{geomRealCohomIso}, represent $\Sigma^{16}(y^4) \in H^{24}(\Sigma^{16}\mathbb{C}P^\infty;\mathbb{Z}_2)$ by a simplicial map $\varphi : \operatorname{Sing}(\Sigma^{16}\mathbb{C}P^\infty) \to K(\mathbb{Z}_2,24)_\bullet$ whose geometric realization $f = |\varphi|$ satisfies $f^*(\iota_{24}) = \varepsilon^*(\Sigma^{16}(y^4))$.
+  \item By induction on the 16-fold suspension and the axioms of $H^*(\mathbb{C}P^\infty;\mathbb{Z}_2)$, for every $d \in \{1,2,4,9,10,12\}$, $Sq^d(y^4) = 0$ (odd squares vanish, and $\binom{4}{1}=4, \binom{4}{2}=6, \binom{4}{5}=\binom{4}{6}=0$ are all $0 \pmod 2$), hence $Sq^d(\Sigma^{16}(y^4)) = 0$.
+  \item By naturality of $Sq^{d_i}$ and the defining property of $k''$, each coordinate map $h_i = (\operatorname{proj}_i \circ k'') \circ f$ satisfies $h_i^*(\iota_{24+d_i}) = 0$. Applying \texttt{emSkelCollapse}, \texttt{emNullOfSkelTriv}, homotopy invariance of singular cohomology, and path-connectedness of $K(\mathbb{Z}_2, 24+d_i)$ yields a homotopy $H_i$ from the constant map $(k''(*_{24}))_i$ to $h_i$.
+  \item Currying the 6 homotopies $(H_0,\dots,H_5)$ into the path space via the compact-open topology yields the required continuous lift $g$ with $p'' \circ g = f$.
+\end{enumerate}
