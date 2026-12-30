@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistLiftNullObs.Basic
+
+theorem verify_m10m_sqfam_coset_exist_lift_null_obs :
+    HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit.KillDimQObstructionEM :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistLiftNullObs.Basic.killDimQObstruction

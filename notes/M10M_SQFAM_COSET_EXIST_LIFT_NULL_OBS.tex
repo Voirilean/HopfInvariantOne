@@ -1,0 +1,25 @@
+\section{Killing the $q$-Dimensional Obstruction Cocycle on $|S| \to K(\mathbb{Z}/2, q)$}
+
+\subsection{Goal}
+Given a simplicial set $S$, an integer $q \ge 1$, a continuous map $f : |S| \to K(\mathbb{Z}/2, q)$ whose restriction to the $(q-1)$-skeleton $|S|^{(q-1)}$ is constant at the basepoint $b_q = \mathrm{emBasepoint}(q)$, and a hypothesis that the fundamental cohomology class pulls back trivially on $|S|$:
+\[
+  f^*(\iota_q) = 0 \in H^q(|S|; \mathbb{Z}/2),
+\]
+together with the assumption that every continuous map $S^q \to K(\mathbb{Z}/2, q)$ pulling back $\iota_q$ to $0$ is nullhomotopic (\texttt{SphereNullhomotopicInEM}), we construct a homotopy $H : I \times |S| \to K(\mathbb{Z}/2, q)$ from $f$ to a map $g$ whose restriction to the $q$-skeleton $|S|^{(q)}$ is constant at $b_q$.
+
+\subsection{Proof Architecture}
+The Lean 4 formalization is organized into four modules under \texttt{CosetExistLiftNullObs}:
+
+\begin{enumerate}
+  \item \textbf{Homotopy Extension (\texttt{HomotopyExt.lean})}:
+  Using the closed-ball homeomorphism $\Delta^n \cong D^n$ and the standard radial retraction $I \times D^n \to (\{0\} \times D^n) \cup (I \times \partial D^n)$, we construct a relative homotopy extension for the geometric realization $|S|$: any homotopy $H_0 : I \times |S|^{(q)} \to Y$ starting at $f|_{|S|^{(q)}}$ extends inductively over skeleta $|S|^{(k)}$ ($k \ge q$) to a global homotopy $H : I \times |S| \to Y$ with $H(0, -) = f$.
+
+  \item \textbf{Pointed Nullhomotopy (\texttt{PointedNull.lean})}:
+  For $q = p + 1 \ge 1$, if a continuous map $g : \Delta^q \to Y$ sends $\partial \Delta^q$ to $y_0$ and the induced map $S^q \to Y$ is freely nullhomotopic to $y_0$, we construct a relative (pointed) nullhomotopy $K : I \times \Delta^q \to Y$ with $K(0, -) = g$, $K(1, -) = y_0$, and $K(r, t) = y_0$ for all $t \in \partial \Delta^q$. This is done in two stages using the trace loop $\gamma(r) = H(r, s_{\mathrm{south}})$ on the closed ball $D^q$: shrinking $g$ radially while sliding the boundary along $\gamma$, then contracting the collar back to $y_0$.
+
+  \item \textbf{Prism Obstruction and Normalized Coboundary (\texttt{PrismObstruction.lean})}:
+  For any normalized simplicial $(q-1)$-cochain $b \in \bar{C}^{q-1}(S; \mathbb{Z}/2)$, we modify $f$ on the $(q-1)$-skeleton by a homotopy $H_1 : I \times |S|^{(q-1)} \to K(\mathbb{Z}/2, q)$ that is constant at $b_q$ on $|S|^{(q-2)}$ and on each non-degenerate $(q-1)$-simplex $\tau$ with $b(\tau) = 1$ runs the pinched prism map $\theta : I \times \Delta^{q-1} \to K(\mathbb{Z}/2, q)$. The pinched prism satisfies $\theta(0, -) = \theta(1, -) = \theta(-, \partial \Delta^{q-1}) = b_q$, and its composition with the prism triangulation maps $P_k : \Delta^q \to I \times \Delta^{q-1}$ hits the fundamental $q$-simplex $\mathrm{oneEMSimplex}(q)$ for $k = 0$ and lands in the $(q-1)$-skeleton (hence at $b_q$) for $k > 0$. By the Eilenberg--Zilber prism homotopy formula on singular chains, extending $H_1$ to $I \times |S|$ yields a homotopic map $f' = H_1(1, -)$ still constant on $|S|^{(q-1)}$ whose obstruction cocycle changes by the normalized simplicial coboundary $\delta b$.
+
+  \item \textbf{Killing the Obstruction (\texttt{Basic.lean})}:
+  Since $f|_{|S|^{(q-1)}} = b_q$, the evaluation of the singular cocycle $f^\#(u_q)$ on characteristic maps $\chi_\sigma : \Delta^q \to |S|$ defines a normalized simplicial $q$-cocycle $c \in \bar{Z}^q(S; \mathbb{Z}/2)$ representing $f^*(\iota_q) = 0$ under the normalized simplicial cohomology isomorphism. Hence $c = \delta b$ for some normalized $(q-1)$-cochain $b$. Applying the prism modification with $b$ produces a homotopy $f \simeq f'$ where $f'|_{|S|^{(q-1)}} = b_q$ and the new obstruction cocycle $c' = c + \delta b = 0$ vanishes identically on every $q$-simplex $\sigma$. For each non-degenerate $q$-simplex $\sigma$, the induced map $S^q \to K(\mathbb{Z}/2, q)$ therefore pulls back $\iota_q$ to $0$, so \texttt{SphereNullhomotopicInEM} and \texttt{PointedNull} yield a boundary-fixing nullhomotopy on $\Delta^q$. Assembling these over $|S|^{(q)}$, extending to $|S|$ via \texttt{HomotopyExt}, and concatenating with $f \simeq f'$ gives the desired homotopy $H : I \times |S| \to K(\mathbb{Z}/2, q)$.
+\end{enumerate}
