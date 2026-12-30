@@ -1,0 +1,159 @@
+import HopfInvariantOne.Specs.SteenrodAlgebra
+import HopfInvariantOne.Specs.Chapter2Ext
+import HopfInvariantOne.Impl.SteenrodMilnor.Main
+
+open HopfInvariantOne.Specs.SteenrodAlgebra
+open HopfInvariantOne.Specs.Chapter2Ext
+
+namespace M10MFamStepGap
+
+private abbrev Sq (k : ℕ) : SteenrodAlgebra := HopfInvariantOne.Specs.SteenrodAlgebra.sq k
+
+private lemma d1Free_single (r : ℕ) (a : SteenrodAlgebra) :
+    d1Free (Finsupp.single r a) = a * Sq (2 ^ r) := by
+  classical
+  simp [d1Free, Finsupp.lsum_apply, Finsupp.sum_single_index]
+
+/-- The standard-cycle candidate `z_A` at `k = 3`
+(`z₀ = Sq⁶Sq² + Sq⁸`, `z₁ = Sq⁴Sq²Sq¹ + Sq⁷`, `z₂ = 0`, `z₃ = Sq¹`). -/
+noncomputable def zA : ℕ →₀ SteenrodAlgebra :=
+  Finsupp.single 0 (Sq 6 * Sq 2 + Sq 8) +
+  Finsupp.single 1 (Sq 4 * Sq 2 * Sq 1 + Sq 7) +
+  Finsupp.single 3 (Sq 1)
+
+/-- The second standard-cycle candidate `z_B` at `k = 3`
+(`z₀ = Sq⁸`, `z₁ = Sq⁷`, `z₂ = Sq⁴Sq¹`, `z₃ = Sq¹`). -/
+noncomputable def zB : ℕ →₀ SteenrodAlgebra :=
+  Finsupp.single 0 (Sq 8) +
+  Finsupp.single 1 (Sq 7) +
+  Finsupp.single 2 (Sq 4 * Sq 1) +
+  Finsupp.single 3 (Sq 1)
+
+private lemma sq1_mul_sq2 : Sq 1 * Sq 2 = Sq 3 := by
+  have h := sq_adem (a := 1) (b := 2) (by omega) (by omega)
+  have hd : 1 / 2 = 0 := by norm_num
+  rw [hd] at h
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceSub, Nat.reduceMul,
+    Nat.reduceAdd] at h
+  have hc0 : ((Nat.choose 1 1 : ℕ) : ZMod 2) = 1 := by decide
+  simp only [hc0, one_smul, sq_zero, mul_one] at h
+  simpa [Sq] using h
+
+private lemma sq2_mul_sq3 : Sq 2 * Sq 3 = Sq 5 + Sq 4 * Sq 1 := by
+  have h := sq_adem (a := 2) (b := 3) (by omega) (by omega)
+  have hd : 2 / 2 = 1 := by norm_num
+  rw [hd] at h
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceSub, Nat.reduceMul,
+    Nat.reduceAdd] at h
+  have hc0 : ((Nat.choose 2 2 : ℕ) : ZMod 2) = 1 := by decide
+  have hc1 : ((Nat.choose 1 0 : ℕ) : ZMod 2) = 1 := by decide
+  simp only [hc0, hc1, one_smul, sq_zero, mul_one] at h
+  simpa [Sq] using h
+
+private lemma sq4_mul_sq5 : Sq 4 * Sq 5 = Sq 9 + Sq 8 * Sq 1 + Sq 7 * Sq 2 := by
+  have h := sq_adem (a := 4) (b := 5) (by omega) (by omega)
+  have hd : 4 / 2 = 2 := by norm_num
+  rw [hd] at h
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceSub, Nat.reduceMul,
+    Nat.reduceAdd] at h
+  have hc0 : ((Nat.choose 4 4 : ℕ) : ZMod 2) = 1 := by decide
+  have hc1 : ((Nat.choose 3 2 : ℕ) : ZMod 2) = 1 := by decide
+  have hc2 : ((Nat.choose 2 0 : ℕ) : ZMod 2) = 1 := by decide
+  simp only [hc0, hc1, hc2, one_smul, sq_zero, mul_one] at h
+  simpa [Sq] using h
+
+private lemma sq4_mul_sq4 : Sq 4 * Sq 4 = Sq 7 * Sq 1 + Sq 6 * Sq 2 := by
+  have h := sq_adem (a := 4) (b := 4) (by omega) (by omega)
+  have hd : 4 / 2 = 2 := by norm_num
+  rw [hd] at h
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceSub, Nat.reduceMul,
+    Nat.reduceAdd] at h
+  have hc0 : ((Nat.choose 3 4 : ℕ) : ZMod 2) = 0 := by decide
+  have hc1 : ((Nat.choose 2 2 : ℕ) : ZMod 2) = 1 := by decide
+  have hc2 : ((Nat.choose 1 0 : ℕ) : ZMod 2) = 1 := by decide
+  simp only [hc0, hc1, hc2, one_smul, zero_smul, sq_zero, mul_one, add_zero] at h
+  simpa [Sq] using h
+
+private lemma sq1_mul_sq4 : Sq 1 * Sq 4 = Sq 5 := by
+  have h := sq_adem (a := 1) (b := 4) (by omega) (by omega)
+  have hd : 1 / 2 = 0 := by norm_num
+  rw [hd] at h
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceSub, Nat.reduceMul,
+    Nat.reduceAdd] at h
+  have hc0 : ((Nat.choose 3 1 : ℕ) : ZMod 2) = 1 := by decide
+  simp only [hc0, one_smul, sq_zero, mul_one] at h
+  simpa [Sq] using h
+
+private lemma sq1_mul_sq8 : Sq 1 * Sq 8 = Sq 9 := by
+  have h := sq_adem (a := 1) (b := 8) (by omega) (by omega)
+  have hd : 1 / 2 = 0 := by norm_num
+  rw [hd] at h
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, Nat.reduceSub, Nat.reduceMul,
+    Nat.reduceAdd] at h
+  have hc0 : ((Nat.choose 7 1 : ℕ) : ZMod 2) = 1 := by decide
+  simp only [hc0, one_smul, sq_zero, mul_one] at h
+  simpa [Sq] using h
+
+private lemma x_add_self (x : SteenrodAlgebra) : x + x = 0 := by
+  have h : x + x = ((1 : ZMod 2) + 1) • x := by rw [add_smul, one_smul]
+  rw [h]
+  have h2 : (1 : ZMod 2) + 1 = 0 := by decide
+  rw [h2, zero_smul]
+
+private lemma two_mul_add_self (x : SteenrodAlgebra) : (2 : SteenrodAlgebra) * x = 0 := by
+  rw [two_mul]
+  exact x_add_self x
+
+private lemma two_nsmul_add_zero (x : SteenrodAlgebra) : (2 : ℕ) • x = 0 := by
+  change ((2 : ZMod 2) • x) = 0
+  have hh : (2 : ZMod 2) = 0 := by decide
+  rw [hh, zero_smul]
+
+lemma d1Free_zA : d1Free zA = 0 := by
+  classical
+  simp only [zA, map_add, d1Free_single]
+  simp only [pow_zero, pow_one, pow_two, Nat.reducePow, Nat.reduceMul]
+  have h1 : Sq 1 * Sq 8 = Sq 9 := sq1_mul_sq8
+  have h2 : Sq 1 * Sq 4 = Sq 5 := sq1_mul_sq4
+  have h3 : Sq 4 * Sq 4 = Sq 7 * Sq 1 + Sq 6 * Sq 2 := sq4_mul_sq4
+  have h4 : Sq 4 * Sq 5 = Sq 9 + Sq 8 * Sq 1 + Sq 7 * Sq 2 := sq4_mul_sq5
+  have h5 : Sq 2 * Sq 3 = Sq 5 + Sq 4 * Sq 1 := sq2_mul_sq3
+  have h6 : Sq 1 * Sq 2 = Sq 3 := sq1_mul_sq2
+  have h11 : Sq 1 * Sq 1 = 0 := sq_one_mul_sq_one
+  have hpow : ∀ r : ℕ, r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 →
+      (2 : ℕ) ^ r = 1 ∨ (2 : ℕ) ^ r = 2 ∨ (2 : ℕ) ^ r = 4 ∨ (2 : ℕ) ^ r = 8 := by
+    rintro r (rfl | rfl | rfl | rfl) <;> simp
+  have e0 : (Sq 6 * Sq 2 + Sq 8) * Sq 1 = Sq 6 * Sq 2 * Sq 1 + Sq 8 * Sq 1 := by
+    rw [add_mul]
+  have e1 : (Sq 4 * Sq 2 * Sq 1 + Sq 7) * Sq 2 =
+      Sq 4 * Sq 2 * Sq 1 * Sq 2 + Sq 7 * Sq 2 := by
+    rw [add_mul]
+  rw [e0, e1]
+  have e2 : Sq 4 * Sq 2 * Sq 1 * Sq 2 = Sq 4 * Sq 2 * (Sq 1 * Sq 2) := by simp [mul_assoc]
+  rw [e2, h6]
+  have e3 : Sq 4 * Sq 2 * Sq 3 = Sq 4 * (Sq 2 * Sq 3) := by simp [mul_assoc]
+  rw [e3, h5]
+  have e4 : Sq 4 * (Sq 5 + Sq 4 * Sq 1) = Sq 4 * Sq 5 + Sq 4 * Sq 4 * Sq 1 := by
+    rw [mul_add]; simp [mul_assoc]
+  rw [e4, h4, h3]
+  have e5 : (Sq 7 * Sq 1 + Sq 6 * Sq 2) * Sq 1 =
+      Sq 7 * Sq 1 * Sq 1 + Sq 6 * Sq 2 * Sq 1 := by rw [add_mul]
+  rw [e5]
+  have e6 : Sq 7 * Sq 1 * Sq 1 = 0 := by rw [mul_assoc, h11, mul_zero]
+  rw [e6, h1]
+  abel_nf
+  simp [two_mul_add_self, two_nsmul_add_zero]
+
+lemma d1Free_zB : d1Free zB = 0 := by
+  classical
+  simp only [zB, map_add, d1Free_single]
+  have h1 : Sq 1 * Sq 8 = Sq 9 := sq1_mul_sq8
+  have h2 : Sq 1 * Sq 4 = Sq 5 := sq1_mul_sq4
+  have h4 : Sq 4 * Sq 5 = Sq 9 + Sq 8 * Sq 1 + Sq 7 * Sq 2 := sq4_mul_sq5
+  simp only [pow_zero, pow_one, pow_two, Nat.reducePow, Nat.reduceMul]
+  have e0 : Sq 4 * Sq 1 * Sq 4 = Sq 4 * (Sq 1 * Sq 4) := by simp [mul_assoc]
+  rw [e0, h2, h4, h1]
+  abel_nf
+  simp [two_mul_add_self, two_nsmul_add_zero]
+
+end M10MFamStepGap
