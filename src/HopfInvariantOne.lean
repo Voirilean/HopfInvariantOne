@@ -465,6 +465,7 @@ import HopfInvariantOne.Specs.SecOpsCosetCartanSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistLiftNullSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistLiftSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistSplit
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerSplit
 import HopfInvariantOne.Specs.SecOpsCosetModelSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringSplit
 import HopfInvariantOne.Specs.SecondaryOpsBundles
