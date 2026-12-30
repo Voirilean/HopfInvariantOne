@@ -1,0 +1,14 @@
+\section*{Skeletal Compression ($< q - 1$) and Nullhomotopy Extension ($> q - 1$) into $\Omega(K(\mathbb{Z}_2, q), b_0)$}
+
+\paragraph{Theorem (\texttt{SkelCompressAndExtendLoopEM}).}
+Let $S$ be a simplicial set, $q \ge 2$, and $b_0 \in K(\mathbb{Z}_2, q)$.
+\begin{enumerate}
+  \item Every continuous map $f : |S| \to \Omega(K(\mathbb{Z}_2, q), b_0)$ is homotopic to a map $f'$ sending the $(q - 2)$-skeleton of $|S|$ to the constant loop at $b_0$.
+  \item Every continuous map $f : |S| \to \Omega(K(\mathbb{Z}_2, q), b_0)$ constant at the constant loop on the $(q - 1)$-skeleton of $|S|$ is nullhomotopic.
+\end{enumerate}
+
+\paragraph{Proof Outline.}
+\begin{enumerate}
+  \item \textbf{Homotopy group vanishing of $\Omega(K(\mathbb{Z}_2, q), b_0)$.} Via the homeomorphism \texttt{loopSpaceHomeoPathFiber} between $\Omega(K(\mathbb{Z}_2, q), b_0)$ and the path fiber $P_{b_0, b_0} K(\mathbb{Z}_2, q)$, the vanishing of $\pi_1(K(\mathbb{Z}_2, q))$ ($q \ge 2$) implies that $\Omega(K(\mathbb{Z}_2, q), b_0)$ is path-connected (\texttt{loopEMPathConn}). For every $m \ne q - 1$, $m + 1 \ne q$, so $\pi_{m+1}(K(\mathbb{Z}_2, q)) = 0$ (\texttt{emSpacePiVanish}) together with the hemisphere adjunction (\texttt{sphere\_pathFiber\_nullhomotopic\_of\_adj\_nullhomotopic}) implies every map $S^m \to \Omega(K(\mathbb{Z}_2, q), b_0)$ is nullhomotopic to the constant loop (\texttt{loopEMPiVanish}).
+  \item \textbf{Skeletal compression and extension.} Reusing \texttt{SkelHtpyState} and \texttt{extendSkelHtpyState} from \texttt{CosetCartanLift.Obs.HEP.SkelState} along with horn retractions (\texttt{SkelEngine.lean}) and prism boundary filling (\texttt{prismFillStep}), we compress $f$ inductively on dimensions $0, 1, \dots, q - 2$ (using path-connectedness at $0$ and vanishing of $\pi_m$ for $m < q - 1$), and extend any map trivial on the $(q - 1)$-skeleton to a global nullhomotopy across all dimensions $> q - 1$.
+\end{enumerate}
