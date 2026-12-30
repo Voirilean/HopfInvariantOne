@@ -1,0 +1,25 @@
+\section{Inductive Step for Middle-Degree Pullback Vanishing (\texttt{M10M\_SQFAM\_COSET\_SQ\_AUXVANISH\_STDFIB\_MIDSTEP})}
+
+\subsection{Statement}
+We prove \texttt{AuxStdFibMidStep}: assuming the stable Eilenberg--MacLane span hypothesis \texttt{AuxStableEMSpan} and the two-stage standard cycle vanishing statement \texttt{TwoStageStdCycleVanishAt (r - 1)} for an integer $r \ge 3$, we establish \texttt{MidDegPullbackVanishAt r}. Concretely, for every $p \ge r$ (so $p = p' + 1$ with $p' \ge 2$ and $r - 1 \le p'$), every classifying map
+\[
+  k_1 : K(\mathbb{Z}_2, 2 \cdot 2^p) \longrightarrow K := \prod_{j=0}^{r-1} K(\mathbb{Z}_2, 2 \cdot 2^p + 2^j)
+\]
+realizing $(\mathrm{Sq}^{2^0}, \dots, \mathrm{Sq}^{2^{r-1}})$, every lift $g_1 : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_1 := \mathrm{hofib}(k_1)$ of $y^{2^p}$, and every class $w \in H^{2 \cdot 2^p + 2^{r-1}}(E_1; \mathbb{Z}_2)$, we have $g_1^*(w) = 0$.
+
+\subsection{Proof Outline}
+Set $m = 2 \cdot 2^p = 4 \cdot 2^{p'}$ and $q = m + 2^{r-1}$. Since $3 \le r \le p$, we have $m \ge 16$ and $q + 1 \le 2(m - 1)$, placing the fibration $\Omega K \xrightarrow{i_1} E_1 \xrightarrow{p_1} K(\mathbb{Z}_2, m)$ in the stable Serre range for $(m - 1)$-connected base and target.
+
+\begin{enumerate}
+  \item \textbf{Stable transgression and K\"unneth splitting (\texttt{PiKunneth.lean}):}
+  By \texttt{evalSuspLoop\_bijective}, there is a unique $u \in H^{q+1}(K)$ with $\mathrm{evalSuspLoop}(u) = i_1^*(w)$. By the converse transgression lemma \texttt{k\_pullback\_eq\_zero\_of\_evalSuspLoop\_eq\_incl}, $k_1^*(u) = 0$. Iterating \texttt{prodCohomSplit\_of\_isNConnected} yields coordinate classes $u_j \in H^{q+1}(K(\mathbb{Z}_2, m + 2^j))$ with $u = \sum_{j=0}^{r-1} \mathrm{proj}_j^*(u_j)$.
+
+  \item \textbf{Stable EM span descent (\texttt{EMSpan.lean}):}
+  Using the suspension--action commutation lemma \texttt{susp\_act} together with the loop-space equivalences \texttt{etaEMBase} and \texttt{evalSuspLoop}, we descend \texttt{AuxStableEMSpan} from $K(\mathbb{Z}_2, 3 \cdot 2^{k+1})$ down to every $K(\mathbb{Z}_2, n)$ ($n \ge 2$) in degrees $n + d$ with $1 \le d \le n - 1$. Applying this to each $u_j$ with $d_j = 2^{r-1} + 1 - 2^j$ gives $z_j \in \mathcal{A}_{d_j}$ such that $u_j = z_j \cdot \iota_{m + 2^j}$.
+
+  \item \textbf{Cycle relation via general Serre--Cartan faithfulness (\texttt{ActInj.lean}):}
+  Assemble $z = \sum_{j=0}^{r-1} z_j c_j \in C_1$ of homogeneous internal degree $2^{r-1} + 1$ supported on $\{0, \dots, r-1\}$. Evaluating $0 = k_1^*(u)$ gives $(\sum_{j=0}^{r-1} z_j \mathrm{Sq}^{2^j}) \cdot \iota_m = 0$. By \texttt{em\_act\_injective} (proved for all $d \le m$ by pairing against $(\mathbb{R}P^\infty)^m$ via \texttt{act\_monomClass} and the Milnor pairing), we obtain $\sum_{j=0}^{r-1} z_j \mathrm{Sq}^{2^j} = 0$.
+
+  \item \textbf{Induction step (\texttt{Basic.lean}):}
+  Commuting \texttt{evalSuspLoop} with the Steenrod action shows $i_1^*(w) = \sum_{j=0}^{r-1} \mathrm{coefActLow}(z, j)(\mathrm{loopClass}_j)$. Pulling $g_1^*(w)$ back along the counit isomorphism $H^q(\mathbb{C}P^\infty) \xrightarrow{\sim} H^q(|\mathrm{Sing}(\mathbb{C}P^\infty)|)$ yields $\eta \in H^{4 \cdot 2^{p'} + 2^{r-1}}(\mathbb{C}P^\infty)$, which vanishes by \texttt{TwoStageStdCycleVanishAt (r - 1)} at $(p', s = 0)$; hence $g_1^*(w) = 0$.
+\end{enumerate}
