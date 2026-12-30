@@ -1,0 +1,18 @@
+\section{Proof Summary for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_COMPAT}}
+
+We prove \texttt{PsiLoopCompat}: on the based loop space $\Omega E_3$ of the degree-$3$ universal two-stage Postnikov example $E_3 = \operatorname{hofib}(k_3)$ for Adams's degree-$4$ secondary operation $\Psi$, the looped fundamental class $u_2 = \sigma^{-1}((p_3 \circ \mathrm{ev})^*\iota_3) \in H^2(\Omega E_3;\mathbb{Z}_2)$ lies in $\operatorname{InDomainPsi}(S,2)$ and satisfies
+\[
+  \Psi(u_2) - v_6 \in \operatorname{indeterminacyPsi}(S,2),
+\]
+where $v_6 = \sigma^{-1}(\mathrm{ev}^*\varphi_3) \in H^6(\Omega E_3;\mathbb{Z}_2)$.
+
+\begin{enumerate}
+  \item \textbf{Domain membership ($u_2 \in \operatorname{InDomainPsi}(S,2)$):}
+  By naturality of $Sq^k$ and the classifying property of $k_3$, for each $i \in \mathrm{Fin}\,3$ we have
+  $Sq^{d_i}(\sigma(u_2)) = \mathrm{ev}^* (k_3 \circ p_3)^* (\mathrm{pr}_i^* \iota_{3+d_i})$.
+  Since $k_3 \circ p_3$ is nullhomotopic (\texttt{kMap\_comp\_proj\_nullhomotopic}) and $3 + d_i \ge 1$, the pullback vanishes (\texttt{cohomologyMap\_eq\_zero\_of\_nullhomotopic}). Commutativity of $\sigma$ with $Sq^{d_i}$ and injectivity of $\sigma$ yield $Sq^{d_i}(u_2) = 0$.
+
+  \item \textbf{Compatibility modulo indeterminacy:}
+  Applying $\psi.\texttt{compat}$ to $\mathrm{ev} : \Sigma\Omega E_3 \to E_3$ gives $\Psi(\sigma(u_2)) - \sigma(v_6) \in Q^7(\Psi)$ and applying $\psi.\texttt{stable}$ to $u_2$ gives $\Psi(\sigma(u_2)) - \sigma(\Psi(u_2)) \in Q^7(\Psi)$. Subtracting yields $\sigma(\Psi(u_2) - v_6) \in Q^7(\Psi)$.
+  Using surjectivity of $\sigma$ in degrees $2+d_i-1$ and commutativity of $\sigma$ with $Sq^{c_i}$ (\texttt{mem\_indeterminacyPsi\_of\_susp\_mem}), we pull back membership in $\operatorname{indeterminacyPsi}(S,3)$ along $\sigma$ to obtain $\Psi(u_2) - v_6 \in \operatorname{indeterminacyPsi}(S,2)$.
+\end{enumerate}
