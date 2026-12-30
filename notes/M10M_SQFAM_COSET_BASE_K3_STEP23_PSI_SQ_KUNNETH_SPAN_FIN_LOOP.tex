@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+\section*{Proof Note: \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ\_KUNNETH\_SPAN\_FIN\_LOOP}}
+
+We prove that for any finite nonempty family $f : \operatorname{Fin}(J+1) \to \mathbb{N}$ with $f(r) \ge 2$, any basepoint $b_0 \in \prod_r K(\mathbb{Z}/2, f(r))$, and any degree $q \in \mathbb{N}$, the mod-$2$ singular cohomology $H^q(\Omega_{b_0}(\prod_r K(\mathbb{Z}/2, f(r))); \mathbb{Z}/2)$ is finite.
+
+\begin{enumerate}
+\item \textbf{Finite-type realization of finite products (\texttt{SimpProdFin.lean}).}
+Iterating the Milnor product homeomorphism $|S \times T| \cong |S| \times |T|$ for degreewise-finite simplicial sets gives $|\prod_r \operatorname{emSimpSet}(g(r))| \cong \prod_r \operatorname{emSpace}(g(r))$. Since each degree has finitely many simplices, simplicial cohomology is finite, and the isomorphism \texttt{geomRealCohomIso} implies $H^q(\prod_r \operatorname{emSpace}(g(r)); \mathbb{Z}/2)$ is finite.
+
+\item \textbf{Coordinatewise relative ball lifting (\texttt{BallGeom.lean}, \texttt{AdjLift.lean}).}
+For each $n \ge 1$ and suspension map $\varepsilon : \Sigma K(\mathbb{Z}/2, n) \to K(\mathbb{Z}/2, n+1)$ with $\varepsilon^*(\iota_{n+1}) = \Sigma^*(\iota_n)$, every disk $D_1 : D^{k+1} \to \operatorname{PathFiber}(K(\mathbb{Z}/2, n+1), b_0', b_1')$ agreeing on $\partial D^{k+1}$ with $\operatorname{adj}(\varepsilon) \circ g$ lifts to $\beta : D^{k+1} \to K(\mathbb{Z}/2, n)$ extending $g$ together with a rel-boundary homotopy from $D_1$ to $\operatorname{adj}(\varepsilon) \circ \beta$.
+
+\item \textbf{Loop-space reduction and cohomology injectivity (\texttt{Basic.lean}).}
+Mod-$2$ H-space translation $x \mapsto x + b_0$ is an involution on $\operatorname{emSpace}(n)$, yielding a homeomorphism
+\[
+\Omega_{b_0}\!\left(\prod_r \operatorname{emSpace}(f(r))\right) \cong \prod_r \operatorname{PathFiber}\!\left(\operatorname{emSpace}(g(r)+1),\, \varepsilon_r(s_-),\, \varepsilon_r(s_+)\right)
+\]
+where $g(r) = f(r) - 1 \ge 1$. Applying relative ball lifting coordinatewise yields \texttt{PairCompress} for the mapping cylinder of the product adjoint map $F : \prod_r \operatorname{emSpace}(g(r)) \to \prod_r \operatorname{PathFiber}(\dots)$, so $F^*$ is injective in all degrees $q \ge 1$; finiteness of $H^q(\prod_r \operatorname{emSpace}(g(r)); \mathbb{Z}/2)$ then forces finiteness of the target. For $q = 0$, path-connectedness yields $H^0 \cong \mathbb{Z}/2$.
+\end{enumerate}
+\end{document}

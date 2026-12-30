@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23PsiSqKunnethSpanFinSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.PsiSq.KunnethSpan.Fin.Loop.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_step23_psi_sq_kunneth_span_fin_loop :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23PsiSqKunnethSpanFinSplit.LoopEMProdFiniteCohom :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.PsiSq.KunnethSpan.Fin.Loop.Basic.loopEMProdFiniteCohom
