@@ -1,0 +1,12 @@
+\section{Relative-Boundary Nullhomotopy on $\Delta^q$ from Free Sphere Nullhomotopy}
+
+Let $q \ge 1$ and let $f : \Delta^q \to K(\mathbb{Z}/2, q)$ be a continuous map sending $\partial\Delta^q$ to the basepoint $y_0$ such that the induced map $f_S : S^q \to K(\mathbb{Z}/2, q)$ along the quotient $\Delta^q \to S^q$ satisfies $f_S^*(\iota_q) = 0$.
+By \texttt{SphereNullhomotopicInEM}, $f_S$ admits a free nullhomotopy $G : I \times S^q \to K(\mathbb{Z}/2, q)$ to $y_0$, with basepoint loop $\gamma(s) = G(s, s_{\mathrm{south}})$ satisfying $\gamma(0) = \gamma(1) = y_0$.
+
+Using the radial parameter $u(t) = 1 - (q+1)\min_i t_i \in [0, 1]$ on $\Delta^q$, we concatenate three rel-boundary homotopies:
+\begin{enumerate}
+  \item $H_1$: radially compress $f$ into the inner half-simplex $u \le 1/2$, extending constantly by $y_0$ on the outer collar $u \ge 1 - r/2$.
+  \item $H_2$: apply $G$ to the rescaled inner half-simplex $u \le 1/2$ and attach the loop collar $\gamma(r(2 - 2u))$ on $1/2 \le u \le 1$.
+  \item $H_3$: contract the resulting purely radial loop map $\gamma(\min(1, 2 - 2u))$ to $y_0$ via $(r, t) \mapsto \gamma((1 - r)\min(1, 2 - 2u))$.
+\end{enumerate}
+Each stage keeps $\partial\Delta^q$ ($u = 1$) fixed at $y_0$, yielding the required rel-boundary nullhomotopy.
