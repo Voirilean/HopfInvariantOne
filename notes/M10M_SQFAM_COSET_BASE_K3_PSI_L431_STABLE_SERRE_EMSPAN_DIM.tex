@@ -1,0 +1,10 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE\_SERRE\_EMSPAN\_DIM}
+
+This note records the reduction of \texttt{Lemma431EM10DimBound} ($\dim_{\mathbb{Z}_2} H^{20}(K(\mathbb{Z}_2,10);\mathbb{Z}_2) \le \dim_{\mathbb{Z}_2} \mathcal{A}_{10}$) to the Cartan--Serre simplicial cohomology bound \texttt{EMSimpCartanDimBound10}.
+
+\begin{enumerate}
+  \item By \texttt{geomRealCohomIso}, the canonical unit map $\eta^* : H^{20}(K(\mathbb{Z}_2,10);\mathbb{Z}_2) \to H^{20}_{\mathrm{simp}}(\mathrm{emSimpSet}\,10;\mathbb{Z}_2)$ is bijective.
+  \item The child obligation \texttt{EMSimpCartanDimBound10} provides a $\mathbb{Z}_2$-linear injection $H^{20}_{\mathrm{simp}}(\mathrm{emSimpSet}\,10;\mathbb{Z}_2) \hookrightarrow (\mathrm{CartanMonomial}\,10\,20 \to \mathbb{Z}_2)$, which specializes the general theorem \texttt{EMSimpCartanDimBound} at $(n,k) = (10,20)$.
+  \item In \texttt{Comb.lean}, we prove unconditionally that $\mathrm{CartanMonomial}\,10\,20 \simeq \mathrm{AdmissibleSeq}\,10$ by classifying degree-$20$ monomials on generators of degree $\ge 10$ into $\iota_{10}^2$ and single degree-$20$ generators, and applying \texttt{cartanGenCount\_eq\_card\_admSet}.
+  \item Composing with the linear independence of the admissible basis $\{\mathrm{Sq}^I : I \in \mathrm{AdmissibleSeq}\,10\} \subset \mathcal{A}_{10}$ (\texttt{steenrod\_admissible\_linearIndependent}) yields the desired $\mathbb{Z}_2$-linear injection $H^{20}(K(\mathbb{Z}_2,10);\mathbb{Z}_2) \hookrightarrow \mathcal{A}_{10}$.
+\end{enumerate}
