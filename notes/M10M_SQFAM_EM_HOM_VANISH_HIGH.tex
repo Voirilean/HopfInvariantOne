@@ -1,0 +1,21 @@
+\section*{M10M\_SQFAM\_EM\_HOM\_VANISH\_HIGH: Vanishing of $[S^m, |K(\mathbb{Z}/2, n)|]$ for $m > n$}
+
+\subsection*{Statement}
+For every $n \ge 1$, every $m > n$, and any two continuous maps $f, g : S^m \to |K(\mathbb{Z}/2, n)|$ (where $K(\mathbb{Z}/2, n) = \mathrm{emSimpSet}\;n$ is the simplicial Eilenberg--MacLane space of normalized mod-$2$ $n$-cocycles), $f$ and $g$ are homotopic.
+
+\subsection*{Proof Architecture}
+We prove by induction on $n \ge 0$ that for all $m > n$, every continuous map $f : S^m \to |K(\mathbb{Z}/2, n)|$ is nullhomotopic (homotopic to a constant map):
+
+\begin{enumerate}
+  \item \textbf{Base case ($n = 0$, $m \ge 1$)}: Every $0$-cocycle on $\Delta^d$ is constant across vertices, yielding a continuous injective evaluation $|K(\mathbb{Z}/2, 0)| \to \mathrm{Bool}$. Since $S^m$ is path-connected for $m \ge 1$, every continuous map $S^m \to |K(\mathbb{Z}/2, 0)|$ is constant (\texttt{PathBundle.lean}).
+
+  \item \textbf{Simplicial path-loop bundle and contractibility}: We construct the simplicial path space $P_n = \mathrm{pathEM}\;n$ of normalized mod-$2$ $n$-cochains with coboundary projection $p_n : P_n \to K(\mathbb{Z}/2, n + 1)$ and fiber inclusion $i_n : K(\mathbb{Z}/2, n) \hookrightarrow P_n$. A simplicial contracting homotopy via vertex-$0$ insertion shows $|P_n|$ is contractible (\texttt{Prism.lean}, \texttt{PrismCyl.lean}, \texttt{PrismNat.lean}, \texttt{GeomRealCyl.lean}, \texttt{PathBundle.lean}).
+
+  \item \textbf{Compactness, $T_2$ separation, and fiberwise $\mathbb{Z}/2$-action}: Using the finite-skeleton filtration $\mathrm{sk}_K$, Milnor's product homeomorphism $|\Delta^k| \times |S| \simeq |S \times \Delta^k|$ (\texttt{SimplexProd.lean}, \texttt{SimplexProdHomeo.lean}), and Hausdorff separation of geometric realizations (\texttt{GeomRealT2.lean}), we prove that pointwise mod-$2$ addition on $P_n$ induces a continuous action on $\mathrm{sk}_L(|P_n|) \times |P_n| \to |P_n|$ preserving fibers of $|p_n|$, and that $|i_n| : |K(\mathbb{Z}/2, n)| \to |P_n|$ is a closed embedding onto $|p_n|^{-1}(\ast)$ (\texttt{FiberAction.lean}).
+
+  \item \textbf{Local sections over finite skeleta and cube lifting}: By induction on skeleton dimension $K$ using radial projection from the barycenter to $\partial \Delta^{K+1}$ (\texttt{SimplexRad.lean}) and the cone section $\mathrm{coneSec}$, every point of $\mathrm{sk}_K(|K(\mathbb{Z}/2, n + 1)|)$ admits an open neighborhood with a continuous local section of $|p_n|$ (\texttt{LocalSection.lean}). Combining this with the Lebesgue number lemma on $I^m$ and lexicographic subcube gluing via the fiberwise $\mathbb{Z}/2$-action yields continuous lifting for maps $I^m \to \mathrm{sk}_K(|K(\mathbb{Z}/2, n + 1)|)$ (\texttt{SerreLift.lean}), and hence for maps $D^{k+1} \to \mathrm{sk}_K(|K(\mathbb{Z}/2, n + 1)|)$ via the radial retraction $I^{k+1} \to D^{k+1}$ (\texttt{BallCube.lean}).
+
+  \item \textbf{Inductive step ($n \to n + 1$, $m = k + 1 > n + 1$)}: Pull $f : S^{k+1} \to |K(\mathbb{Z}/2, n + 1)|$ back along the algebraic collapse $q_k : D^{k+1} \to S^{k+1}$, $w \mapsto (2\sqrt{1 - \|w\|^2}\,w,\, 1 - 2\|w\|^2)$, and lift to $g : D^{k+1} \to |P_n|$. Shifting $g|_{S^k}$ by $e_0 = g(u_0)$ lands in the fiber $|i_n|(|K(\mathbb{Z}/2, n)|)$; by the induction hypothesis ($k > n$), the pulled-back map $S^k \to |K(\mathbb{Z}/2, n)|$ is nullhomotopic. Pushing the homotopy back into $|P_n|$ and gluing on the outer annulus $\tfrac{1}{2} \le \|w\| \le 1$ produces a map $F : D^{k+1} \to |P_n|$ that is constant on $S^k$ and projects to $f \circ r_k \circ q_k$, where $r_k \simeq \mathrm{id}_{S^{k+1}}$. Descending $F$ to $G : S^{k+1} \to |P_n|$ and contracting $|P_n|$ shows $f \simeq f \circ r_k = |p_n| \circ G \simeq \mathrm{const}$ (\texttt{Basic.lean}).
+
+  \item \textbf{Conclusion}: For $n \ge 1$, $|K(\mathbb{Z}/2, n)|$ is path-connected (\texttt{emSpacePathConn}), so any two constant maps $S^m \to |K(\mathbb{Z}/2, n)|$ are homotopic, whence $f \simeq g$.
+\end{enumerate}

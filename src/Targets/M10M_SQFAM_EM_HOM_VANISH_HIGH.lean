@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMHomVanishSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiVanish.High.Basic
+
+theorem verify_m10m_sqfam_em_hom_vanish_high :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMHomVanishSplit.EMSpacePiVanishHighStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiVanish.High.Basic.emSpacePiVanishHigh
