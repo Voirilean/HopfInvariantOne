@@ -1,0 +1,11 @@
+\section*{M10M\_SQFAM\_COSET\_CARTAN\_LIFT: Two-Stage Postnikov Lifting on $|{\mathrm{Sing}}(X)|$}
+
+We decompose \texttt{TwoStageLiftExists} into three flat, independent proof obligations in \texttt{SecOpsCosetCartanLiftSplit.lean}:
+\begin{enumerate}
+  \item \texttt{SphereNullhomotopicInEM} (\texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_PIN}): every map $f : S^q \to K(\mathbb{Z}_2, q)$ ($q \ge 1$) with $f^*(\iota_q) = 0$ is nullhomotopic to the basepoint.
+  \item \texttt{SkelCompressAndExtendEM} (\texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_SKEL}): for any simplicial set $S$ and $q \ge 1$, every map $|S| \to K(\mathbb{Z}_2, q)$ is homotopic to one constant on the $(q-1)$-skeleton, and every map constant on the $q$-skeleton is nullhomotopic.
+  \item \texttt{KillDimQObstructionEM} (\texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_OBS}): assuming \texttt{SphereNullhomotopicInEM}, any map $|S| \to K(\mathbb{Z}_2, q)$ constant on the $(q-1)$-skeleton with $h^*(\iota_q) = 0$ is homotopic to one constant on the $q$-skeleton.
+\end{enumerate}
+
+\paragraph{Reduction.}
+Given $x \in \mathrm{InDomain}(S, d.J, m) \subseteq H^m(X; \mathbb{Z}_2)$, we realize $x$ by $f = |\varphi| : |{\mathrm{Sing}}(X)| \to K(\mathbb{Z}_2, m)$ via \texttt{emSimpCohoAndNorm}. For each $r \le d.J$, the $r$-th coordinate $h_r = \mathrm{proj}_r \circ k \circ f$ satisfies $h_r^*(\iota_{m + 2^r}) = 0$. Combining the three child obligations with path-connectedness of $K(\mathbb{Z}_2, m + 2^r)$ yields a homotopy from the constant map $k(x_0)_r$ to $h_r$, which assembles coordinatewise into a continuous lift $g : |{\mathrm{Sing}}(X)| \to \mathrm{HomotopyFiber}(k, k(x_0))$ with $p \circ g = f$.
