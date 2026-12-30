@@ -1,0 +1,10 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL\_STEP}}
+
+We decompose \texttt{PullbackCellStepStatement} (the single-cell relative cohomology step for the pullback of the path fibration over an attached $(p+1)$-cell with $p \ge n \ge 1$ and $(n-1)$-connected fiber $F$) into three independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL\_STEP\_EXCISION}: Collar thickening, excision, and radial trivialization of the path fibration over the attached $(p+1)$-cell reduce bijectivity and injectivity of the pullback projection in relative mod~2 singular cohomology to the first projection $\mathrm{pr}_1 : (D^{p+1} \times F, S^p \times F) \to (D^{p+1}, S^p)$.
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL\_STEP\_CONN\_VANISH}: Any $m$-connected space $F$ satisfies $H^k(F; \mathbb{Z}_2) = 0$ for $1 \le k \le m$.
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL\_STEP\_DISK\_PROD}: For $p \ge 1$ and any path-connected $F$, $\mathrm{pr}_1^*$ is injective in every degree $q$, bijective for $q \le p+1$, and bijective for $q > p+1$ whenever $H^{q-(p+1)}(F; \mathbb{Z}_2) = 0$.
+\end{enumerate}
+
+For $q \le 2n$ and $p \ge n \ge 1$, either $q \le p+1$ (bijective by (3)) or $1 \le q-(p+1) \le n-1$ (so $H^{q-(p+1)}(F;\mathbb{Z}_2) = 0$ by (2), hence bijective by (3)). For $q = 2n+1$, injectivity follows directly from (3) and (1).
