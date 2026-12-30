@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Primitivity of Cohomology Suspension Classes on $\Omega Y$}
+\author{Voirilean Formalization Note}
+\date{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+Let $(Y, y_0)$ be a pointed topological space, $n \ge 1$, and $w \in H^{n+1}(Y; \mathbb{Z}_2)$.
+Let $\sigma : H^n(\Omega Y; \mathbb{Z}_2) \xrightarrow{\sim} H^{n+1}(\Sigma \Omega Y; \mathbb{Z}_2)$ be the natural suspension isomorphism and $\mathrm{ev} : \Sigma \Omega Y \to Y$ the adjoint evaluation map.
+We prove that the cohomology suspension class
+\[
+  x := \sigma^{-1}(\mathrm{ev}^*(w)) \in H^n(\Omega Y; \mathbb{Z}_2)
+\]
+is primitive with respect to loop concatenation $\mu : \Omega Y \times \Omega Y \to \Omega Y$:
+\[
+  \mu^*(x) = \pi_1^*(x) + \pi_2^*(x).
+\]
+
+\section{Proof Outline}
+\begin{enumerate}
+  \item \textbf{Suspension reduction.} By injectivity and naturality of $\sigma$, it suffices to prove in $H^{n+1}(\Sigma(\Omega Y \times \Omega Y); \mathbb{Z}_2)$ that
+  \[
+    (\mathrm{ev} \circ \Sigma\mu)^*(w) = (\mathrm{ev} \circ \Sigma\pi_1)^*(w) + (\mathrm{ev} \circ \Sigma\pi_2)^*(w).
+  \]
+  \item \textbf{Flat middle-band homotopies.} Let $\alpha_1(t) = \min(3t, 1)$ and $\alpha_2(t) = \max(3t - 2, 0)$. Define maps $f', f_1, f_2 : \Sigma(\Omega Y \times \Omega Y) \to Y$ by
+  \[
+    f_1([\gamma_1,\gamma_2,t]) = \gamma_1(\alpha_1(t)), \qquad
+    f_2([\gamma_1,\gamma_2,t]) = \gamma_2(\alpha_2(t)),
+  \]
+  and $f'([\gamma_1,\gamma_2,t]) = \gamma_1(\alpha_1(t))$ for $t \le \tfrac{1}{2}$ and $\gamma_2(\alpha_2(t))$ for $t > \tfrac{1}{2}$.
+  Linear convex interpolation on $[0,1]$ yields homotopies $\mathrm{ev}\circ\Sigma\mu \simeq f'$, $\mathrm{ev}\circ\Sigma\pi_1 \simeq f_1$, and $\mathrm{ev}\circ\Sigma\pi_2 \simeq f_2$ (using Whitehead's quotient-product lemma for $I \times \Sigma X$).
+  \item \textbf{Relative lift and excision.} Since $H^{n+1}(\{y_0\}; \mathbb{Z}_2) = 0$ for $n + 1 \ge 1$, the pair long exact sequence lifts $w$ to $w_{\mathrm{rel}} \in H^{n+1}(Y, \{y_0\}; \mathbb{Z}_2)$.
+  Let $A_{\mathrm{bot}} = \{h \le \tfrac{2}{3}\}$, $A_{\mathrm{top}} = \{h \ge \tfrac{1}{3}\}$, $M = A_{\mathrm{bot}} \cap A_{\mathrm{top}}$, and consider
+  \[
+    \Delta := (f')^*(w_{\mathrm{rel}}) + j_1^*(f_1^*(w_{\mathrm{rel}})) + j_2^*(f_2^*(w_{\mathrm{rel}})) \in H^{n+1}(\Sigma(\Omega Y \times \Omega Y), M; \mathbb{Z}_2).
+  \]
+  On $A_{\mathrm{top}}$, $f' = f_2$ and $f_1 \equiv y_0$, so $\Delta$ restricts to $0$ in $H^{n+1}(A_{\mathrm{top}}, M; \mathbb{Z}_2)$. By cochain extension by zero (exactness of the triple $(Z, A_{\mathrm{top}}, M)$), $\Delta = j_1^*(u)$ for some $u \in H^{n+1}(Z, A_{\mathrm{top}}; \mathbb{Z}_2)$.
+  On $A_{\mathrm{bot}}$, $f' = f_1$ and $f_2 \equiv y_0$, so $\Delta$ restricts to $0$ in $H^{n+1}(A_{\mathrm{bot}}, M; \mathbb{Z}_2)$.
+  Since $\overline{A_{\mathrm{bot}}^c} \subseteq \{h \ge \tfrac{2}{3}\} \subseteq \operatorname{int}(A_{\mathrm{top}})$, excision implies $H^{n+1}(Z, A_{\mathrm{top}}; \mathbb{Z}_2) \to H^{n+1}(A_{\mathrm{bot}}, M; \mathbb{Z}_2)$ is bijective, hence $u = 0$ and $\Delta = 0$.
+  Mapping $\Delta = 0$ to absolute cohomology gives $(f')^*(w) = f_1^*(w) + f_2^*(w)$ over $\mathbb{Z}_2$.
+\end{enumerate}
+\end{document}
