@@ -1,0 +1,1421 @@
+import Mathlib.Topology.Constructions
+import Mathlib.Topology.Homotopy.Path
+import Mathlib.Topology.Instances.NNReal.Lemmas
+import HopfInvariantOne.Specs.SingularCohomology
+import HopfInvariantOne.Impl.Cohomology.Main
+import HopfInvariantOne.Impl.Cohomology.CupStruct.Main
+import HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.Basic
+import HopfInvariantOne.Impl.ProjectiveSpaces.SteenrodFormulas.Main
+import HopfInvariantOne.Impl.Cohomology.SphereCoho.Hemispheres
+
+/-!
+# Disjoint-union splitting of mod 2 singular cohomology
+-/
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+
+noncomputable section
+
+/-- The continuous map `Sum.inl : X → X ⊕ Y`. -/
+def inlCM (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : C(X, X ⊕ Y) :=
+  ⟨Sum.inl, continuous_inl⟩
+
+/-- The continuous map `Sum.inr : Y → X ⊕ Y`. -/
+def inrCM (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] : C(Y, X ⊕ Y) :=
+  ⟨Sum.inr, continuous_inr⟩
+
+/-- A vertex of the standard `n`-simplex. -/
+noncomputable def simplexVertex (n : ℕ) : StdSimplex n :=
+  ⟨fun i : Fin (n + 1) => if i = 0 then 1 else 0, by
+    change ∑ i : Fin (n + 1), (if i = (0 : Fin (n + 1)) then (1 : NNReal) else 0) = 1
+    rw [Finset.sum_eq_single (0 : Fin (n + 1))]
+    · simp
+    · intro i _ hi; simp [hi]
+    · intro h; exact absurd (Finset.mem_univ _) h⟩
+
+/-- Straight-line path between two points of the standard `n`-simplex. -/
+noncomputable def simplexPath {n : ℕ} (f g : StdSimplex n) : Path f g where
+  toFun t :=
+    ⟨fun i => Real.toNNReal (1 - (t : ℝ)) * f i + Real.toNNReal (t : ℝ) * g i, by
+      have hf : ∑ i : Fin (n + 1), f.1 i = 1 := f.2
+      have hg : ∑ i : Fin (n + 1), g.1 i = 1 := g.2
+      change ∑ i : Fin (n + 1),
+        (Real.toNNReal (1 - (t : ℝ)) * f.1 i + Real.toNNReal (t : ℝ) * g.1 i) = 1
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hf, hg,
+        mul_one, mul_one]
+      apply NNReal.eq
+      push_cast
+      rw [Real.coe_toNNReal _ (sub_nonneg.mpr t.2.2), Real.coe_toNNReal _ t.2.1]
+      ring⟩
+  continuous_toFun := by
+    refine Continuous.subtype_mk (continuous_pi fun i => ?_) _
+    have h1 : Continuous (fun t : unitInterval => Real.toNNReal (1 - (t : ℝ))) :=
+      continuous_real_toNNReal.comp (continuous_const.sub continuous_subtype_val)
+    have h2 : Continuous (fun t : unitInterval => Real.toNNReal (t : ℝ)) :=
+      continuous_real_toNNReal.comp continuous_subtype_val
+    exact (h1.mul continuous_const).add (h2.mul continuous_const)
+  source' := by
+    apply Subtype.ext; ext i; simp
+  target' := by
+    apply Subtype.ext; ext i; simp
+
+/-- The standard `n`-simplex is path connected. -/
+noncomputable instance stdSimplex_pathConnectedSpace (n : ℕ) : PathConnectedSpace (StdSimplex n) :=
+  ⟨⟨simplexVertex n⟩, fun f g => ⟨simplexPath f g⟩⟩
+
+/-- Every continuous map from a standard simplex to a disjoint union factors through
+one of the two summands. -/
+theorem simplex_factor {n : ℕ} {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (σ : C(StdSimplex n, X ⊕ Y)) :
+    (∃ σ' : C(StdSimplex n, X), σ = (inlCM X Y).comp σ') ∨
+    (∃ σ' : C(StdSimplex n, Y), σ = (inrCM X Y).comp σ') := by
+  have hcov : (Set.univ : Set (StdSimplex n)) ⊆
+      σ ⁻¹' Set.range Sum.inl ∪ σ ⁻¹' Set.range Sum.inr := by
+    intro z _
+    cases h : σ z with
+    | inl x => exact Or.inl ⟨x, h.symm⟩
+    | inr y => exact Or.inr ⟨y, h.symm⟩
+  have hopen1 : IsOpen (σ ⁻¹' Set.range Sum.inl) := isOpen_range_inl.preimage σ.continuous
+  have hopen2 : IsOpen (σ ⁻¹' Set.range Sum.inr) := isOpen_range_inr.preimage σ.continuous
+  have hdisj : Disjoint (σ ⁻¹' Set.range Sum.inl) (σ ⁻¹' Set.range Sum.inr) := by
+    rw [Set.disjoint_left]
+    intro z h1 h2
+    rcases h1 with ⟨x, hx⟩
+    rcases h2 with ⟨y, hy⟩
+    rw [← hx] at hy
+    exact Sum.noConfusion hy
+  by_cases hu : (σ ⁻¹' Set.range Sum.inl).Nonempty
+  · have hsub : (Set.univ : Set (StdSimplex n)) ⊆ σ ⁻¹' Set.range Sum.inl :=
+      isPreconnected_univ.subset_left_of_subset_union hopen1 hopen2 hdisj hcov
+        ⟨hu.choose, trivial, hu.choose_spec⟩
+    have hmem : ∀ z, σ z ∈ Set.range Sum.inl := fun z => hsub trivial
+    have hcont : Continuous (fun z : StdSimplex n => Classical.choose (hmem z)) := by
+      rw [continuous_def]
+      intro U hU
+      have hpre : (fun z : StdSimplex n => Classical.choose (hmem z)) ⁻¹' U =
+          σ ⁻¹' (Sum.inl '' U) := by
+        ext z
+        constructor
+        · intro hz
+          exact ⟨Classical.choose (hmem z), hz, (Classical.choose_spec (hmem z))⟩
+        · rintro ⟨x, hx, hxz⟩
+          have hspec : Sum.inl (Classical.choose (hmem z)) = σ z := Classical.choose_spec (hmem z)
+          have hcx : Classical.choose (hmem z) = x :=
+            Sum.inl_injective ((by rw [hspec, hxz] : (Sum.inl (Classical.choose (hmem z)) : X ⊕ Y) = Sum.inl x))
+          change Classical.choose (hmem z) ∈ U
+          rw [hcx]; exact hx
+      rw [hpre]
+      have hopen : IsOpen (Sum.inl '' U : Set (X ⊕ Y)) := by
+        rw [isOpen_sum_iff]
+        constructor
+        · have : Sum.inl ⁻¹' (Sum.inl '' U : Set (X ⊕ Y)) = U := by
+            ext x; constructor
+            · rintro ⟨x', hx', hxx⟩; exact (Sum.inl_injective hxx) ▸ hx'
+            · intro hx; exact ⟨x, hx, rfl⟩
+          rw [this]; exact hU
+        · have : Sum.inr ⁻¹' (Sum.inl '' U : Set (X ⊕ Y)) = ∅ := by
+            ext y; simp only [Set.mem_preimage, Set.mem_image, Set.mem_empty_iff_false,
+              iff_false, not_exists, not_and]
+            intro x _ hxy; exact Sum.noConfusion hxy
+          rw [this]; exact isOpen_empty
+      exact hopen.preimage σ.continuous
+    refine Or.inl ⟨⟨fun z => Classical.choose (hmem z), hcont⟩, ?_⟩
+    apply ContinuousMap.ext
+    intro z
+    exact (Classical.choose_spec (hmem z)).symm
+  · have hempty : σ ⁻¹' Set.range Sum.inl = ∅ := Set.not_nonempty_iff_eq_empty.mp hu
+    have hsub : (Set.univ : Set (StdSimplex n)) ⊆ σ ⁻¹' Set.range Sum.inr := by
+      intro z hz
+      have := hcov hz
+      rcases this with h1 | h2
+      · rw [hempty] at h1; exact h1.elim
+      · exact h2
+    have hmem : ∀ z, σ z ∈ Set.range Sum.inr := fun z => hsub trivial
+    have hcont : Continuous (fun z : StdSimplex n => Classical.choose (hmem z)) := by
+      rw [continuous_def]
+      intro U hU
+      have hpre : (fun z : StdSimplex n => Classical.choose (hmem z)) ⁻¹' U =
+          σ ⁻¹' (Sum.inr '' U) := by
+        ext z
+        constructor
+        · intro hz
+          exact ⟨Classical.choose (hmem z), hz, (Classical.choose_spec (hmem z))⟩
+        · rintro ⟨y, hy, hyz⟩
+          have hspec : Sum.inr (Classical.choose (hmem z)) = σ z := Classical.choose_spec (hmem z)
+          have hcy : Classical.choose (hmem z) = y :=
+            Sum.inr_injective ((by rw [hspec, hyz] : (Sum.inr (Classical.choose (hmem z)) : X ⊕ Y) = Sum.inr y))
+          change Classical.choose (hmem z) ∈ U
+          rw [hcy]; exact hy
+      rw [hpre]
+      have hopen : IsOpen (Sum.inr '' U : Set (X ⊕ Y)) := by
+        rw [isOpen_sum_iff]
+        constructor
+        · have : Sum.inl ⁻¹' (Sum.inr '' U : Set (X ⊕ Y)) = ∅ := by
+            ext x; simp only [Set.mem_preimage, Set.mem_image, Set.mem_empty_iff_false,
+              iff_false, not_exists, not_and]
+            intro y _ hxy; exact Sum.noConfusion hxy
+          rw [this]; exact isOpen_empty
+        · have : Sum.inr ⁻¹' (Sum.inr '' U : Set (X ⊕ Y)) = U := by
+            ext y; constructor
+            · rintro ⟨y', hy', hyy⟩; exact (Sum.inr_injective hyy) ▸ hy'
+            · intro hy; exact ⟨y, hy, rfl⟩
+          rw [this]; exact hU
+      exact hopen.preimage σ.continuous
+    refine Or.inr ⟨⟨fun z => Classical.choose (hmem z), hcont⟩, ?_⟩
+    apply ContinuousMap.ext
+    intro z
+    exact (Classical.choose_spec (hmem z)).symm
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+
+noncomputable section
+
+section Cochains
+
+variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- Merge a pair of cochains on `X` and `Y` into a cochain on their disjoint union. -/
+noncomputable def mergeCochain (n : ℕ) (φ : SingCochain X n) (ψ : SingCochain Y n) :
+    SingCochain (X ⊕ Y) n := by
+  classical
+  exact fun σ =>
+    if h : ∃ σ' : C(StdSimplex n, X), σ = (inlCM X Y).comp σ' then
+      φ (Classical.choose h)
+    else
+      ψ (Classical.choose (Or.resolve_left (simplex_factor (n := n) σ) h))
+
+@[simp] lemma mergeCochain_inl (n : ℕ) (φ : SingCochain X n) (ψ : SingCochain Y n)
+    (σ : C(StdSimplex n, X)) :
+    mergeCochain n φ ψ ((inlCM X Y).comp σ) = φ σ := by
+  have h : ∃ σ' : C(StdSimplex n, X), (inlCM X Y).comp σ = (inlCM X Y).comp σ' := ⟨σ, rfl⟩
+  simp only [mergeCochain, dif_pos h]
+  congr 1
+  have hspec := Classical.choose_spec h
+  apply ContinuousMap.ext; intro z
+  have hz := congrArg (fun F : C(StdSimplex n, X ⊕ Y) => F z) hspec
+  simp only [ContinuousMap.comp_apply] at hz
+  exact (Sum.inl_injective hz).symm
+
+@[simp] lemma mergeCochain_inr (n : ℕ) (φ : SingCochain X n) (ψ : SingCochain Y n)
+    (σ : C(StdSimplex n, Y)) :
+    mergeCochain n φ ψ ((inrCM X Y).comp σ) = ψ σ := by
+  have hnot : ¬ ∃ σ' : C(StdSimplex n, X), (inrCM X Y).comp σ = (inlCM X Y).comp σ' := by
+    rintro ⟨σ', h⟩
+    have hz := congrArg (fun F : C(StdSimplex n, X ⊕ Y) => F (simplexVertex n)) h
+    simp only [ContinuousMap.comp_apply] at hz
+    exact Sum.noConfusion hz
+  simp only [mergeCochain, dif_neg hnot]
+  congr 1
+  have hspec := Classical.choose_spec
+    (Or.resolve_left (simplex_factor (n := n) ((inrCM X Y).comp σ)) hnot)
+  apply ContinuousMap.ext; intro z
+  have hz := congrArg (fun F : C(StdSimplex n, X ⊕ Y) => F z) hspec
+  simp only [ContinuousMap.comp_apply] at hz
+  exact (Sum.inr_injective hz).symm
+
+/-- Split a cochain on a disjoint union into its two components. -/
+def splitCochain (n : ℕ) (Φ : SingCochain (X ⊕ Y) n) :
+    SingCochain X n × SingCochain Y n :=
+  (fun σ => Φ ((inlCM X Y).comp σ), fun σ => Φ ((inrCM X Y).comp σ))
+
+@[simp] lemma splitCochain_merge (n : ℕ) (φ : SingCochain X n) (ψ : SingCochain Y n) :
+    splitCochain n (mergeCochain n φ ψ) = (φ, ψ) := by
+  ext σ
+  · exact mergeCochain_inl n φ ψ σ
+  · exact mergeCochain_inr n φ ψ σ
+
+@[simp] lemma mergeCochain_split (n : ℕ) (Φ : SingCochain (X ⊕ Y) n) :
+    mergeCochain n (splitCochain n Φ).1 (splitCochain n Φ).2 = Φ := by
+  funext σ
+  rcases simplex_factor (n := n) σ with ⟨σ', hσ⟩ | ⟨σ', hσ⟩
+  · rw [hσ]; exact mergeCochain_inl n _ _ σ'
+  · rw [hσ]; exact mergeCochain_inr n _ _ σ'
+
+lemma mergeCochain_zero (n : ℕ) :
+    mergeCochain (X := X) (Y := Y) n 0 0 = 0 := by
+  have h := mergeCochain_split (X := X) (Y := Y) n (0 : SingCochain (X ⊕ Y) n)
+  simpa [splitCochain] using h
+
+lemma coboundary_mergeCochain (n : ℕ) (φ : SingCochain X n) (ψ : SingCochain Y n) :
+    coboundary (X ⊕ Y) n (mergeCochain n φ ψ) =
+      mergeCochain (n + 1) (coboundary X n φ) (coboundary Y n ψ) := by
+  funext σ
+  rcases simplex_factor (n := n + 1) σ with ⟨σ', hσ⟩ | ⟨σ', hσ⟩
+  · rw [hσ]
+    have h1 : ∀ i : Fin (n + 2),
+        mergeCochain n φ ψ (((inlCM X Y).comp σ').comp (faceMap i)) =
+        φ (σ'.comp (faceMap i)) := by
+      intro i
+      have hcongr : ((inlCM X Y).comp σ').comp (faceMap i) =
+          (inlCM X Y).comp (σ'.comp (faceMap i)) := by
+        ext z; rfl
+      rw [hcongr]
+      exact mergeCochain_inl n φ ψ _
+    simp only [coboundary, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [Finset.sum_congr rfl (fun i _ => h1 i)]
+    rw [mergeCochain_inl]
+  · rw [hσ]
+    have h1 : ∀ i : Fin (n + 2),
+        mergeCochain n φ ψ (((inrCM X Y).comp σ').comp (faceMap i)) =
+        ψ (σ'.comp (faceMap i)) := by
+      intro i
+      have hcongr : ((inrCM X Y).comp σ').comp (faceMap i) =
+          (inrCM X Y).comp (σ'.comp (faceMap i)) := by
+        ext z; rfl
+      rw [hcongr]
+      exact mergeCochain_inr n φ ψ _
+    simp only [coboundary, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [Finset.sum_congr rfl (fun i _ => h1 i)]
+    rw [mergeCochain_inr]
+
+end Cochains
+
+section CohomologySplit
+
+lemma exists_cocycle_rep {X : Type} [TopologicalSpace X] (n : ℕ) (x : SingCohomology X n) :
+    ∃ α : LinearMap.ker (coboundary X n), toCohomologyClass n α = x := by
+  cases n with
+  | zero => exact ⟨x, rfl⟩
+  | succ n =>
+    induction x using Submodule.Quotient.induction_on with
+    | _ α => exact ⟨α, rfl⟩
+
+lemma cohomologyMap_toCohomologyClass {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) (n : ℕ) (φ : LinearMap.ker (coboundary Y n)) :
+    cohomologyMap f n (toCohomologyClass n φ) =
+      toCohomologyClass n ⟨cochainPullback f n φ.1, by
+        change coboundary X n (cochainPullback f n φ.1) = 0
+        rw [coboundary_pullback, φ.2, map_zero]⟩ := by
+  cases n <;> rfl
+
+/-- The coordinate map `H^n(X ⊕ Y) → H^n(X) × H^n(Y)`. -/
+noncomputable def cohSplit {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (n : ℕ) :
+    SingCohomology (X ⊕ Y) n →ₗ[ZMod 2] (SingCohomology X n × SingCohomology Y n) where
+  toFun x := (cohomologyMap (inlCM X Y) n x, cohomologyMap (inrCM X Y) n x)
+  map_add' x y := by ext <;> simp
+  map_smul' c x := by ext <;> simp
+
+theorem cohSplit_bijective {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (n : ℕ) :
+    Function.Bijective (cohSplit (X := X) (Y := Y) n) := by
+  cases n with
+  | zero =>
+    constructor
+    · intro x y hxy
+      have hz : cohSplit (X := X) (Y := Y) 0 (x - y) = 0 := by
+        rw [map_sub, hxy, sub_self]
+      have h1 : cohomologyMap (inlCM X Y) 0 (x - y) = 0 := congrArg Prod.fst hz
+      have h2 : cohomologyMap (inrCM X Y) 0 (x - y) = 0 := congrArg Prod.snd hz
+      have hzero : x - y = 0 := by
+        apply Subtype.ext
+        funext σ
+        rcases simplex_factor (n := 0) σ with ⟨σ', hσ⟩ | ⟨σ', hσ⟩
+        · rw [hσ]
+          have hv := congrFun (congrArg Subtype.val h1) σ'
+          simpa [cohomologyMap, cochainPullback] using hv
+        · rw [hσ]
+          have hv := congrFun (congrArg Subtype.val h2) σ'
+          simpa [cohomologyMap, cochainPullback] using hv
+      exact sub_eq_zero.mp hzero
+    · rintro ⟨ξ, η⟩
+      let w : SingCochain (X ⊕ Y) 0 := mergeCochain 0 ξ.1 η.1
+      have hcoc : coboundary (X ⊕ Y) 0 w = 0 := by
+        rw [coboundary_mergeCochain, ξ.2, η.2]
+        exact mergeCochain_zero 1
+      let z : SingCohomology (X ⊕ Y) 0 := ⟨w, hcoc⟩
+      refine ⟨z, ?_⟩
+      apply Prod.ext
+      · apply Subtype.ext
+        funext σ
+        change z.1 ((inlCM X Y).comp σ) = ξ.1 σ
+        exact mergeCochain_inl 0 ξ.1 η.1 σ
+      · apply Subtype.ext
+        funext σ
+        change z.1 ((inrCM X Y).comp σ) = η.1 σ
+        exact mergeCochain_inr 0 ξ.1 η.1 σ
+  | succ n =>
+    constructor
+    · intro x y hxy
+      have hz : cohSplit (X := X) (Y := Y) (n + 1) (x - y) = 0 := by
+        rw [map_sub, hxy, sub_self]
+      have h1 : cohomologyMap (inlCM X Y) (n + 1) (x - y) = 0 := congrArg Prod.fst hz
+      have h2 : cohomologyMap (inrCM X Y) (n + 1) (x - y) = 0 := congrArg Prod.snd hz
+      have hzero : x - y = 0 := by
+        obtain ⟨φ, hφ⟩ := exists_cocycle_rep (n + 1) (x - y)
+        rw [← hφ] at h1 h2 ⊢
+        rw [cohomologyMap_toCohomologyClass] at h1 h2
+        change Submodule.Quotient.mk (p := LinearMap.range (coboundaryToKer X n)) _ = 0 at h1
+        change Submodule.Quotient.mk (p := LinearMap.range (coboundaryToKer Y n)) _ = 0 at h2
+        rw [Submodule.Quotient.mk_eq_zero] at h1 h2
+        obtain ⟨ψX, hψX⟩ := h1
+        obtain ⟨ψY, hψY⟩ := h2
+        have hψX' : coboundary X n ψX = cochainPullback (inlCM X Y) (n + 1) φ.1 := by
+          have := congrArg Subtype.val hψX
+          simpa [coboundaryToKer] using this
+        have hψY' : coboundary Y n ψY = cochainPullback (inrCM X Y) (n + 1) φ.1 := by
+          have := congrArg Subtype.val hψY
+          simpa [coboundaryToKer] using this
+        let Ψ : SingCochain (X ⊕ Y) n := mergeCochain n ψX ψY
+        have hcob : coboundary (X ⊕ Y) n Ψ = φ.1 := by
+          rw [coboundary_mergeCochain, hψX', hψY']
+          have hsplit := mergeCochain_split (n + 1) φ.1
+          simpa [splitCochain, cochainPullback] using hsplit
+        have hmem : φ ∈ LinearMap.range (coboundaryToKer (X ⊕ Y) n) := by
+          refine ⟨Ψ, ?_⟩
+          apply Subtype.ext
+          exact hcob
+        change toCohomologyClass (n + 1) φ = 0
+        change Submodule.Quotient.mk (p := LinearMap.range (coboundaryToKer (X ⊕ Y) n)) φ = 0
+        exact (Submodule.Quotient.mk_eq_zero _).mpr hmem
+        -- final
+
+      exact sub_eq_zero.mp hzero
+    · rintro ⟨ξ, η⟩
+      obtain ⟨φ, hφ⟩ := exists_cocycle_rep (n + 1) ξ
+      obtain ⟨ψ, hψ⟩ := exists_cocycle_rep (n + 1) η
+      let Φ : SingCochain (X ⊕ Y) (n + 1) := mergeCochain (n + 1) φ.1 ψ.1
+      have hcoc : coboundary (X ⊕ Y) (n + 1) Φ = 0 := by
+        rw [coboundary_mergeCochain, φ.2, ψ.2]
+        exact mergeCochain_zero (n + 2)
+      let w : SingCohomology (X ⊕ Y) (n + 1) := toCohomologyClass (n + 1) ⟨Φ, hcoc⟩
+      refine ⟨w, ?_⟩
+      apply Prod.ext
+      · change cohomologyMap (inlCM X Y) (n + 1) (toCohomologyClass (n + 1) ⟨Φ, hcoc⟩) = ξ
+        rw [← hφ, cohomologyMap_toCohomologyClass]
+        congr 1
+        apply Subtype.ext
+        funext σ
+        change Φ ((inlCM X Y).comp σ) = φ.1 σ
+        exact mergeCochain_inl (n + 1) φ.1 ψ.1 σ
+      · change cohomologyMap (inrCM X Y) (n + 1) (toCohomologyClass (n + 1) ⟨Φ, hcoc⟩) = η
+        rw [← hψ, cohomologyMap_toCohomologyClass]
+        congr 1
+        apply Subtype.ext
+        funext σ
+        change Φ ((inrCM X Y).comp σ) = ψ.1 σ
+        exact mergeCochain_inr (n + 1) φ.1 ψ.1 σ
+
+end CohomologySplit
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+open HopfInvariantOne.Impl.Cohomology
+open HopfInvariantOne.Impl.Cohomology.Main
+
+noncomputable section
+
+/-- The disjoint union `S^16 ⊔ ℂP^12`. -/
+abbrev W : Type := Sphere 16 ⊕ CPn 12
+
+lemma cohomologyMap_cohomologyCast' {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) {a b : ℕ} (h : a = b) (x : SingCohomology Y a) :
+    cohomologyMap f b (cohomologyCast h x) = cohomologyCast h (cohomologyMap f a x) := by
+  subst h; rfl
+
+lemma cohomologyMap_one' {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) : cohomologyMap f 0 (cohomologyOne Y) = cohomologyOne X := by
+  apply Subtype.ext; funext σ; rfl
+
+lemma cohomologyMap_cupPowEven' {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) (y : SingCohomology Y 2) :
+    ∀ t : ℕ, cohomologyMap f (2 * t) (cupPowEven y t) = cupPowEven (cohomologyMap f 2 y) t
+  | 0 => by
+      simp only [cupPowEven]
+      rw [cohomologyMap_cohomologyCast', cohomologyMap_one']
+  | t + 1 => by
+      simp only [cupPowEven]
+      rw [cohomologyMap_cohomologyCast', HopfInvariantOne.Impl.Cohomology.CupStruct.cupProduct_natural,
+        cohomologyMap_cupPowEven' f y t]
+
+/-- The degree-2 class `y₁₂ ∈ H²(ℂP^12; ℤ₂)` pulled back from `ℂP^∞`. -/
+abbrev y12 : SingCohomology (CPn 12) 2 := cohomologyMap (cpToInf 12) 2 cpInfGenerator
+
+lemma y12_cupPow_eight_ne_zero : cupPowEven y12 8 ≠ 0 := by
+  intro h
+  have h2 : cohomologyMap (cpToInf 12) 16 (cupPowEven cpInfGenerator 8) = 0 := by
+    change cohomologyMap (cpToInf 12) (2 * 8) (cupPowEven cpInfGenerator 8) = 0
+    rw [cohomologyMap_cupPowEven']; exact h
+  exact cpInf_pow_ne_zero 8
+    ((cpToInf_cohomologyMap_bijective 12 16 (by norm_num)).1 (by rw [h2, map_zero]))
+
+/-- The coordinate equivalence `H^n(X ⊔ Y) ≃ H^n(X) × H^n(Y)`. -/
+noncomputable def cohSplitEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (d : ℕ) :
+    SingCohomology (X ⊕ Y) d ≃ₗ[ZMod 2] (SingCohomology X d × SingCohomology Y d) :=
+  LinearEquiv.ofBijective (cohSplit d) (cohSplit_bijective d)
+
+lemma subsingleton_of_linearEquiv' {R V W : Type} [Semiring R] [AddCommMonoid V] [AddCommMonoid W]
+    [Module R V] [Module R W] (e : V ≃ₗ[R] W) (h : Subsingleton W) : Subsingleton V :=
+  ⟨fun x y => e.injective (h.elim (e x) (e y))⟩
+
+lemma subsingleton_W_of (d : ℕ)
+    (h1 : Subsingleton (SingCohomology (Sphere 16) d))
+    (h2 : Subsingleton (SingCohomology (CPn 12) d)) :
+    Subsingleton (SingCohomology W d) := by
+  refine subsingleton_of_linearEquiv' (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) d) ?_
+  exact ⟨fun p q => by ext <;> exact Subsingleton.elim _ _⟩
+
+lemma subsingleton_W_odd (d : ℕ) (hd : Odd d) : Subsingleton (SingCohomology W d) := by
+  rcases hd with ⟨q, rfl⟩
+  refine subsingleton_W_of (2 * q + 1) ?_ ?_
+  · exact (sphere_cohomology 16 (by norm_num) (2 * q + 1)).2 (by omega) (by omega)
+  · exact cpn_odd_subsingleton 12 q
+
+lemma subsingleton_W_fifteen : Subsingleton (SingCohomology W 15) := by
+  refine subsingleton_W_of 15 ?_ ?_
+  · exact (sphere_cohomology 16 (by norm_num) 15).2 (by norm_num) (by norm_num)
+  · exact cpn_odd_subsingleton 12 7
+
+lemma finrank_W_sixteen : Module.finrank (ZMod 2) (SingCohomology W 16) = 2 := by
+  have h1 : Module.finrank (ZMod 2) (SingCohomology (Sphere 16) 16) = 1 :=
+    (sphere_cohomology 16 (by norm_num) 16).1 (Or.inr rfl)
+  have h2 : Module.finrank (ZMod 2) (SingCohomology (CPn 12) 16) = 1 :=
+    cpn_even_finrank 12 8 (by norm_num)
+  haveI : Module.Finite (ZMod 2) (SingCohomology (Sphere 16) 16) :=
+    Module.finite_of_finrank_pos (by omega)
+  haveI : Module.Finite (ZMod 2) (SingCohomology (CPn 12) 16) :=
+    Module.finite_of_finrank_pos (by omega)
+  rw [LinearEquiv.finrank_eq (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16),
+    Module.finrank_prod, h1, h2]
+
+lemma eq_zero_or_eq_of_finrank_one {M : Type} [AddCommGroup M] [Module (ZMod 2) M]
+    (h : Module.finrank (ZMod 2) M = 1) {g : M} (hg : g ≠ 0) (x : M) : x = 0 ∨ x = g := by
+  haveI : FiniteDimensional (ZMod 2) M := Module.finite_of_finrank_pos (by omega)
+  have hspan : Submodule.span (ZMod 2) ({g} : Set M) = ⊤ := by
+    apply Submodule.eq_top_of_finrank_eq
+    rw [finrank_span_singleton (K := ZMod 2) hg, h]
+  have hx : x ∈ Submodule.span (ZMod 2) ({g} : Set M) := by rw [hspan]; trivial
+  rw [Submodule.mem_span_singleton] at hx
+  obtain ⟨c, rfl⟩ := hx
+  fin_cases c
+  · left; simp
+  · right; simp
+
+lemma exists_ne_zero_of_finrank_one {M : Type} [AddCommGroup M] [Module (ZMod 2) M]
+    (h : Module.finrank (ZMod 2) M = 1) : ∃ x : M, x ≠ 0 := by
+  by_contra hc
+  push_neg at hc
+  haveI : Subsingleton M := ⟨fun a b => by rw [hc a, hc b]⟩
+  have h0 := Module.finrank_zero_of_subsingleton (R := ZMod 2) (M := M)
+  omega
+
+lemma finrank_sphere_sixteen : Module.finrank (ZMod 2) (SingCohomology (Sphere 16) 16) = 1 :=
+  (sphere_cohomology 16 (by norm_num) 16).1 (Or.inr rfl)
+
+/-- A nonzero generator of `H^16(S^16; ℤ₂)`. -/
+noncomputable def sphereGen : SingCohomology (Sphere 16) 16 :=
+  Classical.choose (exists_ne_zero_of_finrank_one finrank_sphere_sixteen)
+
+lemma sphereGen_ne_zero : sphereGen ≠ 0 :=
+  Classical.choose_spec (exists_ne_zero_of_finrank_one finrank_sphere_sixteen)
+
+/-- The basis classes `a ∈ H^16(S^16 ⊔ ℂP^12)` and `s ∈ H^16(S^16 ⊔ ℂP^12)`. -/
+noncomputable def aW : SingCohomology W 16 :=
+  (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).symm (sphereGen, 0)
+
+noncomputable def sW : SingCohomology W 16 :=
+  (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).symm (0, cupPowEven y12 8)
+
+@[simp] lemma cohomologyMap_inl_aW :
+    cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 aW = sphereGen := by
+  have h := congrArg Prod.fst
+    ((cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).apply_symm_apply (sphereGen, 0))
+  exact h
+
+@[simp] lemma cohomologyMap_inr_aW :
+    cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 aW = 0 := by
+  have h := congrArg Prod.snd
+    ((cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).apply_symm_apply (sphereGen, 0))
+  exact h
+
+@[simp] lemma cohomologyMap_inl_sW :
+    cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 sW = 0 := by
+  have h := congrArg Prod.fst
+    ((cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).apply_symm_apply (0, cupPowEven y12 8))
+  exact h
+
+@[simp] lemma cohomologyMap_inr_sW :
+    cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 sW = cupPowEven y12 8 := by
+  have h := congrArg Prod.snd
+    ((cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).apply_symm_apply (0, cupPowEven y12 8))
+  exact h
+
+/-- Every degree-16 class on `S^16 ⊔ ℂP^12` is a linear combination of `a` and `s`. -/
+lemma exists_combination_W_sixteen (x : SingCohomology W 16) :
+    ∃ c d : ZMod 2, x = c • aW + d • sW := by
+  have h1 := eq_zero_or_eq_of_finrank_one finrank_sphere_sixteen sphereGen_ne_zero
+    (cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 x)
+  have h2 := eq_zero_or_eq_of_finrank_one
+    (M := SingCohomology (CPn 12) 16)
+    (cpn_even_finrank 12 8 (by norm_num)) y12_cupPow_eight_ne_zero
+    (cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 x)
+  rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
+  · refine ⟨0, 0, ?_⟩
+    have hz : cohSplit (X := Sphere 16) (Y := CPn 12) 16 x = cohSplit 16 (0 : SingCohomology W 16) := by
+      ext
+      · simpa using h1
+      · simpa using h2
+    have hx : x = 0 := (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) 16).1 hz
+    rw [hx]; simp
+  · refine ⟨0, 1, ?_⟩
+    have hz : cohSplit (X := Sphere 16) (Y := CPn 12) 16 x = cohSplit 16 sW := by
+      apply Prod.ext
+      · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 x =
+          cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 sW
+        rw [h1]; simp
+      · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 x =
+          cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 sW
+        rw [h2]; simp
+    have hx : x = sW := (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) 16).1 hz
+    rw [hx]; simp
+  · refine ⟨1, 0, ?_⟩
+    have hz : cohSplit (X := Sphere 16) (Y := CPn 12) 16 x = cohSplit 16 aW := by
+      apply Prod.ext
+      · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 x =
+          cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 aW
+        rw [h1]; simp
+      · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 x =
+          cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 aW
+        rw [h2]; simp
+    have hx : x = aW := (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) 16).1 hz
+    rw [hx]; simp
+  · refine ⟨1, 1, ?_⟩
+    have hz : cohSplit (X := Sphere 16) (Y := CPn 12) 16 x = cohSplit 16 (aW + sW) := by
+      apply Prod.ext
+      · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 x =
+          cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 (aW + sW)
+        rw [h1, map_add]; simp
+      · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 x =
+          cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 (aW + sW)
+        rw [h2, map_add]; simp
+    have hx : x = aW + sW := (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) 16).1 hz
+    rw [hx]; simp
+
+lemma aW_ne_zero : aW ≠ 0 := by
+  intro h
+  have := cohomologyMap_inl_aW
+  rw [h, map_zero] at this
+  exact sphereGen_ne_zero this.symm
+
+lemma sW_ne_zero : sW ≠ 0 := by
+  intro h
+  have := cohomologyMap_inr_sW
+  rw [h, map_zero] at this
+  exact y12_cupPow_eight_ne_zero this.symm
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.HopfConstructionAux
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+open HopfInvariantOne.Impl.Cohomology
+open HopfInvariantOne.Impl.Cohomology.Main
+
+noncomputable section
+
+/-! ### The induced map on suspensions and the canonical suspension structure -/
+
+/-- The map `Σf : ΣX → ΣY` induced on (unreduced) suspensions by `f : X → Y`. -/
+noncomputable def suspMap {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) : C(Suspension X, Suspension Y) where
+  toFun := Quot.lift
+    (fun p : X × unitInterval => Quot.mk (SuspRel (X := Y)) (f p.1, p.2))
+    (by
+      intro a b h
+      cases h with
+      | zero x x' => exact Quot.sound (SuspRel.zero (f x) (f x'))
+      | one x x' => exact Quot.sound (SuspRel.one (f x) (f x')))
+  continuous_toFun := by
+    refine continuous_quot_lift _ ?_
+    refine continuous_quot_mk.comp ?_
+    fun_prop
+
+@[simp] lemma suspMap_comp {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] (g : C(Y, Z)) (f : C(X, Y)) :
+    suspMap (g.comp f) = (suspMap g).comp (suspMap f) := by
+  apply ContinuousMap.ext
+  intro z
+  induction z using Quot.ind with
+  | _ p => simp [suspMap]
+
+@[simp] lemma suspMap_id (X : Type) [TopologicalSpace X] :
+    suspMap (ContinuousMap.id X) = ContinuousMap.id (Suspension X) := by
+  apply ContinuousMap.ext
+  intro z
+  induction z using Quot.ind with
+  | _ p => simp [suspMap]
+
+/-- The canonical suspension structure `σ₀` built from `suspCohomMap`. -/
+noncomputable def sigma0 (S : SteenrodSquareOperations) : SuspensionStructure S :=
+  HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.suspensionStructure S
+    (fun {X : Type} _ n hn =>
+      HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.suspCohomMap_bijective n hn)
+
+@[simp] lemma sigma0_susp_apply (S : SteenrodSquareOperations) {X : Type} [TopologicalSpace X]
+    (n : ℕ) (hn : 1 ≤ n) (x : SingCohomology X n) :
+    (sigma0 S).susp n hn x =
+      HopfInvariantOne.Impl.SteenrodSquares.Adem.suspCohomMap (X := X) n x := rfl
+
+lemma sigma0_props (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    SuspensionProps S (sigma0 S) := by
+  constructor
+  intro X _ k n hn x
+  exact HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.suspCohomMap_sq S hS k n hn x
+
+/-- The retraction `S^16 ⊔ ℂP^12 → S^16` collapsing `ℂP^12`. -/
+noncomputable def retr (X : Type) [TopologicalSpace X] (x₀ : Sphere 16) :
+    C(Sphere 16 ⊕ X, Sphere 16) where
+  toFun := fun z => match z with
+    | Sum.inl s => s
+    | Sum.inr _ => x₀
+  continuous_toFun := by
+    rw [continuous_def]
+    intro U hU
+    rw [isOpen_sum_iff]
+    constructor
+    · have h1 : Sum.inl ⁻¹' ((fun z : Sphere 16 ⊕ X => match z with
+          | Sum.inl s => s | Sum.inr _ => x₀) ⁻¹' U) = U := by
+        ext x; simp
+      rw [h1]; exact hU
+    · by_cases h : x₀ ∈ U
+      · have h2 : Sum.inr ⁻¹' ((fun z : Sphere 16 ⊕ X => match z with
+            | Sum.inl s => s | Sum.inr _ => x₀) ⁻¹' U) = Set.univ := by
+          ext y; simp [h]
+        rw [h2]; exact isOpen_univ
+      · have h2 : Sum.inr ⁻¹' ((fun z : Sphere 16 ⊕ X => match z with
+            | Sum.inl s => s | Sum.inr _ => x₀) ⁻¹' U) = ∅ := by
+          ext y; simp [h]
+        rw [h2]; exact isOpen_empty
+
+lemma retr_comp_inl (X : Type) [TopologicalSpace X] (x₀ : Sphere 16) :
+    (retr X x₀).comp (inlCM (Sphere 16) X) = ContinuousMap.id (Sphere 16) := by
+  apply ContinuousMap.ext; intro x; rfl
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.HopfConstructionAux
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+open HopfInvariantOne.Impl.Cohomology
+open HopfInvariantOne.Impl.Cohomology.Main
+
+noncomputable section
+
+lemma cohomologyCast_rfl' {X : Type} [TopologicalSpace X] {n : ℕ} (h : n = n)
+    (x : SingCohomology X n) : cohomologyCast h x = x := by
+  have : h = rfl := Subsingleton.elim _ _
+  rw [this]; rfl
+
+/-- `ℂP^∞` satisfies the full Steenrod square axioms for any `S` with the standard axioms. -/
+noncomputable def cpInfAxioms (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    ComplexProjectiveSpaceAxioms S
+      { space := CPInf, top := inferInstance, y := cpInfGenerator } :=
+  (HopfInvariantOne.Impl.ProjectiveSpaces.SteenrodFormulas.Main.steenrodFormulas S hS).1
+    { space := CPInf, top := inferInstance, y := cpInfGenerator }
+    ⟨cpInf_even_finrank, cpInf_odd_subsingleton, cpInf_pow_ne_zero⟩
+
+/-- The class `y^7 ∈ H^14(S^16 ⊔ ℂP^12)`. -/
+noncomputable def y7W : SingCohomology W 14 :=
+  (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 14).symm (0, cupPowEven y12 7)
+
+@[simp] lemma cohomologyMap_inl_y7W :
+    cohomologyMap (inlCM (Sphere 16) (CPn 12)) 14 y7W = 0 :=
+  congrArg Prod.fst
+    ((cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 14).apply_symm_apply (0, cupPowEven y12 7))
+
+@[simp] lemma cohomologyMap_inr_y7W :
+    cohomologyMap (inrCM (Sphere 16) (CPn 12)) 14 y7W = cupPowEven y12 7 :=
+  congrArg Prod.snd
+    ((cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 14).apply_symm_apply (0, cupPowEven y12 7))
+
+/-- `Sq²(y^7) = y^8` in `H^*(ℂP^12; ℤ₂)`. -/
+lemma sq_two_y12_seven (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    S.sq (2 * 1) (2 * 7) (cupPowEven y12 7) = cupPowEven y12 (7 + 1) := by
+  have hleft : cohomologyMap (cpToInf 12) (2 * 7) (cupPowEven cpInfGenerator 7) =
+      cupPowEven y12 7 := cohomologyMap_cupPowEven' (cpToInf 12) cpInfGenerator 7
+  rw [← hleft]
+  rw [hS.natural (2 * 1) (cpToInf 12) (2 * 7) (cupPowEven cpInfGenerator 7)]
+  have hax := (cpInfAxioms S hS).sq_even 7 1
+  have h7 : ((Nat.choose 7 1 : ℕ) : ZMod 2) = 1 := by decide
+  rw [h7, one_smul] at hax
+  change cohomologyMap (cpToInf 12) (2 * 7 + 2 * 1) (S.sq (2 * 1) (2 * 7) (cupPowEven cpInfGenerator 7)) =
+    cupPowEven y12 (7 + 1)
+  rw [hax]
+  rw [cohomologyMap_cohomologyCast']
+  have hc := cohomologyMap_cupPowEven' (cpToInf 12) cpInfGenerator (7 + 1)
+  rw [hc]
+  exact cohomologyCast_rfl' _ _
+
+/-- `Sq^k(y^8) = 0` in `H^*(ℂP^12; ℤ₂)` for `k ≥ 1`. -/
+lemma sq_cupPowEven_y12_eight_eq_zero (S : SteenrodSquareOperations)
+    (hS : SteenrodSquaresAxioms S) (k : ℕ) (hk : 1 ≤ k) :
+    S.sq k (2 * 8) (cupPowEven y12 8) = 0 := by
+  have hleft : cohomologyMap (cpToInf 12) (2 * 8) (cupPowEven cpInfGenerator 8) =
+      cupPowEven y12 8 := cohomologyMap_cupPowEven' (cpToInf 12) cpInfGenerator 8
+  rw [← hleft]
+  rw [hS.natural k (cpToInf 12) (2 * 8) (cupPowEven cpInfGenerator 8)]
+  rcases Nat.even_or_odd k with ⟨q, hq⟩ | ⟨q, hq⟩
+  · have hk2 : k = 2 * q := by omega
+    subst hk2
+    have hq1 : 1 ≤ q := by omega
+    have hax := (cpInfAxioms S hS).sq_even 8 q
+    have hax' : S.sq (2 * q) (2 * 8) (cupPowEven cpInfGenerator 8) =
+        cohomologyCast (by ring : 2 * (8 + q) = 2 * 8 + 2 * q)
+          (((Nat.choose 8 q : ℕ) : ZMod 2) • cupPowEven cpInfGenerator (8 + q)) := by
+      simpa using hax
+    rw [hax', cohomologyMap_cohomologyCast', map_smul]
+    have hcp : cohomologyMap (cpToInf 12) (2 * (8 + q)) (cupPowEven cpInfGenerator (8 + q)) =
+        cupPowEven y12 (8 + q) :=
+      cohomologyMap_cupPowEven' (cpToInf 12) cpInfGenerator (8 + q)
+    by_cases hqlt : q < 8
+    · have hq0 : q ≠ 0 := by omega
+      have hq3 : q < 2 ^ 3 := by norm_num; omega
+      have hdvd : 2 ∣ Nat.choose 8 q :=
+        Nat.Prime.dvd_choose_pow Nat.prime_two hq0 (Nat.ne_of_lt hq3)
+      have hz : ((Nat.choose 8 q : ℕ) : ZMod 2) = 0 := by
+        rcases hdvd with ⟨t, ht⟩
+        rw [ht, Nat.cast_mul, show ((2 : ℕ) : ZMod 2) = 0 from rfl, zero_mul]
+      rw [hz, zero_smul]
+      simp
+    · have hle : 8 ≤ q := by omega
+      rcases lt_or_eq_of_le hle with hlt | heq
+      · rw [hcp]
+        haveI : Subsingleton (SingCohomology (CPn 12) (2 * (8 + q))) := by
+          refine cpn_high_subsingleton 12 (2 * (8 + q)) ?_
+          have h24 : 2 * (8 + q) = 16 + 2 * q := by ring
+          rw [h24]; omega
+        rw [Subsingleton.elim (cupPowEven y12 (8 + q)) 0]
+        simp
+      · subst heq
+        have hc : ((Nat.choose 8 8 : ℕ) : ZMod 2) = 1 := by decide
+        rw [hc, one_smul, hcp]
+        haveI : Subsingleton (SingCohomology (CPn 12) (2 * (8 + 8))) :=
+          cpn_high_subsingleton 12 (2 * (8 + 8)) (by norm_num)
+        rw [Subsingleton.elim (cupPowEven y12 (8 + 8)) 0]
+        simp
+  · have hk2 : k = 2 * q + 1 := by omega
+    subst hk2
+    have hax := (cpInfAxioms S hS).sq_odd 8 q
+    rw [hax]
+    simp
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.HopfConstructionAux
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+open HopfInvariantOne.Impl.Cohomology
+open HopfInvariantOne.Impl.Cohomology.Main
+
+noncomputable section
+
+/-- The class `u ∈ H^17(Σ(S^16 ⊔ ℂP^12))` obtained by pulling back the suspension of the
+sphere generator along the suspension of the retraction. -/
+noncomputable def uS (S : SteenrodSquareOperations) : SingCohomology (Suspension W) 17 :=
+  cohomologyMap (suspMap (retr (CPn 12) (HopfInvariantOne.Impl.Cohomology.SphereCoho.northPole 16)))
+    17 ((sigma0 S).susp 16 (by norm_num) sphereGen)
+
+/-- The class `ν = σ₀(s) ∈ H^17(Σ(S^16 ⊔ ℂP^12))`. -/
+noncomputable def nuS (S : SteenrodSquareOperations) : SingCohomology (Suspension W) 17 :=
+  (sigma0 S).susp 16 (by norm_num) sW
+
+/-- The class `w ∈ H^15(Σ(S^16 ⊔ ℂP^12))` whose square is `ν`. -/
+noncomputable def wS (S : SteenrodSquareOperations) : SingCohomology (Suspension W) 15 :=
+  (sigma0 S).susp 14 (by norm_num) y7W
+
+lemma cohomologyMap_suspMap_inl_uS (S : SteenrodSquareOperations) :
+    cohomologyMap (suspMap (inlCM (Sphere 16) (CPn 12))) 17 (uS S) =
+      (sigma0 S).susp 16 (by norm_num) sphereGen := by
+  have hcomp : (suspMap (retr (CPn 12)
+        (HopfInvariantOne.Impl.Cohomology.SphereCoho.northPole 16))).comp
+      (suspMap (inlCM (Sphere 16) (CPn 12))) =
+      ContinuousMap.id (Suspension (Sphere 16)) := by
+    rw [← suspMap_comp, retr_comp_inl, suspMap_id]
+  have h1 : cohomologyMap (suspMap (inlCM (Sphere 16) (CPn 12))) 17 (uS S) =
+      (cohomologyMap (suspMap (inlCM (Sphere 16) (CPn 12))) 17).comp
+        (cohomologyMap (suspMap (retr (CPn 12)
+          (HopfInvariantOne.Impl.Cohomology.SphereCoho.northPole 16))) 17)
+        ((sigma0 S).susp 16 (by norm_num) sphereGen) := rfl
+  rw [h1]
+  rw [← HopfInvariantOne.Impl.Cohomology.SphereCoho.cohomologyMap_comp]
+  rw [hcomp, HopfInvariantOne.Impl.Cohomology.SphereCoho.cohomologyMap_id]
+  rfl
+
+lemma uS_ne_zero (S : SteenrodSquareOperations) : uS S ≠ 0 := by
+  intro h0
+  have h := cohomologyMap_suspMap_inl_uS S
+  rw [h0] at h
+  rw [map_zero] at h
+  have hinj : Function.Injective ((sigma0 S).susp (X := Sphere 16) 16 (by norm_num)) :=
+    ((sigma0 S).susp (X := Sphere 16) 16 (by norm_num)).injective
+  exact sphereGen_ne_zero (hinj (by rw [← h]; simp))
+
+lemma nuS_ne_zero (S : SteenrodSquareOperations) : nuS S ≠ 0 := by
+  intro h0
+  have hinj : Function.Injective ((sigma0 S).susp (X := W) 16 (by norm_num)) :=
+    ((sigma0 S).susp (X := W) 16 (by norm_num)).injective
+  have hval : ((sigma0 S).susp (X := W) 16 (by norm_num)) sW = 0 := by
+    rw [show ((sigma0 S).susp (X := W) 16 (by norm_num)) sW = nuS S from rfl, h0]
+  have hf0 : ((sigma0 S).susp (X := W) 16 (by norm_num)) (0 : SingCohomology W 16) = 0 :=
+    map_zero _
+  exact sW_ne_zero (hinj (by rw [hval, hf0]))
+
+/-- `ν` is the square `Sq²(w)` of the suspended class `w`. -/
+lemma nuS_eq_sq_wS (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    nuS S = S.sq 2 15 (wS S) := by
+  have h := (sigma0_props S hS).susp_sq 2 14 (by norm_num) y7W
+  have h2 : S.sq 2 14 y7W = sW := by
+    apply (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) 16).1
+    apply Prod.ext
+    · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 (S.sq 2 14 y7W) =
+        cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 sW
+      rw [← hS.natural 2 (inlCM (Sphere 16) (CPn 12)) 14 y7W, cohomologyMap_inl_y7W,
+        map_zero]
+      simp
+    · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 (S.sq 2 14 y7W) =
+        cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 sW
+      rw [← hS.natural 2 (inrCM (Sphere 16) (CPn 12)) 14 y7W, cohomologyMap_inr_y7W,
+        cohomologyMap_inr_sW]
+      exact sq_two_y12_seven S hS
+  rw [h2] at h
+  -- h : cohomologyCast (14+2+1 = 14+1+2) (σ₀ 16 sW) = S.sq 2 15 (σ₀ 14 y7W)
+  simpa [nuS, wS] using h
+
+lemma cohomologyMap_suspMap_inl_nuS (S : SteenrodSquareOperations)
+    (hS : SteenrodSquaresAxioms S) :
+    cohomologyMap (suspMap (inlCM (Sphere 16) (CPn 12))) 17 (nuS S) = 0 := by
+  have hsub : Subsingleton (SingCohomology (Suspension (Sphere 16)) 15) := by
+    haveI : Subsingleton (SingCohomology (Sphere 16) 14) :=
+      (sphere_cohomology 16 (by norm_num) 14).2 (by norm_num) (by norm_num)
+    let e : SingCohomology (Suspension (Sphere 16)) 15 ≃ₗ[ZMod 2]
+        SingCohomology (Sphere 16) 14 :=
+      (LinearEquiv.ofBijective
+        (HopfInvariantOne.Impl.SteenrodSquares.Adem.suspCohomMap (X := Sphere 16) 14)
+        (HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.suspCohomMap_bijective 14
+          (by norm_num))).symm
+    exact subsingleton_of_linearEquiv' e ‹_›
+  rw [nuS_eq_sq_wS S hS]
+  rw [← hS.natural 2 (suspMap (inlCM (Sphere 16) (CPn 12))) 15 (wS S)]
+  have hzero : cohomologyMap (suspMap (inlCM (Sphere 16) (CPn 12))) 15 (wS S) = 0 :=
+    @Subsingleton.elim _ hsub _ _
+  rw [hzero, map_zero]
+
+lemma uS_ne_nuS (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    uS S ≠ nuS S := by
+  intro h
+  have h1 := cohomologyMap_suspMap_inl_uS S
+  have h2 := cohomologyMap_suspMap_inl_nuS S hS
+  rw [h] at h1
+  rw [h1] at h2
+  have hinj : Function.Injective ((sigma0 S).susp (X := Sphere 16) 16 (by norm_num)) :=
+    ((sigma0 S).susp (X := Sphere 16) 16 (by norm_num)).injective
+  have hf0 : ((sigma0 S).susp (X := Sphere 16) 16 (by norm_num))
+      (0 : SingCohomology (Sphere 16) 16) = 0 := map_zero _
+  exact sphereGen_ne_zero (hinj (by rw [h2, hf0]))
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.HopfConstructionAux
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+
+noncomputable section
+
+lemma eq_of_add_eq_zero_char2 {M : Type} [AddCommGroup M] [Module (ZMod 2) M] {a b : M}
+    (h : a + b = 0) : a = b := by
+  have hbb : b + b = 0 := by
+    have h2 : (1 : ZMod 2) + 1 = 0 := by decide
+    calc b + b = (1 : ZMod 2) • b + (1 : ZMod 2) • b := by simp
+      _ = ((1 : ZMod 2) + 1) • b := by rw [add_smul]
+      _ = 0 := by rw [h2]; simp
+  calc a = a + 0 := (add_zero a).symm
+    _ = a + (b + b) := by rw [hbb]
+    _ = (a + b) + b := by rw [add_assoc]
+    _ = 0 + b := by rw [h]
+    _ = b := zero_add b
+
+/-- The coordinate functional on a one-dimensional vector space, sending a nonzero class
+to `1`. -/
+noncomputable def coordOne {M : Type} [AddCommGroup M] [Module (ZMod 2) M]
+    (h : Module.finrank (ZMod 2) M = 1) {g : M} (hg : g ≠ 0) : M →ₗ[ZMod 2] ZMod 2 := by
+  classical
+  exact
+    { toFun := fun x => if x = 0 then 0 else 1
+      map_add' := fun x y => by
+        have hgg : g + g = 0 := by
+          have h2 : (1 : ZMod 2) + 1 = 0 := by decide
+          calc g + g = (1 : ZMod 2) • g + (1 : ZMod 2) • g := by simp
+            _ = ((1 : ZMod 2) + 1) • g := by rw [add_smul]
+            _ = 0 := by rw [h2]; simp
+        rcases eq_zero_or_eq_of_finrank_one h hg x with hx | hx <;>
+          rcases eq_zero_or_eq_of_finrank_one h hg y with hy | hy
+        · rw [hx, hy]; simp
+        · rw [hx, hy]; simp [hg]
+        · rw [hx, hy]; simp [hg]
+        · rw [hx, hy]; rw [hgg]; simp [hg]
+          decide
+      map_smul' := fun c x => by
+        fin_cases c
+        · simp
+        · simp }
+
+lemma zmod2_cases (c : ZMod 2) : c = 0 ∨ c = 1 := by
+  fin_cases c <;> simp
+
+lemma add_self_eq_zero_char2 {M : Type} [AddCommGroup M] [Module (ZMod 2) M] (x : M) :
+    x + x = 0 := by
+  have h2 : (1 : ZMod 2) + 1 = 0 := by decide
+  calc x + x = (1 : ZMod 2) • x + (1 : ZMod 2) • x := by simp
+    _ = ((1 : ZMod 2) + 1) • x := by rw [add_smul]
+    _ = 0 := by rw [h2]; simp
+
+lemma coordOne_self {M : Type} [AddCommGroup M] [Module (ZMod 2) M]
+    (h : Module.finrank (ZMod 2) M = 1) {g : M} (hg : g ≠ 0) :
+    coordOne h hg g = 1 := by
+  simp [coordOne, hg]
+
+lemma coordOne_zero {M : Type} [AddCommGroup M] [Module (ZMod 2) M]
+    (h : Module.finrank (ZMod 2) M = 1) {g : M} (hg : g ≠ 0) :
+    coordOne h hg 0 = 0 := by
+  simp [coordOne]
+
+lemma coordOne_eq_zero_iff {M : Type} [AddCommGroup M] [Module (ZMod 2) M]
+    (h : Module.finrank (ZMod 2) M = 1) {g : M} (hg : g ≠ 0) (x : M) :
+    coordOne h hg x = 0 ↔ x = 0 := by
+  rcases eq_zero_or_eq_of_finrank_one h hg x with hx | hx
+  · simp [hx]
+  · rw [hx]; simp [coordOne, hg]
+
+/-- The linear map replacing the canonical suspension at `W` in degree 16 by the shear. -/
+noncomputable def tau (S : SteenrodSquareOperations) :
+    (SingCohomology (Sphere 16) 16 × SingCohomology (CPn 12) 16) →ₗ[ZMod 2]
+      SingCohomology (Suspension W) 17 where
+  toFun p :=
+    coordOne finrank_sphere_sixteen sphereGen_ne_zero p.1 • (uS S + nuS S) +
+    coordOne (cpn_even_finrank 12 8 (by norm_num)) y12_cupPow_eight_ne_zero p.2 • nuS S
+  map_add' p q := by
+    simp only [Prod.fst_add, Prod.snd_add, map_add, add_smul, smul_add]
+    abel
+  map_smul' c p := by
+    simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_eq_mul]
+    simp [smul_add, smul_smul]
+
+@[simp] lemma tau_sphereGen_zero (S : SteenrodSquareOperations) :
+    tau S (sphereGen, 0) = uS S + nuS S := by
+  simp [tau, coordOne_self, coordOne_zero]
+
+@[simp] lemma tau_zero_cupPow (S : SteenrodSquareOperations) :
+    tau S (0, cupPowEven y12 8) = nuS S := by
+  simp [tau, coordOne_self, coordOne_zero]
+
+lemma tau_injective (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    Function.Injective (tau S) := by
+  have hzero : ∀ r, tau S r = 0 → r = 0 := by
+    intro r hr
+    change coordOne finrank_sphere_sixteen sphereGen_ne_zero r.1 • (uS S + nuS S) +
+      coordOne (cpn_even_finrank 12 8 (by norm_num)) y12_cupPow_eight_ne_zero r.2 • nuS S = 0 at hr
+    rcases zmod2_cases (coordOne finrank_sphere_sixteen sphereGen_ne_zero r.1) with h1 | h1 <;>
+      rcases zmod2_cases
+        (coordOne (cpn_even_finrank 12 8 (by norm_num)) y12_cupPow_eight_ne_zero r.2)
+          with h2 | h2
+    · apply Prod.ext
+      · exact (coordOne_eq_zero_iff finrank_sphere_sixteen sphereGen_ne_zero r.1).mp h1
+      · exact (coordOne_eq_zero_iff (cpn_even_finrank 12 8 (by norm_num))
+          y12_cupPow_eight_ne_zero r.2).mp h2
+    · exfalso
+      rw [h1, h2] at hr
+      simp only [zero_smul, zero_add, one_smul] at hr
+      exact nuS_ne_zero S hr
+    · exfalso
+      rw [h1, h2] at hr
+      simp only [zero_smul, zero_add, one_smul] at hr
+      exact uS_ne_nuS S hS (eq_of_add_eq_zero_char2 (by simpa using hr))
+    · exfalso
+      rw [h1, h2] at hr
+      simp only [one_smul] at hr
+      rw [add_assoc, add_self_eq_zero_char2, add_zero] at hr
+      exact uS_ne_zero S hr
+  intro p q hpq
+  have hsub : tau S (p - q) = 0 := by
+    rw [map_sub, hpq, sub_self]
+  exact sub_eq_zero.mp (hzero (p - q) hsub)
+
+lemma tau_surjective (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    Function.Surjective (tau S) := by
+  have hinj := tau_injective S hS
+  have hdom : Module.finrank (ZMod 2)
+      (SingCohomology (Sphere 16) 16 × SingCohomology (CPn 12) 16) = 2 := by
+    haveI : Module.Finite (ZMod 2) (SingCohomology (Sphere 16) 16) :=
+      Module.finite_of_finrank_pos (by rw [finrank_sphere_sixteen]; norm_num)
+    haveI : Module.Finite (ZMod 2) (SingCohomology (CPn 12) 16) :=
+      Module.finite_of_finrank_pos (by rw [cpn_even_finrank 12 8 (by norm_num)]; norm_num)
+    rw [Module.finrank_prod, finrank_sphere_sixteen, cpn_even_finrank 12 8 (by norm_num)]
+  have hcod : Module.finrank (ZMod 2) (SingCohomology (Suspension W) 17) = 2 := by
+    let e := (sigma0 S).susp (X := W) 16 (by norm_num)
+    rw [← e.finrank_eq, finrank_W_sixteen]
+  have hrange : Module.finrank (ZMod 2) (LinearMap.range (tau S)) =
+      Module.finrank (ZMod 2) (SingCohomology (Suspension W) 17) := by
+    rw [LinearMap.finrank_range_of_inj hinj, hdom, hcod]
+  haveI : Module.Finite (ZMod 2) (SingCohomology (Sphere 16) 16 ×
+      SingCohomology (CPn 12) 16) :=
+    Module.finite_of_finrank_pos (by rw [hdom]; norm_num)
+  haveI : Module.Finite (ZMod 2) (SingCohomology (Suspension W) 17) :=
+    Module.finite_of_finrank_pos (by rw [hcod]; norm_num)
+  have htop : LinearMap.range (tau S) = ⊤ :=
+    Submodule.eq_top_of_finrank_eq hrange
+  intro y
+  have hy : y ∈ LinearMap.range (tau S) := by rw [htop]; trivial
+  exact hy
+
+/-- The sheared suspension equivalence `H^16(W) ≃ H^17(ΣW)`. -/
+noncomputable def shearEquiv (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    SingCohomology W 16 ≃ₗ[ZMod 2] SingCohomology (Suspension W) 17 :=
+  (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).trans
+    (LinearEquiv.ofBijective (tau S) ⟨tau_injective S hS, tau_surjective S hS⟩)
+
+lemma shearEquiv_aW (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    shearEquiv S hS aW = uS S + nuS S := by
+  have h : cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16 aW = (sphereGen, 0) :=
+    (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).apply_symm_apply (sphereGen, 0)
+  change tau S (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16 aW) = _
+  rw [h, tau_sphereGen_zero]
+
+lemma shearEquiv_sW (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    shearEquiv S hS sW = nuS S := by
+  have h : cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16 sW = (0, cupPowEven y12 8) :=
+    (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16).apply_symm_apply (0, cupPowEven y12 8)
+  change tau S (cohSplitEquiv (X := Sphere 16) (Y := CPn 12) 16 sW) = _
+  rw [h, tau_zero_cupPow]
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.HopfConstructionAux
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+open HopfInvariantOne.Impl.Cohomology.Main
+
+noncomputable section
+
+lemma sq_aW_eq_zero (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    (k : ℕ) (hk : 1 ≤ k) : S.sq k 16 aW = 0 := by
+  apply (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) (16 + k)).1
+  apply Prod.ext
+  · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) (16 + k) (S.sq k 16 aW) =
+      cohomologyMap (inlCM (Sphere 16) (CPn 12)) (16 + k)
+        (0 : SingCohomology W (16 + k))
+    rw [← hS.natural k (inlCM (Sphere 16) (CPn 12)) 16 aW, cohomologyMap_inl_aW]
+    rw [map_zero]
+    haveI : Subsingleton (SingCohomology (Sphere 16) (16 + k)) :=
+      (sphere_cohomology 16 (by norm_num) (16 + k)).2 (by omega) (by omega)
+    exact Subsingleton.elim _ _
+  · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) (16 + k) (S.sq k 16 aW) =
+      cohomologyMap (inrCM (Sphere 16) (CPn 12)) (16 + k)
+        (0 : SingCohomology W (16 + k))
+    rw [← hS.natural k (inrCM (Sphere 16) (CPn 12)) 16 aW, cohomologyMap_inr_aW]
+    simp
+
+lemma sq_sW_eq_zero (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    (k : ℕ) (hk : 1 ≤ k) : S.sq k 16 sW = 0 := by
+  apply (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) (16 + k)).1
+  apply Prod.ext
+  · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) (16 + k) (S.sq k 16 sW) =
+      cohomologyMap (inlCM (Sphere 16) (CPn 12)) (16 + k)
+        (0 : SingCohomology W (16 + k))
+    rw [← hS.natural k (inlCM (Sphere 16) (CPn 12)) 16 sW, cohomologyMap_inl_sW]
+    simp
+  · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) (16 + k) (S.sq k 16 sW) =
+      cohomologyMap (inrCM (Sphere 16) (CPn 12)) (16 + k)
+        (0 : SingCohomology W (16 + k))
+    rw [← hS.natural k (inrCM (Sphere 16) (CPn 12)) 16 sW, cohomologyMap_inr_sW]
+    rw [sq_cupPowEven_y12_eight_eq_zero S hS k hk]
+    simp
+
+lemma sq_W_sixteen_eq_zero (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    (k : ℕ) (hk : 1 ≤ k) (x : SingCohomology W 16) : S.sq k 16 x = 0 := by
+  obtain ⟨c, d, rfl⟩ := exists_combination_W_sixteen x
+  rw [map_add, map_smul, map_smul, sq_aW_eq_zero S hS k hk, sq_sW_eq_zero S hS k hk]
+  simp
+
+lemma sq_uS_eq_zero (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    (k : ℕ) (hk : 1 ≤ k) : S.sq k 17 (uS S) = 0 := by
+  unfold uS
+  rw [hS.natural k (suspMap (retr (CPn 12)
+    (HopfInvariantOne.Impl.Cohomology.SphereCoho.northPole 16))) 17]
+  rw [← (sigma0_props S hS).susp_sq k 16 (by norm_num) sphereGen]
+  rw [cohomologyMap_cohomologyCast']
+  haveI : Subsingleton (SingCohomology (Sphere 16) (16 + k)) :=
+    (sphere_cohomology 16 (by norm_num) (16 + k)).2 (by omega) (by omega)
+  rw [Subsingleton.elim (S.sq k 16 sphereGen) 0, map_zero]
+  simp
+
+lemma sq_nuS_eq_zero (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    (k : ℕ) (hk : 1 ≤ k) : S.sq k 17 (nuS S) = 0 := by
+  unfold nuS
+  rw [← (sigma0_props S hS).susp_sq k 16 (by norm_num) sW]
+  rw [sq_sW_eq_zero S hS k hk]
+  simp
+
+/-- A class `y ∈ H^16(W)` obtained by casting `Sq^k x` (`x ∈ H^n(W)`, `n + k = 16`). -/
+lemma sq_image_W (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    {n k : ℕ} (hn : 1 ≤ n) (hk : 1 ≤ k) (hnk : n + k = 16)
+    (x : SingCohomology W n) :
+    cohomologyCast hnk (S.sq k n x) = 0 ∨ cohomologyCast hnk (S.sq k n x) = sW := by
+  have hinl : cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16
+      (cohomologyCast hnk (S.sq k n x)) = 0 := by
+    rw [cohomologyMap_cohomologyCast']
+    rw [← hS.natural k (inlCM (Sphere 16) (CPn 12)) n x]
+    haveI : Subsingleton (SingCohomology (Sphere 16) n) :=
+      (sphere_cohomology 16 (by norm_num) n).2 (by omega) (by omega)
+    rw [Subsingleton.elim (cohomologyMap (inlCM (Sphere 16) (CPn 12)) n x) 0,
+      map_zero, map_zero]
+  have hinr : cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16
+      (cohomologyCast hnk (S.sq k n x)) = 0 ∨
+      cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16
+        (cohomologyCast hnk (S.sq k n x)) = cupPowEven y12 8 := by
+    rw [cohomologyMap_cohomologyCast']
+    rw [← hS.natural k (inrCM (Sphere 16) (CPn 12)) n x]
+    exact eq_zero_or_eq_of_finrank_one (cpn_even_finrank 12 8 (by norm_num))
+      y12_cupPow_eight_ne_zero _
+  rcases hinr with h0 | h1
+  · left
+    apply (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) 16).1
+    apply Prod.ext
+    · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16
+          (cohomologyCast hnk (S.sq k n x)) =
+        cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 (0 : SingCohomology W 16)
+      rw [hinl]; simp
+    · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16
+          (cohomologyCast hnk (S.sq k n x)) =
+        cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 (0 : SingCohomology W 16)
+      rw [h0]; simp
+  · right
+    apply (cohSplit_bijective (X := Sphere 16) (Y := CPn 12) 16).1
+    apply Prod.ext
+    · change cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16
+          (cohomologyCast hnk (S.sq k n x)) =
+        cohomologyMap (inlCM (Sphere 16) (CPn 12)) 16 sW
+      rw [hinl, cohomologyMap_inl_sW]
+    · change cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16
+          (cohomologyCast hnk (S.sq k n x)) =
+        cohomologyMap (inrCM (Sphere 16) (CPn 12)) 16 sW
+      rw [h1, cohomologyMap_inr_sW]
+
+/-- The predicate that the shear is applied at `(Y, m)`. -/
+def isShearPos (Y : Type) (instY : TopologicalSpace Y) (m : ℕ) : Prop :=
+  m = 16 ∧ ∃ (heq : Y = W), (heq ▸ instY) = (inferInstance : TopologicalSpace W)
+
+noncomputable def sigmaShear (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    SuspensionStructure S where
+  susp := by
+    intro X instX n hn
+    classical
+    by_cases h : isShearPos X instX n
+    · obtain ⟨hn16, heq, hinst⟩ := h
+      cases heq
+      subst hinst
+      exact (cohomologyCast hn16).trans
+        ((shearEquiv S hS).trans (cohomologyCast (by omega : (17 : ℕ) = n + 1)))
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.HopfConstructionAux
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+open HopfInvariantOne.Impl.Cohomology.Main
+
+noncomputable section
+
+lemma isShearPos_W : isShearPos W (inferInstance : TopologicalSpace W) 16 :=
+  ⟨rfl, rfl, rfl⟩
+
+lemma sigmaShear_susp_neg (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    {X : Type} [instX : TopologicalSpace X] (n : ℕ) (hn : 1 ≤ n)
+    (h : ¬ isShearPos X instX n) :
+    (sigmaShear S hS).susp (X := X) n hn = (sigma0 S).susp (X := X) n hn := by
+  dsimp only [sigmaShear]
+  rw [dif_neg h]
+
+lemma sigmaShear_susp_at_W (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    (sigmaShear S hS).susp (X := W) 16 (by norm_num) = shearEquiv S hS := by
+  dsimp only [sigmaShear]
+  rw [dif_pos isShearPos_W]
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+namespace HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.HopfInvariantOneGoal
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.HopfConstructionAux
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Model
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.FinAdditive
+open HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.Main
+open HopfInvariantOne.Impl.Cohomology.Main
+
+noncomputable section
+
+lemma sigmaShear_props (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S) :
+    SuspensionProps S (sigmaShear S hS) := by
+  constructor
+  intro X instX k n hn x
+  classical
+  by_cases hk0 : k = 0
+  · subst hk0
+    rw [hS.sq_zero n x, hS.sq_zero (n + 1)]
+    simp only [Nat.add_zero, cohomologyCast_rfl']
+  · have hk : 1 ≤ k := by omega
+    by_cases h2 : isShearPos X instX (n + k)
+    · obtain ⟨hnk16, heq, hinst⟩ := h2
+      cases heq
+      subst hinst
+      have hnle : n ≤ 15 := by omega
+      have h1 : ¬ isShearPos W (inferInstance : TopologicalSpace W) n := by
+        intro hh; have := hh.1; omega
+      rw [sigmaShear_susp_neg S hS n hn h1]
+      have hpos := h2
+      -- evaluate the shear at degree n+k via the definition
+      have hval : (sigmaShear S hS).susp (X := W) (n + k) (by omega) =
+          (cohomologyCast hnk16).trans ((shearEquiv S hS).trans
+            (cohomologyCast (by omega : (17 : ℕ) = n + k + 1))) := by
+        dsimp only [sigmaShear]
+        rw [dif_pos hpos]
+      rw [hval]
+      -- goal: cohomologyCast (σ via trans (Sq^k x)) = Sq^k (n+1) (σ₀ n x)
+      -- simplify the trans application
+      change cohomologyCast (by omega : n + k + 1 = n + 1 + k)
+        (cohomologyCast (by omega : (17 : ℕ) = n + k + 1)
+          (shearEquiv S hS (cohomologyCast hnk16 (S.sq k n x)))) =
+        S.sq k (n + 1) ((sigma0 S).susp n hn x)
+      rw [← (sigma0_props S hS).susp_sq k n hn x]
+      rcases sq_image_W S hS hn hk hnk16 x with h0 | h1s
+      · rw [h0, map_zero, map_zero, map_zero]
+      · rw [h1s, shearEquiv_sW S hS]
+        -- now both sides are cohomologyCast of σ₀ 16 sW; need them equal up to degree proofs
+        rfl
+    · -- not shear at n+k
+      by_cases h1 : isShearPos X instX n
+      · obtain ⟨hn16, heq, hinst⟩ := h1
+        cases heq
+        subst hinst
+        have hk16 : n + k ≠ 16 := by
+          intro hh; apply h2
+          exact ⟨hh, rfl, rfl⟩
+        have hneg2 : ¬ isShearPos W (inferInstance : TopologicalSpace W) (n + k) := h2
+        rw [sigmaShear_susp_neg S hS (n + k) (by omega) hneg2]
+        -- shear at n
+        have hval1 : (sigmaShear S hS).susp (X := W) n hn =
+            (cohomologyCast hn16).trans ((shearEquiv S hS).trans
+              (cohomologyCast (by omega : (17 : ℕ) = n + 1))) := by
+          dsimp only [sigmaShear]
+          rw [dif_pos h1]
+        rw [hval1]
+        change cohomologyCast (by omega : n + k + 1 = n + 1 + k)
+          ((sigma0 S).susp (n + k) (by omega) (S.sq k n x)) =
+          S.sq k (n + 1) (cohomologyCast (by omega : (17 : ℕ) = n + 1)
+            (shearEquiv S hS (cohomologyCast hn16 x)))
+        -- Sq^k (shear x): x ∈ H^16, shear x = ...; 
+        rw [show S.sq k n x = 0 from sq_W_sixteen_eq_zero S hS k hk x]
+        rw [map_zero]
+        -- RHS: Sq^k of the sheared class
+        obtain ⟨c, d, rfl⟩ := exists_combination_W_sixteen x
+        rw [map_add, map_smul, map_smul]
+        change S.sq k (n + 1) (cohomologyCast (by omega : (17 : ℕ) = n + 1)
+          (shearEquiv S hS (cohomologyCast hn16 (c • aW + d • sW)))) = 0
+        rw [map_add, map_smul, map_smul, shearEquiv_aW, shearEquiv_sW, map_add, map_smul, map_smul]
+        rw [sq_uS_eq_zero S hS k hk, sq_nuS_eq_zero S hS k hk]
+        simp
+      · -- neither: both σ₀
+        rw [sigmaShear_susp_neg S hS n hn h1,
+          sigmaShear_susp_neg S hS (n + k) (by omega) h2]
+        exact (sigma0_props S hS).susp_sq k n hn x
+
+end
+
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
+end HopfInvariantOne.Impl.SecondaryOps.Chapter4V2
