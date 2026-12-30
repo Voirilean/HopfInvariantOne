@@ -1,0 +1,39 @@
+\section{Skeletal Relative Cohomology Excision (\texttt{M10M\_SQFAM\_EM\_SIMP\_COHO\_SKEL\_EXC})}
+
+\subsection{Goal}
+For any simplicial set $S$ and integers $k, m \in \mathbb{N}$, prove that the pullback along the characteristic maps of non-degenerate $k$-simplices
+\[
+  \mathrm{skelRelPullback}_{S,k,m} : H^m(\mathrm{skel}_{k+1}(S), \mathrm{skelSub}_k(S); \mathbb{Z}/2)
+  \longrightarrow \prod_{x \in \mathrm{NonDeg}_k(S)} H^m(\Delta^k, \partial\Delta^k; \mathbb{Z}/2)
+\]
+is bijective (\texttt{SkelRelProdIsoStatement}).
+
+\subsection{Proof Outline}
+The proof works uniformly for all $k \in \mathbb{N}$ (including $k=0$, where $\partial\Delta^0 = \emptyset$ and $\mathrm{skelSub}_0(S) = \emptyset$) and is organized into six modules under \texttt{SimpCoho/SkelExc/}:
+
+\begin{enumerate}
+  \item \textbf{Quotient topology of skeleta (\texttt{SkelTopo.lean}).}
+  Using compactness of $\Delta^r$ and the normal-form decomposition of $|S|$, we show that the canonical map $\bigsqcup_{d \le k} S_d \times \Delta^d \to \mathrm{skel}_{k+1}(S)$ is a quotient map and $\mathrm{skelSub}_k(S)$ is closed in $\mathrm{skel}_{k+1}(S)$.
+
+  \item \textbf{Disjoint-union additivity (\texttt{SigmaCoho.lean}).}
+  Every standard simplex $\Delta^m$ is path-connected (hence preconnected), so every singular simplex $\Delta^m \to \bigsqcup_i X_i$ lands in a unique summand. This induces an isomorphism on relative cochain complexes and hence a bijection
+  \[
+    H^m\!\left(\bigsqcup_i X_i, \bigsqcup_i A_i; \mathbb{Z}/2\right) \xrightarrow{\;\sim\;} \prod_i H^m(X_i, A_i; \mathbb{Z}/2).
+  \]
+
+  \item \textbf{Barycentric cell collar (\texttt{Collar.lean}).}
+  For $t \in \Delta^k$, let $\mu(t) = \min_{0 \le i \le k} t_i$. Define the closed collar $C_k = \{t \in \Delta^k : \mu(t) \le \frac{1}{2(k+1)}\}$ (empty for $k=0$) and open collar $C_k^\circ = \{t \in \Delta^k : \mu(t) < \frac{1}{2(k+1)}\}$. Then $\overline{\partial\Delta^k} \subseteq \mathrm{int}(C_k)$, and radial projection from the barycenter $b_k = (\frac{1}{k+1}, \dots, \frac{1}{k+1})$ defines a strong deformation retraction of $C_k$ onto $\partial\Delta^k$.
+
+  \item \textbf{Skeletal collar and excised homeomorphism (\texttt{SkelCollar.lean}).}
+  Define $B = \mathrm{skelSub}_k(S) \cup \bigcup_{x \in \mathrm{NonDeg}_k(S)} \Phi_x(C_k)$ and $B^\circ = \mathrm{skelSub}_k(S) \cup \bigcup_x \Phi_x(C_k^\circ)$. By the quotient topology, $B$ is closed, $B^\circ$ is open, and $\overline{\mathrm{skelSub}_k(S)} \subseteq \mathrm{int}(B)$. On the complement $\mathrm{skel}_{k+1}(S) \setminus \mathrm{skelSub}_k(S)$, normal-form coordinates yield a homeomorphism
+  \[
+    \bigsqcup_{x \in \mathrm{NonDeg}_k(S)} (\Delta^k \setminus \partial\Delta^k) \;\simeq_t\; \mathrm{skel}_{k+1}(S) \setminus \mathrm{skelSub}_k(S)
+  \]
+  identifying $\bigsqcup_x (C_k \setminus \partial\Delta^k)$ with $B \setminus \mathrm{skelSub}_k(S)$.
+
+  \item \textbf{Skeletal collar deformation retraction (\texttt{SkelRetract.lean}).}
+  Gluing the cellwise radial retractions and homotopies along the closed restriction of the skeletal quotient map (using that $\mathrm{id}_I \times q$ is a quotient map for compact $I = [0,1]$) shows that $\mathrm{skelSub}_k(S)$ is a strong deformation retract of $B$.
+
+  \item \textbf{Assembly (\texttt{Basic.lean}).}
+  Combining thickening bijections (from strong deformation retractions), excision for $(\mathrm{skel}_{k+1}(S), B)$ and $(\Delta^k, C_k)$, the excised homeomorphism, and disjoint-union additivity yields a commutative diagram proving that $\mathrm{skelRelPullback}_{S,k,m}$ is bijective.
+\end{enumerate}
