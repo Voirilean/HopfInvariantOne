@@ -1,0 +1,23 @@
+\section{Homotopy-Fiber Comparison for $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$}
+
+\subsection{Goal}
+Let $k = |\varphi| : K(\mathbb{Z}_2, 2) \to K(\mathbb{Z}_2, 3)$ be the geometric realization of the explicit pointed simplicial Bockstein map $\varphi = \mathrm{emBocksteinSimp23}$, with basepoint $x_0 = \mathrm{emBasepoint}\,2$. For a universal secondary operation $\Psi$ with degree-$3$ classifying coordinate $k_0 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4)$ and $E'_2 = \mathrm{hofib}(k_0)$, we construct degreewise $\mathbb{Z}_2$-linear cohomology isomorphisms
+\[
+e_B : H^*(\Omega K(\mathbb{Z}_2, 3)) \xrightarrow{\sim} H^*(K(\mathbb{Z}_2, 2)), \quad
+e_{E_1} : H^*(\Omega E'_2) \xrightarrow{\sim} H^*(\mathrm{hofib}(k)), \quad
+e_{F_1} : H^*(\Omega F'_2) \xrightarrow{\sim} H^*(\Omega K(\mathbb{Z}_2, 3))
+\]
+preserving cup products on base and fiber, intertwining $(\Omega p'_2)^*$ and $(\Omega i'_2)^*$ with the homotopy-fiber projection and inclusion of $k$, preserving $\mathrm{Sq}^1$ on the degree-$2$ fiber generator, and sending $\mathrm{Sq}^1 b_2 \mapsto k^*(\iota_3)$ and $\mathrm{Sq}^2\mathrm{Sq}^1 b_2 \mapsto k^*(\mathrm{Sq}^2 \iota_3)$.
+
+\subsection{Proof Architecture}
+The Lean formalization is split into four modules under \texttt{.../Filt/Model/Hofib/}:
+\begin{enumerate}
+  \item \texttt{BocksteinCohom.lean}: Constructs an explicit normalized $3$-simplex $c \in \mathrm{emSimpSet}\,2\,[3]$ representing a mod-$2$ $3$-cycle whose Bockstein evaluates to $1$ on $\mathrm{id}_{[3]}$, proving $k^*(\iota_3) \neq 0$ and hence $k^*(\iota_3) = \mathrm{Sq}^1 \iota_2$.
+  \item \texttt{SquareHtpy.lean}: Establishes the homotopy-commutative square
+  \[
+  \eta_{\mathrm{loop}} \circ k \;\simeq\; (\Omega k_0) \circ \eta_{\mathrm{base}} : K(\mathbb{Z}_2, 2) \to \Omega(K(\mathbb{Z}_2, 4), b_0)
+  \]
+  by showing both adjoint maps $\Sigma K(\mathbb{Z}_2, 2) \to K(\mathbb{Z}_2, 4)$ pull back $\iota_4$ to $\sigma(\mathrm{Sq}^1 \iota_2)$, obtaining a free homotopy $H$ on $\Sigma K(\mathbb{Z}_2, 2)$, and turning $H$ into a loop-valued homotopy via $3$-segment concatenation and path-connectedness of $\Omega K(\mathbb{Z}_2, 4)$.
+  \item \texttt{HofibBallLift.lean}: Given any homotopy-commutative square $H : h \circ k_U \simeq k_V \circ g$ with $g(x_0) = y_0$, constructs the induced maps on homotopy fibers and loop fibers strictly commuting with projections and fiber inclusions. Factoring the homotopy-fiber map into four maps (post-composition on the fiber, a homotopy equivalence from $H$, basepoint transport, and base change via $g$), we prove \texttt{HasBallLift} for the fiber and base factors (using a radial collar and compact tube lemma for continuity at the boundary) and deduce cohomology bijectivity in all degrees $q \ge 0$.
+  \item \texttt{Basic.lean}: Combines the homeomorphism $\Omega E'_2 \simeq \mathrm{hofib}(\Omega k_0)$ (swapping the two unit-interval coordinates) and the coordinate-swap involution $\mathrm{swapLoop}$ on $\Omega^2 K(\mathbb{Z}_2, 4)$ with the induced maps from \texttt{HofibBallLift.lean} to obtain $f_B, f_E, f_F$ and verify all eight properties of \texttt{PsiLoopE2PrimeHofibComp}.
+\end{enumerate}
