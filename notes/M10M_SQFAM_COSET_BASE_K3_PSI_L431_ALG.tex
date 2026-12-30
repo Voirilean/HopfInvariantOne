@@ -1,0 +1,18 @@
+\section{Algebraic Decomposition for Adams \S 4.3 Lemma 4.3.1}
+
+\subsection{Target Statement}
+For any minimal cycle $z \in C_1$ of internal degree $5$ supported in $r \le 2$ with $z_2 = \mathrm{Sq}^1$, we prove:
+\begin{enumerate}
+  \item $z_0 = \mathrm{Sq}^4 + c_0 \mathrm{Sq}^3\mathrm{Sq}^1$ for some $c_0 \in \mathbb{Z}_2$;
+  \item there exist $b_0 \in A_9$, $b_1 \in A_7$, $b_2 \in A_1$ such that for all $i \in \{0, 1, 2\}$,
+  \[
+    \rho_{4,2}(z)_i = \mathrm{Sq}^6 \psi_Z(i) + b_0 w_0(i) + b_1 w_1(i) + b_2 w_2(i).
+  \]
+\end{enumerate}
+
+\subsection{Proof Summary}
+\begin{enumerate}
+  \item By Serre--Cartan spanning (`steenrod_admissible_span`), the admissible bases of $A_3$ and $A_4$ are $\{\mathrm{Sq}^3, \mathrm{Sq}^2\mathrm{Sq}^1\}$ and $\{\mathrm{Sq}^4, \mathrm{Sq}^3\mathrm{Sq}^1\}$, yielding $z_0 = a_0\mathrm{Sq}^4 + c_0\mathrm{Sq}^3\mathrm{Sq}^1$ and $z_1 = c_1\mathrm{Sq}^3 + a_1\mathrm{Sq}^2\mathrm{Sq}^1$.
+  \item Expanding $d_1(z) = z_0\mathrm{Sq}^1 + z_1\mathrm{Sq}^2 + z_2\mathrm{Sq}^4 = 0$ via the Adem relations gives $(a_1 + 1)\mathrm{Sq}^5 + (a_0 + a_1)\mathrm{Sq}^4\mathrm{Sq}^1 = 0$. Linear independence of the admissible monomials in $A_5$ (`steenrod_admissible_linearIndependent 5`) forces $a_0 = a_1 = 1$.
+  \item Choosing $b_0 = c_1\mathrm{Sq}^9$, $b_1 = (1 + c_0 + c_1)\mathrm{Sq}^7$, and $b_2 = c_1\mathrm{Sq}^1$, direct Adem expansion verifies all three coordinates $i = 0, 1, 2$.
+\end{enumerate}
