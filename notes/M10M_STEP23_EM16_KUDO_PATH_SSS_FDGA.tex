@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Spectral Sequence of a Bounded Filtered Mod-$2$ DGA and Filtrational Transgression}
+\author{Formalization Notes for \texttt{M10M\_STEP23\_EM16\_KUDO\_PATH\_SSS\_FDGA}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+We prove \texttt{FDGASerreSSStatement}: given a first-quadrant bounded multiplicative filtered cochain algebra $A$ over $\mathbb{Z}_2$ (\texttt{BoundedFilteredMod2DGA}) equipped with an $E_2$-tensor witness $w : \texttt{E2TensorWitness}\; A\; B\; F$ identifying $E_2^{p,q}(A) \cong H^p(B; \mathbb{Z}_2) \otimes H^q(F; \mathbb{Z}_2)$ as a commutative bigraded $\mathbb{Z}_2$-algebra and certifying $H^{m+1}(A) = 0$ for all $m \ge 0$, there exists a \texttt{ContractibleSerreSS} $ss$ for $(B, F)$ such that for every $q \ge 0$ and $x \in H^q(F; \mathbb{Z}_2)$,
+\[
+  \operatorname{IsTransgressive}(ss, q, x)
+  \;\Longleftrightarrow\;
+  \exists\,\varphi \in A^q,\quad d\varphi \in F^{\max(2, q+1)} A^{q+1}
+  \;\text{ and }\; [\varphi]_{E_2^{0,q}} = w.\mathrm{edgeFiber}_q(x).
+\]
+
+\section{Construction of the Spectral Sequence}
+For every $r, p, q \in \mathbb{N}$, the $r$-cycles and $(r-1)$-boundaries are
+\[
+  Z_r^{p,q} = \{x \in F^p A^{p+q} \mid dx \in F^{p+r} A^{p+q+1}\}, \qquad
+  B_{r-1}^{p,q} = d(F^{p-(r-1)} A^{p+q-1}) \cap F^p A^{p+q},
+\]
+and the bigraded page is $E_r^{p,q} = Z_r^{p,q} / ((F^{p+1} A^{p+q} + B_{r-1}^{p,q}) \cap Z_r^{p,q})$.
+
+\begin{enumerate}
+  \item \textbf{Page-level operations (\texttt{PageOps.lean}).}
+    For $r \ge 1$, the DGA product induces a well-defined bilinear multiplication
+    $\mathrm{filtMul}_r : E_r^{p_1,q_1} \otimes E_r^{p_2,q_2} \to E_r^{p_1+p_2, q_1+q_2}$
+    which is associative, unital with respect to $1_r = [1_A] \in E_r^{0,0}$, agrees with
+    $\mathrm{e2Mul}$ at $r = 2$, and is commutative for all $r \ge 2$ by $w.\mathrm{e2\_comm}$
+    (since $Z_r^{p,q} \subseteq Z_2^{p,q}$ and denominators grow monotonically with $r$).
+    The differential $d_r : E_r^{p,q} \to E_r^{p+r, q+1-r}$ (for $r \le q+1$, and $0$ otherwise)
+    satisfies $d_r^2 = 0$ and the Leibniz rule. The canonical homology map
+    $\mathrm{filtNextPiece}_r : \ker(d_r^{p,q}) \to E_{r+1}^{p,q}$ is well-defined, surjective,
+    multiplicative, and has kernel equal to $\operatorname{im}(d_r^{p-r, q+r-1})$ (or $0$ when $p < r$).
+    Finally, since $F^k A^m = 0$ for $k > m$ and $H^{m+1}(A) = 0$, every $x \in Z_{\max(p,q)+2}^{p,q}$
+    with $(p,q) \ne (0,0)$ is a cocycle ($dx \in F^{p+\max(p,q)+2} A^{p+q+1} = 0$), hence a coboundary
+    $x = dw$ with $w \in F^0 A^{p+q-1} = F^{p-(\max(p,q)+1)} A^{p+q-1}$, giving $E_{\max(p,q)+2}^{p,q} = 0$.
+
+  \item \textbf{Bigraded page algebras (\texttt{PageRing.lean}).}
+    Assembling $E_r = \bigoplus_{p,q} E_r^{p,q}$ yields a commutative $\mathbb{Z}_2$-algebra
+    for all $r \ge 2$ with a \texttt{DirectSum.Decomposition} into bidegree pieces
+    $\mathrm{pagePiece}_r^{p,q} = \operatorname{im}(\mathrm{pageOf}_r^{p,q})$, a bigraded derivation
+    $\mathrm{pageDiff}_r$ with $\mathrm{pageDiff}_r^2 = 0$, and an algebra homology projection
+    $\mathrm{pageNext}_r : \ker(\mathrm{pageDiff}_r) \to E_{r+1}$ with
+    $\ker(\mathrm{pageNext}_r) = \operatorname{im}(\mathrm{pageDiff}_r)$.
+
+  \item \textbf{Assembly and transgression equivalence (\texttt{Basic.lean}).}
+    Clamping the page index via $\mathrm{effR}(0) = \mathrm{effR}(1) = 2$ and
+    $\mathrm{effR}(r+2) = r+2$ (with $d_0 = d_1 = 0$ and $\mathrm{next}_0 = \mathrm{next}_1 = \mathrm{id}$)
+    produces \texttt{mkFDGASerreSS} : \texttt{ContractibleSerreSS} $B$ $F$.
+    The $E_2$-tensor isomorphism follows by composing $w.\mathrm{e2\_tensor\_bijective}$ with the
+    linear equivalence $E_2^{p,q} \simeq \mathrm{pagePiece}_2^{p,q}$.
+\end{enumerate}
+
+\section{Proof of the Filtrational Transgression Characterization}
+Let $K = \max(2, q+1) - 2$, so $K + 2 = \max(2, q+1)$.
+\begin{itemize}
+  \item[$(\Leftarrow)$] Given $\varphi \in A^q$ with $d\varphi \in F^{K+2} A^{q+1}$ and
+    $[\varphi]_{E_2^{0,q}} = w.\mathrm{edgeFiber}_q(x)$, define $z_r = \mathrm{pageOf}_r^{0,q}([\varphi]_{E_r^{0,q}})$
+    for $2 \le r \le K+2$ and $z_r = 0$ otherwise. Then $z_2 = ss.\mathrm{edgeFiber}_q(x)$, and for
+    each $2 \le r \le q$ we have $r + 1 \le K + 2$, so $d\varphi \in F^{r+1} A^{q+1}$ implies
+    $d_r(z_r) = 0$ and $\mathrm{next}_r(z_r) = z_{r+1}$.
+  \item[$(\Rightarrow)$] Given a transgression witness $(z_r)$ for $x$, induction on $k \le K$
+    using $\mathrm{next\_mem}$ shows $z_{k+2} \in \mathrm{pagePiece}_{k+2}^{0,q}$. Choosing a
+    representative $\varphi \in Z_{K+2}^{0,q}$ of the $(0,q)$-coordinate of $z_{K+2}$ yields
+    $d\varphi \in F^{K+2} A^{q+1}$. By downward induction on $k$ from $K$ to $0$, both $z_{k+2}$
+    and $y_{k+2} := \mathrm{pageOf}_{k+2}^{0,q}([\varphi]_{E_{k+2}^{0,q}})$ lie in
+    $\mathrm{pagePiece}_{k+2}^{0,q} \cap \ker(d_{k+2})$ and map to $z_{k+3}$ under $\mathrm{next}_{k+2}$.
+    Thus $z_{k+2} + y_{k+2} \in \ker(\mathrm{next}_{k+2}) = \operatorname{im}(d_{k+2})$. Since
+    $0 < k + 2$, every element of $\operatorname{im}(d_{k+2})$ has vanishing $(0,q)$-coordinate,
+    so $z_{k+2} + y_{k+2} = 0$, hence $z_{k+2} = y_{k+2}$. Evaluating at $k = 0$ and using
+    injectivity of $\mathrm{pageOf}_2^{0,q}$ gives $[\varphi]_{E_2^{0,q}} = w.\mathrm{edgeFiber}_q(x)$.
+\end{itemize}
+
+\end{document}
