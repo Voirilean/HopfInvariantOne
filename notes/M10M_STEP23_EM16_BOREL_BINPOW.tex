@@ -1,0 +1,11 @@
+\section*{M10M\_STEP23\_EM16\_BOREL\_BINPOW: Binary-Power Simple System for a Mod 2 Polynomial Ring}
+
+\textbf{Goal.} Prove \texttt{PolyToBinarySimpleSystem}: for any topological space $X$, degree-count function $c : \mathbb{N} \to \mathbb{N}$ with $c(0) = 0$, and polynomial generator family $u = \{u_{d,j}\}$ of $H^*(X; \mathbb{Z}_2)$, the $2^r$-th cup powers $\{u_{d',j}^{2^r}\}$ form a simple system of generators $g$ with degree counts $d \mapsto \mathrm{cartanStep}(c, d + 1)$.
+
+\textbf{Proof Outline.}
+\begin{enumerate}
+  \item Equip the graded cohomology type $\mathrm{GradedCoh}(X) = \Sigma_d H^d(X; \mathbb{Z}_2)$ with a \texttt{CommMonoid} structure via \texttt{cupProduct\_assoc}, \texttt{cupProduct\_comm}, and \texttt{cupProduct\_one}. In this monoid, powers $x^e$ correspond to \texttt{cupPow} and list products correspond to \texttt{cupProdList}.
+  \item Establish the unique binary expansion bijection between $\mathbb{N}$ and $\mathrm{Finset}(\mathbb{N})$ via \texttt{bitSet}, proving $\sum_{r \in \mathrm{bitSet}(n)} 2^r = n$ and $\mathrm{bitSet}(\sum_{r \in S} 2^r) = S$.
+  \item Construct the degree-preserving generator index equivalence $\mathrm{GenIdx}(d \mapsto \mathrm{cartanStep}(c, d+1)) \simeq \mathbb{N} \times \mathrm{GenIdx}(c)$ and lift it via binary expansion to a monomial bijection $\mathrm{SimpleMonomial} \simeq \mathrm{PolyMonomial}$ in each degree $k$.
+  \item In $\mathrm{GradedCoh}(X)$, group the factors of any square-free monomial by their underlying polynomial generator and apply $\prod_{r \in \mathrm{bitSet}(e)} x^{2^r} = x^e$ to obtain $\mathrm{evalSimpleMonomial}(g, s) = \mathrm{evalPolyMonomial}(u, \Phi(s))$, so bijectivity of \texttt{evalSimpleSys} follows from bijectivity of \texttt{evalPolyRing}.
+\end{enumerate}

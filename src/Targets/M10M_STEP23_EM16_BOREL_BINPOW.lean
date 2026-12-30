@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimTransgSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Borel.Transg.BinPow.Basic
+
+namespace Targets.M10M_STEP23_EM16_BOREL_BINPOW
+
+theorem target_M10M_STEP23_EM16_BOREL_BINPOW :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimTransgSplit.PolyToBinarySimpleSystem :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Borel.Transg.BinPow.Basic.polyToBinarySimpleSystem
+
+end Targets.M10M_STEP23_EM16_BOREL_BINPOW
