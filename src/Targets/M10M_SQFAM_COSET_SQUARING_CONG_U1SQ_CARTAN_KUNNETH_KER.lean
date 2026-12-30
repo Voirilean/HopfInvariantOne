@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringU1SqCartanKunnethSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.U1Sq.Cartan.Kunneth.Ker.Basic
+
+theorem verify_m10m_sqfam_coset_squaring_cong_u1sq_cartan_kunneth_ker :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringU1SqCartanKunnethSplit.UniversalFiberKerZero :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.U1Sq.Cartan.Kunneth.Ker.Basic.universalFiberKerZero
