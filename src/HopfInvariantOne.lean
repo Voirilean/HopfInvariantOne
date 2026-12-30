@@ -438,6 +438,7 @@ import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23Split
 import HopfInvariantOne.Specs.SecOpsCosetCartanSplit
+import HopfInvariantOne.Specs.SecOpsCosetExistSplit
 import HopfInvariantOne.Specs.SecOpsCosetModelSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringSplit
 import HopfInvariantOne.Specs.SecondaryOpsBundles
