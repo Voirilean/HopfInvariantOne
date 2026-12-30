@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23PsiSqV2Split
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.PsiSq.Deg10.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_step23_psi_sq_deg10 :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23PsiSqV2Split.Step23PsiE8Deg10Pullback :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.PsiSq.Deg10.Basic.step23PsiE8Deg10Pullback

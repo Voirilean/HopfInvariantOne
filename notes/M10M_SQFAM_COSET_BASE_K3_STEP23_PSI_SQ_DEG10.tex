@@ -1,0 +1,24 @@
+\section*{Proof Notes: \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ\_DEG10}}
+
+\subsection*{Goal}
+Prove \texttt{Step23PsiE8Deg10Pullback}: for any $k=2$ universal two-stage Postnikov coset secondary operation $u_2$ with classifying map $k : K(\mathbb{Z}_2,8) \to \prod_{r=0}^{J} K(\mathbb{Z}_2, 8+2^r)$ ($J \le 2$), any model $X = \mathbb{C}P^\infty$, and any lift $g_8 : |\mathrm{Sing}(X)| \to E_8$ of $q_X^*(y^4)$, the induced map $g_8^* : H^{10}(E_8;\mathbb{Z}_2) \to H^{10}(|\mathrm{Sing}(X)|;\mathbb{Z}_2)$ is identically zero.
+
+\subsection*{Proof Strategy}
+\begin{enumerate}
+  \item \textbf{Reduced Postnikov stage $E_{12}$ (\texttt{ProjSurj.lean}):}
+  Since $\mathrm{Sq}^4(y^2 \times y^2) = y^4 \times y^2 + y^2 \times y^4 \neq 0$, the external square $y^2 \times y^2 \in H^8(X \times X;\mathbb{Z}_2)$ does not lift to $E_8$, but it does lift to the reduced two-stage Postnikov space $E_{12} = \mathrm{HomotopyFiber}(k_{12})$ obtained by dropping the $r=2$ ($K(\mathbb{Z}_2, 12)$) factor.
+  When $J \le 1$, $\pi : E_8 \to E_{12}$ is a homeomorphism; when $J=2$, $E_8 \simeq \mathrm{HomotopyFiber}(k_2 : E_{12} \to K(\mathbb{Z}_2, 12))$ with $E_{12}$ $7$-connected and $K(\mathbb{Z}_2, 12)$ $11$-connected, so the homotopy fiber $F \simeq K(\mathbb{Z}_2, 11)$ has $H^{10}(F) = 0$ and the relative Serre long exact sequence yields surjectivity of $\pi^* : H^{10}(E_{12};\mathbb{Z}_2) \to H^{10}(E_8;\mathbb{Z}_2)$.
+
+  \item \textbf{Stable low-degree cohomology of Eilenberg--MacLane spaces (\texttt{EM2Cert.lean}, \texttt{EM2Deg4.lean}, \texttt{EMSpan.lean}):}
+  Using the Cartan polynomial basis on $K(\mathbb{Z}_2, 1)$ and a kernel-checked $\mathbb{Z}_2$-linear algebra certificate on the $64$-dimensional normalized $4$-cochain space of $K(\mathbb{Z}_2, 2)$ (showing $\dim_{\mathbb{Z}_2} H^4(K(\mathbb{Z}_2,2);\mathbb{Z}_2) \le 1$), suspension stability yields $H^{m+1}(K(\mathbb{Z}_2, m)) = \{0, \mathrm{Sq}^1 \iota_m\}$ ($m \ge 1$) and $H^{m+2}(K(\mathbb{Z}_2, m)) = \{0, \mathrm{Sq}^2 \iota_m\}$ ($m \ge 2$).
+
+  \item \textbf{Principal action and lift-difference formula (\texttt{HofibAct.lean}, \texttt{FiberDiff.lean}):}
+  For any two CW lifts $f_1, f_2 : |\mathcal{S}| \to E_{12}$ whose base projections agree on $\iota_8$, the principal loop-space action factors $f_2 \simeq \mu \circ (f_1, \delta)$ with $\delta : |\mathcal{S}| \to \Omega(\mathrm{RedProd})$.
+  By the $7$-connected K\"unneth splitting and loop-suspension isomorphism on $K(\mathbb{Z}_2, 9)$ and $K(\mathbb{Z}_2, 10)$, every $w' \in H^{10}(E_{12};\mathbb{Z}_2)$ satisfies $f_2^*(w') = f_1^*(w') + \mathrm{Sq}^2 u_8 + \mathrm{Sq}^1 u_9$.
+
+  \item \textbf{External product lift and symmetry (\texttt{CPProd.lean}, \texttt{Basic.lean}):}
+  Because $\mathrm{Sq}^1(y^2 \times y^2) = 0$ and $\mathrm{Sq}^2(y^2 \times y^2) = 0$, $q_{X\times X}^*(y^2 \times y^2)$ lifts to $G : |\mathrm{Sing}(X \times X)| \to E_{12}$.
+  Comparing $\pi \circ g_8$ with $G \circ |\mathrm{Sing}(\Delta)|$ gives $g_8^*(w) = q_X^*(\Delta^*(z))$ for $z = (q_{X\times X}^*)^{-1}(G^*(w')) \in H^{10}(X \times X;\mathbb{Z}_2)$, since $\mathrm{Sq}^2 H^8(X) = 0$ and $H^9(X) = 0$.
+  Comparing $G$ with $G \circ |\mathrm{Sing}(T)|$ (where $T$ swaps factors) yields $T^*(z) = z + \mathrm{Sq}^2(v)$ since $H^9(X \times X) = 0$.
+  Expanding $z = \sum_{i=0}^5 c_i (y^{5-i} \times y^i)$ and $\mathrm{Sq}^2(v) = a(e_1 + e_2) + b(e_3 + e_4)$ and comparing coefficients via restriction to $X \times \{x_0\}$ and \texttt{crossTerm\_sum\_eq\_zero} gives $c_0 + c_5 = 0$ and $c_1 + c_4 = c_2 + c_3 = a$, whence $\sum_{i=0}^5 c_i = 0$ in $\mathbb{Z}_2$ and $\Delta^*(z) = (\sum_i c_i) y^5 = 0$.
+\end{enumerate}
