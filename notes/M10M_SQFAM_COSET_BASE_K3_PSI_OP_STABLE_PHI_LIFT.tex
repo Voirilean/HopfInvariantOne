@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Proof Note: \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_PHI\_LIFT}}
+
+We prove \texttt{StableSerreLiftK2}: for any $k = 2$ standard cycle $d_2$, geometric tower $T$, and $m \ge 6$, there exists a class $\varphi \in H^{m + d_2.N - 1}(E_m; \mathbb{Z}_2)$ on $E_m = \mathrm{hofib}(k_m, b_0)$ restricting on the fiber $\Omega(K, b_0)$ to
+\[
+w = \sum_{r = 0}^{d_2.J} (d_2.z(r)) \cdot \mathrm{loopClass}(r).
+\]
+
+\subsection*{Proof Architecture}
+\begin{enumerate}
+\item \textbf{Cone desuspension (\texttt{ConeTrans.lean}):}
+For any nonempty space $X$ and $q \ge 1$, the quotient map $\mathrm{coneToSusp}: (\mathrm{Cone}\, X, \mathrm{coneBase}\, X) \to (\Sigma X, \{\mathrm{north}\})$ induces a bijection on $H^{q+1}(-; \mathbb{Z}_2)$ (proved via excision onto the upper hemisphere, vertical reflection, and a linear height stretch homotopic to the identity). Composing with the pair connecting isomorphism $\delta$ for $(\mathrm{Cone}\, X, \mathrm{coneBase}\, X)$ yields a natural isomorphism $\mathrm{coneDesusp}: H^{q+1}(\Sigma X; \mathbb{Z}_2) \xrightarrow{\sim} H^q(X; \mathbb{Z}_2)$. Using the weak Eilenberg--MacLane model \texttt{SuspUnique.weakEMModel}, we show $\mathrm{coneDesusp} \circ \sigma.\mathrm{susp} = \mathrm{id}$.
+
+\item \textbf{Path-fibration transgression (\texttt{ConeTrans.lean}):}
+For any space $K$, $b_0 \in K$, $q \ge 1$, $w \in H^q(\Omega(K, b_0); \mathbb{Z}_2)$, and $U_{\mathrm{rel}} \in H^{q+1}(K, \{b_0\}; \mathbb{Z}_2)$ with $\mathrm{evalLoop}^* U_{\mathrm{abs}} = \sigma.\mathrm{susp}(w)$, pulling back along the adjoint pair map $\mathrm{coneToPath}(\mathrm{evalLoop}): (\mathrm{Cone}\,\Omega K, \mathrm{coneBase}\,\Omega K) \to (P_{b_0} K, \Omega_{b_0, b_0} K)$ and canceling the cohomology isomorphism $\mathrm{coneToPath}^*$ gives the exact transgression identity
+\[
+\delta(\mathrm{pathFiberToLoop}^* w) = \mathrm{pathEval}^*(U_{\mathrm{rel}}) \in H^{q+1}(P_{b_0} K, \Omega_{b_0, b_0} K; \mathbb{Z}_2).
+\]
+
+\item \textbf{Fiber lifting on $E_m$ (\texttt{Basic.lean}):}
+Let $U = \sum_{r \le d_2.J} d_2.z(r) \cdot \mathrm{proj}_r^*(\iota_{m + 2^r}) \in H^{m + d_2.N}(K; \mathbb{Z}_2)$, lifted uniquely to $U_{\mathrm{rel}} \in H^{m + d_2.N}(K, \{b_0\}; \mathbb{Z}_2)$. By naturality of the Steenrod action and \texttt{susp\_act}, $\mathrm{evalLoop}^* U = \sigma.\mathrm{susp}(w)$. By $T.\mathrm{hkMap}$, $d_2.\mathrm{hcut}$, and $d_2.\mathrm{hrel}$, $k_m^* U = 0$, hence $k_m^* U_{\mathrm{rel}} = 0$. Pulling back the transgression identity along $q_E : (E_m, F_m) \to (P_{b_0} K, \Omega_{b_0, b_0} K)$ yields $\delta(\mathrm{fiberToLoop}^* w) = p_m^*(k_m^* U_{\mathrm{rel}}) = 0$. Exactness of the pair sequence for $(E_m, F_m)$ produces $\varphi \in H^{m + d_2.N - 1}(E_m; \mathbb{Z}_2)$ restricting to $w$ on the fiber.
+\end{enumerate}
+\end{document}
