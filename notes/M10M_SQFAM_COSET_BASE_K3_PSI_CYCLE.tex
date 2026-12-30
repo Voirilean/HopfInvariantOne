@@ -1,0 +1,15 @@
+\section{Existence of a $k = 2$ Standard Minimal Cycle}
+
+We prove \texttt{StdCycleK2Exists} (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_CYCLE}): for every
+family $S$ of Steenrod squares with \texttt{SteenrodSquaresAxioms S} and every compatible left
+action $\alpha$ with \texttt{SteenrodActionProps S $\alpha$}, there exists a standard minimal
+cycle $d_2 : \texttt{StdCycle S $\alpha$ 2}$ of internal degree $N = 2^2 + 1 = 5$, cutoff $J = 2$,
+and top coefficient $z(2) = \operatorname{Sq}^1$.
+
+\subsection*{Proof Sketch}
+Applying \texttt{partialMinimalResolution} (Adams 1960, \S 4.2) at $(i, j) = (0, 2)$ yields a
+minimal cycle $z : \mathbb{N} \to_0 \mathcal{A}$ satisfying $\mathrm{IsMinimalCycle}\ z$,
+$\mathrm{FreeHomogDeg}\ z\ (2^0 + 2^2)$, $z(2) = \operatorname{Sq}^1$, and $z(r) = 0$ for $r > 2$.
+Since $\alpha$ is a graded left action of $\mathcal{A}$ compatible with $S$, the vanishing
+$d_1(z) = \sum_{r} z(r)\operatorname{Sq}^{2^r} = 0$ in $\mathcal{A}_5$ immediately implies
+$\mathrm{RelHolds}\ S\ \alpha\ z\ 5\ h_N$ on every topological space.
