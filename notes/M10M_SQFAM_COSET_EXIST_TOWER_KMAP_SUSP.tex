@@ -1,0 +1,27 @@
+\section*{Compatible Suspension Maps on Two-Stage Postnikov Towers (\texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_KMAP\_SUSP})}
+
+\subsection*{Goal}
+Given a Steenrod square family $S$, a suspension structure $\sigma$, Eilenberg--MacLane fundamental classes $\iota$, a standard cycle $d$, and classifying maps
+\[
+  k_m : K(\mathbb{Z}_2, m) \longrightarrow \prod_{r=0}^{J} K(\mathbb{Z}_2, m + 2^r)
+  \qquad (m \ge 1)
+\]
+satisfying $(p_r \circ k_m)^*(\iota_{m+2^r}) = \operatorname{Sq}^{2^r}(\iota_m)$, we construct compatible suspension maps
+\[
+  \mathrm{suspE}_m : \Sigma E_m \longrightarrow E_{m+1}, \qquad
+  \mathrm{suspF}_m : \Sigma F_m \longrightarrow F_{m+1}
+\]
+between the homotopy fibers $E_m = \mathrm{hofib}(k_m, b_m)$ and loop fibers $F_m = \Omega(\prod_r K(\mathbb{Z}_2, m+2^r), b_m)$ (with $b_m = k_m(\ast_m)$) such that:
+\begin{enumerate}
+  \item $(p_{m+1} \circ \mathrm{suspE}_m)^*(\iota_{m+1}) = \sigma(p_m^*(\iota_m))$;
+  \item $\mathrm{suspE}_m \circ \Sigma i_m \simeq i_{m+1} \circ \mathrm{suspF}_m$ (hence they induce equal maps on all singular cohomology);
+  \item $\mathrm{suspF}_m^*(\ell_{m+1,r}) = \sigma(\ell_{m,r})$ for each canonical loop fiber class $\ell_{m,r} = \sigma^{-1}((p_r \circ \mathrm{ev}_m)^*(\iota_{m+2^r}))$.
+\end{enumerate}
+
+\subsection*{Proof Architecture}
+\begin{itemize}
+  \item \textbf{Suspension nullhomotopy of $\Sigma\ast$ (\texttt{SuspNullhom.lean})}: For each Eilenberg--MacLane space $K_n = K(\mathbb{Z}_2, n)$ ($n \ge 1$), the canonical counit $\varepsilon_n : \Sigma K_n \to K_{n+1}$ maps the basepoint meridian $[\ast_n, s]$ to $\ast_{n+1}$ and satisfies $\varepsilon_n^*(\iota_{n+1}) = \sigma(\iota_n)$. Using the simplicial representation of cohomology on $\Sigma K_m$, two maps $\Sigma K_m \to K_N$ ($N \ge 1$) inducing the same pullback of $\iota_N$ are homotopic.
+  \item \textbf{H-space recentering and $\mathrm{suspE}_m$ (\texttt{Basic.lean})}: Choosing H-space additions $\mathrm{add}_0, \mathrm{add}_1$ on each $K(\mathbb{Z}_2, m+2^r)$ and $K(\mathbb{Z}_2, m+1+2^r)$, the translation maps $\tau_r(x) = x + b_{m,r}$ and $T_r(x) = x + b_{m+1,r}$ preserve $\iota$ and move basepoints between $b_{m,r}$ and $\ast$. Since $k_{m+1,r} \circ \varepsilon_m$ and $T_r \circ \mathrm{cast}_r \circ \varepsilon_{m+2^r} \circ \Sigma(\tau_r \circ k_{m,r})$ pull back $\iota_{m+1+2^r}$ to $\operatorname{Sq}^{2^r}(\sigma(\iota_m)) = \sigma(\operatorname{Sq}^{2^r}(\iota_m))$, they are connected by a homotopy $H_r$, which we recenter via $\mathrm{add}_1$ so $H_r(t, [\ast_m, s]) = b_{m+1,r}$ identically. Concatenating the image of a fiber path under $T_r \circ \mathrm{cast}_r \circ \varepsilon_{m+2^r} \circ \Sigma\tau_r$ with $H_r$ defines $\mathrm{suspE}_m : \Sigma E_m \to E_{m+1}$ directly covering $\varepsilon_m \circ \Sigma p_m$, yielding (1).
+  \item \textbf{Fiber-inclusion compatibility (2)}: On $\Sigma F_m$, $\mathrm{suspE}_m \circ \Sigma i_m$ traverses the loop image on $[0, \tfrac12]$ and stays constant at $b_{m+1}$ on $[\tfrac12, 1]$. Linearly reparametrizing the path by $t \mapsto \operatorname{proj}_{[0,1]}((2 - u)t)$ shrinks the constant tail to obtain a homotopy to $i_{m+1} \circ \mathrm{suspF}_m$.
+  \item \textbf{Loop-space cohomology compatibility (3) (\texttt{SquareRot.lean}, \texttt{Basic.lean})}: Applying the suspension isomorphism $\sigma$ reduces (3) to showing $(p_r \circ \mathrm{ev}_{m+1}) \circ \Sigma\mathrm{suspF}_m$ is homotopic to $T_r \circ \mathrm{cast}_r \circ \varepsilon_{m+2^r} \circ \mathrm{suspFlip} \circ \Sigma(\tau_r \circ p_r \circ \mathrm{ev}_m)$ on $\Sigma^2 F_m$. The boundary-preserving quarter-turn homotopy $\mathrm{squareRot} : I \times I^2 \to I^2$ connecting $(s,t)$ to $(1-t, s)$ descends via local compactness of $I$ and $I^2$ to the required homotopy on $\Sigma^2 F_m$, and since $\mathrm{suspFlip}$ acts as $-\mathrm{id} = \mathrm{id}$ on $\mathbb{Z}_2$-cohomology, both sides pull back $\iota_{m+1+2^r}$ to $\sigma((p_r \circ \mathrm{ev}_m)^*\iota_{m+2^r})$.
+\end{itemize}
