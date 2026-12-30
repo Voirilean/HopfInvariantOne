@@ -1,0 +1,16 @@
+\section{Adem Right-Multiplication Matrix in $C_0''$ (\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_MATRIX})}
+
+For every $k \ge 3$, we construct $M : \mathrm{AdemRightMulMatrix}(k)$ representing
+$\mathrm{Sq}^{2^r}\mathrm{Sq}^{2^{k+1}}$ ($0 \le r \le k+1$) in the $2(k+1)$-generator
+free $A$-module $C_0''$ on degrees $\mathrm{degC0''}_k$:
+\begin{itemize}
+  \item For $r \ne k$ ($0 \le r < k$ or $r = k+1$), we apply
+    \texttt{MinimalResolution.Main.sq\_pow\_mul\_sq\_pow\_mem\_expandMod} directly to expand
+    $\mathrm{Sq}^{2^r}\mathrm{Sq}^{2^{k+1}}$ through $\mathrm{Sq}^{2^0}, \dots, \mathrm{Sq}^{2^k}$.
+  \item For $r = k$, we apply the Adem relation \texttt{sq\_adem} to
+    $\mathrm{Sq}^{2^k}\mathrm{Sq}^{2^{k+1}}$: the $c = 0$ term yields
+    $\binom{2^{k+1}-1}{2^k}\mathrm{Sq}^{2^{k+1}+2^k} = \mathrm{Sq}^{2^{k+1}+2^k}$ modulo $2$,
+    and every $c \ge 1$ term satisfies $1 \le c \le 2^{k-1} < 2^k$ and expands through
+    $\mathrm{Sq}^{2^0}, \dots, \mathrm{Sq}^{2^k}$ by
+    \texttt{MinimalResolution.Basic.mul\_sq\_mem\_expandMod}.
+\end{itemize}

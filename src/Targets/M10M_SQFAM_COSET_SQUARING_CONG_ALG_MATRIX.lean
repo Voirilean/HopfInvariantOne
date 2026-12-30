@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Alg.Matrix.Basic
+
+theorem verify_m10m_sqfam_coset_squaring_cong_alg_matrix :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSplit.AdemRightMulMatrixExists :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Alg.Matrix.Basic.ademRightMulMatrixExists
