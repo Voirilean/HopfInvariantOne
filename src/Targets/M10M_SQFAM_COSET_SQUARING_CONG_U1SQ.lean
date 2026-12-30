@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringCongSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.U1Sq.Basic
+
+theorem verify_m10m_sqfam_coset_squaring_cong_u1sq :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringCongSplit.CosetSquaringU1SquareVanish :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.U1Sq.Basic.cosetSquaringU1SquareVanish
