@@ -1,0 +1,9 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN}}
+
+We reduce \texttt{StableEMSpan} ($H^{m+q}(K(\mathbb{Z}_2, m); \mathbb{Z}_2) = A_q \cdot \iota_m$ for $1 \le q$ and $q + 2 \le m$) to two independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN\_INDEP} (\texttt{StableEMActInjective}): injectivity of the Steenrod action map $a \mapsto a \cdot \iota_m$ from $A_q$ to $H^{m+q}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$.
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN\_DIM} (\texttt{StableEMThresholdDimBound}): existence of an injective $\mathbb{Z}_2$-linear map $H^{2q+1}(K(\mathbb{Z}_2, q+1); \mathbb{Z}_2) \to A_q$ for $q \ge 1$.
+\end{enumerate}
+
+By iterating Serre--Freudenthal suspension injectivity (\texttt{emSpaceSuspInj}) together with the suspension isomorphism (\texttt{suspCohomMap\_bijective}), we construct an injective $\mathbb{Z}_2$-linear map $H^{m+q}(K(\mathbb{Z}_2, m); \mathbb{Z}_2) \to H^{2q+1}(K(\mathbb{Z}_2, q+1); \mathbb{Z}_2)$. Composing with \texttt{StableEMThresholdDimBound} gives an injective linear map $\mathrm{inj} : H^{m+q}(K(\mathbb{Z}_2, m); \mathbb{Z}_2) \to A_q$. Since $A_q$ is finite-dimensional over $\mathbb{Z}_2$ (\texttt{steenrodDegreePiece\_finite}), the composite $\mathrm{inj} \circ \mathrm{actLin} : A_q \to A_q$ is an injective endomorphism of a finite-dimensional vector space and hence surjective; injectivity of $\mathrm{inj}$ then implies $\mathrm{actLin}$ is surjective.
