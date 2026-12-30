@@ -1,0 +1,8 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_STABLE\_PROPS}
+
+Proves \texttt{StablePhiPsiProps} for Adams's degree-$4$ secondary operation $\Psi$ in the stable range $m \ge 6$:
+\begin{enumerate}
+  \item \textbf{Stable-range K\"unneth splitting}: $E_m$ and $F_m = \Omega \prod_{i : \mathrm{Fin}\, 3} K(\mathbb{Z}_2, m + \mathrm{psiDeg}\, i)$ are $(m-1)$-connected, and $m + 4 \le 2(m-1) + 1$ for $m \ge 6$, giving \texttt{ProdCohomSplit} on $E_m \times F_m$ and $E_m \times E_m$.
+  \item \textbf{Lift uniqueness modulo \texttt{indeterminacyPsi}}: Passing to the CW approximation $|\mathrm{Sing}(Y)| \to Y$, using \texttt{emSpaceGroupOp}, \texttt{emNullhomotopicOfZero}, and \texttt{hofib\_diff\_factor} from \texttt{CosetExistTowerStableProps.FiberAct}, any two lifts $g_1, g_2 : Y \to E_m$ with equal base cohomology differ on $|\mathrm{Sing}(Y)|$ by a fiber action map $\delta : |\mathrm{Sing}(Y)| \to F_m$; pulling back $\varphi$ via $E_m \times F_m$ splitting and descending along the counit isomorphism shows $g_1^* \varphi - g_2^* \varphi \in \mathrm{indeterminacyPsi}$.
+  \item \textbf{Additivity modulo \texttt{indeterminacyPsi}}: Applying \texttt{T.base\_add\_exists} to $(\mathrm{fst}, \mathrm{snd})$ on $E_m \times E_m$ yields a universal addition $\mu : E_m \times E_m \to E_m$; lift uniqueness controls $\mu \circ \mathrm{inl}$ and $\mu \circ \mathrm{inr}$, and $E_m \times E_m$ splitting yields additivity of $g_3 = \mu \circ (g_1, g_2)$ modulo $\mathrm{indeterminacyPsi}$.
+\end{enumerate}
