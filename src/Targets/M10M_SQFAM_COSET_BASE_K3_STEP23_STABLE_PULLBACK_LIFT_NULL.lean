@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistLiftSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StablePullback.Lift.Null.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_LIFT_NULL
+
+theorem target_M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_LIFT_NULL :
+    HopfInvariantOne.Specs.SecOpsCosetExistLiftSplit.EMNullOfSkelTrivStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StablePullback.Lift.Null.Basic.emNullOfSkelTriv
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_LIFT_NULL
