@@ -1,0 +1,12 @@
+\section{Serre--Freudenthal Suspension Injectivity in Degree $n+5$ ($n \ge 4$)}
+
+To prove \texttt{EMSpaceSuspDeg4Inj} for the concrete simplicial Eilenberg--MacLane model
+$K(\mathbb{Z}_2, n) = \texttt{emSpace } n = |\texttt{emSimpSet } n|$, we assemble the explicit
+\texttt{EMSpaceFamily} instance \texttt{emSpaceModelFamily} on \texttt{emSpace} from the four
+mainline model theorems (\texttt{geomRealCohomIso}, \texttt{emSimpCohoAndNorm},
+\texttt{emSpaceHomotopy}, and \texttt{emSpaceSuspMap}).
+
+For any $n \ge 4$, we have $1 \le n$ and $n + 5 \le 2n + 1$. Extracting the nontrivial
+suspension-adjoint map $\varepsilon : \Sigma(\texttt{emSpace } n) \to \texttt{emSpace } (n+1)$
+from \texttt{emSpaceModelFamily.susp\_map} and applying the mainline Serre--Freudenthal theorem
+\texttt{emSpaceSuspInj} yields injectivity of $\varepsilon^* : H^{n+5}(K(\mathbb{Z}_2, n+1); \mathbb{Z}_2) \to H^{n+5}(\Sigma K(\mathbb{Z}_2, n); \mathbb{Z}_2)$.
