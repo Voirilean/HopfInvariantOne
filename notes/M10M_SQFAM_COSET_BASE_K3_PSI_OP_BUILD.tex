@@ -1,0 +1,20 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Assembly of \texttt{UniversalCosetOpK2} from \texttt{UniversalTowerK2}}
+\date{}
+\begin{document}
+\maketitle
+\paragraph{Card.}
+\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_BUILD} proves
+\texttt{UniversalCosetOpK2OfTower}.
+Given a compatible two-stage Postnikov tower $T : \texttt{UniversalTowerK2}$,
+for any topological space $X$, degree $m \ge 1$, and $u \in H^m(X; \mathbb{Z}_2)$
+in the domain, we pick a lift $g : |\mathrm{Sing}(X)| \to E_m$ along the
+CW-approximation counit $|\mathrm{Sing}(X)| \to X$ and pull back the universal
+class $\varphi_m$ via the induced cohomology isomorphism
+$H^*(X; \mathbb{Z}_2) \simeq H^*(|\mathrm{Sing}(X)|; \mathbb{Z}_2)$ (and set the
+operation to $0$ outside the domain or at $m = 0$). Lift uniqueness, H-space
+additivity, and suspension compatibility in $T$ yield \texttt{compat},
+\texttt{natural}, \texttt{additive\_mod}, \texttt{stable}, and
+\texttt{peterson\_stein}.
+\end{document}
