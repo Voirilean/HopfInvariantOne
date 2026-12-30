@@ -1,0 +1,12 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_PHI\_EMDEG4}}
+
+We prove Serre (1953), Theorem~2 in stable degree $m + 4$ ($m \ge 6$): for every family $S$ of mod~$2$ Steenrod squares satisfying the Steenrod axioms and every fundamental class family $\iota$ on $K(\mathbb{Z}_2, m) = \mathrm{emSpace}\,m$, the $\mathbb{Z}_2$-vector space $H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$ is spanned by $\mathrm{Sq}^4 \iota_m$ and $\mathrm{Sq}^3 \mathrm{Sq}^1 \iota_m$.
+
+The reduction decomposes this goal into three independent, flat parallel subgoals:
+\begin{enumerate}
+  \item \texttt{EMSpaceSuspDeg4Inj}: for every $n \ge 4$, there exists a map $\varepsilon : \Sigma K(\mathbb{Z}_2, n) \to K(\mathbb{Z}_2, n+1)$ inducing an injection $\varepsilon^* : H^{n+5}(K(\mathbb{Z}_2, n+1); \mathbb{Z}_2) \hookrightarrow H^{n+5}(\Sigma K(\mathbb{Z}_2, n); \mathbb{Z}_2)$.
+  \item \texttt{EMSpaceDeg4BaseDimBound}: $\dim_{\mathbb{Z}_2} H^8(K(\mathbb{Z}_2, 4); \mathbb{Z}_2) \le 2$, witnessed by an injective $\mathbb{Z}_2$-linear map $H^8(K(\mathbb{Z}_2, 4); \mathbb{Z}_2) \hookrightarrow \mathbb{Z}_2^2$.
+  \item \texttt{Sq3Sq1NonzeroDeg4}: there exist a space $X$ and $x \in H^4(X; \mathbb{Z}_2)$ with $\mathrm{Sq}^3 \mathrm{Sq}^1 x \ne 0$.
+\end{enumerate}
+
+Composing the suspension isomorphisms $\sigma^{-1}$ with (1) and (2) yields an injective $\mathbb{Z}_2$-linear map $e : H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2) \hookrightarrow \mathbb{Z}_2^2$ for all $m \ge 4$. On the other hand, if $c_1 \mathrm{Sq}^4 \iota_m + c_2 \mathrm{Sq}^3 \mathrm{Sq}^1 \iota_m = 0$, representability of cohomology by $K(\mathbb{Z}_2, m)$ and iterated desuspension transfer the relation to all degree-$4$ classes; evaluating on $x^4 \in H^4(\mathbb{R}P^\infty; \mathbb{Z}_2)$ gives $c_1 = 0$, and evaluating on the witness of (3) gives $c_2 = 0$. Hence $(c_1, c_2) \mapsto e(c_1 \mathrm{Sq}^4 \iota_m + c_2 \mathrm{Sq}^3 \mathrm{Sq}^1 \iota_m)$ is an injection between finite sets of cardinality $4$, therefore surjective, and injectivity of $e$ concludes the spanning claim.
