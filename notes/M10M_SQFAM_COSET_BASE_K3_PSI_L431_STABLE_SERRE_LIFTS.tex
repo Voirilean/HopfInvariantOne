@@ -1,0 +1,24 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE\_SERRE\_LIFTS}
+
+\paragraph{Result.}
+For the universal two-stage Postnikov fibration
+\[
+  F \xrightarrow{\,\mathrm{incl}\,} E_{\Psi,14} \xrightarrow{\,\mathrm{proj}\,} K(\mathbb{Z}_2,14)
+\]
+classifying $(\mathrm{Sq}^1, \mathrm{Sq}^3, \mathrm{Sq}^4)$ with fiber loop classes $v_0 \in H^{14}(F)$, $v_1 \in H^{16}(F)$, $v_2 \in H^{17}(F)$:
+\begin{enumerate}
+  \item There exist $\theta_0 \in H^{15}(E_{\Psi,14})$, $\theta_1 \in H^{17}(E_{\Psi,14})$, and $\theta_2 \in H^{23}(E_{\Psi,14})$ restricting along $\mathrm{incl}^*$ to $\mathrm{Sq}^1(v_0)$, $\mathrm{Sq}^1(v_1)$, and $\mathrm{Sq}^7(v_1)+\mathrm{Sq}^6(v_2)$ respectively.
+  \item $\ker(\mathrm{incl}^*) \subseteq \mathrm{im}(\mathrm{proj}^*)$ in $H^{24}(E_{\Psi,14};\mathbb{Z}_2)$.
+\end{enumerate}
+
+\paragraph{Proof.}
+Let $K = K(\mathbb{Z}_2,15)\times K(\mathbb{Z}_2,17)\times K(\mathbb{Z}_2,18)$ and $k : K(\mathbb{Z}_2,14) \to K$ be the classifying map.
+For the three fiber lifts, form the classes
+\[
+  z_0 = \mathrm{Sq}^1(\pi_0^*\iota_{15}) \in H^{16}(K), \quad
+  z_1 = \mathrm{Sq}^1(\pi_1^*\iota_{17}) \in H^{18}(K), \quad
+  z_2 = \mathrm{Sq}^7(\pi_1^*\iota_{17}) + \mathrm{Sq}^6(\pi_2^*\iota_{18}) \in H^{24}(K).
+\]
+Pulling back along $k$ yields $\mathrm{Sq}^1\mathrm{Sq}^1\iota_{14} = 0$, $\mathrm{Sq}^1\mathrm{Sq}^3\iota_{14} = 0$, and $(\mathrm{Sq}^7\mathrm{Sq}^3+\mathrm{Sq}^6\mathrm{Sq}^4)\iota_{14} = 0$ by the Adem relations over $\mathbb{Z}_2$. Applying \texttt{exact\_fiber\_of\_evalSuspLoop} together with commutation of suspension and Steenrod squares produces $\theta_0, \theta_1, \theta_2$.
+
+For the kernel inclusion in degree $24$, both $K(\mathbb{Z}_2,14)$ and $K$ are $13$-connected and $24 = 23 + 1 \le 2\cdot 13$. Exactness of the pair sequence for $(E_{\Psi,14}, F)$ lifts any $D \in \ker(\mathrm{incl}^*)$ to $H^{24}(E_{\Psi,14}, F)$, and stable-range Serre relative surjectivity (\texttt{homotopyFiberProj\_relCohomologyMap\_surjective}) lifts it to $H^{24}(K(\mathbb{Z}_2,14), \{x_0\})$, whose image in $H^{24}(K(\mathbb{Z}_2,14))$ pulls back to $D$.
