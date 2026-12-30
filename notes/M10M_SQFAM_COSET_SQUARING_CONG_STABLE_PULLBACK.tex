@@ -1,0 +1,15 @@
+\section{CW Lift, Pullback, and $2^{k+2}$-Fold Desuspension (\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_PULLBACK})}
+
+This card proves \texttt{CosetSquaringStablePullback} in two modular files:
+\begin{enumerate}
+  \item \texttt{Lift.lean}: verifies $\mathrm{Sq}^{\mathrm{degC0''}(k,i)}(y^{2^k}) = 0$ on $\mathbb{C}P^\infty$
+        for every $i < 2(k+1)$ (via Lucas's theorem for $i < k+1$ and degree vanishing for $i \ge k+1$),
+        computes $\mathrm{Sq}^{2^{k+1}}(y^{2^k}) = y^{2^{k+1}}$, and constructs the CW-approximation lift
+        $g : |\mathrm{Sing}(\Sigma^{2^{k+2}} \mathbb{C}P^\infty)| \to E''$ representing
+        $\Sigma^{2^{k+2}}(y^{2^k})$.
+  \item \texttt{Basic.lean}: identifies the pullbacks of the universal secondary operations along
+        $f_1 \circ g, f_2 \circ g, f_3 \circ g$ using \texttt{compat}, naturality, and vanishing
+        indeterminacy on $\mathbb{C}P^\infty$, pulls back the universal degree-$5 \cdot 2^{k+1}$
+        relation on $E''$ along $g$, and cancels $\mathrm{counit}^* \circ \Sigma^{2^{k+2}}$ to obtain
+        the desuspended relation on $\mathbb{C}P^\infty$.
+\end{enumerate}
