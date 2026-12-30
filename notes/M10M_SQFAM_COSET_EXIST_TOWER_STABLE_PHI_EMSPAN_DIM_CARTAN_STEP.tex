@@ -1,0 +1,12 @@
+\section{Borel Transgression Step for $H^*(K(\mathbb{Z}/2, n); \mathbb{Z}/2)$}
+
+This card proves \texttt{EMSpaceCartanPolyStep}: for every $n \ge 1$, if $H^*(K(\mathbb{Z}/2, n); \mathbb{Z}/2)$ is a polynomial algebra on $\mathrm{cartanGenCount}(n, d)$ generators in each degree $d$, then $H^*(K(\mathbb{Z}/2, n+1); \mathbb{Z}/2)$ is a polynomial algebra on $\mathrm{cartanGenCount}(n+1, d)$ generators in each degree $d$.
+
+\subsection{Reduction Structure}
+We reduce \texttt{EMSpaceCartanPolyStep} directly to:
+\begin{enumerate}
+  \item \textbf{Trivial $H^0$ of $\mathrm{emSpace}(m)$ ($m \ge 1$)}: Any normalized $m$-cocycle on $\Delta^0$ vanishes identically since no order-preserving map $[m] \to [0]$ is injective when $m \ge 1$, so $\mathrm{emSimpSet}(m)$ has a unique $0$-simplex. By the simplicial-singular comparison isomorphism \texttt{geomRealCohomIso} and \texttt{cohomologyOne\_ne\_zero}, $H^0(\mathrm{emSpace}(m); \mathbb{Z}/2) = \{0, 1\}$.
+  \item \textbf{Algebraic Borel transgression theorem} (\texttt{M10M\_STEP23\_EM16\_BOREL\_ALG}, completed): \texttt{borelTransgressionSimpleSys} yields a polynomial algebra structure on the base cohomology from a simple system of transgressive fiber generators.
+  \item \textbf{Path-loop simple system of transgressive generators} (\texttt{M10M\_CARTAN\_STEP\_TRANSG\_REEXPORT}, depending on \texttt{M10M\_STEP23\_EM16\_BOREL\_TRANSG}): supplies \texttt{EMPathLoopSimpleTransgressive} for $(K(\mathbb{Z}/2, n+1), K(\mathbb{Z}/2, n))$.
+\end{enumerate}
+Since $\mathrm{cartanGenCount}(k+2, d) = 0$ for $d < 2$, the shifted generator count $d \mapsto \mathbf{1}_{d \ge 2}\cdot \mathrm{cartanGenCount}(k+2, (d-1)+1)$ agrees pointwise with $\mathrm{cartanGenCount}(k+2, d)$, completing the induction step.
