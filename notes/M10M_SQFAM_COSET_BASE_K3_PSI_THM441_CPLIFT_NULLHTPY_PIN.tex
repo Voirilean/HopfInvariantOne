@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Proof Note for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_NULLHTPY\_PIN}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target Statement}
+We prove \texttt{SphereNullhomotopicInLoopEM}: for every $q \ge 2$, basepoint $b_0 \in K(\mathbb{Z}_2, q)$, and continuous map
+\[
+  g : S^{q-1} \to \Omega(K(\mathbb{Z}_2, q), b_0)
+\]
+whose suspension--loop adjoint $\mathrm{ev} \circ \Sigma g : \Sigma S^{q-1} \to K(\mathbb{Z}_2, q)$ satisfies $(\mathrm{ev} \circ \Sigma g)^*(\iota_q) = 0$ in $H^q(\Sigma S^{q-1}; \mathbb{Z}_2)$, the map $g$ is freely homotopic to the constant map at the constant loop $c_{b_0}$.
+
+\section*{Proof Architecture}
+Write $q = k + 1$ with $k \ge 1$.
+\begin{enumerate}
+  \item \textbf{Loop--path-fiber identification.} The canonical homeomorphism $\Omega(K(\mathbb{Z}_2, q), b_0) \cong \mathrm{PathFiber}(K(\mathbb{Z}_2, q), b_0, b_0)$ sends $g$ to a map $\Phi : S^k \to \mathrm{PathFiber}(K(\mathbb{Z}_2, q), b_0, b_0)$ whose suspension adjoint $\mathrm{pathFiberAdj}(\Phi) : S^{k+1} \to K(\mathbb{Z}_2, q)$ agrees strictly with $(\mathrm{ev} \circ \Sigma g) \circ e^{-1}$, where $e : \Sigma S^k \xrightarrow{\cong} S^{k+1}$ is the canonical homeomorphism.
+  \item \textbf{Cohomological vanishing and adjoint nullhomotopy.} By functoriality of singular cohomology, $\mathrm{pathFiberAdj}(\Phi)^*(\iota_q) = (e^{-1})^*(0) = 0$. Applying \texttt{sphereNullhomotopicInEM} (from \texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_PIN}), $\mathrm{pathFiberAdj}(\Phi)$ is nullhomotopic.
+  \item \textbf{Adjunction transfer.} By \texttt{sphere\_pathFiber\_nullhomotopic\_of\_adj\_nullhomotopic}, $\Phi$ (and hence $g$) is homotopic to a constant map $S^k \to \Omega(K(\mathbb{Z}_2, q), b_0)$ at some loop $\gamma_0$.
+  \item \textbf{Contracting $\gamma_0$ to the constant loop.} Identifying $I \cong D^1$, the loop $\gamma_0$ and the constant loop $c_{b_0}$ agree on $\partial D^1 = \{\pm 1\}$ and glue to a map $S^1 \to K(\mathbb{Z}_2, q)$. Since $1 \neq q$ ($q \ge 2$), \texttt{emSpacePiVanish} shows this map is nullhomotopic. Applying \texttt{hemisphere\_rel\_boundary\_homotopy} at $k = 0$ yields a homotopy rel endpoints from $\gamma_0$ to $c_{b_0}$, i.e., a path in $\Omega(K(\mathbb{Z}_2, q), b_0)$ from $\gamma_0$ to $c_{b_0}$, which induces a homotopy from $\mathrm{const}(\gamma_0)$ to $\mathrm{const}(c_{b_0})$.
+\end{enumerate}
+
+\end{document}
