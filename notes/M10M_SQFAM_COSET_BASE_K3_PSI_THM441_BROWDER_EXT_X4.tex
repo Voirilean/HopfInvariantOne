@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER\_EXT\_X4}}
+
+We prove \texttt{PsiLoopFiberExtX4Exists} from two flat, independent obligations:
+\begin{enumerate}
+  \item \texttt{PsiLoopAxisKerSpan4}: every class $w \in H^4(\Omega E_3 \times \Omega E_3; \mathbb{Z}_2)$ vanishing on both coordinate axes $\gamma \mapsto (\gamma, e_0)$ and $\gamma \mapsto (e_0, \gamma)$ is a $\mathbb{Z}_2$-multiple of $\pi_1^*(u_2) \smile \pi_2^*(u_2)$.
+  \item \texttt{PsiLoopFiberExtX4NonPrim}: every class $x_4 \in H^4(\Omega E_3; \mathbb{Z}_2)$ restricting along $\Omega i_3 : \Omega F_3 \to \Omega E_3$ to $e_4$ is non-primitive under loop concatenation $\mu$.
+\end{enumerate}
+
+\paragraph{Construction of $x_4$.}
+Let $k_3 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4) \times K(\mathbb{Z}_2, 6) \times K(\mathbb{Z}_2, 7)$ be the universal $k$-invariant of $\Psi$ in degree $3$, and let $z_5 \in H^5(F_3; \mathbb{Z}_2)$ be the looped coordinate-$1$ class. By naturality of $\sigma$, $k_3^*(\mathrm{pr}_1^* \iota_6) = \mathrm{Sq}^3(\iota_3)$, commutativity of $\sigma$ with $\mathrm{Sq}^3$, and instability $\mathrm{Sq}^3(u_2) = 0$ in degree $2 < 3$, we have $(\Omega k_3)^*(z_5) = 0$.
+Applying \texttt{exact\_fiber\_of\_evalSuspLoop} to $\Omega k_3$ yields $y_4 \in H^4(\mathrm{hofib}(\Omega k_3); \mathbb{Z}_2)$ restricting to $e_4$. Pulling $y_4$ back along the canonical comparison map $\Omega E_3 \to \mathrm{hofib}(\Omega k_3)$ produces $x_4 \in H^4(\Omega E_3; \mathbb{Z}_2)$ restricting to $\mathrm{swapLoop}^*(e_4)$.
+Because $e_4$ factors through $\Omega^2 K(\mathbb{Z}_2, 6)$, where $H^4(\Omega^2 K(\mathbb{Z}_2, 6); \mathbb{Z}_2) \cong H^6(K(\mathbb{Z}_2, 6); \mathbb{Z}_2) \cong \mathbb{Z}_2$, the involution $\mathrm{swapLoop}^*$ fixes $e_4$; thus $(\Omega i_3)^*(x_4) = e_4$.
+
+\paragraph{Reduced coproduct.}
+Using explicit linear reparametrization homotopies $\mu \circ \mathrm{axis}_L \simeq \mathrm{id}$ and $\mu \circ \mathrm{axis}_R \simeq \mathrm{id}$, the reduced coproduct $w = \mu^*(x_4) - (\pi_1^*(x_4) + \pi_2^*(x_4))$ vanishes on both axes. By \texttt{PsiLoopAxisKerSpan4}, $w = c \cdot (\pi_1^*(u_2) \smile \pi_2^*(u_2))$ for some $c \in \mathbb{Z}_2$. By \texttt{PsiLoopFiberExtX4NonPrim}, $w \neq 0$, forcing $c = 1$.
+\end{document}
