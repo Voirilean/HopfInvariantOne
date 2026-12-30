@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimTransgSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Borel.Transg.Steenrod.Basic
+
+namespace Targets.M10M_STEP23_EM16_BOREL_STEENROD
+
+theorem target_M10M_STEP23_EM16_BOREL_STEENROD :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimTransgSplit.EMPathLoopTransgressivePoly :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Borel.Transg.Steenrod.Basic.emPathLoopTransgressivePoly
+
+end Targets.M10M_STEP23_EM16_BOREL_STEENROD

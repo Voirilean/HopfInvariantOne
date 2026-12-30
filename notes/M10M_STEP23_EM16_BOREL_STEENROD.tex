@@ -1,0 +1,14 @@
+\section{Reduction for \texttt{M10M\_STEP23\_EM16\_BOREL\_STEENROD}}
+
+The target \texttt{EMPathLoopTransgressivePoly} is reduced without \texttt{sorry} to two independent subcards:
+\begin{enumerate}
+  \item \texttt{M10M\_STEP23\_EM16\_KUDO\_SSS} (\texttt{EMPathLoopKudoSerreSS}): existence of the contractible mod-$2$ Serre spectral sequence for the path-loop fibration $K(\mathbb{Z}/2, n) \to PK(\mathbb{Z}/2, n+1) \to K(\mathbb{Z}/2, n+1)$ ($n \ge 1$) satisfying Kudo's transgression stability $x \text{ transgressive} \implies \mathrm{Sq}^k(x) \text{ transgressive}$.
+  \item \texttt{M10M\_STEP23\_EM16\_CARTAN\_SQGEN} (\texttt{EMCartanPolySteenrodGen}): existence of polynomial generators $u_{d,j} \in H^d(K(\mathbb{Z}/2, n); \mathbb{Z}/2)$ for \texttt{IsCartanPolyRing n} that are each expressed as iterated Steenrod squares $\mathrm{Sq}^I(\iota)$ of a degree-$n$ class $\iota \in H^n(K(\mathbb{Z}/2, n); \mathbb{Z}/2)$.
+\end{enumerate}
+
+In the reduction, we prove directly that:
+\begin{itemize}
+  \item $H^q(K(\mathbb{Z}/2, n); \mathbb{Z}/2) = 0$ for $0 < q < n$ (from \texttt{cartanGenCount\_lt\_self} and the polynomial ring bijection), hence every class $\iota \in H^n(K(\mathbb{Z}/2, n); \mathbb{Z}/2)$ is transgressive in \texttt{ss}.
+  \item Iterated Steenrod squares \texttt{sqList S I n} preserve transgression by induction on $I$ using \texttt{EMPathLoopKudoSerreSS}.
+  \item Iterated $2^r$-th cup powers satisfy $x^{2^{r+1}} = \mathrm{Sq}^{2^r d}(x^{2^r})$ by associativity/unitality of the cup product and the Steenrod axiom $\mathrm{Sq}^k(y) = y \smile y$ for $|y| = k$, hence every $u_{d,j}^{2^r}$ is transgressive by induction on $r$.
+\end{itemize}
