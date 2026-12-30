@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Adams Theorem 3.7.2 Step23: Stable Serre Cycle Lifting and Primary Factorization on $E''$}
+\begin{document}
+\maketitle
+
+\section{Reduction Overview}
+We prove \texttt{Step23StableSerre} on the universal 6-stage Postnikov fibration
+\[
+  F'' = \Omega \prod_{i=0}^{5} K(\mathbb{Z}_2, 24 + d_i)
+  \xrightarrow{\;i''\;} E'' \xrightarrow{\;p''\;} K(\mathbb{Z}_2, 24),
+\]
+where $(d_0,\dots,d_5) = (1, 2, 4, 9, 10, 12)$, from three independent components:
+\begin{enumerate}
+  \item \textbf{Serre transgression (\texttt{Step23StableSerreTrans})}: Since both the base $K(\mathbb{Z}_2, 24)$ and fiber $F''$ are $23$-connected, Serre's exact sequence (Serre 1951; Adams 1960, \S3.3, \S3.7) yields a transgression homomorphism $\tau : H^q(F''; \mathbb{Z}_2) \to H^{q+1}(K(\mathbb{Z}_2, 24); \mathbb{Z}_2)$ for $24 \le q \le 39$ with $\ker(\tau) \subseteq \operatorname{im}((i'')^*)$, commuting with $\operatorname{Sq}^k$ and satisfying $\tau(u_i) = \operatorname{Sq}^{d_i}(\iota_{24})$ on the six canonical fiber classes $u_i$.
+  \item \textbf{Degree-40 exactness (\texttt{Step23StableSerreKer})}: $\ker((i'')^* : H^{40}(E'';\mathbb{Z}_2) \to H^{40}(F'';\mathbb{Z}_2)) \subseteq \operatorname{im}((p'')^* : H^{40}(K(\mathbb{Z}_2,24);\mathbb{Z}_2) \to H^{40}(E'';\mathbb{Z}_2))$.
+  \item \textbf{Serre Theorem 2 in degree 40 (\texttt{Step23StableSerreEMSpan})}: $H^{40}(K(\mathbb{Z}_2,24);\mathbb{Z}_2) = \mathcal{A}_{16} \cdot \iota_{24}$ (Serre 1953, Theorem 2).
+\end{enumerate}
+
+\section{Proof of the Two Clauses}
+\paragraph{Cycle lifting ($2 \le N \le 16$).}
+By induction on monomials $\operatorname{Sq}^I$ and $\mathbb{Z}_2$-linearity of $\tau$ and the left $\mathcal{A}$-action, $\tau$ commutes with every homogeneous element $a \in \mathcal{A}_d$ in the range $24 \le q$ and $q + d \le 39$. For any cycle $\sum_{i=0}^{5} w_i \operatorname{Sq}^{d_i} = 0$ of degree $N \in [2, 16]$,
+\[
+  \tau\Bigl(\sum_{i=0}^{5} w_i \cdot u_i\Bigr)
+  = \sum_{i=0}^{5} w_i \cdot \tau(u_i)
+  = \sum_{i=0}^{5} (w_i \operatorname{Sq}^{d_i}) \cdot \iota_{24}
+  = 0.
+\]
+Exactness at the fiber produces $\psi \in H^{24+N-1}(E''; \mathbb{Z}_2)$ with $(i'')^*(\psi) = \sum_{i=0}^{5} w_i \cdot u_i$.
+
+\paragraph{Degree-40 primary factorization.}
+Given $D \in H^{40}(E'';\mathbb{Z}_2)$ with $(i'')^*(D) = 0$, \texttt{Step23StableSerreKer} gives $z \in H^{40}(K(\mathbb{Z}_2,24);\mathbb{Z}_2)$ with $D = (p'')^*(z)$, and \texttt{Step23StableSerreEMSpan} writes $z = c \cdot \iota_{24}$ for some $c \in \mathcal{A}_{16}$.
+\end{document}
