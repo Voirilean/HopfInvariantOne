@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Simplicial Path-Pullback vs Homotopy-Fiber Cohomology Comparison}
+\author{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_MODEL\_SIMPPB}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Overview}
+For any pointed simplicial map $\varphi : K(\mathbb{Z}_2, 2)_{\bullet} \to K(\mathbb{Z}_2, 3)_{\bullet}$
+with geometric realization $k = |\varphi| : |K(\mathbb{Z}_2, 2)_{\bullet}| \to |K(\mathbb{Z}_2, 3)_{\bullet}|$
+and basepoint $x_0 = \mathrm{emBasepoint}\;2$, we construct a strict map of fiber sequences
+\[
+\begin{array}{ccccc}
+|K(\mathbb{Z}_2, 2)_{\bullet}| & \xrightarrow{|\mathrm{emPathPullbackFiberIncl}\,\varphi|} & |\mathrm{emPathPullbackSimp}\,\varphi| & \xrightarrow{|\mathrm{emPathPullbackProj}\,\varphi|} & |K(\mathbb{Z}_2, 2)_{\bullet}| \\
+\downarrow{\Phi_F} & & \downarrow{\Phi_E} & & \downarrow{\mathrm{id}} \\
+\Omega(|K(\mathbb{Z}_2, 3)_{\bullet}|, k(x_0)) & \xrightarrow{\mathrm{homotopyFiberIncl}} & \mathrm{HomotopyFiber}(k, k(x_0)) & \xrightarrow{\mathrm{homotopyFiberProj}} & |K(\mathbb{Z}_2, 2)_{\bullet}|
+\end{array}
+\]
+and prove that both $\Phi_F$ and $\Phi_E$ induce isomorphisms on mod-$2$ singular cohomology in all degrees $n \ge 0$.
+Because $e_{F_2}$ and $e_{E_2}$ are induced directly by continuous maps $\Phi_F$ and $\Phi_E$, cup-product compatibility,
+commutativity with the fiber inclusion and base projection, and $\mathrm{Sq}^1 : H^2 \to H^3$ naturality follow immediately.
+
+\section{Modular Architecture}
+\begin{enumerate}
+  \item \texttt{Pullback.lean}: Establishes the pairing map $|S_1| \times |S_2| \to |S_1 \times S_2|$ continuous on
+  $\mathrm{sk}_L(S_1) \times |S_2|$, proves that $|\mathrm{emPathPullbackSimp}\,\varphi| \hookrightarrow |K(\mathbb{Z}_2,2)_{\bullet} \times \mathrm{pathEM}\,2|$
+  is a closed embedding with image $\{z \mid |\varphi|(\pi_1 z) = |\mathrm{pathProj}\,2|(\pi_2 z)\}$, and derives the unique continuous
+  pullback lift on any compact space.
+  \item \texttt{RelLift.lean}: Builds an explicit continuous retraction of $D^{k+1} \times I$ onto its bottom-and-sides boundary
+  $(D^{k+1} \times \{0\}) \cup (S^k \times I)$, and combines \texttt{lift\_ball\_sk} with the fiberwise mod-$2$ action \texttt{pathAddFun 2}
+  to obtain relative cylinder lifting along $|\mathrm{pathProj}\,2|$.
+  \item \texttt{CompMaps.lean}: Defines the reversed contraction $H_{\mathrm{rev}} : I \times |\mathrm{pathEM}\,2| \to |\mathrm{pathEM}\,2|$
+  via \texttt{geomRealSimpProd 1} (fixing the basepoint for all $t \in I$) and constructs the strict comparison maps $\Phi_E = \mathrm{simppbToHofib}$
+  and $\Phi_F = \mathrm{emToLoop}$.
+  \item \texttt{BallLift.lean}: Proves \texttt{HasBallLift} for both $\Phi_E$ and $\Phi_F$ in all dimensions $k \ge 0$ using relative
+  cylinder lifting and the fiberwise mod-$2$ contraction homotopy.
+  \item \texttt{Basic.lean}: Proves path-connectedness of all four spaces (giving $H^0$ bijectivity), applies
+  \texttt{pairCompress\_of\_hasBallLift} and \texttt{cohomologyMap\_bijective\_of\_mappingCyl\_pairCompress} for $n \ge 1$,
+  and assembles \texttt{emPathPullbackHofibComp}.
+\end{enumerate}
+
+\end{document}
