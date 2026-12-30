@@ -1,0 +1,17 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_SPAN}}
+
+This card reduces the $C_0''$ cycle spanning theorem \texttt{SquaringAlgDecompSpan} ($k \ge 3$)
+into three flat, independent algebraic sub-obligations in
+\texttt{SecOpsCosetSquaringCongAlgSpanSplit.lean}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_SPAN\_SECTION}: constructs the
+    degree-preserving linear section $s_1$ from $B_1(A) \otimes M(k+1)$ to $C_0''$ in degrees
+    $\le 2^{k+2} + 1$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_SPAN\_COBAR}: dualizes any
+    functional $\varphi$ on $\mathrm{KerC0''}(k, N)$ vanishing on decomposable cycles into a
+    $2$-cocycle in $M(k+1)^* \otimes F^2(A^*)$ and applies Adams Theorem~2.6.2 to deduce
+    vanishing of $\varphi$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_SPAN\_INDUCT}: runs strong
+    induction on $N \le 2^{k+2} + 1$ using finite-dimensionality of $\mathrm{KerC0''}(k, N)$
+    to assemble \texttt{SquaringAlgDataRaw}.
+\end{enumerate}
