@@ -1,0 +1,35 @@
+\section*{Proof Note for \texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN\_SPLIT}}
+
+We prove \texttt{PsiLoopH4ProdSplit}: there exist a basepoint $x_0 \in |\mathrm{Sing}(\Omega E'_2)|$ and a continuous map
+\[
+  \Phi : |\mathrm{Sing}(\Omega E'_2)| \times Y_{4,5} \longrightarrow \Omega E_3
+\]
+such that $\Phi^* : H^4(\Omega E_3; \mathbb{Z}_2) \to H^4(|\mathrm{Sing}(\Omega E'_2)| \times Y_{4,5}; \mathbb{Z}_2)$ is bijective, $(\Phi \circ \mathrm{inl}_{y_0})^*(u_2) = q^*(u'_2)$, and $(\Phi \circ \mathrm{inr}_{x_0})^*(u_2) = 0$, where $q : |\mathrm{Sing}(\Omega E'_2)| \to \Omega E'_2$ is the geometric realization counit.
+
+\subsection*{1. Homotopy-Fiber Identification and Nullhomotopy (\texttt{GeomConst.lean})}
+Forgetting coordinates $1, 2$ of the path in $E_3 = \mathrm{hofib}(k_3 : K_3 \to K_4 \times K_6 \times K_7)$ yields the looped projection $\Omega\pi : \Omega E_3 \to \Omega E'_2$ with $(\Omega\pi)^*(u'_2) = u_2$, and an explicit homeomorphism
+\[
+  \Omega E_3 \;\simeq_t\; \mathrm{hofib}\!\bigl(F : \Omega E'_2 \to \Omega K_6 \times \Omega K_7\bigr)
+\]
+over $\Omega E'_2$, whose fiber is $\Omega(\Omega K_6 \times \Omega K_7) \simeq_t Y_{4,5}$.
+
+For $f_3 = p'_2 \circ \mathrm{eval} \circ \Sigma q : \Sigma|\mathrm{Sing}(\Omega E'_2)| \to K_3$, we have $f_3^*(\iota_3) = \sigma(q^*(u'_2))$. By instability of Steenrod squares ($\mathrm{Sq}^3 = \mathrm{Sq}^4 = 0$ on $H^2$), both $(k_3^{(1)} \circ f_3)^*(\iota_6) = 0$ and $(k_3^{(2)} \circ f_3)^*(\iota_7) = 0$. Applying \texttt{psiSuspEMNullHtpy} gives rel-poles nullhomotopies, which curry to a continuous nullhomotopy
+\[
+  H : \mathrm{const}_{\mathrm{base}} \;\simeq\; F \circ q : |\mathrm{Sing}(\Omega E'_2)| \longrightarrow \Omega K_6 \times \Omega K_7.
+\]
+
+\subsection*{2. Homotopy-Fiber Trivialization (\texttt{HofibSplit.lean})}
+Using path concatenation with $H$ and $H^{-1}$, we construct an explicit homotopy equivalence
+\[
+  \mathrm{fwd} : |\mathrm{Sing}(\Omega E'_2)| \times Y_{4,5} \;\simeq\; P := \mathrm{hofib}(F \circ q)
+\]
+over $|\mathrm{Sing}(\Omega E'_2)|$, with homotopy inverse $\mathrm{bwd}$ verified via two-step path contraction and interval rescaling.
+
+\subsection*{3. Degree-4 Cohomology Bijection and $u_2$-Compatibility (\texttt{Basic.lean})}
+Setting $x_0 = \mathrm{geomRealZeroSimplex}(\mathrm{base}_{\Omega E'_2})$ and $\Phi = \mathrm{toHofib}^{-1} \circ \hat{q} \circ \mathrm{fwd}$ (where $\hat{q} : P \to \mathrm{hofib}(F)$ is $(w, \gamma) \mapsto (q(w), \gamma)$):
+\begin{itemize}
+  \item Since $\Omega\pi \circ \Phi = q \circ \mathrm{fst}$ on the nose, $(\Phi \circ \mathrm{inl}_{y_0})^*(u_2) = q^*(u'_2)$ and $(\Phi \circ \mathrm{inr}_{x_0})^*(u_2) = 0$.
+  \item The natural lift $\psi_3 : |\mathrm{Sing}(\Omega E_3)| \to P$, $z \mapsto (|\mathrm{Sing}(\Omega\pi)|(z), \mathrm{toHofib}(q_3(z))_2)$, satisfies $\hat{q} \circ \psi_3 = \mathrm{toHofib} \circ q_3$, whose induced cohomology map is bijective. Hence $\hat{q}^*$ and $\Phi^*$ are injective.
+  \item By \texttt{geomRealMap\_singSimpMap\_const}, $|\mathrm{Sing}(\mathrm{const}_b)| = \mathrm{const}_{x_0}$, so $\psi_3 \circ |\mathrm{Sing}(\Phi \circ \mathrm{inr}_{x_0})| = \mathrm{fwd} \circ \mathrm{inr}_{x_0} \circ q_Y$. Pushing back along $\mathrm{snd} \circ \mathrm{bwd}$ and inverting $q_3^*$ yields a section for $(\Phi \circ \mathrm{inr}_{x_0})^*$ in degree $4$.
+  \item Combining this fiber surjectivity with \texttt{psiLoopProdKunneth} (\texttt{ProdCohomSplit} in degree $4$) and bijectivity of $q^*$ gives surjectivity of $\Phi^*$ in degree $4$.
+\end{itemize}
