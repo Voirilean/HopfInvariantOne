@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetCartanLiftObsSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanLift.Obs.Cocycle.Basic
+
+theorem verify_m10m_sqfam_coset_cartan_lift_obs_cocycle :
+    HopfInvariantOne.Specs.SecOpsCosetCartanLiftObsSplit.KillDimQCocycleWitness :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanLift.Obs.Cocycle.Basic.killDimQCocycleWitness

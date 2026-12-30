@@ -1,0 +1,22 @@
+\section{Killing the $q$-Dimensional Obstruction Cocycle via $(q-1)$-Cell Self-Homotopies}
+
+We prove \texttt{KillDimQCocycleWitness} for any simplicial set $S$, integer $q = p + 1 \ge 1$,
+and continuous map $h : |S| \to K(\mathbb{Z}_2, q)$ constant at the basepoint on the $p$-skeleton
+with $h^* \iota_q = 0$:
+\begin{enumerate}
+  \item Choose a basepoint-normalized singular $q$-cocycle $c_0$ representing $\iota_q$
+    (\texttt{exists\_basepoint\_normalized\_cocycle}), which evaluates to $1$ on the fundamental
+    $q$-simplex (\texttt{cocycle\_eval\_oneEMSimplex}).
+  \item Pull $c_0$ back to a normalized simplicial $q$-cocycle $z_h$ on $S$. Since $h^* \iota_q = 0$,
+    the normalized simplicial cohomology isomorphism \texttt{normSimpCohomIso} yields a normalized
+    $p$-cochain $b$ with $\delta b = z_h$.
+  \item Define the $p$-cell self-homotopy family $g_x : I \times \Delta^p \to K(\mathbb{Z}_2, q)$
+    as the constant basepoint map when $b(x) = 0$ and the pinched fundamental prism
+    \texttt{pinchedPrism} $p$ when $b(x) = 1$.
+  \item For any homotopy $H : I \times |S| \to K(\mathbb{Z}_2, q)$ extending $h$ and $g$ and
+    constant below dimension $p$, the prism homotopy difference formula
+    (\texttt{cocycle\_homotopy\_diff} and \texttt{pinchedPrism\_prism\_sum}) shows that
+    $c_0(H(1, -) \circ \Phi_x) = 0$ for every $q$-simplex $x$. Descending along
+    \texttt{stdSimplexToSphere} $q$ and applying \texttt{sphere\_cohom\_eq\_zero\_of\_eval\_zero}
+    yields $f_S^* \iota_q = 0$.
+\end{enumerate}
