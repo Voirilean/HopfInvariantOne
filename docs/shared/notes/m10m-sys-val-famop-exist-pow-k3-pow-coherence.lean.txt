@@ -1,0 +1,174 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpAux
+import HopfInvariantOne.Specs.ProjectiveSpaces
+import Mathlib.Data.Nat.Choose.Dvd
+
+/-!
+# Naturality coherence obstruction for card `M10M_SYS_VAL_FAMOP_EXIST_POW_K3_POW`
+
+The locked target asks, for every `S, α, σ` satisfying the standing axioms, for a standard
+cycle `d : StdCycle S α 3` and a particular operation `op : SecondaryOp S α σ d.z d.N d.hN d.J`
+with `PowFormula S α σ 3 (le_refl 3) d op`, i.e. on every model `CP` of `ℂP^∞` and every
+`t ≥ 1`
+
+* `op.val (2 * (8 * t)) (y^{8t}) = (t : ZMod 2) • y^{8t + 4}`.
+
+At `t = 1` this pins `op.val 16 (y^8) = y^{12} ≠ 0` exactly, because the indeterminacy of any
+cycle of internal degree `2^3 + 1` on a model of `ℂP^∞` is trivial in degree `16`
+(`PowK3Gap.stdCycle_indeterminacy_bot_k3`, Adams 1960, p. 98).
+
+This file records the **naturality coherence obstruction**: a witness of `PowFormula` pins,
+for *every* space `X`, every model `CP` of `ℂP^∞` and every pair of maps `f, g : X → CP.space`
+with `f^*(y^8) = g^*(y^8)` in `H^{16}(X)`,
+
+* `f^*(y^{12}) - g^*(y^{12}) ∈ indeterminacy S α d.z d.N d.hN 16`  (`X := X`).
+
+Hence a *refutation* of the target is equivalent to exhibiting a space `X`, a model `CP`, maps
+`f, g : C(X, CP.space)` with equal pullbacks of `y^8` but with pullbacks of `y^{12}` differing
+modulo the indeterminacy of every standard cycle.  Mathematically such a pair exists (take
+`X = ℂP^∞ × ℂP^4`, `f = pr₁`, `g = μ ∘ (id × i)` with `μ` the `K(ℤ,2)` multiplication of
+`ℂP^∞`, so `f^* y = A`, `g^* y = A + B`, `B^5 = 0`: then `A^8 = (A+B)^8` by Frobenius while
+`(A+B)^{12} - A^{12} = A^8 B^4 ≠ 0`), but neither the Künneth computation for
+`H^*(ℂP^∞ × ℂP^4; ℤ₂)` nor the H-space structure `μ^* y = A + B` on `ℂP^∞ = K(ℤ,2)` is
+available in the mainline.  Conversely, the positive statement requires a genuine
+construction of Adams's particular operation `Φ_{0,3}` (Adams 1960, §3.6 Axioms 1–5 /
+universal examples, §4.4 Theorem 4.4.1, §4.5 Theorem 4.5.1), which the weak `SecondaryOp`
+interface does not provide (see `docs/shared/notes/m10m-sys-val-famop-exist-pow-k3-pow-gap.md`).
+-/
+
+namespace PowK3Coherence
+
+open HopfInvariantOne.Specs.SteenrodAlgebra
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SecOpsCalcV3FamAux
+open HopfInvariantOne.Specs.SecOpsCalcV3FamOpAux
+
+/-! ### Auxiliary lemmas -/
+
+/-- Two `cohomologyCast`s along equal degree equalities agree. -/
+theorem cohomologyCast_irrel {X : Type} [TopologicalSpace X] {m n : ℕ} (h₁ h₂ : m = n)
+    (y : SingCohomology X m) : cohomologyCast h₁ y = cohomologyCast h₂ y := by
+  rw [Subsingleton.elim h₁ h₂]
+
+/-- Pullback commutes with `cohomologyCast`. -/
+theorem cohomologyMap_cohomologyCast {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) {m n : ℕ} (h : m = n) (y : SingCohomology Y m) :
+    cohomologyMap f n (cohomologyCast h y) = cohomologyCast h (cohomologyMap f m y) := by
+  subst h
+  rfl
+
+/-- On every model of `ℂP^∞`, `y^8 ∈ H^{16}` lies in the domain of a secondary operation
+with cutoff `J = 3`: `Sq^1 y^8 = Sq^2 y^8 = Sq^4 y^8 = Sq^8 y^8 = 0`. -/
+theorem inDomain_y8 {S : SteenrodSquareOperations} {CP : ComplexProjectiveSpaceData}
+    (hCP : ComplexProjectiveSpaceAxioms S CP) :
+    InDomain S 3 (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)) := by
+  intro r hr
+  have hcases : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 := by omega
+  rcases hcases with rfl | rfl | rfl | rfl
+  · exact hCP.sq_odd 8 0
+  · have h := hCP.sq_even 8 1
+    have hc : ((Nat.choose 8 1 : ℕ) : ZMod 2) = 0 := by decide
+    rw [hc, zero_smul, map_zero] at h
+    exact h
+  · have h := hCP.sq_even 8 2
+    have hc : ((Nat.choose 8 2 : ℕ) : ZMod 2) = 0 := by decide
+    rw [hc, zero_smul, map_zero] at h
+    exact h
+  · have h := hCP.sq_even 8 4
+    have hc : ((Nat.choose 8 4 : ℕ) : ZMod 2) = 0 := by decide
+    rw [hc, zero_smul, map_zero] at h
+    exact h
+
+/-- Degree cast `24 = 16 + (N - 1)` for a standard cycle of internal degree `N = 2^3 + 1`. -/
+theorem cast24 {S : SteenrodSquareOperations} {α : SteenrodAction S} (d : StdCycle S α 3) :
+    (24 : ℕ) = 2 * 2 ^ 3 + (d.N - 1) := by
+  rw [d.hNk]
+  norm_num
+
+/-! ### The coherence obstruction -/
+
+/-- **Naturality coherence obstruction.**  If `op` satisfies `PowFormula` at `k = 3`, then for
+every model `CP` of `ℂP^∞`, every space `X` and every pair of maps `f, g : X → CP.space` with
+equal pullbacks of `y^8`, the pullbacks of `y^{12}` differ by an element of the indeterminacy
+of the cycle `d.z` in degree `16`. -/
+theorem powFormula_coherence
+    (S : SteenrodSquareOperations) (α : SteenrodAction S) (σ : SuspensionStructure S)
+    (d : StdCycle S α 3) (op : SecondaryOp S α σ d.z d.N d.hN d.J)
+    {CP : ComplexProjectiveSpaceData} (hCP : ComplexProjectiveSpaceAxioms S CP)
+    {X : Type} [TopologicalSpace X] (f g : C(X, CP.space))
+    (hf : cohomologyMap f (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)) =
+          cohomologyMap g (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)))
+    (hpow : PowFormula S α σ 3 (le_refl 3) d op) :
+    cohomologyCast (cast24 d)
+        (cohomologyMap f 24 (cupPowEven CP.y 12) - cohomologyMap g 24 (cupPowEven CP.y 12))
+      ∈ indeterminacy S α d.z d.N d.hN (X := X) (2 * 2 ^ 3) := by
+  -- The value `op(y^8) = y^{12}` on this model, from `PowFormula` at `t = 1`.
+  have hval : op.val (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)) =
+      cohomologyCast (cast24 d) (cupPowEven CP.y 12) := by
+    have h := hpow CP hCP 1 (le_refl 1)
+    rw [Nat.cast_one, one_smul] at h
+    exact h.trans (cohomologyCast_irrel _ (cast24 d) _)
+  have hu : InDomain S d.J (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)) := by
+    rw [d.hJk]
+    exact inDomain_y8 hCP
+  -- Naturality of `op` at `f` and at `g`.
+  have hnatf := op.natural f (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)) hu
+  have hnatg := op.natural g (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)) hu
+  have hcastf :
+      cohomologyMap f (2 * 2 ^ 3 + (d.N - 1)) (op.val (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)))
+        = cohomologyCast (cast24 d) (cohomologyMap f 24 (cupPowEven CP.y 12)) := by
+    rw [hval, cohomologyMap_cohomologyCast]
+  have hcastg :
+      cohomologyMap g (2 * 2 ^ 3 + (d.N - 1)) (op.val (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)))
+        = cohomologyCast (cast24 d) (cohomologyMap g 24 (cupPowEven CP.y 12)) := by
+    rw [hval, cohomologyMap_cohomologyCast]
+  have hmemf :
+      op.val (2 * 2 ^ 3) (cohomologyMap f (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)))
+          - cohomologyCast (cast24 d) (cohomologyMap f 24 (cupPowEven CP.y 12))
+        ∈ indeterminacy S α d.z d.N d.hN (X := X) (2 * 2 ^ 3) := by
+    rw [← hcastf]
+    exact hnatf
+  have hmemg :
+      op.val (2 * 2 ^ 3) (cohomologyMap g (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)))
+          - cohomologyCast (cast24 d) (cohomologyMap g 24 (cupPowEven CP.y 12))
+        ∈ indeterminacy S α d.z d.N d.hN (X := X) (2 * 2 ^ 3) := by
+    rw [← hcastg]
+    exact hnatg
+  have hmemg' :
+      op.val (2 * 2 ^ 3) (cohomologyMap f (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)))
+          - cohomologyCast (cast24 d) (cohomologyMap g 24 (cupPowEven CP.y 12))
+        ∈ indeterminacy S α d.z d.N d.hN (X := X) (2 * 2 ^ 3) := by
+    rw [hf]
+    exact hmemg
+  -- Subtract the two memberships and use linearity of the cast.
+  have hsub := Submodule.sub_mem _ hmemg' hmemf
+  have hgoal :
+      cohomologyCast (cast24 d) (cohomologyMap f 24 (cupPowEven CP.y 12))
+          - cohomologyCast (cast24 d) (cohomologyMap g 24 (cupPowEven CP.y 12))
+        ∈ indeterminacy S α d.z d.N d.hN (X := X) (2 * 2 ^ 3) := by
+    convert hsub using 1
+    abel
+  rw [map_sub]
+  exact hgoal
+
+/-- **Refutation criterion.**  The target of card `M10M_SYS_VAL_FAMOP_EXIST_POW_K3_POW` is
+refuted by a pair of maps `f, g : X → CP.space` into a model of `ℂP^∞` with equal pullbacks
+of `y^8` and with pullbacks of `y^{12}` differing modulo the indeterminacy of *every* standard
+cycle of level `3`. -/
+theorem not_exists_powFormula_of_separating_maps
+    (S : SteenrodSquareOperations) (α : SteenrodAction S) (σ : SuspensionStructure S)
+    {CP : ComplexProjectiveSpaceData} (hCP : ComplexProjectiveSpaceAxioms S CP)
+    {X : Type} [TopologicalSpace X] (f g : C(X, CP.space))
+    (hf : cohomologyMap f (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)) =
+          cohomologyMap g (2 * 2 ^ 3) (cupPowEven CP.y (2 ^ 3)))
+    (hgap : ∀ d : StdCycle S α 3, cohomologyCast (cast24 d)
+        (cohomologyMap f 24 (cupPowEven CP.y 12) - cohomologyMap g 24 (cupPowEven CP.y 12))
+      ∉ indeterminacy S α d.z d.N d.hN (X := X) (2 * 2 ^ 3)) :
+    ¬ ∃ d : StdCycle S α 3, ∃ op : SecondaryOp S α σ d.z d.N d.hN d.J,
+        PowFormula S α σ 3 (le_refl 3) d op := by
+  rintro ⟨d, op, hpow⟩
+  exact hgap d (powFormula_coherence S α σ d op hCP f g hf hpow)
+
+end PowK3Coherence
