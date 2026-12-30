@@ -1,0 +1,25 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN\_DIM}}
+
+\subsection{Goal}
+Prove \texttt{Step23EM16DimBound}, the Serre (1953) base-degree dimension upper bound
+\[
+\dim_{\mathbb{Z}_2} H^{32}(K(\mathbb{Z}_2, 16); \mathbb{Z}_2) \le \dim_{\mathbb{Z}_2} A_{16},
+\]
+formulated as the existence of an injective $\mathbb{Z}_2$-linear map
+$H^{32}(K(\mathbb{Z}_2, 16); \mathbb{Z}_2) \hookrightarrow A_{16}$.
+
+\subsection{Decomposition}
+We compose four injective $\mathbb{Z}_2$-linear maps:
+\begin{enumerate}
+  \item The simplicial-to-singular comparison isomorphism
+  $\texttt{geomRealUnitCohom} : H^{32}(K(\mathbb{Z}_2, 16); \mathbb{Z}_2) \xrightarrow{\sim} H^{32}_{\mathrm{simp}}(\texttt{emSimpSet}\,16; \mathbb{Z}_2)$
+  from \texttt{SqUniqueEMExist.SimpCoho.Basic.geomRealCohomIso}.
+  \item The Cartan--Serre simplicial cohomology upper bound
+  $H^{32}_{\mathrm{simp}}(\texttt{emSimpSet}\,16; \mathbb{Z}_2) \hookrightarrow (\texttt{CartanMonomial}\,16\,32 \to \mathbb{Z}_2)$
+  from child card \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN\_DIM\_CARTAN}.
+  \item The finite combinatorial bijection $\texttt{CartanMonomial}\,16\,32 \simeq \texttt{AdmissibleSeq}\,16$
+  (both of cardinality $12$: $11$ Cartan generators of degree $32$ plus the square of the unique degree-$16$ generator)
+  from child card \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_EMSPAN\_DIM\_COMB}.
+  \item The linear embedding $(\texttt{AdmissibleSeq}\,16 \to \mathbb{Z}_2) \hookrightarrow A_{16}$ induced by the
+  Serre--Cartan linear independence of admissible monomials $\mathrm{Sq}^I$ proved in card \texttt{M1}.
+\end{enumerate}
