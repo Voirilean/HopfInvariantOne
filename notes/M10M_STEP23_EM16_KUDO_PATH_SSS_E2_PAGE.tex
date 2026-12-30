@@ -1,0 +1,32 @@
+\section{Simplicial Skeletal-Filtration DGA and $E_2$ Tensor Identification for \texttt{emPathProj}}
+
+This note summarizes the formal proof of \texttt{EMPathE2PageStatement} for the Eilenberg--MacLane path-space fibration
+\[
+  p_n = \mathrm{emPathProj}\; n : E(\mathbb{Z}_2, n) \longrightarrow K(\mathbb{Z}_2, n+1) \qquad (n \ge 1),
+\]
+with fiber $F = K(\mathbb{Z}_2, n)$ included via $\mathrm{emPathFiberIncl}\; n$.
+
+\subsection{Skeletal-Filtration DGA and Commutativity}
+In \texttt{PathDGA.lean}, we equip the simplicial mod-2 cochain algebra $C^*_{\mathrm{simp}}(E(\mathbb{Z}_2, n); \mathbb{Z}_2)$ with the skeletal filtration
+\[
+  F^p C^m = \mathrm{skelFilt}\; p_n\; p\; m = \bigl\{\varphi \in C^m \;\big|\; \varphi(\sigma) = 0 \text{ whenever } p_n(\sigma) \in \mathrm{sk}_{p-1} K(\mathbb{Z}_2, n+1)\bigr\},
+\]
+producing a first-quadrant bounded multiplicative filtered mod-2 DGA \texttt{emPathDGA n}.
+In \texttt{VanishAndEdges.lean}, the extra-degeneracy cone contraction on $E(\mathbb{Z}_2, n)$ proves vanishing of positive total cohomology (\texttt{emPathDGA\_total\_cohom\_vanish}), and we establish unitality and multiplicativity of the base and fiber edge maps.
+In \texttt{CupOneDef.lean} and \texttt{CupOneComm.lean}, Steenrod's $\smile_1$ operation on simplicial cochains is shown to shift skeletal filtration by at most $-1$ (\texttt{cup1Cochain\_mem\_skelFilt}), proving graded-commutativity of the product on $E_2$ (\texttt{emPathDGA\_e2\_comm}).
+
+\subsection{Relative K\"unneth Isomorphism for $(\Delta^p, \partial \Delta^p) \times F$}
+In \texttt{RelProdDef.lean}, \texttt{RelProdHorn.lean}, and \texttt{RelProdIso.lean}, we define the relative cochain complex $\mathrm{RelProdCochain}\; F\; p\; k$ of $(\Delta^p \times F, \partial\Delta^p \times F)$ and the fundamental cup product
+\[
+  u_p \smile (-) : H^q(F; \mathbb{Z}_2) \longrightarrow H^{p+q}(\Delta^p \times F, \partial\Delta^p \times F; \mathbb{Z}_2).
+\]
+Using the horn $\Lambda^p_0 \subset \Delta^p$ and its simplicial prism contraction (\texttt{hornPrism}), the connecting homomorphism of the triple $(\Delta^{p+1}, \partial\Delta^{p+1}, \Lambda^{p+1}_0) \times F$ is proved bijective and compatible with $u_p \smile (-)$, yielding \texttt{relProdCupCohom\_bijective} by induction on $p$.
+
+\subsection{$E_1$ Identification, Untwisted $d_1$, and $E_2$ Tensor Product}
+In \texttt{E1FiberDecomp.lean}, we construct the cone section $\mathrm{emConeSec}$ of $p_n$, the cellwise local trivialization $\mathrm{cellTrivMap} : \Delta^p \times K(\mathbb{Z}_2, n) \to E(\mathbb{Z}_2, n)$ over each base $p$-simplex $\tau$, the restriction $\mathrm{cellPullback}$, and the Eilenberg--Zilber assembly map $\mathrm{cellAssemble}$.
+In \texttt{E1Ident.lean} and \texttt{E1Diff.lean}, using $1 \le n$ (so every constant simplex morphism kills both $E(\mathbb{Z}_2, n)$ and $K(\mathbb{Z}_2, n)$ cochains), we construct
+\[
+  E_1^{p,q}(\mathrm{emPathDGA}\; n) \;\cong\; C^p_{\mathrm{norm}}\bigl(K(\mathbb{Z}_2, n+1);\, H^q(K(\mathbb{Z}_2, n); \mathbb{Z}_2)\bigr)
+\]
+intertwining $d_1$ with the untwisted normalized coboundary and matching both edge maps.
+Finally, \texttt{Kunneth.lean}, \texttt{Homology.lean}, and \texttt{Basic.lean} deduce the $E_2$ tensor-product isomorphism $H^p(K(\mathbb{Z}_2, n+1); \mathbb{Z}_2) \otimes H^q(K(\mathbb{Z}_2, n); \mathbb{Z}_2) \xrightarrow{\;\sim\;} E_2^{p,q}$ via finite-dimensional $\mathbb{Z}_2$-K\"unneth and \texttt{geomRealCohomIso}, and verify that filtrational transgression in \texttt{emPathDGA n} coincides with \texttt{IsFiltTransgressive}.
