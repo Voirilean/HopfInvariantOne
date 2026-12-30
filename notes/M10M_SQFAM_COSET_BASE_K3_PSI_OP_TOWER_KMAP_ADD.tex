@@ -1,0 +1,11 @@
+\section{Proof-Carrying Reduction for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_KMAP\_ADD}}
+
+We reduce \texttt{KMapBaseAddExistsK2} to two flat, independent sub-obligations:
+\begin{enumerate}
+\item \texttt{EMSpaceHAddExists}: for every $q \ge 1$, a continuous H-space addition
+  $\mu_q : K(\mathbb{Z}_2, q) \times K(\mathbb{Z}_2, q) \to K(\mathbb{Z}_2, q)$ pulling back $\iota_q$ to $\mathrm{pr}_1^*(\iota_q) + \mathrm{pr}_2^*(\iota_q)$.
+\item \texttt{EMProdMapHomotopicOfCohom}: for $m, q \ge 1$, any two continuous maps
+  $f_1, f_2 : K(\mathbb{Z}_2, m) \times K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, q)$ with equal pullback of $\iota_q$ are homotopic.
+\end{enumerate}
+
+For any classifying map $k : K(\mathbb{Z}_2, m) \to \prod_r K(\mathbb{Z}_2, m+2^r)$ realizing $\mathrm{Sq}^{2^r}(\iota_m)$, additivity and naturality of $\mathrm{Sq}^{2^r}$ give $(k_r \circ \mu_m)^*(\iota_{m+2^r}) = (\mu_{m+2^r} \circ (k_r \times k_r))^*(\iota_{m+2^r})$, yielding a homotopy $H_r$. Concatenating a fixed path from $k_r(x_0)$ to $\mu_{m+2^r}(k_r(x_0), k_r(x_0))$, the coordinatewise sum of paths, and $H_r$ produces a continuous lift $g_3 : Y \to \mathrm{hofib}(k, k(x_0))$ projecting to $\mu_m \circ (p \circ g_1, p \circ g_2)$.
