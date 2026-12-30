@@ -1,0 +1,8 @@
+\section{M10M\_BROWDER\_KER\_SPLIT\_COUNIT\_SPHERE\_EXT Reduction}
+Reduces \texttt{CounitSphereExtend} (Milnor's relative sphere extension property for the geometric realization counit $|\mathrm{Sing}(B)| \to B$) to three independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_COUNIT\_FIN\_SUBCOMPLEX}: compact images in $|S|$ factor through a finite simplicial subset $A \to S$.
+  \item \texttt{M10M\_BROWDER\_COUNIT\_SD2\_COMPLEX}: every finite simplicial set $A$ admits a finite ordered abstract simplicial complex $K$ with a continuous map $b : |A| \to |K|$ and simplicial map $d : K \to A$ satisfying $|d| \circ b \simeq \mathrm{id}_{|A|}$.
+  \item \texttt{M10M\_BROWDER\_COUNIT\_SIMP\_APPROX}: simplicial approximation for maps $S^j \to |K|$ extending to a triangulated pair $(|T|, |L|) \cong (D^{j+1}, S^j)$.
+\end{enumerate}
+The parent reduction pastes homotopies on a radial collar of $D^{j+1}$ and applies the $|\!-\!| \dashv \mathrm{Sing}$ adjunction.
