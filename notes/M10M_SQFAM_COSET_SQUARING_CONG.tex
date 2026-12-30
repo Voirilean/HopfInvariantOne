@@ -1,0 +1,20 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG}}
+
+We decompose \texttt{UniversalCosetSquaringCongruence} (Adams 1960, \S\S 4.3, 4.5 for $k \ge 3$)
+into three flat, parallel proof obligations in
+\texttt{HopfInvariantOne.Specs.SecOpsCosetSquaringCongSplit}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG} (\texttt{SquaringAlgDecomp}):
+  the Adams Lemma 4.3.3 algebraic decomposition in the $2(k+1)$-generator free $A$-module
+  $C_0''$ relating $\rho_{k+1}(d_2.z)$ to $a_{0,k} \iota_k(d_1.z) + a'_{0,k} \rho_k(d_1.z)$ plus
+  auxiliary cycles excluding degrees $2^k + 1$ and $2^{k+1} + 2^k + 1$, together with the
+  $\mathbb{C}P^\infty$ normalization of $a_{0,k}$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ} (\texttt{CosetSquaringU1SquareVanish}):
+  the vanishing $\Phi_{0,k}(y^{2^{k+1}}) = 0$ on every model of $\mathbb{C}P^\infty$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE} (\texttt{CosetSquaringStableRelation}):
+  the Adams Theorem 3.7.2 stable two-stage Postnikov realization producing a universal primary
+  error $c \in A_{2^{k+2}}$ such that the Lemma 4.3.3 relation holds modulo $\mathrm{indet}(d_2)$
+  on every model of $\mathbb{C}P^\infty$.
+\end{enumerate}
+Substituting $\Phi_{0,k}(y^{2^{k+1}}) = 0$ into the stable relation immediately yields
+\texttt{UniversalCosetSquaringCongruence}.

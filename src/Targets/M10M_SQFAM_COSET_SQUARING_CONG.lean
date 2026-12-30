@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Basic
+
+theorem verify_m10m_sqfam_coset_squaring_cong :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringSplit.UniversalCosetSquaringCongruence :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Basic.universalCosetSquaringCongruence
