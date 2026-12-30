@@ -1,0 +1,15 @@
+\section*{Injectivity of the Steenrod Action on the Fundamental Class $\iota_{24} \in H^{24}(K(\mathbb{Z}_2,24);\mathbb{Z}_2)$}
+
+\subsection*{Goal}
+We prove \texttt{Step23EMActionInj}: for any degree-$16$ Steenrod operation $c \in \mathcal{A}_{16}$, if $c \cdot \iota_{24} = 0$ in $H^{40}(K(\mathbb{Z}_2,24);\mathbb{Z}_2)$, then $c = 0$.
+
+\subsection*{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Naturality transfer (\texttt{ActZero.lean}):} By representability of singular cohomology $H^{24}(-;\mathbb{Z}_2)$ by $K(\mathbb{Z}_2,24)$ with universal class $\iota_{24}$, any $u \in H^{24}(X;\mathbb{Z}_2)$ is pulled back along a continuous map $f : X \to K(\mathbb{Z}_2,24)$. Naturality of the Steenrod action yields $c \cdot u = f^*(c \cdot \iota_{24}) = 0$ for every space $X$ and every $u \in H^{24}(X;\mathbb{Z}_2)$.
+  \item \textbf{Singular chains and Eilenberg--Zilber shuffle product (\texttt{SingChain.lean}, \texttt{ShuffleBase.lean}, \texttt{ShuffleLeftFace.lean}, \texttt{ShuffleBoundary.lean}):} We construct the $\mathbb{Z}_2$-linear singular chain complex, cycles, and the cohomology evaluation functional $\langle -, z \rangle : H^n(X;\mathbb{Z}_2) \to \mathbb{Z}_2$, showing every nonzero cohomology class admits a cycle evaluating to $1$. We define the Eilenberg--Zilber shuffle product $z_1 \times_{\mathrm{sh}} z_2$ on chains of $X \times Y$, prove it preserves cycles, and establish the Alexander--Whitney pairing identity
+  \[
+    \langle \pi_1^* u \smile \pi_2^* v,\; z_1 \times_{\mathrm{sh}} z_2 \rangle = \delta_{|u|,p}\,\delta_{|v|,q}\,\langle u, z_1 \rangle \langle v, z_2 \rangle.
+  \]
+  \item \textbf{Milnor expansion on $(\mathbb{R}P^\infty)^m$ (\texttt{RPAction.lean}):} Using the Cartan formula, Milnor's formula on $H^*(\mathbb{R}P^\infty;\mathbb{Z}_2) = \mathbb{Z}_2[x]$, and the Milnor pairing $P : \mathcal{A}_* \otimes \mathcal{A} \to \mathbb{Z}_2$, we expand $c \cdot \big(\pi_1^* x^{2^{e_1}} \smile \cdots \smile \pi_m^* x^{2^{e_m}}\big)$ in $H^*((\mathbb{R}P^\infty)^m;\mathbb{Z}_2)$ as a sum over exponent tuples $r = (r_1,\dots,r_m)$ weighted by $P(\prod_j \xi_{r_j}^{2^{e_j}}, c)$.
+  \item \textbf{Monomial realization and duality (\texttt{Basic.lean}):} Applying the above to $X = (\mathbb{R}P^\infty)^{24}$ and $e_0 = (0,\dots,0)$ gives $c \cdot (x_1 \smile \cdots \smile x_{24}) = 0$. Pairing with iterated shuffle cycles dual to each monomial $x_1^{2^{s_1}} \smile \cdots \smile x_{24}^{2^{s_{24}}}$ kills $P(\prod_{j=1}^{24} \xi_{s_j}, c)$ whenever $\sum_j (2^{s_j}-1) = 16$. Every weight-$16$ Milnor monomial $\xi^m$ has total exponent $\sum_i m_i \le \sum_i m_i (2^i-1) = 16 \le 24$, hence is realized by such a tuple $s$. Thus $P(p, c) = 0$ for all $p \in (\mathcal{A}_*)_{16}$. By bijectivity of the Milnor pairing in degree $16$, every linear functional on $\mathcal{A}_{16}$ vanishes on $c$, forcing $c = 0$.
+\end{enumerate}

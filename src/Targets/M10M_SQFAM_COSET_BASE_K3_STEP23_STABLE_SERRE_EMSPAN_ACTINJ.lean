@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StableSerreEMSpanSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.ActInj.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_EMSPAN_ACTINJ
+
+theorem target_M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_EMSPAN_ACTINJ :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StableSerreEMSpanSplit.Step23EMActionInj :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.ActInj.Basic.step23EMActionInj
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_EMSPAN_ACTINJ
