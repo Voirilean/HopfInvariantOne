@@ -1,0 +1,31 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_STABLE\_PHI\_EMDEG4\_BASE\_DIM}
+
+\subsection*{Statement}
+Prove Serre's (1953) base-degree dimension bound
+\[
+  \dim_{\mathbb{Z}_2} H^8(K(\mathbb{Z}_2, 4); \mathbb{Z}_2) \le 2,
+\]
+formalized as the existence of a $\mathbb{Z}_2$-linear injection
+\[
+  \mathrm{SingCohomology}(\mathrm{emSpace}\;4)\;8 \longrightarrow (\mathrm{Fin}\;2 \to \mathbb{Z}_2).
+\]
+
+\subsection*{Reduction Strategy}
+Rather than duplicating the Cartan--Serre calculation for $H^*(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$, we reduce directly to the existing general Cartan--Serre simplicial cohomology bound card \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN\_DIM\_CARTAN} via its degree-$(4,8)$ specialization \texttt{M10M\_EMDEG4\_BASE\_DIM\_CARTAN\_SPEC}:
+\begin{enumerate}
+  \item By the completed simplicial-to-singular comparison isomorphism \texttt{geomRealCohomIso}, the map
+  \[
+    \mathrm{geomRealUnitCohom}\;(\mathrm{emSimpSet}\;4)\;8 : H^8(\mathrm{emSpace}\;4; \mathbb{Z}_2) \xrightarrow{\;\sim\;} H^8_{\mathrm{simp}}(\mathrm{emSimpSet}\;4; \mathbb{Z}_2)
+  \]
+  is injective.
+  \item The child card \texttt{M10M\_EMDEG4\_BASE\_DIM\_CARTAN\_SPEC} (depending directly on \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN\_DIM\_CARTAN}) provides a $\mathbb{Z}_2$-linear injection
+  \[
+    H^8_{\mathrm{simp}}(\mathrm{emSimpSet}\;4; \mathbb{Z}_2) \hookrightarrow (\mathrm{CartanMonomial}\;4\;8 \to \mathbb{Z}_2).
+  \]
+  \item Directly from the generator-count recursion \texttt{cartanGenCount}, we compute
+  \[
+    g_4(0) = g_4(1) = g_4(2) = g_4(3) = 0,\quad g_4(4) = 1,\quad g_4(8) = 1.
+  \]
+  Every generator of $H^*(K(\mathbb{Z}_2, 4); \mathbb{Z}_2)$ has degree $\ge 4$, so any monomial $m \in \mathrm{CartanMonomial}\;4\;8$ of total weighted degree $8$ has singleton support and must be either $g_4^2$ (exponent $2$ on the unique degree-$4$ generator) or $g_8$ (exponent $1$ on the unique degree-$8$ generator).
+  \item Evaluating functions $\mathrm{CartanMonomial}\;4\;8 \to \mathbb{Z}_2$ at $(g_4^2, g_8)$ defines a $\mathbb{Z}_2$-linear injection into $\mathrm{Fin}\;2 \to \mathbb{Z}_2$. Composing the three injections yields \texttt{EMSpaceDeg4BaseDimBound}.
+\end{enumerate}
