@@ -1,0 +1,32 @@
+\section*{Proof Note: \texttt{M10M\_SQFAM\_COSET\_SQ\_AUXVANISH\_STDFIB\_CUPSQ}}
+
+We prove \texttt{AuxStdFibCupSquareStep}: for every $r \ge 2$, \texttt{MidDegPullbackVanishAt r} implies \texttt{TwoStageStdCycleVanishAt r}.
+
+\subsection*{Setup}
+Fix $p \ge 2$, $2 \le r \le p$, $s \ge 0$, a homogeneous degree-$(2^r + 1)$ cycle $z$ supported on $\{0, \dots, r\}$, a two-stage Postnikov space $E_z = \operatorname{hofib}(k_z)$ over $K(\mathbb{Z}_2, m)$ ($m = 4 \cdot 2^p + s$) killing $\mathrm{Sq}^{2^j}$ ($0 \le j \le r$), a universal class $\varphi_z \in H^{m + 2^r}(E_z; \mathbb{Z}_2)$ restricting on the fiber to $\sum_{j=0}^r z_j \cdot \Omega\iota_{m+2^j}$, a lift $g_z : |\mathrm{Sing}(\Sigma^s \mathbb{C}P^\infty)| \to E_z$ of $\Sigma^s(y^{2^{p+1}})$, and $\eta \in H^D(\mathbb{C}P^\infty; \mathbb{Z}_2)$ ($D = 4 \cdot 2^p + 2^r$) with $g_z^* \varphi_z = q^* \Sigma^s \eta$.
+
+\subsection*{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Universal half-degree space $E_1'$ (\texttt{ProjSurj.lean}):}
+  Construct $k_1' : K(\mathbb{Z}_2, m_1) \to \prod_{j=0}^r K(\mathbb{Z}_2, m_1 + 2^j)$ ($m_1 = 2 \cdot 2^p$) realizing $(\mathrm{Sq}^{2^0}, \dots, \mathrm{Sq}^{2^r})$, with homotopy fiber $E_1'$.
+  Then $E_1'$ is $(m_1 - 1)$-connected, $H^*(E_1' \times E_1'; \mathbb{Z}_2)$ is spanned by cross products (by mod-2 K\"unneth for spaces with finite-dimensional cohomology), and dropping the top coordinate $j = r$ yields a projection $\pi : E_1' \to E_1$ that is surjective on $H^{m_1 + 2^{r-1}}(-; \mathbb{Z}_2)$ since $2^{r-1} \le 2^r - 2$ and $m_1 + 2^{r-1} \le 2(m_1 - 1)$.
+
+  \item \textbf{Lifts, uniqueness, and indeterminacy (\texttt{LiftUniq.lean}):}
+  By Lucas's theorem, $\mathrm{Sq}^{2^j}(y^{2^p}) = 0$ for all $j \le r \le p$, so $y^{2^p}$ lifts to $g_1' : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_1'$.
+  On $E_1'$, $\mathrm{Sq}^d(\iota_1) = 0$ for $1 \le d \le 2^r$ (from $\mathrm{Sq}^{2^j}(\iota_1) = 0$ via Adem relations), so by the Cartan formula $\mathrm{Sq}^{2^j}(\iota_1 \times \iota_1) = 0$ ($j \le r$), giving a lift $h : |\mathrm{Sing}(\Sigma^s(E_1' \times E_1'))| \to E_z$ of $\Sigma^s(\iota_1 \times \iota_1)$.
+  Desuspending $h^* \varphi_z$ yields $W_0 \in H^D(E_1' \times E_1'; \mathbb{Z}_2)$, and we set $W = (g_1' \times g_1')^* W_0 \in H^D(|\mathrm{Sing}(\mathbb{C}P^\infty)|^2; \mathbb{Z}_2)$.
+  In the stable range $2^r \le m - 1$, any two lifts into $E_z$ differ on $\varphi_z$ by an indeterminacy element.
+  Because indeterminacy vanishes on $|\mathrm{Sing}(\mathbb{C}P^\infty)|$ in degree $4 \cdot 2^p$ and pulls back to $0$ from $E_1' \times E_1'$ along $g_1' \times g_1'$, we obtain:
+  \[
+    \tau^* W = W, \qquad i_L^* W = i_R^* W = 0, \qquad \Delta^* W = q^* \eta.
+  \]
+
+  \item \textbf{K\"unneth expansion and diagonal cancellation (\texttt{KunnethIndep.lean}, \texttt{Basic.lean}):}
+  Expanding $W_0$ in cross products and pulling back by $g_1' \times g_1'$:
+  terms with $1 \le a \le m_1 - 1$ or $1 \le b \le m_1 - 1$ vanish by $(m_1 - 1)$-connectedness of $E_1'$;
+  odd-degree terms vanish since $H^{\mathrm{odd}}(\mathbb{C}P^\infty; \mathbb{Z}_2) = 0$;
+  the middle bidegree $(m_1 + 2^{r-1}, m_1 + 2^{r-1})$ vanishes by \texttt{MidDegPullbackVanishAt r} and surjectivity of $\pi^*$.
+  Slice vanishing kills the $(D, 0)$ and $(0, D)$ terms, leaving $W = \sum_{a \in S_{\mathrm{off}}} c_a (u_a \times u_{D-a})$.
+  By Eilenberg--Zilber shuffle pairing, $\tau^* W = W$ forces $c_a = c_{D-a}$ for all $a \in S_{\mathrm{off}}$.
+  Pulling back along the diagonal pairs each $a$ with $D - a \ne a$, cancelling mod~$2$, so $q^* \eta = \Delta^* W = 0$ and hence $\eta = 0$.
+\end{enumerate}
