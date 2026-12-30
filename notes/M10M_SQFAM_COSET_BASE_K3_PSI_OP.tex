@@ -1,0 +1,19 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Universal Two-Stage Postnikov Coset Operation for $k = 2$}
+\date{}
+\begin{document}
+\maketitle
+\paragraph{Card.}
+\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP} proves
+\texttt{UniversalCosetOpK2OfCycle} by decomposing into two flat sub-obligations:
+\begin{itemize}
+\item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER} constructs the compatible
+  two-stage Postnikov tower \texttt{UniversalTowerK2} (universal examples, lifts on
+  $|\mathrm{Sing}(X)|$, uniqueness modulo indeterminacy, H-space additivity, and
+  suspension compatibility).
+\item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_BUILD} assembles the
+  \texttt{CosetSecondaryOp} and \texttt{compat} on all topological spaces via the
+  CW-approximation counit $|\mathrm{Sing}(X)| \to X$.
+\end{itemize}
+\end{document}
