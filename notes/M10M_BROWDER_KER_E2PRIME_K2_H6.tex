@@ -1,0 +1,10 @@
+\section*{Reduction for \texttt{M10M\_BROWDER\_KER\_E2PRIME\_K2\_H6}}
+
+We prove that $H^6(\Omega K(\mathbb{Z}_2, 3); \mathbb{Z}_2)$ is spanned by $b_2^3$ and $(\mathrm{Sq}^1 b_2)^2$, reducing to the single specialization child \texttt{M10M\_BROWDER\_KER\_E2PRIME\_K2\_H6\_CARTAN} (the Cartan--Serre dimension upper bound for $H^6(K(\mathbb{Z}_2, 2); \mathbb{Z}_2)$).
+
+\begin{enumerate}
+  \item \textbf{Loop-to-EM injection (\texttt{LoopInj.lean}):} Specializing the adjoint-map \texttt{PairCompress} argument to the single factor $K(\mathbb{Z}_2, 2) \to \Omega K(\mathbb{Z}_2, 3)$ yields an injection $H^6(\Omega K(\mathbb{Z}_2, 3); \mathbb{Z}_2) \hookrightarrow H^6(K(\mathbb{Z}_2, 2); \mathbb{Z}_2)$.
+  \item \textbf{Dimension bound $\le 2$ (\texttt{Basic.lean}, Part 1):} For $n = 2$, the Cartan generator counts in degrees $0, \dots, 6$ are $(0, 0, 1, 1, 0, 1, 0)$, so the only weighted degree-$6$ monomials in \texttt{CartanMonomial 2 6} are $g_2^3$ and $g_3^2$. Combining with \texttt{emSimpCartanDimBound2\_6} and \texttt{geomRealCohomIso} gives an injective $\mathbb{Z}_2$-linear map $H^6(\Omega K(\mathbb{Z}_2, 3); \mathbb{Z}_2) \hookrightarrow (\mathrm{Fin}\,2 \to \mathbb{Z}_2)$.
+  \item \textbf{Linear independence (\texttt{Basic.lean}, Parts 3--4):} The adjoint map $\eta : K(\mathbb{Z}_2, 2) \to \Omega K(\mathbb{Z}_2, 3)$ pulls back $b_2$ to $\iota_2$. Testing any $\mathbb{Z}_2$-linear relation $a b_2^3 + b (\mathrm{Sq}^1 b_2)^2 = 0$ via representability (\texttt{emSimpCohoAndNorm}) on $\mathbb{C}P^\infty$ forces $a = 0$ (since $H^3(\mathbb{C}P^\infty; \mathbb{Z}_2) = 0$ and $y^3 \neq 0$), and testing on $\mathbb{R}P^\infty \times \mathbb{R}P^\infty$ with $z = x \times x$ yields $(\mathrm{Sq}^1 z)^2 = x^2 \times x^4 + x^4 \times x^2 \neq 0$ by \texttt{cross\_sum\_ne\_zero}, forcing $b = 0$.
+  \item \textbf{Spanning (\texttt{Basic.lean}, Part 5):} Since $\mathbb{Z}_2 \times \mathbb{Z}_2$ and $\mathrm{Fin}\,2 \to \mathbb{Z}_2$ both have cardinality $4$, injectivity implies surjectivity, proving that $\{b_2^3, (\mathrm{Sq}^1 b_2)^2\}$ spans $H^6(\Omega K(\mathbb{Z}_2, 3); \mathbb{Z}_2)$.
+\end{enumerate}
