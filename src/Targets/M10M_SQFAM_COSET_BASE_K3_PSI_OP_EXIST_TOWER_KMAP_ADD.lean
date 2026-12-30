@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpExistTowerKMapSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.PsiOpExist.Tower.KMap.Add.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_op_exist_tower_kmap_add :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpExistTowerKMapSplit.KMapBaseAddExistsPsi :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.PsiOpExist.Tower.KMap.Add.Basic.kMapBaseAddExistsPsi

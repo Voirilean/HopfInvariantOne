@@ -1,0 +1,15 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_KMAP\_ADD: Proof Notes}
+
+We prove \texttt{KMapBaseAddExistsPsi}: for any $m \ge 1$, any classifying map
+$k_m : K(\mathbb{Z}_2, m) \to \prod_{i \in \mathrm{Fin}\,3} K(\mathbb{Z}_2, m + \mathrm{psiDeg}(i))$
+realizing $(\operatorname{Sq}^1, \operatorname{Sq}^3, \operatorname{Sq}^4)$ on $\iota_m$,
+and any pair of continuous maps $g_1, g_2 : Y \to \mathrm{HomotopyFiber}(k_m, k_m(x_0))$,
+there exists $g_3 : Y \to \mathrm{HomotopyFiber}(k_m, k_m(x_0))$ such that
+$(p \circ g_3)^*(\iota_m) = (p \circ g_1)^*(\iota_m) + (p \circ g_2)^*(\iota_m)$.
+
+Using mainline H-space additions \texttt{emSpaceHAddExists} on $K(\mathbb{Z}_2, m)$ and
+$K(\mathbb{Z}_2, m + \mathrm{psiDeg}(i))$, naturality and linearity of $\operatorname{Sq}^{\mathrm{psiDeg}(i)}$,
+and homotopy uniqueness \texttt{emProdMapHomotopicOfCohom}, we obtain coordinate homotopies
+$H_i : \mathrm{add}_i \circ (k_i \times k_i) \simeq k_i \circ \mathrm{add}_m$.
+Concatenating a basepoint path $\rho_i$ (from path-connectedness \texttt{emSpacePathConn}),
+the pointwise added paths $\mathrm{add}_i(\gamma_1, \gamma_2)$, and $H_i$ yields $g_3$.
