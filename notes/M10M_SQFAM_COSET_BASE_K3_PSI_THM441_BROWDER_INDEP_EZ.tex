@@ -1,0 +1,14 @@
+\section{Eilenberg--Zilber Linear Independence of Symmetric Cross-Terms}
+
+We prove \texttt{CupCrossLinearIndep}: for any topological space $X$, integers $p, q \ge 1$ with $p \ne q$, a nonzero class $u \in H^q(X; \mathbb{Z}_2)$, and linearly independent classes $v_1, v_2 \in H^p(X; \mathbb{Z}_2)$, the symmetric cross-terms
+\[
+  v_1 \times u + u \times v_1, \qquad u \times v_2 + v_2 \times u \in H^{p+q}(X \times X; \mathbb{Z}_2)
+\]
+are linearly independent over $\mathbb{Z}_2$.
+
+\begin{enumerate}
+  \item \textbf{Mod $2$ Chain--Cochain Duality} (\texttt{Duality.lean}): Using the fact that $\mathbb{Z}_2$ is a field, every nonzero cohomology class admits a dual cycle, and any two linearly independent classes $v_1, v_2 \in H^p(X; \mathbb{Z}_2)$ admit dual $p$-cycles $z_1, z_2$ satisfying $\langle v_i, z_j \rangle = \delta_{ij}$.
+  \item \textbf{Normalized Cocycles and Shuffle Evaluation} (\texttt{ShuffleEval.lean}): Using \texttt{NormRep.rep\_by\_simpMap}, each class of degree $\ge 1$ is represented by a normalized singular cocycle vanishing on all degenerate simplices. On the mod $2$ Eilenberg--Zilber shuffle product $\mathrm{EZ}_{p,q}(c, d)$, the Alexander--Whitney cross-product of normalized cocycles of bidegree $(p', q')$ vanishes whenever $p' \ne p$ (by pigeonhole non-injectivity) and equals $\langle \varphi, c \rangle \langle \psi, d \rangle$ when $(p', q') = (p, q)$ (since only the identity shuffle gives injective projections on both factors).
+  \item \textbf{Shuffle Boundary Formula} (\texttt{ShuffleSwap.lean}, \texttt{ShuffleFace.lean}, \texttt{ShuffleFaceBij.lean}, \texttt{ShuffleBoundary.lean}): Partitioning all faces $(\pi, i)$ of $(p, q)$-shuffles into interior swaps (which cancel pairwise mod $2$), left boundary faces, and right boundary faces yields the mod $2$ Leibniz rule $\partial\,\mathrm{EZ}(c, d) = \mathrm{EZ}(\partial c, d) + \mathrm{EZ}(c, \partial d)$, so $\mathrm{EZ}(z_i, z_u)$ is a $(p+q)$-cycle in $X \times X$.
+  \item \textbf{Pairing} (\texttt{Basic.lean}): Evaluating $a(v_1 \times u + u \times v_1) + b(u \times v_2 + v_2 \times u) = 0$ on $\mathrm{EZ}(z_1, z_u)$ and $\mathrm{EZ}(z_2, z_u)$ kills the swapped $(q, p)$-terms (since $p \ne q$) and extracts $a = 0$ and $b = 0$.
+\end{enumerate}
