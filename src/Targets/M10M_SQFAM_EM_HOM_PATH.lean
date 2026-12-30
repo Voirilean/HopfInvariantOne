@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMHomSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PathConn.Basic
+
+theorem verify_m10m_sqfam_em_hom_path :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMHomSplit.EMSpacePathConnStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PathConn.Basic.emSpacePathConn

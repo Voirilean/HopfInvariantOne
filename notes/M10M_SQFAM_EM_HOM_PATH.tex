@@ -1,0 +1,9 @@
+\section*{Path-Connectedness of $|\mathrm{emSimpSet}(n)|$ for $n \ge 1$}
+
+We prove \texttt{EMSpacePathConnStatement}: for every $n \ge 1$, the geometric realization $\mathrm{emSpace}(n) = |\mathrm{emSimpSet}(n)|$ of the simplicial Eilenberg--MacLane space $K(\mathbb{Z}_2, n)$ is path-connected.
+
+\begin{enumerate}
+  \item \textbf{Unique $0$-simplex:} Since $n \ge 1$, there is no injective monotone map $[n] \to [0]$ (as $|\mathrm{Fin}(n+1)| = n+1 > 1 = |\mathrm{Fin}(1)|$). By the normalization condition of \texttt{EMCocycle}, every $0$-simplex $c \in \mathrm{EMCocycle}(n, 0)$ vanishes identically and equals the zero cocycle \texttt{zeroEM0 n}.
+  \item \textbf{Path-connectedness of standard simplices:} Each standard topological simplex $\Delta^m$ is convex and nonempty, hence path-connected.
+  \item \textbf{Joining every point to the unique $0$-cell:} Every point of $|\mathrm{emSimpSet}(n)|$ is represented by a pair $(\langle m, x \rangle, t)$ with $t \in \Delta^m$. Joining the vertex $t_0 = \mathrm{toTop}(\alpha)(\mathrm{pt}_0) \in \Delta^m$ (where $\alpha : [0] \to [m]$ selects vertex $0$) to $t$ inside $\Delta^m$ and pushing the path forward along the characteristic map $\Delta^m \to |\mathrm{emSimpSet}(n)|$ connects $(\langle m, x \rangle, t_0)$ to $(\langle m, x \rangle, t)$. By the gluing relation of \texttt{GeomRealRel} and uniqueness of the $0$-simplex, $(\langle m, x \rangle, t_0)$ equals the basepoint $(\langle 0, \mathrm{zeroEM0}\ n \rangle, \mathrm{pt}_0)$. Thus every point is joined by a path to the basepoint, establishing \texttt{PathConnectedSpace (emSpace n)}.
+\end{enumerate}
