@@ -1,0 +1,21 @@
+\section{Reduction of \texttt{M10M\_STEP23\_EM16\_KUDO\_PATH\_SSS}}
+
+We decompose \texttt{EMPathLoopSerreSSTransgressionChar} (the existence of a contractible
+Serre spectral sequence for the simplicial path-loop fibration
+$K(\mathbb{Z}_2, n) \to E(\mathbb{Z}_2, n) \to K(\mathbb{Z}_2, n+1)$ together with the
+topological transgression characterization) into three orthogonal proof obligations using
+the skeletal filtration $F^p C^m_{\mathrm{simp}}(E(\mathbb{Z}_2, n); \mathbb{Z}_2)$
+and the intermediate filtrational transgression predicate \texttt{IsFiltTransgressive}:
+\begin{enumerate}
+  \item \texttt{M10M\_STEP23\_EM16\_KUDO\_PATH\_SSS\_FDGA}: Pure homological algebra
+  constructing a \texttt{ContractibleSerreSS} from any bounded multiplicative filtered
+  mod-$2$ DGA with an $E_2$-tensor witness and positive-degree acyclicity, characterizing
+  \texttt{IsTransgressive} via $d\varphi \in F^{\max(2, q+1)}$.
+  \item \texttt{M10M\_STEP23\_EM16\_KUDO\_PATH\_SSS\_E2\_PAGE}: Simplicial identification of
+  the skeletal-filtration DGA on \texttt{emPathSimpSet n} with $E_2 \cong H^*(K(\mathbb{Z}_2, n+1)) \otimes H^*(K(\mathbb{Z}_2, n))$
+  and abutment vanishing, matching \texttt{IsFiltTransgressive}.
+  \item \texttt{M10M\_STEP23\_EM16\_KUDO\_PATH\_SSS\_REL\_TRANSG}: Fiber homeomorphism
+  $K(\mathbb{Z}_2, n) \simeq_t p^{-1}(b_0)$ and equivalence between
+  \texttt{IsFiltTransgressive} and $\exists y \in H^{q+1}(B, \{b_0\}),\, p^*(y) = \delta((i_F^{-1})^*(x))$.
+\end{enumerate}
+Combining the three equivalences by transitivity yields \texttt{EMPathLoopSerreSSTransgressionChar}.
