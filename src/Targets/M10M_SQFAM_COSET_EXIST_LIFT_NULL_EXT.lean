@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistLiftNullSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistLiftNullExt.Basic
+
+theorem verify_m10m_sqfam_coset_exist_lift_null_ext :
+    HopfInvariantOne.Specs.SecOpsCosetExistLiftNullSplit.EMExtendNullAboveQStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistLiftNullExt.Basic.extendNullAboveQ

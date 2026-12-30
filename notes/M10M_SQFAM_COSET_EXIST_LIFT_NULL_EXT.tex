@@ -1,0 +1,13 @@
+\section{Nullhomotopy Extension Above the $q$-Skeleton (\texttt{M10M\_SQFAM\_COSET\_EXIST\_LIFT\_NULL\_EXT})}
+
+We prove \texttt{EMExtendNullAboveQStatement}: for any simplicial set $S$, any $q \ge 1$, and any continuous map $h : |S| \to K(\mathbb{Z}_2, q)$ that is constant at the basepoint $x_0 = \mathrm{emBasepoint}\, q$ on the $q$-skeleton $\mathrm{sk}_q |S|$, $h$ is nullhomotopic to the constant map at $x_0$.
+
+\subsection{Proof Architecture}
+Instead of constructing the homotopy directly on $I \times |S|$, we work on the simplicial cylinder $T = S \times \Delta^1$ and construct a continuous map $F : |T| \to K(\mathbb{Z}_2, q)$ agreeing with $h$ on $S \times \{0\}$ and constant $x_0$ on $S \times \{1\}$, then precompose with the cylinder map $\mathrm{geomRealCyl}\, S : I \times |S| \to |S \times \Delta^1|$.
+
+\begin{enumerate}
+  \item \textbf{Boundary assembly (\texttt{BdryMap.lean})}: Given a compatible family of continuous maps on all simplices of $T$ of dimension $\le m$, any $(m + 1)$-simplex $z \in T_{m+1}$ induces a well-defined continuous map $\mathrm{bdryMap}\, F\, z : \partial \Delta^{m+1} \to K(\mathbb{Z}_2, q)$ via closed-face pasting and support decomposition.
+  \item \textbf{Base case ($m = q + 1$)}: On simplices $(x, \beta) \in T_d$ with $d \le q + 1$, define $F$ to be $h$ when $\beta = \mathrm{const}_0$ and $x_0$ otherwise. Compatibility holds because any morphism $\alpha : [r] \to [d]$ with $\alpha \gg \beta = \mathrm{const}_0$ and $\beta \neq \mathrm{const}_0$ misses a vertex of $[d]$, hence factors through $[r']$ with $r' \le q$, where $h = x_0$.
+  \item \textbf{Inductive step ($m \to m + 1$, $m \ge q + 1$)}: On $(m + 1)$-simplices, set $F$ to $h$ on $\mathrm{const}_0$, $x_0$ on $\mathrm{const}_1$, pull back along the Eilenberg--Zilber degeneracy on degenerate simplices, and on non-degenerate interior simplices extend $\mathrm{bdryMap}$ across $\Delta^{m+1}$ using $\pi_m(K(\mathbb{Z}_2, q)) = 0$ (\texttt{emSpacePiVanish}, since $m > q$) and \texttt{extendFromBdry}.
+  \item \textbf{Colimit}: Taking the compatible tower over all $m = q + 1 + k$ yields $F : |T| \to K(\mathbb{Z}_2, q)$ via \texttt{Quot.lift}, and $F \circ \mathrm{geomRealCyl}\, S$ is the required nullhomotopy.
+\end{enumerate}
