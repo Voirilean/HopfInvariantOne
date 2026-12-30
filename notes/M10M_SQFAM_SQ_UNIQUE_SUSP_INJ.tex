@@ -1,0 +1,14 @@
+\section{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ: Serre--Freudenthal Suspension Injectivity}
+
+We factor `EMSpaceSuspInj` into two independent subgoals via the strictly commuting diagram of topological pairs (for $X = K_n$, $B = K_{n+1}$, $b_0 = \varepsilon(\text{south})$, $b_1 = \varepsilon(\text{north})$):
+\[
+(\mathrm{Cone}(X), X \times \{1\}) \xrightarrow{\mathrm{coneToPath}} (P_{b_0} B, \Omega_{b_0, b_1} B) \xrightarrow{\mathrm{pathEval}} (B, \{b_1\}),
+\]
+whose composite equals $\varepsilon \circ \mathrm{coneToSusp}$ on the nose:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE}: Serre exact sequence injectivity of $\mathrm{pathEval}^* : H^q(B, \{b_1\}; \mathbb{Z}/2) \to H^q(P_{b_0} B, \Omega_{b_0, b_1} B; \mathbb{Z}/2)$ for any $n$-connected space $B$ ($n \ge 1$) and $q \le 2n+1$.
+  \item \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_ADJ}: Whitehead cohomology injectivity of $\mathrm{coneToPath}^*$ on $H^q(P_{b_0} B, \Omega_{b_0, b_1} B; \mathbb{Z}/2)$ for all $q \ge 1$.
+\end{enumerate}
+
+For $q = 0$, injectivity of $\varepsilon^*$ follows directly from path-connectedness of $K_{n+1}$ via \texttt{singCohomologyZeroEquivOfPathConnected}.
+For $1 \le q \le 2n+1$, the pair long exact sequence for $(Y, \{y_0\})$ identifies $H^q(Y, \{y_0\}; \mathbb{Z}/2) \cong H^q(Y; \mathbb{Z}/2)$ naturally via \texttt{relToAbsMap}, reducing injectivity of $\varepsilon^*$ to the composition $\mathrm{coneToPath}^* \circ \mathrm{pathEval}^*$.
