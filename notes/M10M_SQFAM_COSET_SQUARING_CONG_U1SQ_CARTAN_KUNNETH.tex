@@ -1,0 +1,29 @@
+\section{Split Reduction for \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH}}
+
+We decompose \texttt{CartanProdKunnethKill} (Adams 1960, \S 3.9, Theorem~3.9.4) into three flat,
+independent proof sub-cards:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH\_KER}:
+        stable-range cohomology vanishing and fiber-inclusion kernel characterization on the
+        universal two-stage Postnikov space $E$ for $m > 2^k + 1$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH\_SPHERE}:
+        existence of a sphere lift $s : S^m \to E$ with $(p \circ s)^*(\iota_m) \neq 0$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH\_FACTOR}:
+        K\"unneth fiber-kernel factorization on $E_1 \times E_2$ along $i_1 \times \mathrm{id}$
+        and K\"unneth decomposition/uniqueness on $S^m \times Y$.
+\end{enumerate}
+
+In \texttt{Helpers.lean} and \texttt{Basic.lean}, we prove \texttt{CartanProdKunnethKill}
+completely without \texttt{sorry} from these three sub-cards:
+\begin{itemize}
+  \item Using \texttt{ProdFiberKerFactor.1} and \texttt{UniversalFiberKerZero}, we decompose
+        $D_1 = u_{1,0} \times b_1 + a_1 \times 1$ and $D_2 = a_2 \times u_{2,0} + 1 \times b_2$.
+  \item Restricting $D_1 - D_2 \in \mathrm{Indet}$ to the slice $E_1 \times \{e_{2,0}\}$ shows
+        $a_1 \in \mathrm{Indet}$, hence $a_1 \times 1 \in \mathrm{Indet}$.
+  \item Pulling back $D_1 - D_2$ along $s_1 \times \mathrm{id}_{E_2} : S^{m_1} \times E_2 \to E_1 \times E_2$
+        and applying \texttt{ProdFiberKerFactor.2} together with \texttt{indet\_sphere\_prod\_decomp}
+        yields $b_1 \in \mathrm{Indet}$.
+  \item Finally, since $\mathrm{Sq}^j(u_{1,0}) = 0$ for $0 < j \le 2^k$ (\texttt{univ\_sq\_eq\_zero}),
+        \texttt{crossProd\_mem\_indet\_of\_sq\_zero} gives $u_{1,0} \times b_1 \in \mathrm{Indet}$,
+        whence $D_1 \in \mathrm{Indet}$.
+\end{itemize}
