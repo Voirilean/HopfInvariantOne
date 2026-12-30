@@ -1,0 +1,28 @@
+\section*{M10M\_STEP23\_EM16\_CARTAN\_SQGEN: Steenrod Polynomial Generators for $H^*(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$}
+
+\subsection*{Statement}
+Given a Steenrod square family $S$ satisfying the Steenrod axioms, an integer $n \ge 1$, and the hypothesis \texttt{IsCartanPolyRing n} asserting that $H^*(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$ is a polynomial algebra on $\mathrm{cartanGenCount}(n, d)$ generators in each degree $d$, we construct polynomial generators
+\[
+  u_{d, j} = \mathrm{Sq}^{I_{d,j}}(\iota_n) \in H^d(K(\mathbb{Z}_2, n); \mathbb{Z}_2)
+\]
+where $\iota_n \in H^n(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$ is the fundamental class and $I_{d, j}$ ranges over all admissible sequences of excess $< n$ with $n + \sum I_{d, j} = d$, such that $\mathrm{evalPolyRing}(u, k)$ is bijective in every degree $k$.
+
+\subsection*{Proof Architecture}
+The proof follows Serre's classical leading-monomial argument on products of real projective spaces $(\mathbb{R}P^\infty)^n$ and block products $((\mathbb{R}P^\infty)^n)^L$:
+
+\begin{enumerate}
+  \item \textbf{Leading exponent and doubling prefix (\texttt{LeadExp.lean}):}
+  For any admissible sequence $I$ with $\mathrm{excess}(I) \le n$, we define its leading exponent vector $\mathrm{leadExp}_n(I) \in \mathbb{N}^n$ (weakly decreasing) and the combinatorial coefficient $\mathrm{sqListCoeff}_n(I, e) \in \mathbb{Z}_2$ of the monomial $x_1^{2^{e_1}} \cdots x_n^{2^{e_n}}$ in $\mathrm{Sq}^I(x_1 \cdots x_n) \in H^*((\mathbb{R}P^\infty)^n; \mathbb{Z}_2)$. We prove that $\mathrm{leadExp}_n$ is injective on admissible sequences of excess $\le n$, $\mathrm{sqListCoeff}_n(I, \mathrm{leadExp}_n(I)) = 1$, and $\mathrm{sqListCoeff}_n(I, e) = 0$ whenever $e >_{\mathrm{lex}} \mathrm{leadExp}_n(I)$. We also define the doubling prefix $\mathrm{prependPow}(p, d, I)$ satisfying $\mathrm{Sq}^{\mathrm{prependPow}(p, d, I)}(x) = (\mathrm{Sq}^I(x))^{2^p}$ and prove its admissibility, excess bound $\le n$, and injectivity.
+
+  \item \textbf{Monomial expansion and $2^p$-th powers (\texttt{LeadMonom.lean}):}
+  Using the Cartan formula, Lucas's theorem mod 2, and $\mathrm{Sq}^d(u) = u^2$ for $\deg(u) = d$, we prove that $\mathrm{Sq}^I(x_1 \cdots x_n) = \sum_e \mathrm{sqListCoeff}_n(I, e)\, x_1^{2^{e_1}} \cdots x_n^{2^{e_n}}$ in $H^*((\mathbb{R}P^\infty)^n; \mathbb{Z}_2)$, and that $(\mathrm{Sq}^I(x))^{2^p} = \mathrm{Sq}^{\mathrm{prependPow}(p, d, I)}(x)$ in any space $X$.
+
+  \item \textbf{Block products and dual shuffle cycles (\texttt{BlockEval.lean}):}
+  We establish naturality of $\mathrm{sqList}$, $\mathrm{cupPow}$, and $\mathrm{evalPolyRing}$, the characteristic-$2$ identity $(\sum_r u_r)^{2^p} = \sum_r u_r^{2^p}$, and construct dual singular cycles on the block product $((\mathbb{R}P^\infty)^n)^L$ via iterated Eilenberg--Zilber shuffle products, together with the distributive expansion of products of sums over block indices.
+
+  \item \textbf{Descending lexicographic maximality (\texttt{LexMax.lean}):}
+  We sort fixed-size finite sets of exponent vectors in descending lexicographic order and prove a pigeonhole dominance lemma showing that a lexicographically maximal set of size $L$ admits a unique dominating bijection.
+
+  \item \textbf{Injectivity and bijectivity (\texttt{Basic.lean}):}
+  Since $\mathrm{PolyMonomial}(\mathrm{cartanGenCount}\,n, k)$ is finite and $\mathrm{IsCartanPolyRing}\,n$ provides an equicardinal bijection with $H^k(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$, bijectivity reduces to injectivity. Any nontrivial relation $v \neq 0$ pulls back via the representability of $H^n(-; \mathbb{Z}_2)$ to every space $X$. Decomposing each monomial into its binary-power factors $q = (p, d, j)$ with $\mathrm{Sq}^{\mathrm{prependPow}(p, d, I_{d,j})}$, choosing a monomial $m_0 \in \mathrm{supp}(v)$ maximizing first the factor count $L$ and second the descending vector of leading exponents, and evaluating on the dual cycle in $((\mathbb{R}P^\infty)^n)^L$ at $x_{\mathrm{block}} = \sum_{r=1}^L \mathrm{pr}_r^*(x_1 \cdots x_n)$ isolates the coefficient $v(m_0) = 1 \neq 0$, a contradiction.
+\end{enumerate}
