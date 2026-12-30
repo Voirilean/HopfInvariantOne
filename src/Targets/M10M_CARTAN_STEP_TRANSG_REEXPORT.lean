@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimBorelSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Cartan.Step.Transg.Basic
+
+theorem verify_m10m_cartan_step_transg_reexport :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimBorelSplit.EMPathLoopSimpleTransgressive :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Cartan.Step.Transg.Basic.emPathLoopSimpleTransgressive
