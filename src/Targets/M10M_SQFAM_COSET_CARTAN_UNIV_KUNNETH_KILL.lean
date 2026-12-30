@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringU1SqCartanSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanUniv.KunnethKill.Basic
+
+theorem verify_m10m_sqfam_coset_cartan_univ_kunneth_kill :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringU1SqCartanSplit.CartanProdKunnethKill :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanUniv.KunnethKill.Basic.cartanProdKunnethKill
