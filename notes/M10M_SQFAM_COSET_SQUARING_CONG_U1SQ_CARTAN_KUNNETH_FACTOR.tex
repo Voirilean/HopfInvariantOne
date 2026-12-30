@@ -1,0 +1,24 @@
+\section*{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH\_FACTOR}
+
+We prove \texttt{ProdFiberKerFactor} in
+\texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.U1Sq.Cartan.Kunneth.Factor.Basic}:
+
+\begin{enumerate}
+  \item \textbf{Fiber-kernel K\"unneth factorization on $E_1 \times E_2$:}
+  Using \texttt{loopEMProdFiniteCohom} and \texttt{hofibSimpFiniteCohom}, the two-stage Postnikov space
+  $E_1 = \mathrm{hofib}(k_1)$ has finite mod-$2$ singular cohomology in every degree $p \le n$.
+  Choosing a complement $W_p$ of $\ker(i_1^*)$ in $H^p(E_1;\mathbb{Z}_2)$ with finite basis $\{v_{p,j}\}$,
+  \texttt{kunnethSpanOfFiniteCohom} decomposes any $z \in H^n(E_1 \times E_2;\mathbb{Z}_2)$ as
+  $z = k_z + \sum_{p,j} v_{p,j} \times b_{p,j}$ with $k_z$ in the span of $\ker(i_1^*) \times H^*(E_2)$.
+  Since $(i_1 \times \mathrm{id})^*$ kills $k_z$ and sends $\{v_{p,j}\}$ to a linearly independent family
+  in $H^p(F_1;\mathbb{Z}_2)$, pairing $(i_1 \times \mathrm{id})^*(z) = 0$ against Eilenberg--Zilber
+  shuffle cycles formed from dual cycles in $F_1$ and test cycles in $E_2$ forces every $b_{p,j} = 0$,
+  so $z = k_z$.
+
+  \item \textbf{K\"unneth decomposition and uniqueness on $S^m \times Y$ ($m \ge 1$):}
+  By \texttt{sphere\_cohomology}, $H^p(S^m;\mathbb{Z}_2)$ is $1$-dimensional in degrees $0$ and $m$
+  (spanned by $1$ and $g \ne 0$) and trivial otherwise, hence finite in all degrees.
+  \texttt{kunnethSpanOfFiniteCohom} yields the decomposition $z = 1 \times y_0 + g \times y_1$ for $m \le n$,
+  and pairing $1 \times y_0 + g \times y_1 = 0$ against an Eilenberg--Zilber shuffle of cycles dual to
+  $g$ and $y_1$ kills $1 \times y_0$ (as $0 \ne m$) and forces $y_1 = 0$.
+\end{enumerate}
