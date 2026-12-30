@@ -1,0 +1,21 @@
+\section*{Card \texttt{M10M\_STEP23\_EM16\_KUDO\_REL\_SQ}: Relative Steenrod Squares and Commutation with the Pair Connecting Homomorphism}
+
+\subsection*{Proof Summary}
+Given any \texttt{SteenrodSquareOperations} $S$ satisfying \texttt{SteenrodSquaresAxioms}, we first apply Steenrod--Epstein uniqueness (\texttt{steenrodSquaresUnique}) to identify $S$ with the explicit cup-$i$ Steenrod squares (\texttt{SqAgreesWithCupI}).
+
+We then define relative Steenrod squares
+\[
+  \mathrm{relSq}^k : H^n(X, A; \mathbb{Z}_2) \to H^{n+k}(X, A; \mathbb{Z}_2)
+\]
+directly at the cochain level by $\alpha \mapsto \alpha \smile_{n-k} \alpha$ for $k \le n$ (and $0$ for $k > n$). Because $\smile_i$ is natural under continuous maps, $\varphi \smile_i \psi$ lies in $C^{p+q-i}(X, A; \mathbb{Z}_2)$ whenever either $\varphi$ or $\psi$ vanishes on $A$. Using Steenrod's coboundary formula over $\mathbb{Z}_2$, we verify in \texttt{CupIRel.lean}:
+\begin{itemize}
+  \item $\delta(\beta \smile_j \beta) = \delta\beta \smile_j \beta + \beta \smile_j \delta\beta$ for $j \le 2m$;
+  \item $\delta\varphi \smile_0 \delta\varphi = \delta(\varphi \smile_0 \delta\varphi)$ and $\delta\varphi \smile_{j+1} \delta\varphi = \delta(\varphi \smile_{j+1} \delta\varphi) + \delta(\varphi \smile_j \varphi)$ for $j \le m$;
+  \item $(\alpha_1 + \alpha_2) \smile_i (\alpha_1 + \alpha_2) - \alpha_1 \smile_i \alpha_1 - \alpha_2 \smile_i \alpha_2 = \delta(\alpha_1 \smile_{i+1} \alpha_2)$ for $n$-cocycles $\alpha_1, \alpha_2$ with $i + 1 \le 2n$.
+\end{itemize}
+These identities simultaneously establish:
+\begin{enumerate}
+  \item Well-definedness of $\mathrm{relSq}^k$ on relative cohomology classes;
+  \item Naturality under any map of pairs $f : (X, A) \to (Y, B)$ directly from cochain-level naturality of $\smile_i$;
+  \item Commutation with the pair connecting homomorphism $\delta : H^q(A; \mathbb{Z}_2) \to H^{q+1}(X, A; \mathbb{Z}_2)$: for a cocycle $\psi \in Z^q(A; \mathbb{Z}_2)$ with extension $\varphi$ to $X$, $\delta\varphi$ vanishes on $A$, so $\varphi \smile_{i+1} \delta\varphi \in C^{q+k}(X, A; \mathbb{Z}_2)$ witnesses $[\delta\varphi \smile_{i+1} \delta\varphi] = [\delta(\varphi \smile_i \varphi)] = \delta([\psi \smile_i \psi])$ for $k \le q$ (and $[\delta\varphi \smile_0 \delta\varphi] = [\delta(\varphi \smile_0 \delta\varphi)] = 0$ for $k = q + 1$).
+\end{enumerate}
