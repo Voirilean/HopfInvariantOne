@@ -1,0 +1,33 @@
+\section*{Mathematical Note for \texttt{M10M\_STEP23\_EM16\_BOREL\_ALG}}
+
+\subsection*{Theorem Statement}
+Let $(E_r, d_r)_{r \ge 2}$ be a first-quadrant multiplicative mod $2$ cohomology spectral sequence (\texttt{ContractibleSerreSS B F}) with $E_2^{p,q} \cong H^p(B;\mathbb{Z}_2) \otimes H^q(F;\mathbb{Z}_2)$ as bigraded algebras and vanishing abutment $E_{\max(p,q)+2}^{p,q} = 0$ for $(p,q) \neq (0,0)$. Assume $H^0(B;\mathbb{Z}_2) \cong \mathbb{Z}_2$ (\texttt{HasTrivialH0 B}), $c(0)=0$, and $H^*(F;\mathbb{Z}_2)$ admits a simple system of transgressive generators $\{g_{d,i}\}_{d \ge 1,\, i < c(d)}$. Then $H^*(B;\mathbb{Z}_2)$ is a polynomial algebra over $\mathbb{Z}_2$ with generator counts
+\[
+  c'(d) = \begin{cases} 0, & d < 2, \\ c(d-1), & d \ge 2. \end{cases}
+\]
+
+\subsection*{Proof Architecture}
+The formalization proves Borel's transgression theorem (Borel 1953, Theorem 13.1) purely algebraically across four modules under \texttt{Borel/Alg/}:
+
+\begin{enumerate}
+  \item \textbf{Algebraic Koszul Model (\texttt{KoszulModel.lean})}:
+  For each page $r \ge 2$ and bidegree $(p,q)$, define the $\mathbb{Z}_2$-vector space $K_r^{p,q}$ spanned by pairs $(m, s)$ of a polynomial exponent vector $m : \mathrm{GenIdx}(c) \to_0 \mathbb{N}$ of weighted degree $\sum m_i (d_i + 1) = p$ and a finite square-free subset $s \subseteq \mathrm{GenIdx}(c)$ of degree $\sum_{i \in s} d_i = q$, all supported on generators with $d_i + 1 \ge r$.
+  The Koszul differential $d_r^K$ moves each $i \in s$ with $d_i + 1 = r$ into $m$. Using the lexicographic linear order on $\mathrm{GenIdx}(c)$, the minimal active index $i_0 = \min \{ i \in \operatorname{supp}(m) \cup s \mid d_i + 1 = r \}$ defines an explicit characteristic-$2$ contracting homotopy $h_r^K$ satisfying
+  \[
+    d_r^K h_r^K + h_r^K d_r^K = \mathrm{id} + \iota_r^K \circ \pi_r^K,
+  \]
+  which yields exact cycle decomposition $u = \iota_r^K(\pi_r^K u) + d_r^K(h_r^K u)$ for every $d_r^K$-cycle $u$ and abutment vanishing $K_{\max(p,q)+2}^{p,q} = 0$ for $(p,q) \neq (0,0)$.
+
+  \item \textbf{Spectral Sequence Helpers and Transgression Data (\texttt{SerreHelpers.lean})}:
+  Establishes Leibniz rules for $d_r$, algebra compatibility of $\mathrm{next}_r$, and homogeneous boundary preimages via the direct-sum decomposition \texttt{ss.decomp}. From $c(0)=0$ and \texttt{IsSimpleSystem g}, deduces \texttt{HasTrivialH0 F} and bijectivity of $\mathrm{edgeBase}_p : H^p(B;\mathbb{Z}_2) \xrightarrow{\sim} E_2^{p,0}$. For each generator $i = (d_i, k)$, pulls $d_{d_i+1}(z_{i, d_i+1}) \in E_{d_i+1}^{d_i+1, 0}$ back along $\mathrm{next}$ to page $2$ to obtain transgression classes $\tau_i \in H^{d_i+1}(B;\mathbb{Z}_2)$ and page representatives $(z_{i,r}, w_{i,r})$ for $2 \le r \le d_i+1$.
+
+  \item \textbf{Comparison Morphism and Zeeman Base-Direction Step (\texttt{Comparison.lean})}:
+  Defines the linear comparison map $\Phi_r^{p,q} : K_r^{p,q} \to E_r^{p,q}$ on basis monomials by
+  \[
+    \Phi_r(m, s) = \Bigl(\prod_{i \in \operatorname{supp}(m)} w_{i,r}^{m_i}\Bigr)\Bigl(\prod_{i \in s} z_{i,r}\Bigr).
+  \]
+  Even though $H^*(F;\mathbb{Z}_2)$ is only a simple system (so $g_i^2$ need not vanish), $\Phi_r$ is a linear morphism of spectral sequences commuting with $d_r$ and $\mathrm{next}_r$ (using $d_r^K$-cycle decomposition and $\mathrm{next}_r \circ d_r = 0$). Assuming $\Phi_2^{a,b}$ is bijective for all $a < p$ and all $b$ (with $p \ge 1$), upward induction on $r \ge 2$ gives injectivity of $\Phi_r^{a,b}$ for $a < p$ and surjectivity for $a + r \le p$ or $a + b + 1 < p$. Downward induction on the diagonal $(p-r, r-1)$ from $s = \max(p-r, r-1)+2$ to $r+1$ yields surjectivity of $\Phi_{r+1}^{p-r, r-1}$, and downward induction on $r$ from $p+2$ to $2$ at $(p,0)$ concludes that $\Phi_2^{p,0}$ is bijective.
+
+  \item \textbf{Assembly (\texttt{Basic.lean})}:
+  Identifies $\Phi_2^{a,b}$ with the composition of the $E_2$-tensor isomorphism and $\mathrm{evalPolyRing}(h, a) \otimes \mathrm{evalSimpleSys}(g, b)$ for the shifted generator family $h$ built from $\tau_i$. Strong induction on $p$ (base case $p=0$ from \texttt{HasTrivialH0 B}, inductive step from \texttt{zeeman\_step}) proves that $\mathrm{evalPolyRing}(h, p)$ is bijective for all $p \in \mathbb{N}$.
+\end{enumerate}
