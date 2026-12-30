@@ -1,0 +1,10 @@
+\section*{Proof of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ\_KUNNETH\_ASYM}}
+
+We prove that for any topological space $X$ and nonzero classes $u \in H^{12}(X; \mathbb{Z}_2)$, $v \in H^8(X; \mathbb{Z}_2)$, the external cross products $u \times v$ and $v \times u$ in $H^{20}(X \times X; \mathbb{Z}_2)$ are distinct.
+
+\begin{enumerate}
+  \item \textbf{Normalized cocycle representatives} (\texttt{Normalize.lean}): Using \texttt{NormRep.rep\_by\_simpMap}, we extract normalized cocycle representatives $z_u \in Z^{12}(X; \mathbb{Z}_2)$ and $z_v \in Z^8(X; \mathbb{Z}_2)$ vanishing on all simplices factored through non-injective morphisms in $\Delta$.
+  \item \textbf{Mod-2 cycle witnesses} (\texttt{Normalize.lean}): Over the field $\mathbb{Z}_2$, since $u \neq 0$ and $v \neq 0$, linear extension on the complement of $\operatorname{im}(\partial)$ produces singular cycles $\alpha \in Z_{12}(X; \mathbb{Z}_2)$ and $\beta \in Z_8(X; \mathbb{Z}_2)$ with $\langle z_u, \alpha \rangle = 1$ and $\langle z_v, \beta \rangle = 1$.
+  \item \textbf{Eilenberg--Zilber shuffle product} (\texttt{Shuffle.lean}): Using 2-way shuffles \texttt{IsShuffle2}, we construct the bilinear shuffle map $\mathrm{EZ}_{p,q} : C_p(X; \mathbb{Z}_2) \times C_q(Y; \mathbb{Z}_2) \to C_{p+q}(X \times Y; \mathbb{Z}_2)$ and verify $\partial(\mathrm{EZ}(\alpha, \beta)) = 0$ by partitioning face pairs into canceling adjacent swaps and boundary faces of $\alpha$ and $\beta$.
+  \item \textbf{Asymmetric evaluation} (\texttt{Basic.lean}): Pairing $\gamma = \mathrm{EZ}_{12,8}(\alpha, \beta)$ with the cocycle representing $u \times v$ kills every non-canonical shuffle by normalization of $z_u$ and leaves $\langle z_u, \alpha \rangle \langle z_v, \beta \rangle = 1$. Pairing $\gamma$ with the cocycle representing $v \times u$ yields $0$ on every $(12, 8)$-shuffle by pigeonhole ($13 > 9$) and normalization of $z_u$. Since $\gamma$ is a cycle, $u \times v \neq v \times u$.
+\end{enumerate}
