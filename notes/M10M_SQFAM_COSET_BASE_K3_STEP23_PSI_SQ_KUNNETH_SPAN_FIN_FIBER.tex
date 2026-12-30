@@ -1,0 +1,17 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ\_KUNNETH\_SPAN\_FIN\_FIBER}
+
+\subsection*{Goal}
+Prove \texttt{HofibSimpFiniteCohom}: for every simplicial set $S$ with finite $S_k$ for all $k \in \mathbb{N}$, every path-connected topological space $K$, every continuous map $k\mathrm{Map} : |S| \to K$, and every basepoint $b_0 \in K$, if $H^q(\Omega(K, b_0); \mathbb{Z}_2)$ is finite for all $q \le N$, then $H^q(\mathrm{hofib}(k\mathrm{Map}, b_0); \mathbb{Z}_2)$ is finite for all $q \le N$.
+
+\subsection*{Proof Architecture}
+Let $E = \mathrm{hofib}(k\mathrm{Map}, b_0)$ with projection $p : E \to |S|$, and let $E_k = p^{-1}(|S|_{<k})$ be the preimage of the $k$-th skeletal filtration stage.
+\begin{enumerate}
+  \item \textbf{Product relative cohomology (\texttt{SimplexProd.lean}):} Crossing the horn-excision induction on $(\Delta^k, \partial\Delta^k)$ with an arbitrary space $F$ shows $H^m(\Delta^k \times F, \partial\Delta^k \times F; \mathbb{Z}_2) = 0$ for $m < k$ and $H^m(\Delta^k \times F, \partial\Delta^k \times F; \mathbb{Z}_2) \cong H^{m-k}(F; \mathbb{Z}_2)$ for $k \le m$.
+  \item \textbf{Cellwise radial trivialization (\texttt{CellTriv.lean}):} Choosing a base path from $b_0$ to $f(e_0)$ (via path-connectedness of $K$) and concatenating with radial simplex paths gives a fiberwise homotopy equivalence of pairs $(\mathrm{hofib}(f, b_0), p_f^{-1}(V)) \simeq (\Delta^k \times \Omega(K, b_0), V \times \Omega(K, b_0))$.
+  \item \textbf{Skeletal relative excision (\texttt{RelFiberExc.lean}):} Lifting the skeletal collar deformation retraction and excision homeomorphism of \texttt{SkelExc} to $E_{k+1}$ gives
+  \[
+    H^m(E_{k+1}, E_k; \mathbb{Z}_2) \cong \prod_{x \in \mathrm{NonDeg}(S, k)} H^m(\Delta^k \times \Omega(K, b_0), \partial\Delta^k \times \Omega(K, b_0); \mathbb{Z}_2).
+  \]
+  Hence $H^m(E_{k+1}, E_k; \mathbb{Z}_2) = 0$ for $m < k$ and is finite for all $m \le N$.
+  \item \textbf{Induction and skeletal stabilization (\texttt{Basic.lean}):} Induction on $k$ using exactness of $H^m(E_{k+1}, E_k) \to H^m(E_{k+1}) \to H^m(E_k)$ shows $H^m(E_k; \mathbb{Z}_2)$ is finite for all $k$ and $m \le N$. Finally, compact support of singular simplices in $|S|$ together with $H^m(E_{k+1}, E_k; \mathbb{Z}_2) = 0$ for $m < k$ shows $H^q(E; \mathbb{Z}_2) \xrightarrow{\sim} H^q(E_{q+2}; \mathbb{Z}_2)$, yielding finiteness of $H^q(E; \mathbb{Z}_2)$ for all $q \le N$.
+\end{enumerate}
