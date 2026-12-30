@@ -1,0 +1,8 @@
+\section*{M10M\_BROWDER\_X4\_NONPRIM\_P2: Projective Plane $P_2(\Omega Y)$ Non-Primitivity Reduction}
+
+We decompose \texttt{LoopSqZeroExistsNonPrim} into two flat, independent obligations using the projective plane $P_2(\Omega Y) = C(\Omega Y * \Omega Y) \cup_{H_{\mathrm{swap}}} \Sigma(\Omega Y)$ and its explicit continuous evaluation extension $\mathrm{loopP2Eval} : P_2(\Omega Y) \to Y$:
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_X4\_NONPRIM\_P2\_INJ} (\texttt{LoopP2TriadInjective}): open radial collar neighborhoods $U_1, U_2 \subseteq P_2(\Omega Y)$ of the lower and upper hemispheres of $\Sigma(\Omega Y)$ have trivial $H^3$, and if every $w \in H^4(\Omega Y; \mathbb{Z}_2)$ is primitive then $H^6(P_2(\Omega Y), U_1 \cup U_2) \to H^6(P_2(\Omega Y))$ is injective.
+  \item \texttt{M10M\_BROWDER\_X4\_NONPRIM\_P2\_CUP} (\texttt{LoopP2RelCupNonzero}): if $z_P \in H^3(P_2(\Omega Y); \mathbb{Z}_2)$ lifts to $\alpha_i \in H^3(P_2(\Omega Y), U_i)$ and $\sigma^{-1}(\mathrm{inr}^*(z_P)) \neq 0$ in $H^2(\Omega Y; \mathbb{Z}_2)$, then the relative cup product $\alpha_1 \smile \alpha_2 \in H^6(C^*(P_2(\Omega Y), U_1) \cap C^*(P_2(\Omega Y), U_2))$ is nonzero.
+\end{enumerate}
+Combining both obligations with the open-triad small-chains isomorphism \texttt{openTriadSmall} and $z_P^2 = \mathrm{loopP2Eval}^*(z^2) = 0$ yields a contradiction if all degree-$4$ classes on $\Omega Y$ were primitive.
