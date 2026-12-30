@@ -370,6 +370,7 @@ import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSquaring
 import HopfInvariantOne.Specs.SecOpsCalcV3FamTransferAux
 import HopfInvariantOne.Specs.SecOpsCalcV3Std
 import HopfInvariantOne.Specs.SecOpsCanonicalModel
+import HopfInvariantOne.Specs.SecOpsCosetModelSplit
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
 import HopfInvariantOne.Specs.SecondaryOpsV2
