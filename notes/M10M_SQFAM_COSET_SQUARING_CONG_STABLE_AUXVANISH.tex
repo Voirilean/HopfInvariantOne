@@ -1,0 +1,21 @@
+\section{Card \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH}}
+
+\subsection{Goal}
+Prove \texttt{CosetSquaringStableAuxVanish}: for $k \ge 3$ and any allowed auxiliary cycle degree $N$ in Adams Theorem 3.7.2, every pulled-back auxiliary secondary-operation term $b \cdot \psi$ vanishes in $H^{3 \cdot 2^{k+1}}(\mathbb{C}P^\infty; \mathbb{Z}_2)$.
+
+\subsection{Decomposition and Reduction}
+\begin{enumerate}
+  \item \textbf{Even $N$ and $N = 2^{k+1} + 1$} (\texttt{CPAlg.lean}):
+  When $N$ is even, $\psi \in H^{2^{k+1} + (N - 1)}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ lies in an odd degree and vanishes immediately. When $N = 2^{k+1} + 1$, $\psi \in H^{2 \cdot 2^{k+1}}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ and $b \in \mathcal{A}_{2^{k+1}}$ satisfies $0 < \deg(b) < 2 \cdot 2^{k+1}$, so $b \cdot \psi = 0$ by Lucas's theorem on $\binom{2^{k+1}}{q} \bmod 2$.
+
+  \item \textbf{Remaining odd degrees $N = 2^r + 1$ or $2^{k+1} + 2^r + 1$ ($2 \le r < k$)}:
+  We decompose the task into three flat parallel subcards:
+  \begin{itemize}
+    \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH\_ALG} (\texttt{AuxCycleDecomp}): decompose any homogeneous cycle $w$ of degree $N$ in $C_0''$ as a left $\mathcal{A}$-linear combination of simple cycles (even degrees, $2^{k+1} + 1$, or $2^k + 1$) and lower standard cycles \texttt{auxStdVec} ($2 \le r' < k$).
+    \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH\_STDFIB} (\texttt{AuxStdCycleVanish}): show that the desuspended pullback to $\mathbb{C}P^\infty$ of any universal lift of \texttt{auxStdVec} ($2 \le r' < k$) vanishes.
+    \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH\_EMSPAN} (\texttt{AuxStableEMSpan}): Serre's theorem in the stable range $H^{3\cdot 2^{k+1} + q}(K(\mathbb{Z}_2, 3\cdot 2^{k+1}); \mathbb{Z}_2) = \mathcal{A}_q \cdot \iota_{3\cdot 2^{k+1}}$ for $1 \le q \le 2^{k+2} - 1$.
+  \end{itemize}
+
+  \item \textbf{Assembly} (\texttt{FiberHelpers.lean}, \texttt{Basic.lean}):
+  Lift each component cycle to $E''$ via \texttt{CosetSquaringStableSerreLift}. The difference $D$ restricts to $0$ on $F''$, hence factors as $p''^*(a \cdot \iota_{3\cdot 2^{k+1}})$ by stable Serre exactness and \texttt{AuxStableEMSpan}. Pulling back along $g$ and desuspending $2^{k+2}$ times yields $\psi = \sum_j a_j \cdot \eta_j + a \cdot y^{2^k}$ (the standard-cycle terms vanish by \texttt{AuxStdCycleVanish}). Pure $\mathbb{C}P^\infty$ Steenrod vanishing (\texttt{CPAlg.lean}) annihilates $a \cdot y^{2^k}$ and every $b \cdot (a_j \cdot \eta_j)$ (using Lucas's theorem for $2^k$, $2^{k+1}$, and $3 \cdot 2^{k-1}$).
+\end{enumerate}
