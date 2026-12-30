@@ -1,0 +1,11 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Proof of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EM\_NULLHOM}}
+Given $f : |S| \to K(\mathbb{Z}/2, m)$ ($m \ge 1$) with $f^*(\iota_m) = 0$:
+\begin{enumerate}
+\item By skeletal compression (\texttt{skelCompressAndExtendEM}), $f$ is homotopic to a map $f'$ sending the $(m-1)$-skeleton of $|S|$ to the basepoint $b_0$.
+\item By homotopy invariance of singular cohomology, $(f')^*(\iota_m) = f^*(\iota_m) = 0$.
+\item By \texttt{emNullOfSkelTriv}, $f'$ is nullhomotopic to the constant map at $b_0$, hence so is $f$.
+\end{enumerate}
+\end{document}
