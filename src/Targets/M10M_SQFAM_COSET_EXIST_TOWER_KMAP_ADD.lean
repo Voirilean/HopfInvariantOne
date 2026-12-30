@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerKMapSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerKMap.Add.Basic
+
+theorem verify_m10m_sqfam_coset_exist_tower_kmap_add :
+    HopfInvariantOne.Specs.SecOpsCosetExistTowerKMapSplit.KMapBaseAddExists :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerKMap.Add.Basic.kMapBaseAddExists

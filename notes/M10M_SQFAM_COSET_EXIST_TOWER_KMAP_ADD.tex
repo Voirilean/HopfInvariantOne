@@ -1,0 +1,13 @@
+\section*{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_KMAP\_ADD: Base-level H-space addition on $\mathrm{HomotopyFiber}(k)$ ($k \ge 3$)}
+
+Given a standard cycle $d$ for $k \ge 3$, an integer $m \ge 1$, and a classifying map
+\[
+  k : K(\mathbb{Z}_2, m) \longrightarrow \prod_{r=0}^{d.J} K(\mathbb{Z}_2, m + 2^r)
+\]
+whose $r$-th component $k_r$ pulls back $\iota_{m+2^r}$ to $\operatorname{Sq}^{2^r}(\iota_m)$, we construct for any space $Y$ and any two lifts $g_1, g_2 : Y \to \mathrm{HomotopyFiber}(k, k(b_m))$ a sum lift $g_3 : Y \to \mathrm{HomotopyFiber}(k, k(b_m))$ such that
+\[
+  (p \circ g_3)^*(\iota_m) = (p \circ g_1)^*(\iota_m) + (p \circ g_2)^*(\iota_m).
+\]
+
+\paragraph{Proof.}
+Using the general Eilenberg--MacLane H-space addition $\mu_q : K(\mathbb{Z}_2, q) \times K(\mathbb{Z}_2, q) \to K(\mathbb{Z}_2, q)$ (\texttt{emSpaceHAddExists}) and homotopy uniqueness of maps $K(\mathbb{Z}_2, m) \times K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, q)$ with equal pullback of $\iota_q$ (\texttt{emProdMapHomotopicOfCohom}), naturality and additivity of $\operatorname{Sq}^{2^r}$ give a homotopy $H_r : \mu_{m+2^r} \circ (k_r \times k_r) \simeq k_r \circ \mu_m$ for each $r \le d.J$. Choosing a basepoint path $\rho_r$ from $k_r(b_m)$ to $\mu_{m+2^r}(k_r(b_m), k_r(b_m))$ via path-connectedness of $K(\mathbb{Z}_2, m+2^r)$ and concatenating $\rho_r$, the pointwise sum of the fiber paths of $g_1, g_2$, and $H_r(\cdot, (p \circ g_1, p \circ g_2))$ defines the path component of $g_3$ over $\mu_m \circ (p \circ g_1, p \circ g_2)$.
