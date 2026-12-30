@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetCartanSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanUniv.Basic
+
+theorem verify_m10m_sqfam_coset_cartan_univ :
+    HopfInvariantOne.Specs.SecOpsCosetCartanSplit.UniversalProductCartanModIndet :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanUniv.Basic.universalProductCartanModIndet

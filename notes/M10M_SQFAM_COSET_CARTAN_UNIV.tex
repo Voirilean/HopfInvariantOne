@@ -1,0 +1,16 @@
+\section*{M10M\_SQFAM\_COSET\_CARTAN\_UNIV}
+
+This card proves Adams (1960), Theorem 3.9.4 (\texttt{UniversalProductCartanModIndet}) by
+decomposing it into two flat proof obligations matching the shared contracts in
+\texttt{SecOpsCosetSquaringU1SqCartanSplit}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN\_UNIV\_FIBER\_LIFT} (\texttt{CartanProdFiberLift}),
+        re-exporting \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_LIFT};
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN\_UNIV\_KUNNETH\_KILL} (\texttt{CartanProdKunnethKill}),
+        re-exporting \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH}.
+\end{enumerate}
+
+The reduction applies \texttt{CartanProdFiberLift} symmetrically on $E_1 \times E_2$ and
+$E_2 \times E_1$ (pulled back along the coordinate swap), uses naturality of the coset
+operation and graded-commutativity of the $\mathbb{Z}_2$-cup product, and concludes via
+\texttt{CartanProdKunnethKill}.
