@@ -1,0 +1,27 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_STABLE\_PHI: Reduction Proof}
+
+We decompose \texttt{StablePhiPsiExists} (existence of stable-range $m \ge 6$ universal classes
+$\varphi_m \in H^{m+4}(E_m; \mathbb{Z}_2)$ for Adams's degree-$4$ secondary operation $\Psi$
+associated with $\operatorname{Sq}^4 \operatorname{Sq}^1 + \operatorname{Sq}^2 \operatorname{Sq}^3 + \operatorname{Sq}^1 \operatorname{Sq}^4 = 0$)
+into two independent flat sub-obligations:
+\begin{enumerate}
+  \item \texttt{StableSerreLiftPsi} (\texttt{...\_LIFT}): for each $m \ge 6$, existence of a class
+        $\varphi_m \in H^{m+4}(E_m; \mathbb{Z}_2)$ restricting on the fiber $F_m$ to
+        $\sum_{i \in \mathrm{Fin}\,3} \operatorname{Sq}^{\mathrm{psiCoefDeg}(i)}(\iota_i^F)$.
+  \item \texttt{StableEMDeg4SpanPsi} (\texttt{...\_EMDEG4}): for each $m \ge 6$, every class
+        $w \in H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$ lies in $\mathrm{indeterminacyPsi}(S, m)$.
+\end{enumerate}
+
+\subsection*{Reduction}
+Choose $\varphi_m$ for each $m \ge 6$ by \texttt{StableSerreLiftPsi}. To verify
+\texttt{hsusp\_compat}, let
+$x = (\mathrm{suspE}_m)^*(\varphi_{m+1}) - \sigma(\varphi_m) \in H^{m+5}(\Sigma E_m; \mathbb{Z}_2)$.
+By \texttt{hsusp\_comm}, \texttt{hsuspF\_loop}, naturality of $\operatorname{Sq}^k$ and $\sigma$,
+and commutativity of $\sigma$ with $\operatorname{Sq}^k$, the pullback $(\Sigma i_m)^*(x)$ vanishes.
+Desuspending gives $y = \sigma^{-1}(x) \in H^{m+4}(E_m; \mathbb{Z}_2)$ with $i_m^*(y) = 0$.
+Applying the mainline stable-range Serre relative surjectivity theorem
+\texttt{homotopyFiberProj\_relCohomologyMap\_surjective} (with $n = m - 1 \ge 5$,
+$q = m + 4 \le 2(m - 1)$) yields $w \in H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$ with
+$p_m^*(w) = y$. By \texttt{StableEMDeg4SpanPsi}, $w \in \mathrm{indeterminacyPsi}(S, m)$;
+pullback along $p_m$ and suspension $\sigma$ preserve $\mathrm{indeterminacyPsi}$, so
+$x = \sigma(p_m^*(w)) \in \mathrm{indeterminacyPsi}(S, m + 1)$.
