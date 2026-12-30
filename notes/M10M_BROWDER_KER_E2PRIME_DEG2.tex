@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Degree-2 cohomology of $\Omega E'_2$ and vanishing of $(\Omega i'_2)^*(u'_2)$}
+\date{}
+\begin{document}
+\maketitle
+\paragraph{Card.}
+\texttt{M10M\_BROWDER\_KER\_E2PRIME\_DEG2}, proving
+\texttt{PsiLoopE2PrimeDeg2} for $\Omega E'_2 = \Omega \operatorname{hofib}(k_0 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4))$.
+\paragraph{Proof.}
+\begin{enumerate}
+  \item For $(\Omega i'_2)^*(u'_2) = 0$: by suspension naturality and
+        $\mathrm{ev}_{E'_2} \circ \Sigma(\Omega i'_2) = i'_2 \circ \mathrm{ev}_{F'_2}$,
+        the composition $p'_2 \circ \mathrm{ev}_{E'_2} \circ \Sigma(\Omega i'_2)$ equals the
+        constant map at the basepoint of $K(\mathbb{Z}_2, 3)$, whose pullback on $\iota_3$ vanishes.
+  \item For $H^2(\Omega E'_2; \mathbb{Z}_2) = \mathbb{Z}_2 \cdot u'_2$:
+        since $E'_2$ is $2$-connected, $\mathrm{evalSuspLoop} : H^3(E'_2) \xrightarrow{\sim} H^2(\Omega E'_2)$
+        is bijective. In the pair long exact sequence for $(E'_2, (p'_2)^{-1}\{x_0\})$, the
+        connecting homomorphism sends the generator of $H^3(\Omega K(\mathbb{Z}_2, 4)) \cong \mathbb{Z}_2$
+        to the pullback of $k_0^*(\iota_4) = \operatorname{Sq}^1(\iota_3) \neq 0$, which is nonzero by
+        stable Serre relative injectivity in degree $4$. Hence every class in $H^3(E'_2)$ lifts to
+        $H^3(E'_2, (p'_2)^{-1}\{x_0\}) \cong H^3(K(\mathbb{Z}_2, 3)) = \mathbb{Z}_2 \cdot \iota_3$.
+\end{enumerate}
+\end{document}
