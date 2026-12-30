@@ -1,0 +1,9 @@
+\section{Reduction for \texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN\_E2PRIME}}
+
+We reduce \texttt{PsiLoopE2PrimeH4Span} ($H^4(\Omega E'_2; \mathbb{Z}_2) = \mathbb{Z}_2\{(u'_2)^2\}$) to two flat, independent obligations:
+\begin{enumerate}
+  \item \texttt{PsiE2PrimeH5Span} (\texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN\_E2PRIME\_H5}): $H^5(E'_2; \mathbb{Z}_2) = \mathbb{Z}_2\{\mathrm{Sq}^2 u_3\}$, where $u_3 = (p'_2)^*(\iota_3)$.
+  \item \texttt{PsiE2PrimeEvalLoopSurj4} (\texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN\_E2PRIME\_LOOP}): the loop-suspension map $\sigma^{-1} \circ \mathrm{ev}^* : H^5(E'_2; \mathbb{Z}_2) \to H^4(\Omega E'_2; \mathbb{Z}_2)$ is surjective.
+\end{enumerate}
+
+Given any $c \in H^4(\Omega E'_2; \mathbb{Z}_2)$, surjectivity yields $x \in H^5(E'_2; \mathbb{Z}_2)$ with $\sigma^{-1}(\mathrm{ev}^*(x)) = c$, and \texttt{PsiE2PrimeH5Span} gives $x = a \cdot \mathrm{Sq}^2 u_3$. By naturality of $\mathrm{Sq}^2$, stability under suspension ($\sigma \circ \mathrm{Sq}^2 = \mathrm{Sq}^2 \circ \sigma$), and the top-degree axiom $\mathrm{Sq}^2(u'_2) = (u'_2)^2$, we obtain $c = a \cdot (u'_2)^2$.
