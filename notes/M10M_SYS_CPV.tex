@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10M\_SYS\_CPV}: from the per-cycle Theorem 4.5.1 evaluations on standard cycles to the \texttt{CPValue} contract}
+\author{Voirilean card \texttt{M10M\_SYS\_CPV}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10M\_SYS\_CPV.lean} asks for
+\texttt{HopfInvariantOne.Specs.SecOpsCalcV3Std.CPValueFromEvalStatement}:
+for every Milnor pairing $P$ satisfying \texttt{MilnorPairingProps}, every family $S$ of
+Steenrod square operations satisfying \texttt{SteenrodSquaresAxioms}, every graded left
+action $\alpha$ satisfying \texttt{SteenrodActionProps}, every suspension structure
+$\sigma$ satisfying \texttt{SuspensionPropsV3}, and \emph{every} system
+$sys : \texttt{SecondarySystem } S\,\alpha\,\sigma$ of stable secondary cohomology
+operations satisfying \texttt{FamilyEvalStd} $S\,\alpha\,\sigma\,sys$, the contract
+\texttt{CPValue} $P\,S\,\alpha\,sys$ of \texttt{Specs.Chapter4V2SecOpsAux} holds
+(Adams 1960, \S4.5, Theorem 4.5.1).
+
+This is the interface-repair companion of the completed card \texttt{M10M\_SYS\_CP}
+(which handled the assembled system \texttt{assembleSystem} of a \texttt{PhiFamily});
+the predicate \texttt{FamilyEvalStd} quantifies the particular operations only over the
+\emph{standard} cycles $z$ of internal degree $2^k+1$ cut off at $J = k$ with top
+coefficient $z\,k = Sq^1$, thereby excluding the zero cycle (see
+\texttt{docs/shared/notes/m10m-sys-phi-zero-cycle-gap-v2.md}).
+
+\paragraph{Definitions involved.}
+\begin{itemize}
+  \item \texttt{FamilyEvalStd} $S\,\alpha\,\sigma\,sys$: the two Theorem 4.5.1 evaluations
+        \texttt{cp\_value} ($\Phi_{0,k}(y^{2^k}) = y^{2^k+2^{k-1}}$ for $k \ge 3$) and
+        \texttt{cp\_vanish} ($\Phi_{0,k}(y^{2^{k'}}) = 0$ for $k < k'$, $k' \ge 3$,
+        $k \ne 1$), both stated for an arbitrary minimal cycle $z$ of internal degree
+        $N = 2^k+1$, cut off at $J = k$, with $z\,k = Sq^1$;
+  \item \texttt{PairIdx} $k$: pairs $p = (i,j)$ with $0 \le i \le j \le k$ and
+        $j \ne i+1$; $\mathrm{pairDeg}\ p = 2^i + 2^j$;
+  \item \texttt{SyzygyData} $S\,\alpha\,k$ with \texttt{StandardCycles}
+        ($d.Z_p\, j = Sq^{2^i}$ for $p = (i,j)$) and \texttt{RelOf};
+  \item \texttt{CPValue} $P\,S\,\alpha\,sys$: for every $k \ge 3$, every such syzygy
+        $d$, every model of $\mathbb{CP}^\infty$ and every $p = (i,j) : \texttt{PairIdx } k$,
+        \[
+          \bigl(\texttt{sys.op }(d.Z_p)\,(\mathrm{pairDeg}\ p)\,(d.hN_p)\,j\,
+            (d.h\mathrm{cut}_p)\,(d.hz_p)\,(h\mathrm{rel}_p)\bigr).\mathrm{val}\,
+            (2\cdot 2^k)\,(y^{2^k})
+          =
+          \begin{cases}
+            y^{2^k + 2^{k-1}} & \text{if } i = 0 \text{ and } j = k,\\
+            0 & \text{otherwise},
+          \end{cases}
+        \]
+        with the cohomological degree casts of \texttt{cohomologyCast}.
+\end{itemize}
+
+\section*{Paper reference}
+
+J.~F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ \textbf{72} (1960), 20--104:
+\begin{itemize}
+  \item \S3.6 (Axioms 1--5 for stable secondary operations);
+  \item \S4.2 (the particular operations $\Phi_{i,j}$, their internal degrees
+        $2^i + 2^j$ and the cut-off $J = j$; the normalization $Z_{i,j}\,j = Sq^{2^i}$);
+  \item \S4.5, Theorem 4.5.1 and p.~97 (the values of the secondary operations on
+        $\mathbb{CP}^\infty$: only $\Phi_{0,k}$ is non-zero on $y^{2^k}$, with value
+        $y^{2^k+2^{k-1}}$).
+\end{itemize}
+
+\section*{Declarations}
+
+All declarations live in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SecOpsCalcV3CPVal/Basic.lean}
+(namespace \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CPVal}):
+\begin{itemize}
+  \item \texttt{eq\_zero\_of\_odd} (private): a class of odd cohomological degree
+        $2m+1$ on a space with $H^{2m+1}(-;\mathbb{Z}_2) = 0$ is zero;
+  \item \texttt{cpValueFromEvalStatement} : \texttt{CPValueFromEvalStatement}, the
+        target of the card.
+\end{itemize}
+
+\section*{Proof outline}
+
+Fix $P, S, \alpha, \sigma, sys$ as in the statement, with
+\texttt{FamilyEvalStd} $S\,\alpha\,\sigma\,sys$.  Given $k \ge 3$, a syzygy
+$d : \texttt{SyzygyData } S\,\alpha\,k$ with standard cycles and Milnor normalization,
+a model $\mathbb{CP}^\infty$ satisfying \texttt{ComplexProjectiveSpaceAxioms}, and a pair
+$p = (i,j) : \texttt{PairIdx } k$ (so $i \le j \le k$ and $j \ne i+1$), put
+$N = \mathrm{pairDeg}\ p = 2^i + 2^j$ and $J = j$; the value under consideration is the
+operation $\texttt{sys.op }(d.Z_p)\,N\,(d.hN_p)\,J\,(\dots)$ applied to
+$y^{2^k} \in H^{2\cdot 2^k}(\mathbb{CP}^\infty;\mathbb{Z}_2)$, which a priori lies in
+$H^{2\cdot 2^k + (N-1)}(\mathbb{CP}^\infty;\mathbb{Z}_2)$.  The decidable condition of the
+right hand side is $i = 0 \wedge j = k$; we split on it.
+
+\begin{enumerate}
+  \item \emph{$i = 0$ and $j = k$.}  Then $N = 2^0 + 2^k = 2^k + 1$, $J = k$, and the
+        \texttt{StandardCycles} normalization gives
+        $d.Z_p\,k = Sq^{2^0} = Sq^1$.  Hence the cycle $z = d.Z_p$ is exactly one of the
+        cycles quantified by \texttt{cp\_value}, which yields
+        $\Phi_{0,k}(y^{2^k}) = y^{2^k + 2^{k-1}}$; the two
+        \texttt{cohomologyCast} proof terms describe the same degree equation and are
+        identified by proof irrelevance.
+  \item \emph{$i = 0$ and $j \ne k$}, i.e.\ $j < k$.  Again
+        $N = 2^j + 1$, $J = j$ and $d.Z_p\,j = Sq^1$.  Since $j \ne i + 1 = 1$, the
+        hypothesis $k \ne 1$ of \texttt{cp\_vanish} is available, and
+        \texttt{cp\_vanish} applied with $k := j$, $k' := k$ (using $3 \le k$ and
+        $j < k$) gives $\Phi_{0,j}(y^{2^k}) = 0$, the zero branch.
+        Note that \texttt{cp\_vanish} carries no hypothesis $3 \le j$, so this also
+        covers the pairs $(0,0)$ and $(0,2)$, for which Adams's Theorem 4.5.1 is not
+        usually quoted.
+  \item \emph{$i \ge 1$.}  Then $1 \le i \le j$, so
+        $2^i = 2\cdot 2^{i-1}$ and $2^j = 2\cdot 2^{j-1}$ are even, hence
+        $N = \mathrm{pairDeg}\ p = 2c$ with $c = 2^{i-1} + 2^{j-1} \ge 1$.  Therefore
+        \[
+          2\cdot 2^k + (N - 1) = 2\cdot 2^k + 2c - 1 = 2\,(2^k + c - 1) + 1
+        \]
+        is odd, and the axiom \texttt{odd\_subsingleton} of
+        \texttt{ComplexProjectiveSpaceAxioms} ($H^{2m+1}(\mathbb{CP}^\infty;\mathbb{Z}_2) = 0$)
+        forces the value to be $0$, again the zero branch.
+\end{enumerate}
+
+The three cases are exhaustive and each matches the corresponding branch of the
+\texttt{CPValue} contract, which completes the proof.  No property of the Milnor
+normalization \texttt{MilnorNormalized} is used: it only enters the \S4.6 non-vanishing
+statement \texttt{NonVanishingStatement}.
+
+The proof was checked by the Voirilean build (target
+\texttt{Targets.M10M\_SYS\_CPV} built successfully) and by the kernel axiom audit
+(no non-standard axioms).
+
+\end{document}

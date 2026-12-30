@@ -174,6 +174,7 @@ import HopfInvariantOne.Impl.SecondaryOps.Existence.Basic
 import HopfInvariantOne.Impl.SecondaryOps.FinalDeduction.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Particular.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CP.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CPVal.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionData.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.Basic
