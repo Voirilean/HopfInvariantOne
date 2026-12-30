@@ -1,0 +1,20 @@
+\section{Nonvanishing of $\mathrm{Sq}^3\mathrm{Sq}^1$ in Degree $4$}
+
+We prove that for any family of Steenrod square operations $S$ satisfying the standard axioms (`SteenrodSquaresAxioms`), there exist a topological space $X$ and a class $x \in H^4(X; \mathbb{Z}_2)$ such that $\mathrm{Sq}^3(\mathrm{Sq}^1 x) \neq 0$.
+
+\subsection{Choice of Space and Cartan Computation}
+Take $X = \mathbb{R}P^\infty \times \mathbb{R}P^\infty$ using `rpInfRing`, with $u \in H^1(\mathbb{R}P^\infty; \mathbb{Z}_2)$ the generator satisfying $u^t \neq 0$ for all $t \ge 0$. Set $a = \mathrm{fst}^* u$, $b = \mathrm{snd}^* u \in H^1(X; \mathbb{Z}_2)$, and $x = a \smile b^3 \in H^4(X; \mathbb{Z}_2)$. Using the Cartan formula and $\mathrm{Sq}^k(w^t) = \binom{t}{k} w^{t+k}$ for any degree-$1$ class $w$, we obtain:
+\[
+  \mathrm{Sq}^1(a \smile b^3) = a \smile b^4 + a^2 \smile b^3,
+\]
+and applying $\mathrm{Sq}^3$ gives $\mathrm{Sq}^3(a \smile b^4) = 0$ (since $\binom{4}{3} \equiv \binom{4}{2} \equiv 0 \pmod 2$) and
+\[
+  \mathrm{Sq}^3(\mathrm{Sq}^1 x) = a^2 \smile b^6 + a^4 \smile b^4 \in H^8(X; \mathbb{Z}_2).
+\]
+
+\subsection{Nonvanishing via Normalized Cocycles and Eilenberg--Zilber Shuffles}
+\begin{enumerate}
+  \item (\texttt{Shuffle.lean}, \texttt{ShuffleBoundary.lean}) We construct the mod-$2$ Eilenberg--Zilber shuffle product $\mathrm{ezShuffle}_{p,q} : C_p(X;\mathbb{Z}_2) \otimes C_q(Y;\mathbb{Z}_2) \to C_{p+q}(X \times Y;\mathbb{Z}_2)$ and prove it sends cycles to cycles by partitioning boundary faces into cancelling interior corners (via adjacent-step swaps) and left/right boundary faces.
+  \item On normalized cochains $\varphi \in C^p_{\mathrm{norm}}(X;\mathbb{Z}_2)$ and $\psi \in C^q_{\mathrm{norm}}(Y;\mathbb{Z}_2)$, only the canonical $(p,q)$-shuffle contributes to the Alexander--Whitney cross-product $\mathrm{fst}^*\varphi \smile \mathrm{snd}^*\psi$, yielding $\langle \mathrm{fst}^*\varphi \smile \mathrm{snd}^*\psi, \mathrm{ezShuffle}_{p,q}(c, d) \rangle = \langle \varphi, c \rangle \langle \psi, d \rangle$. Moreover, whenever $q < q_1$ with $p_1 + q_1 = p + q$, every back $q_1$-face of a $(p,q)$-shuffle projects into $\Delta^q$ and is therefore degenerate, so $\langle \mathrm{fst}^*\varphi_1 \smile \mathrm{snd}^*\psi_1, \mathrm{ezShuffle}_{p,q}(c, d) \rangle = 0$.
+  \item (\texttt{CrossNonzero.lean}) Using `normSimpCohomIso` on `singSimpSet`, we represent $u^2, u^4, u^6$ by normalized cocycles and extract a mod-$2$ $4$-cycle $c \in Z_4(\mathbb{R}P^\infty; \mathbb{Z}_2)$ detecting $u^4$. Pairing $a^2 \smile b^6 + a^4 \smile b^4$ with the $8$-cycle $\mathrm{ezShuffle}_{4,4}(c, c)$ evaluates to $0 + 1 \cdot 1 = 1 \neq 0$, proving $\mathrm{Sq}^3(\mathrm{Sq}^1 x) \neq 0$.
+\end{enumerate}
