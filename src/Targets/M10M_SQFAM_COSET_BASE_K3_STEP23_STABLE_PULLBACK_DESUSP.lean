@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StablePullbackSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StablePullback.Desusp.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_DESUSP
+
+theorem target_M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_DESUSP :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StablePullbackSplit.Step23StablePullbackDesusp :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StablePullback.Desusp.Basic.step23StablePullbackDesusp
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_DESUSP
