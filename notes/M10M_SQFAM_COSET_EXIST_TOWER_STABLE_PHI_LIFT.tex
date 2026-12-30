@@ -1,0 +1,22 @@
+\section{Proof of \texttt{StableSerreLift} (\texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_LIFT})}
+
+Let $k \ge 3$, $d$ a standard cycle of internal degree $N = 2^k + 1$ with cutoff $J = k$, $T$ a geometric two-stage Postnikov tower for $d$, and $m \ge N + 1$. Set
+\[
+  K = \prod_{r=0}^{J} K(\mathbb{Z}_2, m + 2^r), \qquad k_m = T.\mathrm{kMap}(m) : K(\mathbb{Z}_2, m) \to K, \qquad y_0 = k_m(b_0).
+\]
+Consider the cohomology class $z \in H^{m + N}(K; \mathbb{Z}_2)$ defined by
+\[
+  z = \sum_{r=0}^{J} (d.z\,r) \cdot (\mathrm{pr}_r)^*(\iota_{m + 2^r}).
+\]
+\begin{enumerate}
+  \item \textbf{Pullback vanishing.} By naturality of the Steenrod action $\alpha$ and the classifying property $(\mathrm{pr}_r \circ k_m)^*(\iota_{m+2^r}) = \mathrm{Sq}^{2^r}(\iota_m)$, we obtain
+  \[
+    k_m^*(z) = \sum_{r=0}^{J} (d.z\,r) \cdot \mathrm{Sq}^{2^r}(\iota_m) = \sum_{r \in \mathrm{supp}(d.z)} \mathrm{relTerm}(r, \iota_m) = 0,
+  \]
+  using the cutoff $d.\mathrm{hcut}$ ($d.z\,r = 0$ for $r > J$) and the relation identity $d.\mathrm{hrel}$.
+  \item \textbf{Evaluation on the loop fiber.} Since $\mathrm{evalSuspLoop} = \sigma^{-1} \circ \mathrm{evalLoop}^*$, naturality of $\alpha$ with respect to $\mathrm{evalLoop}$ and commutativity of $\sigma$ with $\alpha$ (\texttt{susp\_act}) yield
+  \[
+    \mathrm{evalSuspLoop}(z) = \sum_{r=0}^{J} (d.z\,r) \cdot \mathrm{loopClass}(r) \in H^{m + (N - 1)}(\Omega(K, y_0); \mathbb{Z}_2).
+  \]
+  \item \textbf{Fiber lifting.} Applying \texttt{exact\_fiber\_of\_evalSuspLoop} to $k_m$ and $z$ produces $\varphi \in H^{m + (N - 1)}(\mathrm{hofib}(k_m); \mathbb{Z}_2)$ with $i_m^*(\varphi) = \mathrm{evalSuspLoop}(z)$, proving \texttt{StableSerreLift}.
+\end{enumerate}

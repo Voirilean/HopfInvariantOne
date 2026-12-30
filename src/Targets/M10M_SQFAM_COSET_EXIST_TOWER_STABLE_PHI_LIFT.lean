@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.Lift.Basic
+
+theorem verify_m10m_sqfam_coset_exist_tower_stable_phi_lift :
+    HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiSplit.StableSerreLift :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.Lift.Basic.stableSerreLift
