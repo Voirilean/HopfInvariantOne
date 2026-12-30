@@ -1,0 +1,13 @@
+\section*{Reduction of \texttt{AuxStdCycleVanish}}
+The vanishing of lifts of standard auxiliary cycles on $\mathbb{C}P^\infty$
+(\texttt{AuxStdCycleVanish}) is reduced to two flat children:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH\_STDFIB\_COND}:
+    the conditional implication $\texttt{AuxStableEMSpan} \to \texttt{AuxStdCycleVanish}$,
+    immediately workable in parallel;
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH\_STDFIB\_EMSPAN}:
+    a one-line bridge forwarding \texttt{AuxStableEMSpan} from the existing sibling
+    \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH\_EMSPAN}.
+\end{enumerate}
+Applying \texttt{auxStdCycleVanish\_of\_emSpan} to \texttt{auxStableEMSpan} yields
+\texttt{auxStdCycleVanish}.
