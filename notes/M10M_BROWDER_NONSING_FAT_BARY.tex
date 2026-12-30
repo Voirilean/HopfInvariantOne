@@ -1,0 +1,10 @@
+\section*{M10M\_BROWDER\_NONSING\_FAT\_BARY}
+
+\textbf{Goal.} Prove \texttt{FatBarySubdivStatement}: for any simplicial set $A$, construct a continuous map $e : \|A\| \to |N(\Delta_+ \downarrow A)|$ such that $|d_A| \circ e \simeq p_A : \|A\| \to |A|$.
+
+\textbf{Construction (\texttt{ChainSimplex.lean}, \texttt{Basic.lean}).}
+\begin{enumerate}
+  \item For any $d$-simplex $x \in A_d$ and monotone family of nonempty subsets $S : \mathrm{Fin}(k+1) \to \mathcal{P}(\mathrm{Fin}(d+1))$, \texttt{fatChainSimplex} builds the $k$-simplex of $N(\Delta_+ \downarrow A)$ whose $i$-th entry is the face $A(\mathrm{subFaceHom}(S_i))(x)$ and whose transition morphisms are the canonical order-preserving inclusions $\mathrm{subFaceIncl}(S_i, S_j)$.
+  \item On each simplex $x \in A_d$, \texttt{fatBarySlice} maps $u \in \Delta^d$ to the equivalence class of $(\mathrm{fatChainSimplex}(x, \mathrm{levelSet}(u)), \mathrm{levelWeights}(u))$ in $|N(\Delta_+ \downarrow A)|$. Agreement on the finite closed antitone chamber cover $\{\mathrm{chamber}(\pi)\}$ yields continuity on $\Delta^d$, and naturality of superlevel sets and weights under injective simplicial operators $\alpha : [r] \hookrightarrow [d]$ descends \texttt{fatBarySlice} to $e = \texttt{fatBaryMap}\, A : \|A\| \to |N(\Delta_+ \downarrow A)|$.
+  \item On each simplex $(x, u)$, $|d_A|(e([x, u])) = [x, \mathrm{lvPt}(u)]$. The straight-line convex combination $(s, [x, u]) \mapsto [x, \mathrm{cvx}(s, \mathrm{lvPt}(u), u)]$ respects injective face gluing via \texttt{toTopMap\_cvx} and \texttt{lvPt\_toTopMap\_inj}, is continuous by Whitehead's product-quotient lemma, and witnesses $|d_A| \circ e \simeq p_A$.
+\end{enumerate}
