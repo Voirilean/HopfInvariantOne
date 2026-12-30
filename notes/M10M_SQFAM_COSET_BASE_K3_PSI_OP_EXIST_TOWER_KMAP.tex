@@ -1,0 +1,16 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_KMAP: Reduction Proof}
+
+We construct the geometric classifying maps
+$k_m : K(\mathbb{Z}_2, m) \to \prod_{i \in \mathrm{Fin}\,3} K(\mathbb{Z}_2, m + \mathrm{psiDeg}(i))$
+realizing $(\operatorname{Sq}^1, \operatorname{Sq}^3, \operatorname{Sq}^4)$ on $\iota_m$ via
+simplicial EM representability (\texttt{emSimpCohoAndNorm} composed with \texttt{geomRealUnit}),
+and prove CW-approximation lifting (\texttt{lift\_exists}) directly from
+\texttt{emNullhomotopicOfZero} and path-connectedness of $K(\mathbb{Z}_2, q)$.
+
+The remaining two obligations are decomposed into two flat, independent subcards:
+\begin{enumerate}
+  \item \texttt{KMapBaseAddExistsPsi} (\texttt{...\_ADD}): base-level H-space addition on
+        $\mathrm{HomotopyFiber}(k_m, k_m(x_0))$.
+  \item \texttt{KMapSuspTowerExistsPsi} (\texttt{...\_SUSP}): compatible suspension maps
+        $\mathrm{suspE} : \Sigma E_m \to E_{m+1}$ and $\mathrm{suspF} : \Sigma F_m \to F_{m+1}$.
+\end{enumerate}
