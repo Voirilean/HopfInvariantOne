@@ -1,0 +1,11 @@
+\section{Proof of \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EXACT}}
+
+We prove \texttt{StableSerreKerSubIm}: for any $k \ge 3$, standard cycle $d$ of degree $N = 2^k + 1 \ge 9$, geometric tower $T : \mathrm{KMapTower}$, and $m \ge N + 1$, every class $x \in H^{m + (N - 1)}(E_m; \mathbb{Z}_2)$ satisfying $i_m^*(x) = 0$ lies in $\operatorname{im}(p_m^*)$.
+
+\subsection{Proof Outline}
+Let $E_m = \mathrm{HomotopyFiber}(k_m, k_m(x_0))$ and $F = p_m^{-1}(\{x_0\})$.
+\begin{enumerate}
+  \item Factoring the inclusion $F \hookrightarrow E_m$ through $i_m : \Omega(K_m, k_m(x_0)) \to E_m$ shows that $x|_F = 0$, so by the pair long exact sequence for $(E_m, F)$, $x$ lifts to a relative class $u \in H^{m + (N - 1)}(E_m, F; \mathbb{Z}_2)$.
+  \item Both $B = K(\mathbb{Z}_2, m)$ and $K_m = \prod_{r=0}^J K(\mathbb{Z}_2, m + 2^r)$ are $(m - 1)$-connected, and $m + (N - 1) \le 2(m - 1)$ holds since $m \ge N + 1$.
+  \item Applying the general stable-range Serre relative surjectivity theorem \texttt{homotopyFiberProj\_relCohomologyMap\_surjective} yields $v \in H^{m + (N - 1)}(B, \{x_0\}; \mathbb{Z}_2)$ with $p_m^*(v) = u$. Mapping $v$ to absolute cohomology gives $b \in H^{m + (N - 1)}(B; \mathbb{Z}_2)$ with $p_m^*(b) = x$.
+\end{enumerate}
