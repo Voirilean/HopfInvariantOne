@@ -1,0 +1,6 @@
+% Reduction note for M10M_SQFAM_EM_HOM_VANISH_LOW
+We prove that for 1 <= m < n, any two continuous maps f, g : Sphere m -> emSpace n are homotopic.
+By compactness of Sphere m and geomRealCompactSkel, the image of f lies in sk (emSimpSet n) K for some K.
+For each k > m, emSimpSet n has finitely many k-simplices; using geomRealCellTop and sphereSimplexAvoid, we push the image off each non-degenerate open k-cell one by one into sk (emSimpSet n) (k - 1).
+Descending to k = n - 1, every simplex of emSimpSet n in dimension < n is zero, so sk (emSimpSet n) (n - 1) is the singleton basepoint.
+Thus both f and g are homotopic to the constant basepoint map, hence homotopic to each other.
