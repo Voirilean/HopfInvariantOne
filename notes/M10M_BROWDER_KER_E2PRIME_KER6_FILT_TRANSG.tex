@@ -1,0 +1,29 @@
+\section{Explicit Simplicial Transgression Witnesses for \texttt{emPathPullbackDGA}}
+
+\subsection{Setup}
+Given a pointed simplicial map $\varphi : K(\mathbb{Z}_2,2)_\bullet \to K(\mathbb{Z}_2,3)_\bullet$,
+let $E = \mathrm{emPathPullbackSimp}\,\varphi$ with projection $p : E \to K(\mathbb{Z}_2,2)_\bullet$
+and fiber inclusion $i : K(\mathbb{Z}_2,2)_\bullet \to E$.
+Let $x_2 \in C^2_{\mathrm{simp}}(E;\mathbb{Z}_2)$ be the tautological cochain evaluating the path
+coordinate on $\mathrm{id}_{[2]}$, and let $y_3 = p^* \varphi^* \tau_3 \in F^3 C^3_{\mathrm{simp}}(E;\mathbb{Z}_2)$.
+Then $dx_2 = y_3$, $dy_3 = 0$, $i^* x_2 = \tau_2$, and $i^* y_3 = 0$.
+
+\subsection{Simplicial $\smile_i$ and Steenrod Squares}
+In \texttt{SimpCupI.lean}, we define the simplicial cup-$i$ product $\smile_i$ using the same
+vertex subsets as the singular $\smile_i$, prove naturality along simplicial maps, compatibility
+with $\mathrm{geomRealUnit}$, and transfer the mod 2 Hirsch coboundary formula for $\smile_1$
+via local extension of simplicial cochains to $\Delta^n$.
+In \texttt{FundSq.lean}, we identify $\mathrm{geomRealUnitCohom}$ of $\mathrm{Sq}^m \iota_{m+1}$
+with $[\tau_{m+1} \smile_1 \tau_{m+1}]$ and of $\iota_2^2$ with $[\tau_2 \smile \tau_2]$.
+
+\subsection{Three Cochain Witnesses}
+In \texttt{Basic.lean}, we construct:
+\begin{enumerate}
+  \item $x_3 = x_2 \smile_1 x_2$: satisfies $dx_3 = y_3 \smile_1 x_2 + x_2 \smile_1 y_3 \in F^3 C^4(E)$
+        and $i^* x_3 = \tau_2 \smile_1 \tau_2$, giving $\mathrm{FiltD2Zero}$ on $\mathrm{Sq}^1 \iota_2$.
+  \item $(x_2, y_3)$: satisfies $dx_2 = y_3$, giving $\mathrm{FiltTransgresses}$ for $\iota_2 \mapsto \varphi^* \iota_3$.
+  \item $(x_4, y_5)$ with $x_4 = x_2 \smile x_2 + y_3 \smile_1 x_2$ and $y_5 = p^* \varphi^*(\tau_3 \smile_1 \tau_3)$:
+        we prove $\tau_3 \smile_1 \tau_3$ is normalized, $dx_4 = y_3 \smile_1 y_3 = y_5$,
+        and $i^* x_4 = \tau_2 \smile \tau_2$, giving $\mathrm{FiltTransgresses}$ for
+        $\iota_2^2 \mapsto \varphi^*(\mathrm{Sq}^2 \iota_3)$.
+\end{enumerate}
