@@ -1,0 +1,14 @@
+\section{Normalized Simplicial Cohomology Isomorphism}
+
+For any simplicial set $S$ and degree $q \in \mathbb{N}$, we prove that the inclusion of
+normalized mod 2 cochains $C^*_{\mathrm{norm}}(S; \mathbb{Z}_2) \hookrightarrow C^*(S; \mathbb{Z}_2)$
+induces an isomorphism $H^q_{\mathrm{norm}}(S; \mathbb{Z}_2) \xrightarrow{\sim} H^q_{\mathrm{simp}}(S; \mathbb{Z}_2)$.
+
+For $q = 0$, every $0$-cochain is normalized because there are no simplices of dimension $< 0$.
+For $q = m + 1$, both surjectivity and injectivity follow from a single normalization lemma:
+if $z \in C^{m+1}(S; \mathbb{Z}_2)$ has normalized coboundary $\delta z \in C^{m+2}_{\mathrm{norm}}(S; \mathbb{Z}_2)$,
+then there exists $b \in C^m(S; \mathbb{Z}_2)$ such that $z + \delta b \in C^{m+1}_{\mathrm{norm}}(S; \mathbb{Z}_2)$.
+This is proved by induction on $p \le m + 1$, killing the values of $z$ on images of degeneracies
+$\sigma_0, \dots, \sigma_{p-1}$ one at a time via $\psi(\rho) = z(S(\sigma_p)(\rho))$ and the standard
+simplicial identities in $\Delta$. Applying the lemma to a cocycle ($\delta z = 0$) yields surjectivity,
+and applying it to a coboundary primitive ($\delta u = c - d$ normalized) yields injectivity.
