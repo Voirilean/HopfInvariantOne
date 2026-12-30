@@ -1,0 +1,50 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER\_KMAP\_SUSP}
+
+\subsection*{Goal}
+Construct compatible suspension maps
+\[
+  \mathrm{suspE}_m : \Sigma E_m \to E_{m+1}, \qquad
+  \mathrm{suspF}_m : \Sigma F_m \to F_{m+1}
+\]
+on the homotopy fibers $E_m = \mathrm{hofib}(k_m, k_m(e_m))$ and loop fibers
+$F_m = \Omega(K_m, k_m(e_m))$ of any classifying map family
+$k_m : K(\mathbb{Z}_2, m) \to K_m = \prod_{r \le J} K(\mathbb{Z}_2, m + 2^r)$ realizing
+$\mathrm{Sq}^{2^r}(\iota_m)$, satisfying:
+\begin{enumerate}
+  \item $(p_{m+1} \circ \mathrm{suspE}_m)^*(\iota_{m+1}) = \sigma(p_m^*(\iota_m))$,
+  \item $(\mathrm{suspE}_m \circ \Sigma i_m)^* = (i_{m+1} \circ \mathrm{suspF}_m)^*$,
+  \item $\mathrm{suspF}_m^*(\mathrm{loopClass}_{m+1,r}) = \sigma(\mathrm{loopClass}_{m,r})$.
+\end{enumerate}
+
+\subsection*{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Simplicial suspension of Eilenberg--MacLane spaces (\texttt{SuspSimp.lean})}:
+  Using the cone-quotient simplicial set $\mathrm{suspSimpSet}(X)$ and the homeomorphism
+  $|\mathrm{suspSimpSet}(X)| \cong \Sigma |X|$, any two maps $\Sigma K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, q)$
+  inducing the same pullback of $\iota_q$ are homotopic (\texttt{emSuspHomotopicOfCohomEq}).
+
+  \item \textbf{Double suspension swap (\texttt{DoubleSuspSwap.lean})}:
+  For any map $F : X \times I \times I \to Y$ constant on $\partial(I \times I)$, the induced
+  double-suspension map and its coordinate-swapped counterpart agree on mod~$2$ singular cohomology
+  (\texttt{doubleSusp\_swap\_cohomologyMap}), proved via a radial $90^\circ$ rotation homotopy on
+  $I \times I$ composed with the suspension flip (which acts as the identity in characteristic $2$).
+
+  \item \textbf{Suspension counit and loop conjugation (\texttt{LoopConj.lean})}:
+  Establishes pole/basepoint values and $\varepsilon_n^*(\iota_{n+1}) = \sigma(\iota_n)$ for
+  $\varepsilon_n : \Sigma K(\mathbb{Z}_2, n) \to K(\mathbb{Z}_2, n+1)$, plus continuous 3-segment
+  path concatenation \texttt{seg3} and basepoint-change conjugation \texttt{loopConj} satisfying
+  $\mathrm{evalLoop} \circ \Sigma(\mathrm{loopConj}\,p) \simeq \mathrm{evalLoop}$.
+
+  \item \textbf{Factorization homotopy (\texttt{SuspFHomotopy.lean})}:
+  Deforms the 3-segment fiber suspension map $\mathrm{suspF}_m$ into the composite
+  $\mathrm{loopConj}(R_0) \circ \mathrm{suspFBase}_m \circ \Sigma(\mathrm{loopConj}(\alpha))$
+  via explicit piecewise-linear homotopies and a 5-segment reparametrization \texttt{reparam5}.
+
+  \item \textbf{Assembly (\texttt{Basic.lean})}:
+  Coordinatewise application of \texttt{emSuspHomotopicOfCohomEq} yields a homotopy
+  $H_m : \varepsilon_{K,m} \circ \Sigma k_m \simeq k_{m+1} \circ \varepsilon_m$.
+  Defining $\mathrm{suspE}_m$ and $\mathrm{suspF}_m$ via $H_m$ gives strict equalities for the
+  projection and fiber-inclusion diagrams, while the loop-class compatibility follows from
+  \texttt{suspF\_homotopic\_conj}, invariance of \texttt{loopClass} under \texttt{loopConj}, and
+  \texttt{doubleSusp\_swap\_cohomologyMap}.
+\end{enumerate}
