@@ -1,0 +1,7 @@
+\section*{EM Skeleton Collapse for Step23 Stable Pullback CW-Lift}
+
+\paragraph{Theorem (\texttt{EMSkelCollapseStatement}).}
+For every simplicial set $S$, every integer $q \ge 1$, and every continuous map $h : |S| \to K(\mathbb{Z}_2, q)$, there exists a continuous map $h' : |S| \to K(\mathbb{Z}_2, q)$ homotopic to $h$ that sends every simplex of dimension $d < q$ in $|S|$ to the basepoint $\texttt{emBasepoint } q$.
+
+\paragraph{Proof.}
+Direct corollary of the skeletal compression half of \texttt{skelCompressAndExtendEM} (\texttt{CosetCartanLift/Skel/Basic.lean}): since $q \ge 1$, every $d < q$ satisfies $d \le q - 1$, so the $(q - 1)$-skeleton condition $h'(y) = \texttt{emBasepoint } q$ for all $y \in \texttt{geomRealSkel } S\ (q - 1)$ immediately yields the claimed simplex-wise vanishing for all $d < q$.

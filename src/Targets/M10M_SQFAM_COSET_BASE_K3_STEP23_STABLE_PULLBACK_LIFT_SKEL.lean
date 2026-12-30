@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistLiftSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StablePullback.Lift.Skel.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_LIFT_SKEL
+
+theorem target_M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_LIFT_SKEL :
+    HopfInvariantOne.Specs.SecOpsCosetExistLiftSplit.EMSkelCollapseStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StablePullback.Lift.Skel.Basic.emSkelCollapse
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_PULLBACK_LIFT_SKEL
