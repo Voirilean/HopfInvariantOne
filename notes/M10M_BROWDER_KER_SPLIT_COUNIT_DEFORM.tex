@@ -1,0 +1,16 @@
+\section*{M10M\_BROWDER\_KER\_SPLIT\_COUNIT\_DEFORM: Face-Compatible Simplex Deformation from \texttt{CounitSphereExtend}}
+
+\subsection*{Goal}
+Prove \texttt{CounitSimplexDeformOfSphereExtend}: assuming Milnor's relative sphere extension property \texttt{CounitSphereExtend} for the geometric realization counit $p_B = \mathrm{geomRealCounit}_B : |\mathrm{Sing}(B)| \to B$, construct for every $r \in \mathbb{N}$ and every finite set $S$ of singular $(r+1)$-simplices in $|\mathrm{Sing}(B)|$ a lift $\alpha(\sigma) : \Delta^{r+1} \to B$ and face-compatible homotopies $H(\sigma) : I \times \Delta^{r+1} \to |\mathrm{Sing}(B)|$ deforming $\sigma$ to the characteristic simplex $\eta_B(\alpha(\sigma))$.
+
+\subsection*{Proof Strategy}
+We build a dimension-indexed tower \texttt{DeformTower B n} by induction on $n \in \mathbb{N}$, providing $(\alpha_k, H_k)$ for all $k \le n$ and all singular $k$-simplices $\sigma$ in $|\mathrm{Sing}(B)|$:
+\begin{enumerate}
+  \item \textbf{Base case ($n = 0$).} For a $0$-simplex $\sigma$, define $\alpha_0(\sigma)$ to be the constant $0$-simplex at $p_B(\sigma(*))$. Since $\sigma(*)$ and $\eta_B(\alpha_0(\sigma))(*)$ lie in the same fiber of $p_B$, gluing them on $S^0 = \{-1, +1\}$ and applying \texttt{CounitSphereExtend} at $j = 0$ with the constant disk map yields a continuous path $I \to |\mathrm{Sing}(B)|$ between them.
+  \item \textbf{Inductive step ($p \to p+1$).} Given \texttt{DeformTower B p} and a $(p+1)$-simplex $\sigma$, the face homotopies $H_p(\sigma \circ \delta_i)$ agree on codimension-$2$ overlaps by the simplicial identities (\texttt{faceMap\_comp\_faceMap} and \texttt{face\_overlap\_of\_compat}) and with $\sigma$ at $s = 0$. Using \texttt{glueHorn} (via the horn retraction \texttt{hornRetract}), we obtain a continuous map $K : D^{p+1} \times I \to |\mathrm{Sing}(B)|$ extending the horn data, and set
+  \[
+    \alpha_{p+1}(\sigma)(t) := p_B\bigl(K(\mathrm{simplexBallHomeo}_p(t), 1)\bigr).
+  \]
+  On each face $t = \delta_i(u)$, the horn boundary condition gives $\alpha_{p+1}(\sigma) \circ \delta_i = \alpha_p(\sigma \circ \delta_i)$, so by naturality of $\eta_B$ the characteristic simplex $\eta_B(\alpha_{p+1}(\sigma))$ agrees with $H_p(\sigma \circ \delta_i)$ at $s = 1$. Gluing $\sigma$ at $s = 0$, $\eta_B(\alpha_{p+1}(\sigma))$ at $s = 1$, and $H_p(\sigma \circ \delta_i)$ on the sides via \texttt{gluePrismBoundaryTop} gives $g : S^{p+1} \to |\mathrm{Sing}(B)|$ whose composition with $p_B$ extends to $D^{p+2} \to B$ via $p_B \circ K \circ \mathrm{ballProdIntervalHomeo}_{p+1}^{-1}$. Applying \texttt{CounitSphereExtend} at $j = p+1$ produces the required $(p+1)$-prism homotopy $H_{p+1}(\sigma)$.
+\end{enumerate}
+Evaluating the tower at $n = r + 1$ immediately yields \texttt{CounitSimplexDeform}.
