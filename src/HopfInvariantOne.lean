@@ -442,6 +442,7 @@ import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpTowerSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23Split
+import HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit
 import HopfInvariantOne.Specs.SecOpsCosetCartanSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistLiftSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistSplit
