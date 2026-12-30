@@ -1,0 +1,6 @@
+\section{Proof of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ\_E8LOW}}
+
+Let $E_8 = \mathrm{hofib}(k_8 : K(\mathbb{Z}_2, 8) \to \prod_{r=0}^2 K(\mathbb{Z}_2, 8 + 2^r))$ be the universal two-stage Postnikov space for the $k = 2$ coset secondary operation in degree $8$.
+The base $B = K(\mathbb{Z}_2, 8)$ is $7$-connected, and each factor $K(\mathbb{Z}_2, 8 + 2^r)$ ($r \in \{0, 1, 2\}$) has connectivity $8 + 2^r - 1 \ge 8$, so the target product $K$ is $8$-connected.
+By \texttt{isNConnected\_homotopyFiber}, $E_8$ is $7$-connected.
+Applying \texttt{connectedCohomologyVanishing}, we obtain $H^q(E_8; \mathbb{Z}_2) = 0$ for every $1 \le q \le 7$.
