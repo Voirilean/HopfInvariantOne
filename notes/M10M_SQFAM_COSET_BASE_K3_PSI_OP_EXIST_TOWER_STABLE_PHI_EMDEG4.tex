@@ -1,0 +1,17 @@
+\section*{Proof Note: \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_STABLE\_PHI\_EMDEG4}}
+
+We prove \texttt{StableEMDeg4SpanPsi}: for every stable-range degree $m \ge 6$ and every $w \in H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$, the class $w$ lies in
+\[
+\mathrm{indeterminacyPsi}(S, m) = \operatorname{im}(\mathrm{Sq}^4) + \operatorname{im}(\mathrm{Sq}^2) + \operatorname{im}(\mathrm{Sq}^1).
+\]
+
+\subsection*{Reduction to \texttt{EMSpaceDeg4BaseDimBound}}
+\begin{enumerate}
+\item \textbf{Iterated suspension injectivity}: Starting from the base-degree bound
+$\dim_{\mathbb{Z}_2} H^8(K(\mathbb{Z}_2, 4); \mathbb{Z}_2) \le 2$
+(\texttt{EMSpaceDeg4BaseDimBound}),
+iterating \texttt{emSpaceSuspDeg4Inj} and the suspension isomorphism yields an injective $\mathbb{Z}_2$-linear map $H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2) \hookrightarrow \mathbb{Z}_2^2$ for all $m \ge 4$.
+\item \textbf{Two distinct nonzero classes}: Consider $a = \mathrm{Sq}^4(\iota_m)$ and $b = \mathrm{Sq}^3(\mathrm{Sq}^1(\iota_m))$ in $H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$.
+Using $x_4 = y^2 \in H^4(\mathbb{C}P^\infty; \mathbb{Z}_2)$ (with $\mathrm{Sq}^1 x_4 = 0$ and $\mathrm{Sq}^4 x_4 = y^4 \ne 0$), \texttt{sq3Sq1NonzeroDeg4}, iterated suspension, and representability on $|\mathrm{Sing}(X)|$, we show $a \ne 0$, $b \ne 0$, and $a \ne b$.
+\item \textbf{Spanning and indeterminacy}: Since $H^{m+4}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$ injects into $\mathbb{Z}_2^2$, its elements are exhausted by $\{0, a, b, a+b\}$. Clearly $a = \mathrm{Sq}^4(\iota_m) \in \mathrm{indeterminacyPsi}(S, m)$, and by the Adem relation $\mathrm{Sq}^1 \mathrm{Sq}^2 = \mathrm{Sq}^3$ we have $b = \mathrm{Sq}^1(\mathrm{Sq}^2(\mathrm{Sq}^1(\iota_m))) \in \mathrm{indeterminacyPsi}(S, m)$. Hence every $w$ lies in $\mathrm{indeterminacyPsi}(S, m)$.
+\end{enumerate}
