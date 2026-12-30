@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderExtX4Split
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.Ext.X4.NonPrim.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_thm441_browder_ext_x4_nonprim :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderExtX4Split.PsiLoopFiberExtX4NonPrim :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.Ext.X4.NonPrim.Basic.psiLoopFiberExtX4NonPrim

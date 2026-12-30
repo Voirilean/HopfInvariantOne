@@ -1,0 +1,9 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER\_EXT\_X4\_NONPRIM}}
+
+We reduce the non-primitivity of any degree-$4$ fiber-extension class $x_4 \in H^4(\Omega E_3; \mathbb{Z}_2)$ restricting to $e_4$ along $\Omega i_3$ to two independent obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN} (\texttt{PsiLoopH4Span}): $H^4(\Omega E_3; \mathbb{Z}_2)$ is spanned over $\mathbb{Z}_2$ by $u_2^2$ and $x_4$.
+  \item \texttt{M10M\_BROWDER\_X4\_NONPRIM\_P2} (\texttt{LoopSqZeroExistsNonPrim}): for any pointed space $(Y, y_0)$ and $z \in H^3(Y; \mathbb{Z}_2)$ with $z^2 = 0$ whose cohomology suspension $u = \sigma^{-1}(\mathrm{ev}^*(z)) \in H^2(\Omega Y; \mathbb{Z}_2)$ satisfies $u^2 \neq 0$, there exists a non-primitive class $w \in H^4(\Omega Y; \mathbb{Z}_2)$ under $\mu = \mathrm{loopMul}$.
+\end{enumerate}
+
+For $(Y, y_0) = (E_3, e_3)$ and $z = p_3^*(\iota_3) \in H^3(E_3; \mathbb{Z}_2)$, the homotopy fiber nullhomotopy of $k_3 \circ p_3$ and $k_{3,1}^*(\iota_6) = \mathrm{Sq}^3(\iota_3) = \iota_3^2$ yield $z^2 = 0$, while $u = u_2$ satisfies $u_2^2 \neq 0$ by \texttt{psiLoopU2SqAndFiberNeZero} and is primitive by \texttt{loopSuspPrimitive}. Hence $u_2^2$ is also primitive (the cross-terms $2(\pi_1^* u_2 \cup \pi_2^* u_2)$ cancel in characteristic $2$). If $x_4$ were primitive, every $w = a u_2^2 + b x_4 \in H^4(\Omega E_3; \mathbb{Z}_2)$ would be primitive, contradicting \texttt{LoopSqZeroExistsNonPrim}.
