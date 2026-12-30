@@ -556,6 +556,7 @@ import HopfInvariantOne.Specs.SecOpsCosetExistLiftSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistTowerKMapSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistTowerSplit
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiSplit
 import HopfInvariantOne.Specs.SecOpsCosetModelSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSpanSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSplit
