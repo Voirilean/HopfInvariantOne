@@ -1,0 +1,17 @@
+\section*{Adams Addendum \S 4.4: Primitive Fiber-Extension Class $x_5 \in H^5(\Omega E_3; \mathbb{Z}_2)$}
+
+Let $E_3 = \operatorname{hofib}(k_3 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4) \times K(\mathbb{Z}_2, 6) \times K(\mathbb{Z}_2, 7))$ be the universal $\Psi$-space in degree $3$, with fiber $F_3 = \Omega(K(\mathbb{Z}_2, 4) \times K(\mathbb{Z}_2, 6) \times K(\mathbb{Z}_2, 7))$ and fiber inclusion $i_3 : F_3 \to E_3$.
+
+\begin{enumerate}
+  \item \textbf{Steenrod instability and fiber lift.} For the top factor class $z = \operatorname{pr}_2^*(\iota_7) \in H^7(K(\mathbb{Z}_2, 4) \times K(\mathbb{Z}_2, 6) \times K(\mathbb{Z}_2, 7); \mathbb{Z}_2)$, we have
+  \[
+    k_3^*(z) = (\operatorname{pr}_2 \circ k_3)^*(\iota_7) = \operatorname{Sq}^4(\iota_3) = 0 \in H^7(K(\mathbb{Z}_2, 3); \mathbb{Z}_2)
+  \]
+  by Steenrod instability ($3 < 4$). By \texttt{exact\_fiber\_of\_evalSuspLoop}, the suspended fiber class $v_2 = \sigma^{-1}(\operatorname{ev}^*(z)) \in H^6(F_3; \mathbb{Z}_2)$ lifts along $i_3^*$ to a class $y_6 \in H^6(E_3; \mathbb{Z}_2)$ with $i_3^*(y_6) = v_2$.
+  \item \textbf{Cohomology suspension and primitivity.} Define $x_5 := \sigma^{-1}(\operatorname{ev}^*(y_6)) \in H^5(\Omega E_3; \mathbb{Z}_2)$. By \texttt{loopSuspPrimitive}, any cohomology suspension class on a loop space is primitive: $\mu^*(x_5) = \pi_1^*(x_5) + \pi_2^*(x_5)$.
+  \item \textbf{Fiber restriction.} Naturality of the loop evaluation map $\operatorname{ev}_{E_3} \circ \Sigma(\Omega i_3) = i_3 \circ \operatorname{ev}_{F_3}$ together with naturality of the cohomology suspension isomorphism $\sigma$ yields
+  \[
+    \sigma((\Omega i_3)^*(x_5)) = (\Sigma(\Omega i_3))^*(\operatorname{ev}_{E_3}^*(y_6)) = \operatorname{ev}_{F_3}^*(i_3^*(y_6)) = \operatorname{ev}_{F_3}^*(v_2) = \sigma(e_5),
+  \]
+  so $(\Omega i_3)^*(x_5) = e_5$ by injectivity of $\sigma$.
+\end{enumerate}
