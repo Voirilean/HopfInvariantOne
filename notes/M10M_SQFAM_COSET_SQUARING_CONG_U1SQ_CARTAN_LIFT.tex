@@ -1,0 +1,27 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Proof Note: \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_LIFT}}
+\author{Voirilean Automated Formalization}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Target Statement}
+We prove \texttt{CartanProdFiberLift}: for any standard cycle $d$ of degree $N = 2^k + 1$ ($k \ge 3$, $J = k$), universal coset-additive secondary operation $u$, and degrees $m_1, m_2 > 2^k + 1$, let $E_i = \operatorname{hofib}(k_i)$ be the universal two-stage Postnikov spaces in degrees $m_1, m_2$, with $u_i = (p_i \circ \pi_i)^*\iota_{m_i}$ and $\varphi_i = \pi_i^*\varphi_{E_i}$ on $E_1 \times E_2$. Then there exists $c_1 \in H^{(m_1+m_2)+(N-1)}(E_1 \times E_2; \mathbb{Z}_2)$ such that:
+\begin{enumerate}
+  \item $u.\mathrm{op}(m_1+m_2)(u_1 \smile u_2) - c_1 \in \operatorname{Indet}(E_1 \times E_2, m_1 + m_2)$;
+  \item $(i_1 \times \mathrm{id}_{E_2})^* c_1 = (i_1 \times \mathrm{id}_{E_2})^*(\varphi_1 \smile u_2 + u_1 \smile \varphi_2)$.
+\end{enumerate}
+
+\section{Proof Architecture}
+The implementation is decomposed into seven modular Lean 4 files under \texttt{CosetSquaring/Cong/U1Sq/Cartan/Lift/}:
+\begin{itemize}
+  \item \texttt{ProdHomeo2.lean}: general two-factor homeomorphism $|S_1 \times S_2| \cong |S_1| \times |S_2|$ for simplicial sets with finite simplices in every dimension.
+  \item \texttt{SimpCup.lean}: Alexander--Whitney simplicial cup product and its Leibniz coboundary formula over $\mathbb{Z}_2$.
+  \item \texttt{EMCup.lean}: continuous cup-product map $\mathrm{emCup} : K(\mathbb{Z}_2, a) \times K(\mathbb{Z}_2, b) \to K(\mathbb{Z}_2, a+b)$ satisfying $\mathrm{emCup}(\ast, y) = \ast$ strictly and $\mathrm{emCup}^*(\iota_{a+b}) = \pi_1^*\iota_a \smile \pi_2^*\iota_b$.
+  \item \texttt{RelCup.lean}: relative-absolute cup product $H^p(X, A) \times H^q(X) \to H^{p+q}(X, A)$, the Leibniz rule $\delta(a \smile b|_A) = \delta(a) \smile b$, and injectivity of $H^n(X, A) \to H^n(X)$ when $A$ is a retract of $X$.
+  \item \texttt{CartanAct.lean}: if $Sq^{2^r} y = 0$ for $r \le J$ then $Sq^j y = 0$ for $0 < j \le 2^J$, and $a \cdot (x \smile y) = (a \cdot x) \smile y$ for $a \in \mathcal{A}_d$ when $Sq^j y = 0$ ($0 < j \le d$).
+  \item \texttt{LiftAux.lean} \& \texttt{FiberTrans.lean}: lifts $f = \mathrm{emCup} \circ (p_1 \times p_2) \circ q_W : W = |\mathrm{Sing}(E_1 \times E_2)| \to K(\mathbb{Z}_2, m_1+m_2)$ to $g : W \to E_{12}$, and uses path-space transgression on $(W, A_W = q_W^{-1}(F_1 \times E_2))$ together with the retraction on $(K(\mathbb{Z}_2, m_1) \times E_2, \{\ast\} \times E_2)$ to obtain global classes $w_r \in H^{(m_1+m_2)+2^r-1}(W)$ correcting the fiber restriction.
+  \item \texttt{Basic.lean}: defines $c_1' = g^*\varphi_{12} - \sum_r (d.z\ r) \cdot w_r$ and $c_1 = (q_W^*)^{-1}(c_1')$, and verifies congruence modulo indeterminacy (via $u.\mathrm{compat}$ and $u.\mathrm{op.natural}$) and the fiber restriction identity (using $(i_1 \times \mathrm{id})^* u_1 = 0$ and \texttt{act\_cupProduct\_of\_sq\_zero}).
+\end{itemize}
+\end{document}
