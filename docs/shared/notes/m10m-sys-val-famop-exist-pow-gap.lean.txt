@@ -1,0 +1,465 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpAux
+import HopfInvariantOne.Specs.SecOpsCalcV3Aux
+import HopfInvariantOne.Impl.ProjectiveSpaces.Main
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamCycle.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceCartan.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CartanInduction
+import HopfInvariantOne.Impl.SteenrodMilnor.Main
+import HopfInvariantOne.Impl.SteenrodSquares.Main
+import HopfInvariantOne.Impl.SecondaryOps.ActionV2.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV3Nat.Basic
+import Mathlib.Data.Nat.Choose.Dvd
+
+/-!
+# Machine-checked obstruction facts for card `M10M_SYS_VAL_FAMOP_EXIST_POW`
+
+The locked target `verify_m10m_sys_val_famop_exist_pow` (this file's `Target` below) asks:
+for every `S, α, σ` satisfying the standing axioms, every `k ≥ 3` and **every** standard cycle
+`d : StdCycle S α k`, there is a particular operation `op : SecondaryOp S α σ d.z d.N d.hN d.J`
+with `PowFormula S α σ k hk d op`, i.e. on every model `CP` of `ℂP^∞` and every `t ≥ 1`
+
+* `op.val (2 * (2^k * t)) (y^{2^k t}) = (t : ZMod 2) • y^{2^k t + 2^{k-1}}`.
+
+This file records the machine-checked facts (all in the **general** `k ≥ 3`, arbitrary `d` form
+of this card; the `k = 3` specialisations were recorded in
+`docs/shared/notes/m10m-sys-val-famop-exist-pow-k3-pow-gap.md`):
+
+1. `target_iff_existenceStatement` : the target is *exactly* Adams's §4.5 existence statement
+   `ExistenceStatement` (`∃ op, BaseValue ∧ CartanPow`), using the two mainline theorems
+   `ExistenceCartan.Basic.powFormulaImply` (`PowFormula → BaseValue ∧ CartanPow`) and
+   `CartanInduction.cartanInduction` (`BaseValue ∧ CartanPow → PowFormula`).
+2. `zeroSecondaryOp_not_baseValue` / `zeroSecondaryOp_not_powFormula` : the trivial (zero)
+   `SecondaryOp` — the only `SecondaryOp` producer in the mainline besides
+   `assembleSystem`-from-`PhiFamily` — satisfies every field of
+   `Specs.SecondaryOpsV2.SecondaryOp` on every cycle yet **fails** `BaseValue` and hence
+   `PowFormula`, for every `k ≥ 3` and every `d`.
+3. `powFormula_val_ne_zero` / `powFormula_op_ne_zeroOp` : any witness must satisfy
+   `op.val (2 * 2^k) (y^{2^k}) = y^{2^k + 2^{k-1}} ≠ 0` on every model of `ℂP^∞` and hence
+   differs from the zero operation.
+4. `cp_indeterminacy_bot` : for every cycle of internal degree `2^k + 1` the indeterminacy on
+   `ℂP^∞` in degree `2 * 2^k` is `⊥` (Adams 1960, p. 98), so the value above is pinned exactly
+   and is not absorbed by the indeterminacy subgroup.
+5. `act_degreePiece_cupPowEven_eq_zero` (Adams 1960, p. 98) : every homogeneous element
+   `b ∈ A_e` with `1 ≤ e < 2^{k+1}` annihilates `y^{2^k}`; in particular
+   `act_degree_two_pow_cupPowEven_eq_zero` : every primary operation `b ∈ A_{2^k}` (the degree
+   of the required value) annihilates `y^{2^k}`, so no primary operation can witness
+   `PowFormula`.
+6. `stdCycle_inhabited`, `hypotheses_inhabited` : the hypotheses and `StdCycle S α k` are
+   inhabited in the mainline (`stdCycleExists`, `steenrodSquaresStatement`,
+   `steenrodActionStatement`, `naturalSuspensionStatement`, `projectiveSpacesStatement`), so
+   the target is neither vacuous nor satisfiable by the mainline inhabitants.
+
+Consequence: the target is an existence statement about a genuine secondary operation
+(Adams 1960, §3.6 universal examples / Axiom 5 + §4.4 Theorem 4.4.1 + §4.5 Theorem 4.5.1)
+which the mainline does not construct; see `docs/shared/notes/m10m-sys-val-famop-exist-pow-gap.md`.
+-/
+
+namespace ExistPowGap
+
+open HopfInvariantOne.Specs.SteenrodAlgebra
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.Chapter2Ext
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SecondaryOpsV3
+open HopfInvariantOne.Specs.SteenrodMilnorFacts
+open HopfInvariantOne.Specs.SecOpsCalcV3FamAux
+open HopfInvariantOne.Specs.SecOpsCalcV3FamOpAux
+open HopfInvariantOne.Specs.SecOpsCalcV3Aux
+
+/-- The locked target of card `M10M_SYS_VAL_FAMOP_EXIST_POW`, verbatim. -/
+def Target : Prop :=
+  ∀ (S : SteenrodSquareOperations) (α : SteenrodAction S) (σ : SuspensionStructure S),
+    SteenrodSquaresAxioms S → SteenrodActionProps S α → SuspensionPropsV3 S σ →
+    ∀ (k : ℕ) (hk : 3 ≤ k) (d : StdCycle S α k),
+      ∃ op : SecondaryOp S α σ d.z d.N d.hN d.J, PowFormula S α σ k hk d op
+
+/-! ### Helper lemmas -/
+
+/-- Casting the degree and input of `α.act` along equalities commutes with `cohomologyCast`. -/
+private lemma act_cohomologyCast {S : SteenrodSquareOperations} (α : SteenrodAction S)
+    {X : Type} [TopologicalSpace X]
+    {d₁ d₂ m₁ m₂ : ℕ} (hd : d₁ = d₂) (hm : m₁ = m₂)
+    (a : SteenrodAlgebra) (ha₁ : a ∈ steenrodDegreePiece d₁)
+    (x : SingCohomology X m₁) :
+    α.act d₂ ⟨a, hd ▸ ha₁⟩ m₂ (cohomologyCast hm x) =
+      cohomologyCast (by omega : m₁ + d₁ = m₂ + d₂) (α.act d₁ ⟨a, ha₁⟩ m₁ x) := by
+  subst hd
+  subst hm
+  simp [cohomologyCast]
+
+/-- Composition of two `cohomologyCast`s. -/
+private lemma cohomologyCast_trans {X : Type} [TopologicalSpace X]
+    {m₁ m₂ m₃ : ℕ} (h₁ : m₁ = m₂) (h₂ : m₂ = m₃) (x : SingCohomology X m₁) :
+    cohomologyCast h₂ (cohomologyCast h₁ x) = cohomologyCast (h₁.trans h₂) x := by
+  subst h₁
+  subst h₂
+  rfl
+
+/-- `α.act d 0 n x = 0` for any compatible left action `α`. -/
+private lemma act_zero_left {S : SteenrodSquareOperations} {α : SteenrodAction S}
+    (hα : SteenrodActionProps S α)
+    (d : ℕ) {X : Type} [TopologicalSpace X] (n : ℕ) (x : SingCohomology X n) :
+    α.act d 0 n x = 0 := by
+  have h := hα.act_add d 0 0 n x
+  rw [add_zero] at h
+  have hsub := congrArg (fun v => v - α.act d 0 n x) h
+  simpa using hsub.symm
+
+/-- `Sq^m (y^{2^k}) = 0` in `H^*(ℂP^∞; ℤ₂)` whenever `1 ≤ m < 2^{k+1}`. -/
+private lemma sq_cupPowEven_two_pow_eq_zero
+    {S : SteenrodSquareOperations} {CP : ComplexProjectiveSpaceData}
+    (hCP : ComplexProjectiveSpaceAxioms S CP)
+    {k m : ℕ} (hm1 : 1 ≤ m) (hmlt : m < 2 ^ (k + 1)) :
+    S.sq m (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0 := by
+  rcases Nat.even_or_odd m with ⟨q, rfl⟩ | ⟨q, rfl⟩
+  · have hq0 : q ≠ 0 := by omega
+    have hqlt : q < 2 ^ k := by
+      have : 2 ^ (k + 1) = 2 * 2 ^ k := by rw [pow_succ, mul_comm]
+      omega
+    have hdvd : 2 ∣ Nat.choose (2 ^ k) q :=
+      Nat.Prime.dvd_choose_pow Nat.prime_two hq0 (Nat.ne_of_lt hqlt)
+    have hzero : ((Nat.choose (2 ^ k) q : ℕ) : ZMod 2) = 0 := by
+      rcases hdvd with ⟨t, ht⟩
+      rw [ht, Nat.cast_mul, show ((2 : ℕ) : ZMod 2) = 0 from rfl, zero_mul]
+    rw [show q + q = 2 * q by omega, hCP.sq_even (2 ^ k) q, hzero, zero_smul]
+    exact (cohomologyCast _).map_zero
+  · exact hCP.sq_odd (2 ^ k) q
+
+/-- Every list of zeros gives `sqMonomial I = 1`. -/
+private lemma sqMonomial_eq_one_of_sum_zero {I : List ℕ} (hI : I.sum = 0) :
+    sqMonomial I = 1 := by
+  induction I with
+  | nil => simp [sqMonomial]
+  | cons a tl ih =>
+    simp only [List.sum_cons, Nat.add_eq_zero] at hI
+    rw [sqMonomial, List.map_cons, List.prod_cons, hI.1, sq_zero, one_mul]
+    exact ih hI.2
+
+/-- Every monomial `sqMonomial I` with `1 ≤ I.sum < 2^{k+1}` annihilates `y^{2^k}`. -/
+private lemma act_sqMonomial_cupPowEven_eq_zero
+    {S : SteenrodSquareOperations} {α : SteenrodAction S}
+    (hα : SteenrodActionProps S α)
+    {CP : ComplexProjectiveSpaceData} (hCP : ComplexProjectiveSpaceAxioms S CP)
+    {k : ℕ} (I : List ℕ) (h1 : 1 ≤ I.sum) (hlt : I.sum < 2 ^ (k + 1)) :
+    α.act I.sum ⟨sqMonomial I, sqMonomial_mem_degreePiece I⟩
+      (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0 := by
+  induction I with
+  | nil => simp at h1
+  | cons a tl ih =>
+    by_cases htl : tl.sum = 0
+    · have hmono : sqMonomial (a :: tl) = HopfInvariantOne.Specs.SteenrodAlgebra.sq a := by
+        rw [sqMonomial, List.map_cons, List.prod_cons]
+        change HopfInvariantOne.Specs.SteenrodAlgebra.sq a * sqMonomial tl =
+          HopfInvariantOne.Specs.SteenrodAlgebra.sq a
+        rw [sqMonomial_eq_one_of_sum_zero htl, mul_one]
+      have hsum : (a :: tl).sum = a := by simp [htl]
+      have ha1 : 1 ≤ a := by omega
+      have halt : a < 2 ^ (k + 1) := by omega
+      have hcast :
+          α.act (a :: tl).sum ⟨sqMonomial (a :: tl), sqMonomial_mem_degreePiece (a :: tl)⟩
+            (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) =
+          cohomologyCast (by omega : 2 * 2 ^ k + a = 2 * 2 ^ k + (a :: tl).sum)
+            (α.act a ⟨HopfInvariantOne.Specs.SteenrodAlgebra.sq a, sq_mem_degreePiece a⟩
+              (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k))) := by
+        have h' := act_cohomologyCast α hsum.symm rfl (HopfInvariantOne.Specs.SteenrodAlgebra.sq a)
+          (sq_mem_degreePiece a) (cupPowEven CP.y (2 ^ k))
+        have hsub : (⟨sqMonomial (a :: tl), sqMonomial_mem_degreePiece (a :: tl)⟩ :
+            ↥(steenrodDegreePiece (a :: tl).sum)) =
+            ⟨HopfInvariantOne.Specs.SteenrodAlgebra.sq a, hsum.symm ▸ sq_mem_degreePiece a⟩ := by
+          ext
+          exact hmono
+        rw [hsub]
+        simpa [cohomologyCast] using h'
+      rw [hcast, hα.act_sq a, sq_cupPowEven_two_pow_eq_zero hCP ha1 halt]
+      exact (cohomologyCast _).map_zero
+    · have htl1 : 1 ≤ tl.sum := Nat.pos_of_ne_zero htl
+      have htllt : tl.sum < 2 ^ (k + 1) := by
+        simp only [List.sum_cons] at hlt
+        omega
+      have hih := ih htl1 htllt
+      have hsum : (a :: tl).sum = a + tl.sum := List.sum_cons
+      have hmono : sqMonomial (a :: tl) =
+          HopfInvariantOne.Specs.SteenrodAlgebra.sq a * sqMonomial tl := by
+        simp [sqMonomial]
+      have hmul := hα.act_mul a tl.sum
+        ⟨HopfInvariantOne.Specs.SteenrodAlgebra.sq a, sq_mem_degreePiece a⟩
+        ⟨sqMonomial tl, sqMonomial_mem_degreePiece tl⟩
+        (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k))
+        (by rw [← hmono, ← hsum]; exact sqMonomial_mem_degreePiece (a :: tl))
+      rw [hih, map_zero] at hmul
+      have h0 : α.act (a + tl.sum)
+          ⟨HopfInvariantOne.Specs.SteenrodAlgebra.sq a * sqMonomial tl,
+            by rw [← hmono, ← hsum]; exact sqMonomial_mem_degreePiece (a :: tl)⟩
+          (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0 :=
+        (cohomologyCast _).injective (by rw [hmul, (cohomologyCast _).map_zero])
+      have hcast := act_cohomologyCast α hsum.symm rfl
+        (HopfInvariantOne.Specs.SteenrodAlgebra.sq a * sqMonomial tl)
+        (by rw [← hmono, ← hsum]; exact sqMonomial_mem_degreePiece (a :: tl))
+        (cupPowEven CP.y (2 ^ k))
+      have hsub : (⟨sqMonomial (a :: tl), sqMonomial_mem_degreePiece (a :: tl)⟩ :
+          ↥(steenrodDegreePiece (a :: tl).sum)) =
+          ⟨HopfInvariantOne.Specs.SteenrodAlgebra.sq a * sqMonomial tl, hsum.symm ▸ (by
+            rw [← hmono, ← hsum]; exact sqMonomial_mem_degreePiece (a :: tl))⟩ := by
+        ext
+        exact hmono
+      rw [hsub]
+      have hcast' :
+          α.act (a :: tl).sum
+            ⟨HopfInvariantOne.Specs.SteenrodAlgebra.sq a * sqMonomial tl, hsum.symm ▸ (by
+              rw [← hmono, ← hsum]; exact sqMonomial_mem_degreePiece (a :: tl))⟩
+            (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) =
+          cohomologyCast (by omega : 2 * 2 ^ k + (a + tl.sum) = 2 * 2 ^ k + (a :: tl).sum)
+            (α.act (a + tl.sum)
+              ⟨HopfInvariantOne.Specs.SteenrodAlgebra.sq a * sqMonomial tl,
+                by rw [← hmono, ← hsum]; exact sqMonomial_mem_degreePiece (a :: tl)⟩
+              (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k))) := by
+        exact hcast
+      rw [hcast', h0]
+      exact (cohomologyCast _).map_zero
+
+/-- Every homogeneous element `b ∈ A_e` with `1 ≤ e < 2^{k+1}` annihilates `y^{2^k}`
+(Adams 1960, p. 98). -/
+theorem act_degreePiece_cupPowEven_eq_zero
+    {S : SteenrodSquareOperations} {α : SteenrodAction S}
+    (hα : SteenrodActionProps S α)
+    {CP : ComplexProjectiveSpaceData} (hCP : ComplexProjectiveSpaceAxioms S CP)
+    {k e : ℕ} (he1 : 1 ≤ e) (helt : e < 2 ^ (k + 1))
+    (b : SteenrodAlgebra) (hb : b ∈ steenrodDegreePiece e) :
+    α.act e ⟨b, hb⟩ (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0 := by
+  refine Submodule.span_induction
+    (p := fun x hx => α.act e ⟨x, hx⟩ (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0)
+    ?_ ?_ ?_ ?_ hb
+  · rintro x ⟨I, rfl, rfl⟩
+    exact act_sqMonomial_cupPowEven_eq_zero hα hCP I he1 helt
+  · exact act_zero_left hα e (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k))
+  · intro x y hx hy ihx ihy
+    have hadd := hα.act_add e ⟨x, hx⟩ ⟨y, hy⟩ (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k))
+    change α.act e (⟨x, hx⟩ + ⟨y, hy⟩) (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0
+    rw [hadd, ihx, ihy, add_zero]
+  · intro c x hx ihx
+    fin_cases c
+    · change α.act e (⟨(0 : ZMod 2) • x, _⟩) (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0
+      have h0 : (⟨(0 : ZMod 2) • x, Submodule.smul_mem _ 0 hx⟩ : ↥(steenrodDegreePiece e)) = 0 := by
+        ext; simp
+      rw [h0]
+      exact act_zero_left hα e (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k))
+    · change α.act e (⟨(1 : ZMod 2) • x, _⟩) (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0
+      have h1 : (⟨(1 : ZMod 2) • x, Submodule.smul_mem _ 1 hx⟩ : ↥(steenrodDegreePiece e)) =
+          ⟨x, hx⟩ := by
+        ext; simp
+      rw [h1]
+      exact ihx
+
+/-- **No primary operation can witness the power formula**: every primary operation
+`b ∈ A_{2^k}` (the degree of the required value `y^{2^k} ↦ y^{2^k + 2^{k-1}}`) annihilates
+`y^{2^k}` on every model of `ℂP^∞`. -/
+theorem act_degree_two_pow_cupPowEven_eq_zero
+    {S : SteenrodSquareOperations} {α : SteenrodAction S}
+    (hα : SteenrodActionProps S α)
+    {CP : ComplexProjectiveSpaceData} (hCP : ComplexProjectiveSpaceAxioms S CP)
+    {k : ℕ} (b : SteenrodAlgebra) (hb : b ∈ steenrodDegreePiece (2 ^ k)) :
+    α.act (2 ^ k) ⟨b, hb⟩ (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0 :=
+  act_degreePiece_cupPowEven_eq_zero hα hCP (Nat.one_le_two_pow)
+    (Nat.pow_lt_pow_right (by norm_num) (Nat.lt_succ_self k)) b hb
+
+/-- Every class in `H^{2 * t}(ℂP^∞; ℤ₂)` is a `ℤ₂`-scalar multiple of `y^t`. -/
+private lemma exists_smul_cupPowEven
+    {S : SteenrodSquareOperations} {CP : ComplexProjectiveSpaceData}
+    (hCP : ComplexProjectiveSpaceAxioms S CP) (t : ℕ)
+    (w : SingCohomology CP.space (2 * t)) :
+    ∃ c : ZMod 2, c • cupPowEven CP.y t = w := by
+  have hfin : Module.finrank (ZMod 2) (SingCohomology CP.space (2 * t)) = 1 := hCP.even_finrank t
+  haveI : FiniteDimensional (ZMod 2) (SingCohomology CP.space (2 * t)) :=
+    FiniteDimensional.of_finrank_pos (by omega)
+  have hspan_fin :
+      Module.finrank (ZMod 2) (Submodule.span (ZMod 2) ({cupPowEven CP.y t} : Set _)) = 1 :=
+    finrank_span_singleton (hCP.pow_ne_zero t)
+  have htop : Submodule.span (ZMod 2) ({cupPowEven CP.y t} : Set _) = ⊤ :=
+    Submodule.eq_top_of_finrank_eq (hspan_fin.trans hfin.symm)
+  have hw : w ∈ Submodule.span (ZMod 2) ({cupPowEven CP.y t} : Set _) := by
+    rw [htop]; trivial
+  exact Submodule.mem_span_singleton.mp hw
+
+/-- Every odd-degree cohomology group of `ℂP^∞` is trivial (`w = 0`). -/
+private lemma eq_zero_of_odd_deg
+    {S : SteenrodSquareOperations} {CP : ComplexProjectiveSpaceData}
+    (hCP : ComplexProjectiveSpaceAxioms S CP) {m : ℕ} (hm : Odd m)
+    (w : SingCohomology CP.space m) : w = 0 := by
+  rcases hm with ⟨q, rfl⟩
+  haveI : Subsingleton (SingCohomology CP.space (2 * q + 1)) := hCP.odd_subsingleton q
+  exact Subsingleton.elim w 0
+
+/-! ### The indeterminacy of a cycle of internal degree `2^k + 1` vanishes on `ℂP^∞` -/
+
+/-- Adams 1960, §4.5 (p. 98): for a cycle `z` of internal degree `2^k + 1` the indeterminacy
+`∑_r (z r) H^{m+2^r-1}(ℂP^∞)` is trivial in degree `m = 2·2^k`. -/
+theorem cp_indeterminacy_bot {S : SteenrodSquareOperations} {α : SteenrodAction S}
+    (hα : SteenrodActionProps S α) {k : ℕ} {z : ℕ →₀ SteenrodAlgebra} {N : ℕ}
+    (hN : FreeHomogDeg z N) (hNk : N = 2 ^ k + 1)
+    {CP : ComplexProjectiveSpaceData} (hCP : ComplexProjectiveSpaceAxioms S CP) :
+    indeterminacy S α z N hN (X := CP.space) (2 * 2 ^ k) = ⊥ := by
+  have hpow : 2 ^ k < 2 ^ (k + 1) := Nat.pow_lt_pow_right (by norm_num) (by omega)
+  unfold indeterminacy
+  rw [Submodule.span_eq_bot]
+  rintro y ⟨r, hr, w, rfl⟩
+  unfold coefActLow
+  cases r with
+  | zero =>
+    have hwdeg : 2 * 2 ^ k + 2 ^ 0 - 1 = 2 * 2 ^ k := by omega
+    obtain ⟨c, hc⟩ := exists_smul_cupPowEven hCP (2 ^ k) (cohomologyCast hwdeg w)
+    have hw_eq : w = cohomologyCast hwdeg.symm (c • cupPowEven CP.y (2 ^ k)) := by
+      rw [hc, cohomologyCast_trans, show hwdeg.trans hwdeg.symm = rfl from rfl]
+      rfl
+    have he1 : 1 ≤ N - 2 ^ 0 := by omega
+    have helt : N - 2 ^ 0 < 2 ^ (k + 1) := by omega
+    rw [hw_eq, act_cohomologyCast α rfl hwdeg.symm (z 0) (hN 0).2, map_smul,
+      act_degreePiece_cupPowEven_eq_zero hα hCP he1 helt (z 0) (hN 0).2, smul_zero]
+    simp only [LinearEquiv.map_zero]
+  | succ r' =>
+    have hodd : Odd (2 * 2 ^ k + 2 ^ (r' + 1) - 1) := by
+      refine ⟨2 ^ k + 2 ^ r' - 1, ?_⟩
+      have hpos : 1 ≤ 2 ^ r' := Nat.one_le_two_pow
+      have hpow' : 2 ^ (r' + 1) = 2 * 2 ^ r' := by rw [pow_succ, mul_comm]
+      omega
+    rw [eq_zero_of_odd_deg hCP hodd w, map_zero, LinearEquiv.map_zero]
+
+/-! ### The trivial operation fails `BaseValue` and `PowFormula` for every `k ≥ 3` and `d` -/
+
+/-- The zero secondary operation does not satisfy the Theorem 4.5.1 base value at any level
+`k ≥ 3`: on any model of `ℂP^∞` it would force `y^{2^k + 2^{k-1}} = 0`, contradicting
+`pow_ne_zero`. -/
+theorem zeroSecondaryOp_not_baseValue
+    (S : SteenrodSquareOperations) (α : SteenrodAction S) (σ : SuspensionStructure S)
+    (k : ℕ) (hk : 3 ≤ k) (d : StdCycle S α k) (CP : ComplexProjectiveSpaceData)
+    (hCP : ComplexProjectiveSpaceAxioms S CP) :
+    ¬ BaseValue S α σ k hk d
+      (HopfInvariantOne.Specs.SecOpsCalcV3Aux.zeroSecondaryOp S α σ d.z d.N d.hN d.J) := by
+  intro hb
+  have hv := hb CP hCP
+  have hval0 :
+      (HopfInvariantOne.Specs.SecOpsCalcV3Aux.zeroSecondaryOp S α σ d.z d.N d.hN d.J).val
+        (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0 := rfl
+  rw [hval0] at hv
+  have hN1 : d.N - 1 = 2 ^ k := by rw [d.hNk]; simp
+  have h1 : 2 * 2 ^ (k - 1) = 2 ^ k := by
+    rw [mul_comm, ← Nat.pow_succ]; congr 1; omega
+  have hcast : 2 * (2 ^ k + 2 ^ (k - 1)) = 2 * 2 ^ k + (d.N - 1) := by
+    rw [hN1, ← h1]; ring
+  have hz : cupPowEven CP.y (2 ^ k + 2 ^ (k - 1)) = 0 := by
+    apply (cohomologyCast hcast).injective
+    rw [map_zero]
+    exact hv.symm
+  exact hCP.pow_ne_zero (2 ^ k + 2 ^ (k - 1)) hz
+
+/-- The zero secondary operation fails `PowFormula` for every `k ≥ 3` and every standard
+cycle `d`. -/
+theorem zeroSecondaryOp_not_powFormula
+    (S : SteenrodSquareOperations) (α : SteenrodAction S) (σ : SuspensionStructure S)
+    (hS : SteenrodSquaresAxioms S) (hα : SteenrodActionProps S α)
+    (hσ : SuspensionPropsV3 S σ)
+    (k : ℕ) (hk : 3 ≤ k) (d : StdCycle S α k) (CP : ComplexProjectiveSpaceData)
+    (hCP : ComplexProjectiveSpaceAxioms S CP) :
+    ¬ PowFormula S α σ k hk d
+      (HopfInvariantOne.Specs.SecOpsCalcV3Aux.zeroSecondaryOp S α σ d.z d.N d.hN d.J) := by
+  intro hpow
+  exact zeroSecondaryOp_not_baseValue S α σ k hk d CP hCP
+    (HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceCartan.Basic.powFormulaImply
+      S α σ hS hα hσ k hk d _ hpow).1
+
+/-- Any witness of `PowFormula` takes a non-zero value on `y^{2^k}` on every model of
+`ℂP^∞`. -/
+theorem powFormula_val_ne_zero
+    (S : SteenrodSquareOperations) (α : SteenrodAction S) (σ : SuspensionStructure S)
+    (hS : SteenrodSquaresAxioms S) (hα : SteenrodActionProps S α)
+    (hσ : SuspensionPropsV3 S σ)
+    (k : ℕ) (hk : 3 ≤ k) (d : StdCycle S α k) (op : SecondaryOp S α σ d.z d.N d.hN d.J)
+    (hpow : PowFormula S α σ k hk d op)
+    (CP : ComplexProjectiveSpaceData) (hCP : ComplexProjectiveSpaceAxioms S CP) :
+    op.val (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) ≠ 0 := by
+  intro hzero
+  have hb := (HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceCartan.Basic.powFormulaImply
+    S α σ hS hα hσ k hk d op hpow).1 CP hCP
+  rw [hzero] at hb
+  have hN1 : d.N - 1 = 2 ^ k := by rw [d.hNk]; simp
+  have h1 : 2 * 2 ^ (k - 1) = 2 ^ k := by
+    rw [mul_comm, ← Nat.pow_succ]; congr 1; omega
+  have hcast : 2 * (2 ^ k + 2 ^ (k - 1)) = 2 * 2 ^ k + (d.N - 1) := by
+    rw [hN1, ← h1]; ring
+  have hz : cupPowEven CP.y (2 ^ k + 2 ^ (k - 1)) = 0 := by
+    apply (cohomologyCast hcast).injective
+    rw [map_zero]
+    exact hb.symm
+  exact hCP.pow_ne_zero (2 ^ k + 2 ^ (k - 1)) hz
+
+/-- Any witness of `PowFormula` differs from the trivial (zero) secondary operation. -/
+theorem powFormula_op_ne_zeroOp
+    (S : SteenrodSquareOperations) (α : SteenrodAction S) (σ : SuspensionStructure S)
+    (hS : SteenrodSquaresAxioms S) (hα : SteenrodActionProps S α)
+    (hσ : SuspensionPropsV3 S σ)
+    (k : ℕ) (hk : 3 ≤ k) (d : StdCycle S α k) (op : SecondaryOp S α σ d.z d.N d.hN d.J)
+    (hpow : PowFormula S α σ k hk d op)
+    (CP : ComplexProjectiveSpaceData) (hCP : ComplexProjectiveSpaceAxioms S CP) :
+    op ≠ HopfInvariantOne.Specs.SecOpsCalcV3Aux.zeroSecondaryOp S α σ d.z d.N d.hN d.J := by
+  intro hEq
+  have hne := powFormula_val_ne_zero S α σ hS hα hσ k hk d op hpow CP hCP
+  rw [hEq] at hne
+  exact hne rfl
+
+/-- For a standard cycle `d : StdCycle S α k` the indeterminacy on `ℂP^∞` in degree `2 * 2^k`
+is `⊥`; in particular the value `op.val (2 * 2^k) (y^{2^k})` is pinned exactly. -/
+theorem stdCycle_indeterminacy_bot
+    {S : SteenrodSquareOperations} {α : SteenrodAction S}
+    (hα : SteenrodActionProps S α) (k : ℕ) (d : StdCycle S α k)
+    {CP : ComplexProjectiveSpaceData} (hCP : ComplexProjectiveSpaceAxioms S CP) :
+    indeterminacy S α d.z d.N d.hN (X := CP.space) (2 * 2 ^ k) = ⊥ :=
+  cp_indeterminacy_bot hα d.hN d.hNk hCP
+
+/-! ### The target is exactly Adams's §4.5 existence statement -/
+
+/-- The target is *equivalent* to `ExistenceStatement`: `PowFormula` is equivalent to
+`BaseValue ∧ CartanPow` by the mainline theorems `powFormulaImply` and `cartanInduction`. -/
+theorem target_iff_existenceStatement : Target ↔ ExistenceStatement := by
+  constructor
+  · intro hT S α σ hS hα hσ k hk d
+    obtain ⟨op, hop⟩ := hT S α σ hS hα hσ k hk d
+    exact ⟨op,
+      (HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceCartan.Basic.powFormulaImply
+        S α σ hS hα hσ k hk d op hop)⟩
+  · intro hE S α σ hS hα hσ k hk d
+    obtain ⟨op, hb, hc⟩ := hE S α σ hS hα hσ k hk d
+    exact ⟨op,
+      HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CartanInduction.cartanInduction
+        S α σ hS hα hσ k hk d op hb hc⟩
+
+/-! ### Non-vacuity -/
+
+/-- `StdCycle S α k` is inhabited for every `k ≥ 3` (mainline `stdCycleExists`,
+Adams 1960 §4.2). -/
+theorem stdCycle_inhabited (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    (α : SteenrodAction S) (hα : SteenrodActionProps S α) (k : ℕ) (hk : 3 ≤ k) :
+    Nonempty (StdCycle S α k) :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamCycle.stdCycleExists S hS α hα k hk
+
+/-- The standing hypotheses of the target are inhabited (non-vacuity). -/
+theorem hypotheses_inhabited :
+    ∃ (P : MilnorDual →ₗ[ZMod 2] SteenrodAlgebra →ₗ[ZMod 2] ZMod 2)
+      (S : SteenrodSquareOperations)
+      (α : SteenrodAction S)
+      (σ : SuspensionStructure S)
+      (CP : ComplexProjectiveSpaceData),
+      MilnorPairingProps P ∧ SteenrodSquaresAxioms S ∧ SteenrodActionProps S α ∧
+        SuspensionPropsV3 S σ ∧ ComplexProjectiveSpaceAxioms S CP := by
+  obtain ⟨P, hP⟩ := HopfInvariantOne.Impl.SteenrodMilnor.Main.pairing_exists
+  obtain ⟨S, hS, _⟩ :=
+    HopfInvariantOne.Impl.SteenrodSquares.Main.steenrodSquaresStatement
+  obtain ⟨α, hα⟩ :=
+    HopfInvariantOne.Impl.SecondaryOps.ActionV2.steenrodActionStatement S hS
+  obtain ⟨σ, hσ⟩ :=
+    HopfInvariantOne.Impl.SecondaryOps.SuspensionV3Nat.naturalSuspensionStatement S hS
+  obtain ⟨CP, hCP⟩ :=
+    (HopfInvariantOne.Impl.ProjectiveSpaces.Main.projectiveSpacesStatement S hS).1
+  exact ⟨P, S, α, σ, CP, hP, hS, hα, hσ, hCP⟩
+
+end ExistPowGap
