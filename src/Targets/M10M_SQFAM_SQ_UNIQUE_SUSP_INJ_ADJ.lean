@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueSuspInjAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjAdj.Basic
+
+theorem verify_m10m_sqfam_sq_unique_susp_inj_adj :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueSuspInjAux.ConeToPathRelInj :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjAdj.Basic.coneToPathRelInj

@@ -1,0 +1,61 @@
+\section{Injectivity of the Cone-to-Path Relative Cohomology Map via the Suspension--Loop Adjoint}
+
+\subsection{Goal}
+Given an Eilenberg--MacLane space family $M = \{K_n, \iota_n\}_{n \ge 1}$ with suspension structure maps
+$\varepsilon_n : \Sigma K_n \to K_{n+1}$ satisfying $\varepsilon_n^*(\iota_{n+1}) = \sigma(\iota_n)$,
+we prove the target specification \texttt{ConeToPathRelInj}: for $n \ge 1$, basepoint $x_0 \in K_n$,
+and $1 \le q \le 2n - 1$, the cone-to-path pair map
+\[
+  \mathrm{coneToPath} : (CK_n, K_n) \longrightarrow (PK_{n+1}, \Omega K_{n+1})
+\]
+induces an injective map on $\mathbb{Z}/2$-singular relative cohomology in degree $q$.
+
+\subsection{Proof Architecture}
+The formalization is organized into 17 modular Lean~4 files under
+\texttt{SqUniqueSuspInjAdj/}:
+
+\begin{enumerate}
+  \item \textbf{Reduction to the Adjoint Map} (\texttt{ConePath}, \texttt{PairRed}, \texttt{PathFiberConn}):
+    Using the pair long exact sequence and contractibility of both the cone $CK_n$ and the path space $PK_{n+1}$,
+    injectivity of $\mathrm{coneToPath}^*$ in degree $q$ reduces to injectivity of the adjoint map
+    \[
+      f = \mathrm{adjMap}(\varepsilon_n, x_0) : K_n \longrightarrow \Omega K_{n+1}
+    \]
+    on $\mathbb{Z}/2$-cohomology in degree $q - 1$ (and for $q = 1$, path-connectedness of $\Omega K_{n+1}$,
+    which follows from $\pi_1(K_{n+1}) = 0$ for $n + 1 \ge 2$).
+
+  \item \textbf{Mapping Cylinder Pair Compression Criterion}
+    (\texttt{PrismGeom}, \texttt{PrismContract}, \texttt{SimplexRetract}, \texttt{TubeGlue},
+     \texttt{SimplexFamily}, \texttt{MappingCyl}, \texttt{SimplexSphere}, \texttt{CylCompress}):
+    For any continuous map $f : X \to Y$, the mapping cylinder $M_f$ deformation-retracts onto $Y$
+    and contains $X$ as a closed embedded subspace. We construct a chain-level prism homotopy showing that
+    if $(M_f, X)$ satisfies $N$-dimensional singular simplex compression (\texttt{PairCompress}),
+    then $H^q(M_f, X; \mathbb{Z}/2) = 0$ for $1 \le q \le N$, hence $f^* : H^q(Y) \to H^q(X)$ is injective.
+    Using the homeomorphism $\Delta^k \cong D^k$, simplex compression reduces to relative boundary compression
+    of maps $(D^{k+1}, S^k) \to (M_f, X)$.
+
+  \item \textbf{Suspension Excision and Difference Maps}
+    (\texttt{HemiAdj}, \texttt{SuspExcision}, \texttt{SuspABigContract}, \texttt{SuspDiff}):
+    We establish the suspension--loop adjunction on spheres, excision for the upper and lower hemispheres of
+    $\Sigma S^k$, contractibility of the enlarged upper hemisphere, and the cohomology of the suspension
+    difference map of two maps $S^k \to \Omega K_{n+1}$ agreeing on the equator.
+
+  \item \textbf{Homotopy Compression in All Degrees $k \le 2n - 1$}
+    (\texttt{AdjWeakEquiv}, \texttt{Basic}):
+    Given $\sigma : (D^{k+1}, S^k) \to (M_f, K_n)$ with boundary map $g : S^k \to K_n$:
+    \begin{itemize}
+      \item \emph{Step A (Extension to $K_n$)}: For $k \ne n$, $\pi_k(K_n) = 0$ directly null-homotopes $g$.
+        In the critical degree $k = n$, $f \circ g$ extends over $D^{n+1}$, so its adjoint
+        $\varepsilon_n \circ \Sigma g : \Sigma S^n \to K_{n+1}$ is null-homotopic; pulling back $\iota_{n+1}$
+        and applying $\varepsilon_n^*(\iota_{n+1}) = \sigma(\iota_n)$ forces $g^*(\iota_n) = 0$,
+        hence $g$ is null-homotopic by the $\pi_n$-isomorphism axiom of $M$. Thus $g$ extends to
+        $\beta_0 : D^{k+1} \to K_n$.
+      \item \emph{Step B (Relative Homotopy in $\Omega K_{n+1}$)}: Comparing $f \circ \beta_0$ and
+        $r \circ \sigma$ on $D^{k+1}$ gives a map $S^{k+1} \to \Omega K_{n+1}$, whose adjoint is a map
+        $S^{k+2} \to K_{n+1}$. For $k + 2 \ne n + 1$ (and $k \le 2n - 2$), this map is null-homotopic;
+        in the critical degree $k = n - 1$, modifying $\beta_0$ on a half-disk by the generator of
+        $\pi_n(K_n) \cong \mathbb{Z}/2$ kills the obstruction in $H^{n+1}(S^{n+1}; \mathbb{Z}/2) \cong \mathbb{Z}/2$.
+    \end{itemize}
+    Combining Step~A and Step~B yields relative compression of $\sigma$ into $K_n$, proving
+    \texttt{adjMap\_cohomology\_injective} and assembling \texttt{coneToPathRelInj}.
+\end{enumerate}
