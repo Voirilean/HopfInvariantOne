@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.Basic
+
+theorem verify_m10m_sqfam_sq_unique_em_homotopy :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMSplit.EMSpaceHomotopyStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.Basic.emSpaceHomotopy

@@ -1,0 +1,16 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMSplit
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMHomSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PathConn.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiVanish.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiNIso.Basic
+
+namespace HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.Basic
+
+open HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMSplit
+
+theorem emSpaceHomotopy : EMSpaceHomotopyStatement :=
+  ⟨HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PathConn.Basic.emSpacePathConn,
+   HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiVanish.Basic.emSpacePiVanish,
+   HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiNIso.Basic.emSpacePiNIso⟩
+
+end HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.Basic

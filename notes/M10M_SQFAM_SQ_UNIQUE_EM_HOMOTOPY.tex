@@ -1,0 +1,9 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_EM\_HOMOTOPY}}
+
+The target \texttt{EMSpaceHomotopyStatement} is the conjunction of three independent topological statements about the geometric realization $\mathrm{emSpace}(n) = |\mathrm{emSimpSet}(n)|$ of the simplicial Eilenberg--MacLane space $K(\mathbb{Z}_2, n)$ for $n \ge 1$:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_EM\_HOM\_PATH} (\texttt{EMSpacePathConnStatement}): path-connectedness of $|\mathrm{emSimpSet}(n)|$ for $n \ge 1$;
+  \item \texttt{M10M\_SQFAM\_EM\_HOM\_VANISH} (\texttt{EMSpacePiVanishStatement}): any two continuous maps $S^m \to |\mathrm{emSimpSet}(n)|$ are homotopic whenever $m \neq n$;
+  \item \texttt{M10M\_SQFAM\_EM\_HOM\_PIN} (\texttt{EMSpacePiNIsoStatement}): any two continuous maps $S^n \to |\mathrm{emSimpSet}(n)|$ pulling back a fundamental class $\iota$ (with $\eta^*(\iota) = [\tau_n]$) to the same class in $H^n(S^n; \mathbb{Z}_2)$ are homotopic.
+\end{enumerate}
+Combining these three independent subcards yields \texttt{EMSpaceHomotopyStatement} directly.
