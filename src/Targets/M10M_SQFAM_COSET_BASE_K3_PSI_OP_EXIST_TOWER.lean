@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpExistSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.PsiOpExist.Tower.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_op_exist_tower :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpExistSplit.UniversalPsiTowerExists :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.PsiOpExist.Tower.Basic.universalPsiTowerExists

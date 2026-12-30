@@ -1,0 +1,25 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER}}
+
+Following J.~F.~Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ \textbf{72} (1960), \S\S3.3--3.6 and \S4.3, we decompose
+\texttt{UniversalPsiTowerExists} for the degree-$4$ secondary operation $\Psi$
+associated with $\mathrm{Sq}^4\mathrm{Sq}^1 + \mathrm{Sq}^2\mathrm{Sq}^3 + \mathrm{Sq}^1\mathrm{Sq}^4 = 0$
+into three flat, parallel proof obligations:
+\begin{enumerate}
+  \item \texttt{KMapTowerPsiExists} (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_KMAP}):
+    geometric $k$-invariant tower $k_m : K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, m+1)\times K(\mathbb{Z}_2, m+3)\times K(\mathbb{Z}_2, m+4)$,
+    CW-approximation lifting on $|\mathrm{Sing}(X)|$, base-level H-space addition on $E_m$,
+    and compatible suspension maps $\Sigma E_m \to E_{m+1}$ and $\Sigma F_m \to F_{m+1}$.
+  \item \texttt{StablePhiPsiExists} (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_STABLE\_PHI}):
+    stable-range ($m \ge 6$) universal classes $\varphi_m \in H^{m+4}(E_m;\mathbb{Z}_2)$
+    restricting to $\mathrm{Sq}^4(\iota_m) + \mathrm{Sq}^2(\iota_{m+2}) + \mathrm{Sq}^1(\iota_{m+3})$
+    on the fiber and satisfying suspension compatibility modulo $\mathrm{indeterminacyPsi}$.
+  \item \texttt{StablePhiPsiProps} (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST\_TOWER\_STABLE\_PROPS}):
+    stable-range ($m \ge 6$) lift uniqueness and H-space additivity modulo $\mathrm{indeterminacyPsi}$
+    on arbitrary topological spaces $Y$.
+\end{enumerate}
+
+The parent reduction in \texttt{Tower/Basic.lean} extends $\varphi_m$ from $m \ge 6$ down to $1 \le m < 6$
+by iterated desuspension $\varphi_m := \sigma^{-1}((\mathrm{suspE}_m)^*\varphi_{m+1})$ and propagates
+the fiber restriction, suspension compatibility, lift uniqueness, and additivity modulo
+$\mathrm{indeterminacyPsi}$ downwards by induction on $6 - m$.
