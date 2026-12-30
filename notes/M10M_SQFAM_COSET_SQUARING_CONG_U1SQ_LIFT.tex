@@ -1,0 +1,14 @@
+\section{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_LIFT}
+
+We prove \texttt{TwoStageLiftExists} in
+\texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.U1Sq.Lift.Basic}.
+Given $u \in H^m(X; \mathbb{Z}_2)$ in $\mathrm{InDomain}(S, d.J, m)$, simplicial representability
+(\texttt{emSimpCohoAndNorm}) and the geometric realization cohomology isomorphism
+(\texttt{geomRealCohomIso}) yield a classifying map $f : |\mathrm{Sing}(X)| \to K(\mathbb{Z}_2, m)$
+with $f^*(\iota_m) = \varepsilon_X^*(u)$. For each coordinate $r \le d.J$, naturality of
+$\mathrm{Sq}^{2^r}$ and $u \in \mathrm{InDomain}$ imply $(\mathrm{proj}_r \circ \mathrm{td.kMap} \circ f)^*(\iota_{m+2^r}) = 0$.
+Applying \texttt{emNullhomotopicOfZero} together with path-connectedness of $K(\mathbb{Z}_2, m+2^r)$
+produces coordinatewise homotopies from the constant map $\mathrm{td.kMap}(b_0)_r$ to
+$\mathrm{proj}_r \circ \mathrm{td.kMap} \circ f$, which assemble via \texttt{ContinuousMap.curry}
+into a continuous lift $g : |\mathrm{Sing}(X)| \to \mathrm{HomotopyFiber}(\mathrm{td.kMap}, \mathrm{td.kMap}(b_0))$
+satisfying $p \circ g = f$.
