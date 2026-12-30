@@ -1,0 +1,9 @@
+\section*{Reduction of Adams \S4.3 Lemma 4.3.1 on $\mathbb{C}P^\infty$}
+
+We decompose \texttt{UniversalPsiLemma431CP} ($\Phi_{0,2}(y^4) = \mathrm{Sq}^6(\Psi(y))$ in $H^{12}(\mathbb{C}P^\infty; \mathbb{Z}_2)$) into two parallel obligations:
+\begin{enumerate}
+  \item \textbf{Algebraic decomposition} (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_ALG}): for any $k=2$ standard cycle $d_2$ ($N=5$, $J=2$, $z_2 = \mathrm{Sq}^1$), classify $z_0 = \mathrm{Sq}^4 + c_0 \mathrm{Sq}^3\mathrm{Sq}^1$ and decompose $\rho_{4,2}(z) - \mathrm{Sq}^6 \cdot (\mathrm{Sq}^4, \mathrm{Sq}^2, \mathrm{Sq}^1)$ as a left $\mathcal{A}$-linear combination $b_0 \cdot w_0 + b_1 \cdot w_1 + b_2 \cdot w_2$ of the three even-degree cycles $w_0 = (\mathrm{Sq}^1, 0, 0)$ (deg $2$), $w_1 = (0, \mathrm{Sq}^1, 0)$ (deg $4$), and $w_2 = (0, \mathrm{Sq}^7, \mathrm{Sq}^6)$ (deg $10$) in $C_0(\Psi)$.
+  \item \textbf{Stable Postnikov relation} (\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE}): from any such algebraic decomposition, deduce via two-stage Postnikov universal examples and Adams Theorem 3.7.1 that for every space $X$ with vanishing odd mod $2$ cohomology and every $u \in H^2(X;\mathbb{Z}_2)$ in the domain of $\Psi$, $\Phi_{0,2}(\mathrm{Sq}^4 \mathrm{Sq}^2 u) - \mathrm{Sq}^6(\Psi(u))$ lies in the combined indeterminacy of $\Phi_{0,2}$ at degree $8$ and $\mathrm{Sq}^6$ applied to the indeterminacy of $\Psi$ at degree $2$.
+\end{enumerate}
+
+The parent reduction specializes the stable relation to $X = \mathbb{C}P^\infty$ and $u = y \in H^2(\mathbb{C}P^\infty; \mathbb{Z}_2)$, verifies $y \in \mathrm{InDomainPsi}$, $\mathrm{Sq}^4(\mathrm{Sq}^2 y) = y^4$, and shows that both indeterminacy submodules vanish on $\mathbb{C}P^\infty$.
