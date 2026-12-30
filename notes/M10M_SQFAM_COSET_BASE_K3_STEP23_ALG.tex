@@ -1,0 +1,17 @@
+\section{Proof of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_ALG} (\texttt{Step23AlgDecomp})}
+
+We prove Adams Lemma 4.3.3 ($k = 2$) in the 6-generator free $A$-module $C_0''$ on degrees $(1,2,4,9,10,12)$ for arbitrary standard cycles $d_2 \in \mathrm{StdCycle}(2)$ and $d_3 \in \mathrm{StdCycle}(3)$:
+
+\begin{enumerate}
+  \item \textbf{Adem relation table (\texttt{AdemTable.lean})}: Establishes characteristic-2 helpers and all concrete Adem relations $\mathrm{Sq}^a \mathrm{Sq}^b$ ($a < 2b$) needed for degrees $\le 17$, packaged into a normalization tactic \texttt{steenrod\_norm}.
+  \item \textbf{Kernel classification (\texttt{KernelClass.lean})}: Using the Serre--Cartan admissible basis (\texttt{steenrod\_admissible\_span} and \texttt{steenrod\_admissible\_linearIndependent}), we enumerate $\mathrm{AdmissibleSeq}(d)$ for $d \in \{3,4,5,7,8\}$ and solve the cycle equations in $A_5$ and $A_9$:
+  \begin{itemize}
+    \item $d_2.z = (\mathrm{Sq}^4, \mathrm{Sq}^2\mathrm{Sq}^1, \mathrm{Sq}^1) + c_0(\mathrm{Sq}^3\mathrm{Sq}^1, 0, 0) + c_1(0, \mathrm{Sq}^3, 0)$ with $c_0, c_1 \in \mathbb{Z}_2$;
+    \item $d_3.z = (\mathrm{Sq}^6\mathrm{Sq}^2 + \mathrm{Sq}^8, \mathrm{Sq}^4\mathrm{Sq}^2\mathrm{Sq}^1 + \mathrm{Sq}^7, 0, \mathrm{Sq}^1) + \sum_{r=0}^4 e_r k_{3,r}$ with $e_r \in \mathbb{Z}_2$.
+  \end{itemize}
+  \item \textbf{8-cycle universal decomposition (\texttt{Cycles.lean})}: Defines 8 fixed homogeneous cycles $w_0, \dots, w_7$ in $C_0''$ of internal degrees $(2,4,8,9,10,10,12,16)$ and explicit coefficients $b_j \in A_{17-N_j}$ such that with $a_{02} = \mathrm{Sq}^{12}$ and $a_{02}' = e_3 \mathrm{Sq}^4$,
+  \[
+    \rho_3(d_3.z) = a_{02}\iota_2(d_2.z) + a_{02}'\rho_2(d_2.z) + \sum_{j=0}^7 b_j w_j.
+  \]
+  \item \textbf{Assembly (\texttt{Basic.lean})}: Combines \texttt{KernelClass}, \texttt{Cycles}, and $\mathrm{Sq}^{12}(y^6) = \binom{6}{6} y^{12} = y^{12}$ on $\mathbb{C}P^\infty$ to construct \texttt{Step23AlgData}.
+\end{enumerate}
