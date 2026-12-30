@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimKudoPathSSSSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Borel.Transg.Steenrod.Kudo.PathSSS.RelTransg.Basic
+
+namespace Targets.M10M_STEP23_EM16_KUDO_PATH_SSS_REL_TRANSG
+
+theorem target_M10M_STEP23_EM16_KUDO_PATH_SSS_REL_TRANSG :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23EM16DimKudoPathSSSSplit.EMPathRelTransgStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.EMSpan.Dim.Cartan.Borel.Transg.Steenrod.Kudo.PathSSS.RelTransg.Basic.emPathRelTransg
+
+end Targets.M10M_STEP23_EM16_KUDO_PATH_SSS_REL_TRANSG

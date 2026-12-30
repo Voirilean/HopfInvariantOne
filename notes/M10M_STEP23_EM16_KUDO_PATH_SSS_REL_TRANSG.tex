@@ -1,0 +1,21 @@
+\section*{M10M\_STEP23\_EM16\_KUDO\_PATH\_SSS\_REL\_TRANSG}
+
+For every $n \ge 1$, we construct the fiber homeomorphism
+\[
+  i_F : K(\mathbb{Z}_2, n) = |\mathrm{emSimpSet}\ n| \xrightarrow{\;\sim\;}
+  |\mathrm{emPathProj}\ n|^{-1}(\{b_0\})
+\]
+from the closed embedding of $\mathrm{fiberIncl}\ n$ and the exact fiber characterization
+$\mathrm{range}(|\mathrm{fiberIncl}\ n|) = |\mathrm{pathProj}\ n|^{-1}(\{b_0\})$.
+An explicit extra degeneracy $s_{-1}$ on $\mathrm{emPathSimpSet}\ n$ establishes
+$H^{q+1}_{\mathrm{simp}}(\mathrm{emPathSimpSet}\ n;\mathbb{Z}_2) = 0$ and hence
+$H^{q+1}(|\mathrm{emPathSimpSet}\ n|;\mathbb{Z}_2) = 0$, giving surjectivity of the pair
+connecting homomorphism $\delta$.
+In degree $q = 0$, both sides of the transgression equivalence hold identically since
+$(\mathrm{emSimpSet}\ n)_0$ is a singleton.
+In degrees $q \ge 1$, a simplicial prism homotopy along the fiber shows that any
+$(q+1)$-cocycle in $\mathrm{skelFilt}(\mathrm{emPathProj}\ n, q+1, q+1)$ is constant on fibers
+and factors through a $(q+1)$-cocycle on $\mathrm{emSimpSet}\ (n+1)$ vanishing on the basepoint
+simplex; combined with normalized simplicial cohomology (`normSimpCohomIso`) and a parity-based
+basepoint coboundary adjustment, this yields the equivalence between `IsFiltTransgressive` and
+relative topological transgression.
