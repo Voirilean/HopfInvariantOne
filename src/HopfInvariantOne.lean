@@ -453,6 +453,7 @@ import HopfInvariantOne.Specs.SecOpsCosetBaseK3Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StablePullbackSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StableSplit
+import HopfInvariantOne.Specs.SecOpsCosetCartanLiftObsSplit
 import HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit
 import HopfInvariantOne.Specs.SecOpsCosetCartanSplit
 import HopfInvariantOne.Specs.SecOpsCosetExistLiftNullSplit
