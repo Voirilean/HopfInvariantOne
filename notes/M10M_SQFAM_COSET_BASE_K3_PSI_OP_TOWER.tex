@@ -1,0 +1,16 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Decomposition of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_TOWER}}
+\begin{document}
+\maketitle
+
+\section*{Summary}
+We decompose \texttt{UniversalTowerK2Exists} (Adams 1960, \S\S3.3--3.6 for a $k = 2$ standard cycle $d_2$ of degree $N = 5$ and cutoff $J = 2$) into three flat, independent proof obligations sharing the contract file \texttt{SecOpsCosetBaseK3PsiOpTowerSplit.lean}:
+\begin{enumerate}
+  \item \textbf{Geometric tower (\texttt{KMapTowerK2Exists})}: construction of the classifying maps $k_m : K(\mathbb{Z}_2, m) \to \prod_{r \le 2} K(\mathbb{Z}_2, m + 2^r)$ realizing $\mathrm{Sq}^{2^r}(\iota_m)$, lift existence on $|\mathrm{Sing}(X)|$, base-level $H$-space addition on $E_m = \mathrm{hofib}(k_m)$, and compatible suspension maps $s_m : \Sigma E_m \to E_{m+1}$ and $t_m : \Sigma F_m \to F_{m+1}$.
+  \item \textbf{Stable-range universal classes (\texttt{StablePhiK2Exists})}: existence of $\varphi_m \in H^{m+4}(E_m; \mathbb{Z}_2)$ for $m \ge 6$ restricting to $\sum_{r \le 2} (d_2.z\, r)\cdot \mathrm{loopClass}_r$ on $F_m$ and compatible with $s_m$ (via the Serre exact sequence in the stable range $m + 4 \le 2m - 2$ and $p_m^* = 0$ on $H^{m+4}(K(\mathbb{Z}_2, m))$).
+  \item \textbf{Stable-range uniqueness and additivity (\texttt{StablePhiK2Props})}: for any $m \ge 6$ and any $\varphi_m$ satisfying the fiber restriction, lift uniqueness and additivity modulo indeterminacy on arbitrary spaces $Y$.
+\end{enumerate}
+
+The parent reduction in \texttt{Tower/Basic.lean} constructs $\varphi_m$ for $1 \le m < 6$ by descending suspension recursion $\varphi_m = \sigma^{-1}(s_m^* \varphi_{m+1})$ and propagates fiber restriction, lift uniqueness, additivity, and suspension compatibility downward from $m = 6$ to $m = 1$ using stability of the Steenrod action under $\sigma$.
+\end{document}
