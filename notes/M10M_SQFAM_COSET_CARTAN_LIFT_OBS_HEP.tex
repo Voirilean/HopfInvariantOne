@@ -1,0 +1,11 @@
+\section*{Homotopy Extension Property from Skeleton Dimension $k$ on $|S|$}
+
+\paragraph{Theorem (\texttt{GeomRealCellHEP}).}
+Let $S$ be a simplicial set, $Y$ a topological space, $k \in \mathbb{N}$, $y_0 \in Y$, and $h : |S| \to Y$ a continuous map constant at $y_0$ on all simplices of dimension $< k$. Given continuous homotopies $g_x : I \times \Delta^k \to Y$ on all non-degenerate $k$-simplices $x \in S_k$ satisfying $g_x(0, t) = h([x, t])$ and $g_x(s, t) = y_0$ for $t \in \partial \Delta^k$, there exists a continuous homotopy $H : I \times |S| \to Y$ extending $h$ at $s = 0$, staying constant at $y_0$ on all simplices of dimension $< k$, and restricting to $g_x$ on every non-degenerate $k$-simplex $x$.
+
+\paragraph{Proof Outline.}
+\begin{enumerate}
+  \item \textbf{Skeletal Homotopy States (\texttt{SkelState.lean}).} Define \texttt{SkelHtpyState S h n} as a compatible family of continuous homotopies $H_d(x) : I \times \Delta^d \to Y$ for $d \le n$ starting at $h$ at $s=0$ and commuting with simplicial structure maps. Given any state up to dimension $n$ and compatible homotopies on non-degenerate $(n+1)$-simplices, \texttt{extendSkelHtpyState} extends it to dimension $n+1$ by assigning degenerate simplices via their unique Eilenberg--Zilber factorization.
+  \item \textbf{Initialization at Dimension $k$.} For $k = 0$, every $0$-simplex is non-degenerate and $g$ directly yields a $0$-skeletal state. For $k = k' + 1$, we initialize the constant-$y_0$ state on dimensions $\le k'$ and extend to dimension $k$ using $g$ on non-degenerate $k$-simplices (the boundary condition $g_x(s, \delta_i(u)) = y_0$ matches the constant state on faces).
+  \item \textbf{Inductive Horn Extension and Assembly (\texttt{Basic.lean}).} For all dimensions $> k$, we iterate \texttt{hornExtendStep}, which uses the radial simplex horn retraction (\texttt{glueHorn}) to extend the homotopy from $(\{0\} \times \Delta^{n+1}) \cup (I \times \partial\Delta^{n+1})$ to $I \times \Delta^{n+1}$ on each non-degenerate $(n+1)$-simplex. Finally, \texttt{assembleHomotopy} glues the coherent sequence of skeletal states into a continuous map $I \times |S| \to Y$ using Whitehead's lemma (\texttt{continuous\_of\_id\_prod\_quot}).
+\end{enumerate}
