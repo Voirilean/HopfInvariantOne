@@ -1,0 +1,28 @@
+\section{Killing the $(q-1)$-Dimensional Obstruction Cocycle in $\Omega(K(\mathbb{Z}_2, q), b_0)$}
+
+This note documents the proof of \texttt{KillDimPObstructionLoopEM}
+(\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_NULLHTPY\_OBS}) for $q \ge 2$.
+Write $p = q - 1 \ge 1$ and $Z = \Omega(K(\mathbb{Z}_2, p + 1), b_0)$ with basepoint
+$z_0 = \mathrm{constLoop}\,b_0$.
+
+\begin{enumerate}
+  \item \textbf{Loop-space fundamental class and basepoint-preserving adjoint map} (\texttt{LoopFund.lean}):
+    Using the bijective natural suspension isomorphism $\sigma_p = \mathrm{suspCohomMap}_p$, define
+    $\kappa = \sigma_p^{-1}(\mathrm{evalLoop}^* \iota_{p+1}) \in H^p(Z; \mathbb{Z}_2)$. Naturality gives
+    $g^* \kappa = 0 \iff (\mathrm{evalLoop} \circ \Sigma g)^* \iota_{p+1} = 0$ for any $g : X \to Z$.
+    Composing the suspension-adjoint map $\eta_p : K(\mathbb{Z}_2, p) \to \Omega(K(\mathbb{Z}_2, p+1), *)$
+    of $\mathrm{suspEps}_p$ with the H-space translation $x \mapsto \mathrm{emAdd}_{p+1}(x, b_0)$ yields
+    $\eta_{p,b_0} : K(\mathbb{Z}_2, p) \to Z$ sending $*$ strictly to $z_0$ and pulling back $\kappa$ to $\iota_p$.
+    Composing with the fundamental prism self-homotopy $g_{\mathrm{fund}}$ gives $g_{\mathrm{fund}}^{\Omega} : I \times \Delta^{p-1} \to Z$.
+  \item \textbf{Polymorphic relative-boundary nullhomotopy} (\texttt{RelNull.lean}):
+    Radial compression, collar attachment, and radial loop contraction promote any free sphere nullhomotopy
+    of $f_S : S^p \to Z$ to a nullhomotopy on $\Delta^p$ relative to $\partial\Delta^p$.
+  \item \textbf{Obstruction cocycle killing and cell HEP} (\texttt{Basic.lean}):
+    Represent $\kappa$ by a normalized cocycle $c$ with $c(\mathrm{const}\,z_0) = 0$ and
+    $c(\eta_{p,b_0} \circ \mathrm{oneEMSimplex}_p) = 1$. Since $f^* \kappa = 0$, the normalized simplicial
+    cocycle $f^* c$ is a coboundary $\delta b$ in normalized simplicial cochains. Applying \texttt{geomRealCellHEP}
+    to attach $g_{\mathrm{fund}}^{\Omega}$ on $(p-1)$-cells with $b(x) = 1$ yields $f_1 \simeq f$ whose
+    restriction to every $p$-simplex evaluates to $0$ on $c$. Using $\dim_{\mathbb{Z}_2} H^p(S^p; \mathbb{Z}_2) = 1$,
+    each induced sphere map $S^p \to Z$ kills $\kappa$, hence is nullhomotopic by \texttt{SphereNullhomotopicInLoopEM},
+    and a second cell HEP step contracts $f_1$ on the $p$-skeleton to $z_0$.
+\end{enumerate}
