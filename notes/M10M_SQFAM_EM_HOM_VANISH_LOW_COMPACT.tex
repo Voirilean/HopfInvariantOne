@@ -1,0 +1,4 @@
+% Proof note for M10M_SQFAM_EM_HOM_VANISH_LOW_COMPACT
+We prove that every compact subset K of the geometric realization |S| of any simplicial set S lies in a finite skeleton sk S k.
+First, in NormalForm.lean we establish Eilenberg-Zilber uniqueness and construct the canonical non-degenerate interior normal form normMap S : |S| -> NDPoint S, which characterizes sk S k as the locus of points with normal-form dimension <= k.
+Second, in Main.lean we prove that every singleton in |S| is closed (its preimage in each standard simplex Delta^m is a finite union of closed affine slices), so any sequence in K with strictly increasing normal-form dimension has all subsets closed, yielding an open cover of K with no finite subcover and contradicting compactness.
