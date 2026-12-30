@@ -1,0 +1,14 @@
+\section*{M10M\_BROWDER\_COUNIT\_SD2\_NONSING\_TO\_COMPLEX}
+
+We prove \texttt{NonSingFinSimpSetSubdivComplex}: every finite non-singular simplicial set $B$ admits a finite ordered simplicial complex $K = \mathrm{sd}(B)$ (the nerve of the face poset of non-degenerate simplices of $B$), a continuous barycentric subdivision map $b : |B| \to |K|$, a last-vertex simplicial map $d : \mathrm{complexSimpSet}(K) \to B$, and a straight-line homotopy $|d| \circ b \simeq \mathrm{id}_{|B|}$.
+
+\subsection*{Module Structure}
+\begin{itemize}
+  \item \texttt{PosetComplex.lean}: Non-degenerate simplex type $\mathrm{NonDegSimp}(B)$, face partial order $\mathrm{FaceLE}$, finite ordered simplicial complex $\mathrm{sdComplex}$, and last-vertex simplicial map $\mathrm{lastVertexMap}$.
+  \item \texttt{Chamber.lean}: Closed antitone chamber cover $\{\mathrm{chamber}(\pi)\}$ of $\Delta^d$, prefix subsets $\mathrm{chamberSet}(\pi, k)$, and continuous barycentric weights $\mathrm{chamberWeights}$.
+  \item \texttt{LevelSet.lean} \& \texttt{LevelNat.lean}: Canonical superlevel chains $\mathrm{levelSet}(u)$, weights $\mathrm{levelWeights}(u)$, compatibility with every containing chamber, and naturality under injective face maps.
+  \item \texttt{SubFace.lean} \& \texttt{EZUnique.lean}: Subset face inclusions $\mathrm{subFace}$ and Eilenberg--Zilber uniqueness for non-degenerate factorizations.
+  \item \texttt{BarycentricMap.lean}: Continuous barycentric subdivision map $\mathrm{barycentricMap} : C(|B|, |\mathrm{sd}(B)|)$ via finite closed chamber covers and Eilenberg--Zilber descent.
+  \item \texttt{LastVertexPt.lean} \& \texttt{LastVertexHomotopy.lean}: Continuous last-vertex map $\mathrm{lvPt}$ on $\Delta^d$, affine straight-line convex combination $\mathrm{cvx}$, Whitehead quotient-product continuity, and homotopy $|d| \circ b \simeq \mathrm{id}_{|B|}$.
+  \item \texttt{Basic.lean}: Final assembly of \texttt{nonSingFinSimpSetSubdivComplex}.
+\end{itemize}
