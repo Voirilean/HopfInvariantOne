@@ -292,6 +292,7 @@ import HopfInvariantOne.Specs.SecOpsCalcV3FamOpAux
 import HopfInvariantOne.Specs.SecOpsCalcV3FamOpExistPowK3Aux
 import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqFamSplit
 import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqSuspSplit
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueAux
 import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSquaring
 import HopfInvariantOne.Specs.SecOpsCalcV3FamTransferAux
 import HopfInvariantOne.Specs.SecOpsCalcV3Std
