@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Basic
+
+theorem verify_m10m_sqfam_sq_unique_em_exist :
+    Nonempty HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueAux.EMSpaceFamily :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Basic.emSpaceFamily_nonempty
