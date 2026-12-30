@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Basic
+
+theorem verify_m10m_sqfam_coset_exist_tower_stable_phi_emspan_dim :
+    HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanSplit.StableEMThresholdDimBound :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Basic.stableEMThresholdDimBound

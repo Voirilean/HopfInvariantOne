@@ -1,0 +1,14 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Reduction of \texttt{StableEMThresholdDimBound}}
+We reduce \texttt{StableEMThresholdDimBound} to two independent subgoals:
+\begin{enumerate}
+  \item \texttt{CartanThresholdMonomialEquiv} (\texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN\_DIM\_COMB}):
+  For every $q \ge 1$, the set of Cartan monomials $\mathrm{CartanMonomial}(q+1, 2q+1)$ is in bijection with $\mathrm{AdmissibleSeq}(q)$.
+  \item \texttt{EMSimpCartanDimBound} (\texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN\_DIM\_CARTAN}):
+  For every $n \ge 1$ and $k \ge 0$, there is an injective $\mathbb{F}_2$-linear map
+  $H^k_{\mathrm{simp}}(K(\mathbb{F}_2, n); \mathbb{F}_2) \hookrightarrow (\mathrm{CartanMonomial}(n, k) \to \mathbb{F}_2)$.
+\end{enumerate}
+Composing the singular-to-simplicial cohomology isomorphism \texttt{geomRealCohomIso} for $\mathrm{emSimpSet}(q+1)$ in degree $2q+1$ with the Cartan injection, reindexing via \texttt{CartanThresholdMonomialEquiv}, and using the admissible basis of $\mathrm{steenrodDegreePiece}(q)$ yields the required $\mathbb{F}_2$-linear injection into $\mathrm{steenrodDegreePiece}(q)$.
+\end{document}
