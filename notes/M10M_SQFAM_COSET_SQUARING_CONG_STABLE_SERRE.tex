@@ -1,0 +1,25 @@
+\section*{Stable Serre Lifting and Primary Factorization on $E''$}
+
+This note documents the proof-carrying decomposition of
+\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_SERRE}
+(\texttt{CosetSquaringStableSerre}) for $k \ge 3$ on the universal
+$2(k+1)$-stage Postnikov fibration
+$F'' \xrightarrow{i''} E'' \xrightarrow{p''} K(\mathbb{Z}/2, 3\cdot 2^{k+1})$.
+
+\begin{enumerate}
+  \item \textbf{Cycle lifting} (\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_SERRE\_LIFT}):
+  For $2 \le N \le 2^{k+2}$, any homogeneous relation
+  $\sum_{i < 2(k+1)} w_i \operatorname{Sq}^{\mathrm{degC0}''(k,i)} = 0$
+  lifts to $\psi \in H^{3\cdot 2^{k+1} + N - 1}(E''; \mathbb{Z}/2)$ restricting
+  to $\sum_i w_i \cdot \mathrm{multiLoopClass}_i$ on $F''$.
+
+  \item \textbf{Stable-range Serre exactness} (\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_SERRE\_KER}):
+  Every class $D \in H^{5\cdot 2^{k+1}}(E''; \mathbb{Z}/2)$ with $(i'')^*(D) = 0$
+  lies in the image of $(p'')^* : H^{5\cdot 2^{k+1}}(K(\mathbb{Z}/2, 3\cdot 2^{k+1}); \mathbb{Z}/2)
+  \to H^{5\cdot 2^{k+1}}(E''; \mathbb{Z}/2)$.
+
+  \item \textbf{Primary factorization via Serre's Theorem 2}
+  (\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_SERRE\_EMSPAN}):
+  Depends on \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN} (\texttt{StableEMSpan})
+  and specializes it at $q = 2^{k+2}$, $m = 3\cdot 2^{k+1}$ ($q + 2 \le m$ for $k \ge 3$).
+\end{enumerate}

@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Stable.Serre.Basic
+
+theorem verify_m10m_sqfam_coset_squaring_cong_stable_serre :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableSplit.CosetSquaringStableSerre :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Stable.Serre.Basic.cosetSquaringStableSerre
