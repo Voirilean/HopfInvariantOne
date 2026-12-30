@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanLift.Skel.Basic
+
+theorem verify_m10m_sqfam_coset_cartan_lift_skel :
+    HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit.SkelCompressAndExtendEM :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanLift.Skel.Basic.skelCompressAndExtendEM

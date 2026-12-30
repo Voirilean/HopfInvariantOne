@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Skeletal Compression ($< q$) and Nullhomotopy Extension ($> q$) into $K(\mathbb{Z}_2, q)$}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Card.}
+\texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT\_SKEL}, proving
+\texttt{HopfInvariantOne.Specs.SecOpsCosetCartanLiftSplit.SkelCompressAndExtendEM}
+in \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetCartanLift.Skel.Basic.skelCompressAndExtendEM}.
+
+\paragraph{Mathematical Statement.}
+For any simplicial set $S$ and integer $q \ge 1$, writing $|S| = \mathrm{GeomReal}\,S$ and
+$|S|^{(k)} = \mathrm{geomRealSkel}\,S\,k$ for the $k$-skeleton:
+\begin{enumerate}
+  \item Every continuous map $h : |S| \to K(\mathbb{Z}_2, q)$ is homotopic to a continuous map
+        $h' : |S| \to K(\mathbb{Z}_2, q)$ which is constantly equal to the canonical basepoint
+        $* = \mathrm{emBasepoint}\,q$ on $|S|^{(q-1)}$.
+  \item Every continuous map $h : |S| \to K(\mathbb{Z}_2, q)$ which is constantly equal to $*$
+        on $|S|^{(q)}$ is nullhomotopic to the constant map $|S| \to \{*\}$.
+\end{enumerate}
+
+\paragraph{Literature Alignment.}
+Standard obstruction-theoretic cellular compression and nullhomotopy extension on CW/simplicial
+complexes into Eilenberg--MacLane spaces $K(\mathbb{Z}_2, q)$ (cf.\ Adams, \emph{On the
+Non-Existence of Elements of Hopf Invariant One}, Ann.\ of Math.\ 72 (1960), \S\S3.3--3.9, and
+Hatcher, \emph{Algebraic Topology}, Chapter~4, Theorem~4.57 / cellular homotopy extension).
+
+\paragraph{Proof Outline.}
+Both parts are proved uniformly via an inductive skeletal homotopy framework
+(\texttt{SkelHtpyState}):
+\begin{enumerate}
+  \item \textbf{Inductive skeletal extension (\texttt{extendSkelHtpyState}).}
+        A compatible family of homotopies on all simplices of dimension $\le n$ extends to
+        dimension $n + 1$ once specified on non-degenerate $(n+1)$-simplices in a manner
+        compatible with $h$ at $t=0$ and with the $n$-skeleton on all faces $\delta_i$.
+        Degenerate $(n+1)$-simplices are defined canonically via Eilenberg--Zilber
+        factorization (\texttt{ez\_exists}, \texttt{ez\_unique}), ensuring full functorial
+        compatibility with all morphisms in $\Delta$.
+  \item \textbf{Two local cell steps.}
+        \begin{itemize}
+          \item \emph{Horn extension} (\texttt{hornExtendStep}): uses the simplex-to-ball
+                homeomorphism and horn retraction (\texttt{glueHorn}) to extend any skeletal
+                homotopy from dimension $n$ to $n+1$ without constraints at $t=1$.
+          \item \emph{Prism filling} (\texttt{prismFillStep}): when $n + 1 \ne q$ and the
+                homotopy already ends at $*$ at $t=1$ on dimension $\le n$, glues $h$ on
+                $\Delta^{n+1}\times\{0\}$, the constant $*$ on $\Delta^{n+1}\times\{1\}$, and
+                the lower-dimensional homotopies on $\partial\Delta^{n+1}\times I$ into a map
+                $S^{n+1} \to K(\mathbb{Z}_2, q)$ (\texttt{gluePrismBoundary}), which is
+                nullhomotopic by \texttt{emSpacePiVanish} ($n + 1 \ne q$) and hence extends to
+                $\Delta^{n+1}\times I \cong D^{n+2}$ (\texttt{extendFromSphere}).
+        \end{itemize}
+  \item \textbf{Global assembly (\texttt{assembleHomotopy}).}
+        Any coherent sequence of skeletal homotopy states descends to $I \times |S| \to
+        K(\mathbb{Z}_2, q)$, whose continuity follows from Whitehead's lemma for the compact
+        interval $I$ (\texttt{continuous\_of\_id\_prod\_quot}).
+  \item \textbf{Part 1 (\texttt{compress\_below\_q}).}
+        Induct on $k = 0, 1, \dots, q - 1$: at $k = 0$, contract vertices to $*$ via
+        \texttt{emSpacePathConn} and horn-extend above $0$; at $k + 1 < q$, keep the homotopy
+        constant on $|S|^{(k)}$, apply \texttt{prismFillStep} at dimension $k + 1 \ne q$, and
+        horn-extend above $k + 1$. Composing the $q$ homotopies yields $h' \simeq h$ constant $*$
+        on $|S|^{(q-1)}$.
+  \item \textbf{Part 2 (\texttt{extend\_above\_q}).}
+        Keep the homotopy constant $*$ on $|S|^{(q)}$, and iterate \texttt{prismFillStep} for
+        every dimension $n + 1 > q$ ($n + 1 \ne q$). Assembling the coherent sequence yields a
+        single global nullhomotopy from $h$ to the constant map $*$.
+\end{enumerate}
+
+\end{document}
