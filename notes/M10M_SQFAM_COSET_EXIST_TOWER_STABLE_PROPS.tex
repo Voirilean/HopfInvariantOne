@@ -1,0 +1,13 @@
+\section*{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PROPS: Stable-Range Lift Uniqueness and Additivity ($k \ge 3$)}
+
+\textbf{Target.}
+For every $k \ge 3$, standard cycle $d : \mathrm{StdCycle}(S, \alpha, k)$, geometric two-stage Postnikov tower $T : \mathrm{KMapTower}(S, \alpha, \sigma, \iota, d)$, stable-range degree $m \ge d.N + 1$, and universal class $\varphi \in H^{m + d.N - 1}(E_m; \mathbb{Z}_2)$ restricting on the fiber $F_m$ to $\sum_r \mathrm{coefActLow}(d.z, m, r, \mathrm{loopClass}_r)$, prove:
+\begin{enumerate}
+\item Lift uniqueness modulo indeterminacy: any two maps $g_1, g_2 : Y \to E_m$ with equal base projections on $\iota_m$ satisfy $g_1^* \varphi - g_2^* \varphi \in \mathrm{indeterminacy}(d, m)$.
+\item H-space additivity modulo indeterminacy: for any $g_1, g_2 : Y \to E_m$, there exists $g_3 : Y \to E_m$ whose base projection pulls back $\iota_m$ to $(p \circ g_1)^*\iota_m + (p \circ g_2)^*\iota_m$ and satisfies $g_3^*\varphi - (g_1^*\varphi + g_2^*\varphi) \in \mathrm{indeterminacy}(d, m)$.
+\end{enumerate}
+
+\textbf{Proof.}
+Since $m \ge d.N + 1$ and $k \ge 3$, $E_m$ and $F_m$ are $(m - 1)$-connected and $m + (d.N - 1) \le 2(m - 1) + 1$, so \texttt{prodCohomSplit\_of\_isNConnected} gives K\"unneth splittings on $E_m \times F_m$ and $E_m \times E_m$.
+For uniqueness, the principal fiber action \texttt{hofibAct} together with \texttt{emSpaceGroupOp} and \texttt{emNullhomotopicOfZero} factors $g_2 \circ \varepsilon_Y \simeq \mathrm{hofibAct} \circ (g_1 \circ \varepsilon_Y, \delta)$ on $|\mathrm{Sing}(Y)|$; pulling back $\varphi$ via the $E_m \times F_m$ splitting and descending along $\varepsilon_Y^*$ via \texttt{mem\_indet\_of\_counit} yields $g_1^*\varphi - g_2^*\varphi \in \mathrm{indeterminacy}$.
+For additivity, take a universal addition $\mu : E_m \times E_m \to E_m$ from \texttt{T.base\_add\_exists} on $(\mathrm{fst}, \mathrm{snd})$, set $g_3 = \mu \circ (g_1, g_2)$, apply uniqueness to $\mu \circ \mathrm{inl}, \mu \circ \mathrm{inr}$ versus $\mathrm{id}_{E_m}$, and combine with the $E_m \times E_m$ K\"unneth splitting.
