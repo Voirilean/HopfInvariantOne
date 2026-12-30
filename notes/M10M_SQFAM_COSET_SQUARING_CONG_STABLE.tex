@@ -1,0 +1,20 @@
+\section{Reduction for \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE}}
+
+This card proves \texttt{CosetSquaringStableRelation} (Adams Theorem 3.7.2, $k \ge 3$) by
+decomposing the stable two-stage Postnikov argument in degree $m = 3 \cdot 2^{k+1}$ into four
+flat, parallel proof obligations defined in \texttt{SecOpsCosetSquaringCongStableSplit.lean}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_MAPS}: construction of the
+        $2(k+1)$-stage classifying map $k''$ and the three compatible fibration maps
+        $f_1, f_2, f_3$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_SERRE}: stable Serre cycle lifting
+        on $E''$ for $2 \le N \le 2^{k+2}$ and primary factorization in degree $5 \cdot 2^{k+1}$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_PULLBACK}: CW-approximation lift
+        $g : |\mathrm{Sing}(\Sigma^{2^{k+2}} \mathbb{C}P^\infty)| \to E''$, pullback of the
+        universal degree-$5 \cdot 2^{k+1}$ relation, and $2^{k+2}$-fold desuspension to
+        $\mathbb{C}P^\infty$ modulo indeterminacy.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH}: vanishing of each
+        pulled-back auxiliary term $b_j \cdot \psi_j = 0$ on $\mathbb{C}P^\infty$.
+\end{enumerate}
+The fiber-level cancellation on $F''$ using \texttt{alg.hdecomp} is proved completely in
+\texttt{FiberCalc.lean} and assembled in \texttt{Basic.lean}.
