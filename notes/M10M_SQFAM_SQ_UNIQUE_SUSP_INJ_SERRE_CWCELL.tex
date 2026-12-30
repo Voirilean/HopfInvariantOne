@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\begin{document}
+\section*{Reduction of \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL}}
+
+We prove \texttt{PullbackCWInjStatement} by induction on the finite reduced CW structure
+\texttt{IsFinReducedCW n X}, strengthening the inductive hypothesis to assert that
+\[
+  \pi^* : H^q(X, \{x_0\}; \mathbb{Z}_2) \longrightarrow H^q(\pi^* P_{b_0} B, F_{x_0}; \mathbb{Z}_2)
+\]
+is bijective for all $q \le 2n$ and injective for $q = 2n+1$.
+
+\begin{itemize}
+  \item \textbf{Base case ($X$ a point):} Both $\{x_0\} \subseteq X$ and $F_{x_0} \subseteq E$ equal the whole space, so both relative cohomology groups vanish in every degree and $\pi^*$ is trivially bijective.
+  \item \textbf{Inductive step ($X' = X \cup_g D^{p+1}$, $p \ge n$):} Set $A_X = \mathrm{range}(\mathrm{mappingConeInr}\, g) \cong X$ and $A_E = \pi^{-1}(A_X) \cong E$. Applying the natural long exact cohomology sequence of the triples $(X', A_X, \{x_0\})$ and $(E', A_E, F_{x_0})$ (\texttt{TripleLESStatement}) together with the single-cell relative isomorphism/injectivity on $(X', A_X) \leftarrow (E', A_E)$ (\texttt{PullbackCellStepStatement}) and the algebraic four-lemma (\texttt{DiagramChase.lean}) yields bijectivity of $\pi^*$ for $q \le 2n$ and injectivity for $q = 2n+1$.
+\end{itemize}
+\end{document}

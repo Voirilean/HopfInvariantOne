@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreCWCell.Basic
+
+theorem verify_m10m_sqfam_sq_unique_susp_inj_serre_cwcell :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreAux.PullbackCWInjStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreCWCell.Basic.pullbackCWInj
