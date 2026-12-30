@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23PsiSqSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.PsiSq.Kunneth.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_step23_psi_sq_kunneth :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23PsiSqSplit.Step23PsiKunneth :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.PsiSq.Kunneth.Basic.step23PsiKunneth
