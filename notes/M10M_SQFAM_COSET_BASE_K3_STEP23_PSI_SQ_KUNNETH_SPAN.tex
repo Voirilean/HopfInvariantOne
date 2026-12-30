@@ -1,0 +1,10 @@
+\section{K\"unneth Spanning on $E_8 \times E_8$ ($n \le 20$)}
+
+Card \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ\_KUNNETH\_SPAN} proves that for any $k=2$ universal two-stage Postnikov coset secondary operation $u_2$ with universal space $E_8 = \mathrm{Hofib}(k_8)$, the external cross products span $H^n(E_8 \times E_8; \mathbb{Z}_2)$ for all $n \le 20$.
+
+The proof decomposes into two independent obligations:
+\begin{enumerate}
+  \item \texttt{KunnethSpanOfFiniteCohom}: for any topological spaces $X, Y$ and $n \in \mathbb{N}$ such that $H^p(X; \mathbb{Z}_2)$ is finite for all $p \le n$, external cross products span $H^n(X \times Y; \mathbb{Z}_2)$.
+  \item \texttt{Step23E8FiniteCohom}: $H^p(E_8; \mathbb{Z}_2)$ is finite for all $p \le 20$.
+\end{enumerate}
+Combining these immediately yields \texttt{Step23PsiKunnethSpan}.
