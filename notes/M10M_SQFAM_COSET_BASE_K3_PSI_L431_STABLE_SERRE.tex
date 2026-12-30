@@ -1,0 +1,10 @@
+\section{Reduction for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE\_SERRE}}
+
+We decompose \texttt{Lemma431StableSerre} into two independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE\_SERRE\_LIFTS} (\texttt{Lemma431StableSerreLifts}):
+  constructs the Serre exact-sequence lifts $\theta_0 \in H^{15}(E_{\Psi,14})$, $\theta_1 \in H^{17}(E_{\Psi,14})$, $\theta_2 \in H^{23}(E_{\Psi,14})$ and proves $\ker(i^*) \subseteq \mathrm{im}(p^*)$ in $H^{24}(E_{\Psi,14}; \mathbb{Z}_2)$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_L431\_STABLE\_SERRE\_EMSPAN} (\texttt{Lemma431StableSerreEMSpan}):
+  proves Serre's stable-range span theorem $H^{24}(K(\mathbb{Z}_2, 14); \mathbb{Z}_2) = A_{10} \cdot \iota_{14}$.
+\end{enumerate}
+Combining $\ker(i^*) \subseteq \mathrm{im}(p^*)$ with $H^{24}(K(\mathbb{Z}_2, 14); \mathbb{Z}_2) = A_{10} \cdot \iota_{14}$ yields the primary factorization in $H^{24}(E_{\Psi,14}; \mathbb{Z}_2)$.
