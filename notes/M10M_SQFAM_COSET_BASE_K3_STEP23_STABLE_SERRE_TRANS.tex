@@ -1,0 +1,38 @@
+\section{Stable Serre Transgression on the 6-Stage Universal Postnikov Fibration}
+
+This note documents the proof of \texttt{Step23StableSerreTrans}
+(\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_TRANS}).
+
+\subsection{Architecture}
+Let $K = \prod_{j < 6} K(\mathbb{Z}_2, 24 + \mathrm{deg}_6(j))$, $b_0 = k''(\iota_0)$, and
+$E'' = \mathrm{HomotopyFiber}(k'', b_0) \xrightarrow{p''} K(\mathbb{Z}_2, 24)$ with fiber
+$F'' = \Omega(K, b_0)$. Since $\mathrm{deg}_6(j) \ge 1$, each factor $K(\mathbb{Z}_2, 24 + \mathrm{deg}_6(j))$
+is at least $24$-connected, hence $K$ is $24$-connected.
+
+\begin{enumerate}
+  \item \textbf{Relative cohomology bijectivity} (\texttt{RelInj.lean}):
+  Combining the CW-cell excision induction with the Serre CW approximation and the existing
+  surjectivity theorem, $p^* : H^{r+1}(B, \{x_0\}; \mathbb{Z}_2) \to H^{r+1}(E, p^{-1}\{x_0\}; \mathbb{Z}_2)$
+  is bijective whenever $B, K$ are $n$-connected ($n \ge 1$) and $r + 1 \le 2n$.
+
+  \item \textbf{Suspension orientation flip and reparametrization} (\texttt{SuspFlip.lean}):
+  By uniqueness of the natural mod-$2$ suspension isomorphism (\texttt{SuspensionUnique}), any
+  $\sigma$ satisfying \texttt{SuspensionPropsV3} agrees with the canonical \texttt{suspCohomMap}
+  and is invariant under the suspension flip $[x, t] \mapsto [x, 1-t]$. The reparametrized flipped
+  evaluation $[{\gamma}, t] \mapsto \gamma(1 - \max(0, 3t - 2))$ maps the lower hemisphere to $b_0$
+  and is homotopic to $\mathrm{evalLoop} \circ \mathrm{suspFlip}$.
+
+  \item \textbf{Path-space transgression and fiber exactness} (\texttt{PathTrans.lean}):
+  Comparing the upper hemisphere pair $(\Sigma_+ \Omega K, B)$ to the contractible path-space pair
+  $(P, F_P)$ via $\Phi'([\gamma, t]) = (\gamma(1 - a(t)), s \mapsto \gamma((1 - a(t))s))$ yields
+  $p_P^*(z_{\mathrm{rel}}) = \delta_P(\mathrm{toLoop}_P^*(\sigma^{-1}(\mathrm{evalLoop}^* z)))$.
+  In the stable range $1 \le q$, $q + 1 \le 2n$, this implies that
+  $\mathrm{evalSuspLoop} = \sigma^{-1} \circ \mathrm{evalLoop}^* : H^{q+1}(K; \mathbb{Z}_2) \to H^q(\Omega K; \mathbb{Z}_2)$
+  is bijective, and pulling back along $E \to P$ gives exactness at the fiber whenever $k^* z = 0$.
+
+  \item \textbf{Assembly} (\texttt{Basic.lean}):
+  For $24 \le q \le 39$ ($q + 1 \le 40 \le 48 = 2 \cdot 24$), we set
+  $\tau_q = (k'')^* \circ \mathrm{evalSuspLoop}_q^{-1}$. Exactness at the fiber, commutation with
+  all Steenrod squares $Sq^k$, and $\tau(\mathrm{sixLoopClass}_i) = Sq^{\mathrm{deg}_6(i)}(\iota_{24})$
+  follow immediately from naturality and stability of $S$ and $\sigma$.
+\end{enumerate}

@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StableSerreSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.Trans.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_TRANS
+
+theorem target_M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_TRANS :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3Step23StableSerreSplit.Step23StableSerreTrans :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.Step23.StableSerre.Trans.Basic.step23StableSerreTrans
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_STEP23_STABLE_SERRE_TRANS
