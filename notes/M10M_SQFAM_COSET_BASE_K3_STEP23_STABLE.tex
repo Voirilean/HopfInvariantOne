@@ -1,0 +1,9 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE}}
+
+This card proves Adams Theorem 3.7.2 in stable degree $m = 24$ for the $k=2 \to k=3$ squaring step on $\mathbb{C}P^\infty$ (\texttt{Step23StableRelation}) by reducing it to three flat, parallel proof obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_MAPS} (\texttt{Step23StableMaps}): existence of the 6-stage Postnikov base map $k'' : K(\mathbb{Z}_2, 24) \to \prod_{i<6} K(\mathbb{Z}_2, 24 + \mathrm{deg}_6(i))$ and the three fibration maps $f_1 : E'' \to E_{d_2,24}$, $f_2 : E'' \to E_{d_2,32}$, $f_3 : E'' \to E_{d_3,32}$ realizing $\iota_2$, $\rho_2$, $\rho_3$ on the fiber $F''$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE} (\texttt{Step23StableSerre}): stable Serre cycle lifting on $E''$ for $2 \le N \le 16$, and primary factorization $\ker(i^* : H^{40}(E'') \to H^{40}(F'')) \subseteq (p'')^*(A_{16}\cdot \iota_{24})$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_PULLBACK} (\texttt{Step23StablePullback}): pullback of the universal degree-40 relation on $E''$ to $|\mathrm{Sing}(\Sigma^{16}\mathbb{C}P^\infty)|$ and 16-fold desuspension to $H^{24}(\mathbb{C}P^\infty; \mathbb{Z}_2)$.
+\end{enumerate}
+The reduction in \texttt{Basic.lean} lifts each algebraic cycle $w_j$ to $\psi_{\mathrm{univ},j} \in H^{24+N_j-1}(E'')$, computes the restriction of the difference class $D \in H^{40}(E'')$ to $F''$ using naturality and multiplicativity of the Steenrod action together with \texttt{alg.hdecomp}, applies primary factorization to express $D = (p'')^*(c \cdot \iota_{24})$ for some $c \in A_{16}$, and invokes \texttt{Step23StablePullback}.
