@@ -1,0 +1,9 @@
+\section{Transgressive Simple System Decomposition (\texttt{M10M\_STEP23\_EM16\_BOREL\_TRANSG})}
+
+We decompose \texttt{EMPathLoopSimpleTransgressive} into two independent obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_STEP23\_EM16\_BOREL\_BINPOW} (\texttt{PolyToBinarySimpleSystem}): purely algebraic binary-power theorem showing that any mod~2 polynomial cohomology ring with degree-count function $c$ ($c(0)=0$) admits a simple system of generators of degree counts $d \mapsto \mathrm{cartanStep}(c)(d+1)$ formed by the $2^r$-th cup powers of the polynomial generators.
+  \item \texttt{M10M\_STEP23\_EM16\_BOREL\_STEENROD} (\texttt{EMPathLoopTransgressivePoly}): existence of a path-loop Serre spectral sequence for $K(\mathbb{Z}_2, n+1)$ together with a Cartan polynomial generator family for $H^*(K(\mathbb{Z}_2, n);\mathbb{Z}_2)$ whose $2^r$-th cup powers are all transgressive.
+\end{enumerate}
+
+The reduction combines both theorems directly, since for $n = m + 1 \ge 1$ we have $\mathrm{cartanGenCount}(m+2, d+1) = \mathrm{cartanStep}(\mathrm{cartanGenCount}(m+1), d+1)$ definitionally.
