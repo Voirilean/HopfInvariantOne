@@ -1,0 +1,17 @@
+\section*{Mod-2 Degree Dichotomy for \texttt{emFundSphereMap}}
+
+\subsection*{Goal}
+Prove \texttt{EMSpacePiNDegModTwoStatement}: for every $n \ge 1$ and every continuous self-map $\varphi \in C(S^n, S^n)$, the composite $u_n \circ \varphi \in C(S^n, |\mathrm{emSimpSet}\,n|)$ is homotopic either to the constant basepoint map $c_n$ at $\mathrm{emBasepoint}\,n$ or to the fundamental sphere map $u_n = \mathrm{emFundSphereMap}\,n$.
+
+\subsection*{Proof Strategy}
+\begin{enumerate}
+  \item \textbf{Cohomological separation of $c_n$ and $u_n$} (\texttt{FundCoho.lean}):
+    By \texttt{geomRealCohomIso}, the simplicial-to-singular comparison map $\mathrm{geomRealUnitCohom}(\mathrm{emSimpSet}\,n, n)$ is bijective, yielding a fundamental class $\iota_n \in H^n(\mathrm{emSpace}\,n; \mathbb{Z}_2)$ mapping to $\mathrm{emFundSimpClass}\,n$.
+    Evaluating the cocycle difference on $\mathrm{oneEMSimplex}\,n$ and $\mathrm{zeroEMCocycle}\,n\,n$ (which share all faces) proves $u_n^* \iota_n \neq 0$, whereas $c_n^* \iota_n = 0$ by contractibility of the point. Homotopy invariance of singular cohomology yields $\neg (c_n \simeq u_n)$.
+  \item \textbf{At most two homotopy classes in $[S^n, \mathrm{emSpace}\,n]$} (\texttt{BasedLift.lean}, \texttt{CylinderExt.lean}, \texttt{Basic.lean}):
+    By induction on $n \ge 1$, deform any three maps $f_1, f_2, f_3 : S^{n+1} \to \mathrm{emSpace}\,(n+1)$ to based maps using \texttt{emSpacePathConn}, lift $f_i' \circ \mathrm{sphereCollapse}\,n : D^{n+1} \to \mathrm{emSpace}\,(n+1)$ across the path fibration $|\mathrm{pathProj}\,n|$ and shift via $\mathrm{pathAddSk}$ so the boundary maps $h_i : S^n \to \mathrm{emSpace}\,n$ are based.
+    In the base case $n = 0$, $S^0 = \{\pm u_0\}$ and $|\mathrm{emSimpSet}\,0|$ embeds into $\mathrm{Bool}$ via \texttt{emSpaceZeroEval}, so two of $h_1, h_2, h_3$ coincide.
+    In the inductive step, any homotopy $h_i \simeq h_j$ extends across $I \times D^{n+1}$ into the contractible path space $|\mathrm{pathEM}\,n|$ and projects to a homotopy $f_i' \simeq f_j'$.
+  \item \textbf{Conclusion} (\texttt{Basic.lean}):
+    Applying the three-map pigeonhole property to $(c_n, u_n, u_n \circ \varphi)$ and ruling out $c_n \simeq u_n$ leaves $u_n \circ \varphi \simeq c_n$ or $u_n \circ \varphi \simeq u_n$.
+\end{enumerate}
