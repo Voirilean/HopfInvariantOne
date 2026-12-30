@@ -1,0 +1,11 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_PULLBACK}}
+
+We decompose \texttt{Step23StablePullback} into two independent obligations:
+\begin{enumerate}
+  \item \texttt{Step23StablePullbackLift}: existence of a continuous CW-approximation lift
+    $g : |\mathrm{Sing}(\Sigma^{16} \mathbb{C}P^\infty)| \to E''$ representing $\Sigma^{16}(y^4)$.
+  \item \texttt{Step23StablePullbackDesusp}: pulling back the universal degree-$40$ relation on
+    $E''$ along $g$, identifying the three secondary-operation terms via \texttt{compat} and
+    vanishing indeterminacy on $\mathbb{C}P^\infty$, and $16$-fold desuspending to
+    $H^{24}(\mathbb{C}P^\infty; \mathbb{Z}_2)$.
+\end{enumerate}
