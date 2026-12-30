@@ -1,0 +1,7 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE\_SERRE\_KER}
+
+\subsection*{Target Statement}
+We prove \texttt{Step23StableSerreKer}: for the 23-connected 6-stage universal Postnikov fibration $F'' \xrightarrow{i''} E'' \xrightarrow{p''} K(\mathbb{Z}_2, 24)$ classifying $(\mathrm{Sq}^1, \mathrm{Sq}^2, \mathrm{Sq}^4, \mathrm{Sq}^9, \mathrm{Sq}^{10}, \mathrm{Sq}^{12})$, every class $D \in H^{40}(E''; \mathbb{Z}_2)$ satisfying $(i'')^*(D) = 0$ lies in the image of $(p'')^* : H^{40}(K(\mathbb{Z}_2, 24); \mathbb{Z}_2) \to H^{40}(E''; \mathbb{Z}_2)$.
+
+\subsection*{Proof}
+Both the base $B = K(\mathbb{Z}_2, 24)$ and the target product $K = \prod_{j=0}^5 K(\mathbb{Z}_2, 24 + d_j)$ ($d_j \ge 1$) are $23$-connected. Since $(i'')^*(D) = 0$ and the subspace inclusion $F = (p'')^{-1}(\{x_0\}) \hookrightarrow E''$ factors through $i''$, the pair long exact sequence for $(E'', F)$ lifts $D$ to a relative class $u \in H^{40}(E'', F; \mathbb{Z}_2)$. Because $40 = 39 + 1 \le 2 \cdot 23 = 46$, the general stable-range Serre relative surjectivity theorem (\texttt{homotopyFiberProj\_relCohomologyMap\_surjective}) yields $v \in H^{40}(B, \{x_0\}; \mathbb{Z}_2)$ with $(p'')^*_{\mathrm{rel}}(v) = u$. By naturality of $H^{40}(-, -) \to H^{40}(-)$, the absolute class $z = \mathrm{relToAbs}(v) \in H^{40}(B; \mathbb{Z}_2)$ satisfies $(p'')^*(z) = D$.
