@@ -1,0 +1,11 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M10M\_SQFAM\_EM\_HOM\_VANISH\_LOW\_CELLTOP}
+We formalize the open-cell topology and radial puncture deformation retraction for the geometric realization $|S|$ of any simplicial set $S$, for any $k \ge 1$ and non-degenerate $k$-simplex $x \in S_k$:
+\begin{enumerate}
+  \item \textbf{Simplex factorization and Eilenberg--Zilber normal form} (\texttt{SimplexFactor.lean}, \texttt{EilenbergZilber.lean}): Every morphism in $\Delta$ factors uniquely into a surjection followed by an injection, every point of $\Delta^m$ lies in the interior of a unique face, and every point of $|S|$ has a unique normal form $(d, w, t)$ with $w \in S_d$ non-degenerate and $t \in \mathring{\Delta}^d$.
+  \item \textbf{Closed faces and open-cell topology} (\texttt{FaceCover.lean}, \texttt{CellClosed.lean}): Using finite covers by closed faces and closed face preimages on each simplex $\Delta^m$, we prove that $\mathrm{sk}_k|S|$ is closed in $|S|$, that compact subsets $C \subseteq \mathring{\Delta}^k$ have closed images in $|S|$, that $\mathrm{sk}_k|S| \setminus \varphi_x(U)$ is closed for every open $U \subseteq \mathring{\Delta}^k$, and hence that $\varphi_x(\mathring{\Delta}^k)$ is open in $\mathrm{sk}_k|S|$ and homeomorphic to $\mathring{\Delta}^k$.
+  \item \textbf{Radial puncture retraction and quotient-product pasting} (\texttt{RadialRetract.lean}, \texttt{Main.lean}): We construct the radial homotopy $I \times (\Delta^k \setminus \{p\}) \to \Delta^k$ fixing $\partial \Delta^k$ and retracting $\Delta^k \setminus \{p\}$ into $\partial \Delta^k$, and prove continuity of the induced deformation retraction $R : I \times (\mathrm{sk}_k|S| \setminus \{\varphi_x(p)\}) \to |S|$ via Whitehead's quotient-product lemma for $I$ and finite closed-cover pasting on each simplex slice.
+\end{enumerate}
+\end{document}
