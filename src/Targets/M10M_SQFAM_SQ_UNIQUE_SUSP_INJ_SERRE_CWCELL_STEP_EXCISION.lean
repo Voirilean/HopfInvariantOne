@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreCWCellStepAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SerreCWCellExcision.Basic
+
+theorem verify_m10m_sqfam_sq_unique_susp_inj_serre_cwcell_step_excision :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreCWCellStepAux.PullbackCellExcisionStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SerreCWCellExcision.Basic.pullbackCellExcision
