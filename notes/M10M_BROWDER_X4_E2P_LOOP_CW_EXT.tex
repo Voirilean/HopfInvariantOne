@@ -1,0 +1,45 @@
+\section{Finite 2-Connected CW Extension Killing Extra $H^3$ Classes over $E'_2$}
+
+We prove \texttt{PsiE2PrimeCWKillH3}: for the two-stage Postnikov space
+$E'_2 = \mathrm{hofib}(k_0 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4))$ classifying
+$\mathrm{Sq}^1 \iota_3$, with basepoint $b_0$ and canonical class $u_3 = (p'_2)^*(\iota_3) \in H^3(E'_2; \mathbb{Z}_2)$,
+any pointed map $f : W \to E'_2$ from a finite reduced $2$-connected CW complex $W$ factors through
+a finite reduced $2$-connected CW complex $W'$ via $f' \circ j = f$ such that
+$H^3(W'; \mathbb{Z}_2)$ is spanned over $\mathbb{Z}_2$ by $(f')^*(u_3)$.
+
+\subsection{Architecture of the Formalization}
+
+\begin{enumerate}
+  \item \textbf{Pinch sum and sphere operations} (\texttt{SphereOps.lean}, \texttt{SphereSumCoho.lean}):
+  Constructs the pointed pinch sum $\alpha + \beta : S^3 \to X$ via hemisphere collapses and proves
+  mod-$2$ cohomology additivity $(\alpha + \beta)^* = \alpha^* + \beta^*$ on $H^3(-;\mathbb{Z}_2)$
+  as well as nullhomotopy of $\alpha + \alpha$.
+  \item \textbf{2-connectedness and degree-3 cohomology of finite reduced CW complexes}
+  (\texttt{CWConn.lean}, \texttt{CellOps.lean}, \texttt{CellCoho.lean}):
+  Shows that every \texttt{IsFinReducedCW 2} space $W$ is compact Hausdorff, $2$-connected, and has
+  finite-dimensional $H^3(W; \mathbb{Z}_2)$ detected by pointed maps $S^3 \to W$.
+  By finite-dimensional duality, any $y \notin \mathbb{Z}_2 \cdot f^*(u_3)$ admits a pointed map
+  $\alpha : S^3 \to W$ with $\alpha^*(f^*(u_3)) = 0$ and $\alpha^*(y) \neq 0$.
+  Attaching a $4$-cell along any such $\alpha'$ with $(\alpha')^*(y) \neq 0$ strictly reduces
+  $\dim_{\mathbb{Z}_2} H^3(-;\mathbb{Z}_2)$.
+  \item \textbf{Non-nullhomotopy of $g_0 \circ \mathrm{deg}_2$} (\texttt{Deg2Sphere.lean}):
+  Constructs the degree-$2$ map $\mathrm{deg}_2 : S^3 \to S^3$ as the double suspension of the
+  squaring map $S^1 \to S^1$, proves $\mathrm{deg}_2^* = 0$ on $H^3(S^3;\mathbb{Z}_2)$, and shows
+  via $\Sigma^2 \mathbb{R}P^2 \to C(\mathrm{deg}_2)$ and $\mathrm{Sq}^1(x_1) = x_1^2 \neq 0$
+  that $g_0 \circ \mathrm{deg}_2$ cannot be nullhomotopic whenever $\mathrm{Sq}^1(u_3) = 0$ and
+  $g_0^*(u_3) \neq 0$.
+  \item \textbf{Classification of $\ker(u_3^*) \subseteq \pi_3(E'_2)$}
+  (\texttt{LoopAdj.lean}, \texttt{E2PrimePi3.lean}):
+  Lifts $f_3 : S^3 \to K(\mathbb{Z}_2, 3)$ to a pointed generator $g_0 : S^3 \to E'_2$ with
+  $g_0^*(u_3) \neq 0$. Any pointed $h : S^3 \to E'_2$ with $h^*(u_3) = 0$ lifts to
+  $l_h : S^3 \to \Omega K(\mathbb{Z}_2, 4)$, whose adjoint $\Sigma S^3 \simeq S^4 \to K(\mathbb{Z}_2, 4)$
+  pulls back $\iota_4$ to either $0$ or the nonzero class of $l_{g_0 \circ \mathrm{deg}_2}$.
+  Since $\Omega K(\mathbb{Z}_2, 4)$ and $\Omega E'_2$ are path-connected, either $h$ or
+  $h + (g_0 \circ \mathrm{deg}_2)$ is nullhomotopic.
+  \item \textbf{Inductive cell attachment} (\texttt{Basic.lean}):
+  First wedges $S^3$ onto $W$ via a $3$-cell attached constantly at the basepoint so that the
+  extended map $f_1 : W_1 \to E'_2$ restricts to $g_0$ on the wedged $S^3$. Strong induction on
+  $\dim_{\mathbb{Z}_2} H^3(W; \mathbb{Z}_2)$ then kills each extra class $y \notin \mathbb{Z}_2 \cdot f^*(u_3)$
+  by attaching a $4$-cell along either $\alpha$ or $\alpha + (\mathrm{incl}_{S^3} \circ \mathrm{deg}_2)$,
+  extending $f$ over the $4$-cell and preserving the $S^3$-generator.
+\end{enumerate}
