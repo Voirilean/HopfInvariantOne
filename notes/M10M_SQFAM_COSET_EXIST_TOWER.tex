@@ -1,0 +1,15 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER}}
+
+\subsection{Target Statement}
+\texttt{HopfInvariantOne.Specs.SecOpsCosetExistSplit.StableAdditiveTowerExists} (Adams 1960, \S\S3.3--3.6, Theorem~3.6.1): for every $k \ge 3$ and every standard cycle $d : \mathrm{StdCycle}\; S\; \alpha\; k$ of internal degree $d.N = 2^k + 1$, construct a compatible stable additive two-stage Postnikov tower \texttt{StableAdditiveTower} in all degrees $m \ge 1$.
+
+\subsection{Flat Decomposition (\texttt{Specs/SecOpsCosetExistTowerSplit.lean})}
+We decompose the construction into three independent parallel obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_KMAP} (\texttt{KMapTowerExists}): construct the geometric classifying maps $k_m : K(\mathbb{Z}_2, m) \to \prod_{r \le k} K(\mathbb{Z}_2, m + 2^r)$ realizing $\mathrm{Sq}^{2^r}$, base-level $H$-space addition on $E_m = \mathrm{hofib}(k_m)$, and compatible suspension maps $\mathrm{suspE}_m : \Sigma E_m \to E_{m+1}$ and $\mathrm{suspF}_m : \Sigma F_m \to F_{m+1}$ respecting the loop-space fiber classes.
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI} (\texttt{StablePhiExists}): in the stable range $m \ge d.N + 1$ (where the Serre exact sequence for $F_m \to E_m \to K(\mathbb{Z}_2, m)$ holds through degree $m + d.N \le 2m - 1$), construct universal classes $\varphi_m \in H^{m + d.N - 1}(E_m; \mathbb{Z}_2)$ restricting on $F_m$ to $\sum_{r \le k} (d.z\; r)\cdot \mathrm{loopClass}_r$ and satisfying suspension compatibility modulo indeterminacy.
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PROPS} (\texttt{StablePhiProps}): in the stable range $m \ge d.N + 1$, prove lift uniqueness and $H$-space additivity modulo indeterminacy on arbitrary topological spaces $Y$ for any class $\varphi$ with the prescribed fiber restriction.
+\end{enumerate}
+
+\subsection{Downward Suspension Descent (\texttt{CosetExistTower/Basic.lean})}
+For $1 \le m < d.N + 1$, we define $\varphi_m := \sigma^{-1}((\mathrm{suspE}_m)^*\varphi_{m+1})$ by downward recursion from $m = d.N + 1$. Naturality of $\sigma$, commutativity of $\mathrm{suspE}_m$ with $\mathrm{suspF}_m$, and commutation of $\sigma$ with the Steenrod action $\alpha$ propagate the fiber restriction identity $i_m^*\varphi_m = \sum_r (d.z\;r)\cdot\mathrm{loopClass}_r$ to all $m \ge 1$, while suspension compatibility holds identically (difference $0$) for $m < d.N + 1$. Finally, because $\sigma$ maps $\mathrm{indeterminacy}(Y, m)$ isomorphically onto $\mathrm{indeterminacy}(\Sigma Y, m + 1)$, both lift uniqueness and $H$-space additivity descend inductively from $m + 1$ to $m$ for all $m \ge 1$.
