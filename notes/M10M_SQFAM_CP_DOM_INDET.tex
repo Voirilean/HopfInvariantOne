@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Domain Membership and Vanishing Indeterminacy on $\mathbb{C}P^\infty$}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Result.}
+For any Steenrod square operations $S$ with compatible graded left action $\alpha$ of the mod-$2$ Steenrod algebra $\mathcal{A}$, any $k \ge 3$, any standard cycle $d$ of internal degree $N = 2^k + 1$ with cutoff $J = k$, any model $\mathbb{C}P^\infty$ satisfying \texttt{ComplexProjectiveSpaceAxioms}, and any $t \ge 1$:
+\begin{enumerate}
+  \item $y^{2^k t} \in \operatorname{InDomain}(S, d.J, 2 \cdot 2^k t)$;
+  \item $\operatorname{indeterminacy}(S, \alpha, d.z, d.N, d.hN, \mathbb{C}P^\infty, 2 \cdot 2^k t) = \bot$.
+\end{enumerate}
+
+\paragraph{Proof Outline.}
+\begin{itemize}
+  \item \textbf{Lucas's theorem mod $2$}: For $0 < b < 2^k$, induction on $k$ using Lucas's congruence $\binom{2m}{b} \equiv \binom{0}{b \bmod 2}\binom{m}{\lfloor b/2 \rfloor} \pmod{2}$ shows $2 \mid \binom{2^k t}{b}$. Consequently, every Steenrod square $\operatorname{Sq}^a$ with $0 < a < 2 \cdot 2^k$ annihilates $y^{2^k t}$ (using \texttt{sq\_odd} for odd $a$ and \texttt{sq\_even} for even $a$).
+  \item \textbf{Domain membership}: Since $d.J = k$, every $r \le d.J$ satisfies $0 < 2^r < 2 \cdot 2^k$, hence $\operatorname{Sq}^{2^r}(y^{2^k t}) = 0$.
+  \item \textbf{Vanishing indeterminacy}: For each generator $(z_r) \cdot w$ with $w \in H^{2 \cdot 2^k t + 2^r - 1}(\mathbb{C}P^\infty; \mathbb{Z}_2)$:
+    \begin{itemize}
+      \item if $r \ge 1$, then $2 \cdot 2^k t + 2^r - 1$ is odd, so $H^{2 \cdot 2^k t + 2^r - 1}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ is a subsingleton and $w = 0$;
+      \item if $r = 0$, then $d.N - 2^0 = 2^k$ and $w$ is a $\mathbb{Z}_2$-scalar multiple of $y^{2^k t}$ since $\operatorname{finrank}_{\mathbb{Z}_2} H^{2 \cdot 2^k t}(\mathbb{C}P^\infty; \mathbb{Z}_2) = 1$ and $y^{2^k t} \ne 0$. By right-to-left induction on monomials $\operatorname{Sq}^I$ with $0 < \sum I < 2 \cdot 2^k$ and span induction on $\mathcal{A}_{2^k}$, every $a \in \mathcal{A}_{2^k}$ annihilates $y^{2^k t}$.
+    \end{itemize}
+\end{itemize}
+\end{document}
