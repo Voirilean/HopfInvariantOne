@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpStablePropsSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiExist.Op.Tower.StableProps.FiberAction.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_op_fiber_action :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpStablePropsSplit.FiberActionFactorK2 :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiExist.Op.Tower.StableProps.FiberAction.Basic.fiberActionFactorK2

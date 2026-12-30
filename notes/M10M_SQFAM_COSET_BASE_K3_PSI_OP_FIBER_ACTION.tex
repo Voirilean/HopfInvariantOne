@@ -1,0 +1,14 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Reduction for \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_FIBER\_ACTION}}
+We construct the principal loop-space fiber action
+$\mathrm{act} : E_m \times F_m \to E_m$ by path concatenation $((b,\gamma), \omega) \mapsto (b, \omega * \gamma)$
+and prove by explicit continuous path-reparametrization homotopies that $\mathrm{act}\circ \mathrm{inl} \simeq \mathrm{id}_{E_m}$
+and $\mathrm{act}\circ \mathrm{inr} \simeq i_m$.
+For any two lifts $g_1, g_2 : Y \to E_m$ whose base projections agree on $\iota_m \in H^m(K(\mathbb{Z}/2,m);\mathbb{Z}/2)$,
+we combine \texttt{EMSpaceGroupOp} and \texttt{EMNullhomotopicOfZero} on $\mathrm{add}\circ (p_2, p_1)$ over
+$\mathrm{GeomReal}(\mathrm{singSimpSet}\, Y)$ to obtain a base homotopy
+$H : I \times \mathrm{GeomReal}(\mathrm{singSimpSet}\, Y) \to K_m$ from $p_2$ to $p_1$, from which path concatenation
+and tail-contraction homotopies produce $\delta$ with $g_2 \circ \varepsilon_Y \simeq \mathrm{act}\circ (g_1 \circ \varepsilon_Y, \delta)$.
+\end{document}
