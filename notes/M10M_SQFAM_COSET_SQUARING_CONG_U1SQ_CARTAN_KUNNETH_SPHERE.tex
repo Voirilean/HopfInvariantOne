@@ -1,0 +1,15 @@
+\section{Proof of \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH\_SPHERE}}
+
+We prove \texttt{UniversalFiberSphereSection}: for $m > 2^k + 1$ and the universal two-stage
+Postnikov space $E = \mathrm{HomotopyFiber}(k_{\mathrm{Map}}, k_{\mathrm{Map}}(x_0))$ over
+$K(\mathbb{Z}_2, m)$, there exists a continuous map $s : S^m \to E$ such that
+$(p \circ s)^*(\iota_m) \neq 0$.
+
+Let $f = \mathrm{emFundSphereMap}_m : S^m \to K(\mathbb{Z}_2, m)$. For every coordinate
+$r \in \mathrm{Fin}(J + 1)$, the target space $K(\mathbb{Z}_2, m + 2^r)$ is
+$(m + 2^r - 1)$-connected (\texttt{isNConnected\_emSpace}), and $m \le m + 2^r - 1$ since
+$2^r \ge 1$. Hence $\mathrm{proj}_r \circ k_{\mathrm{Map}} \circ f$ is homotopic to the
+constant map at $k_{\mathrm{Map}}(x_0)_r$. Choosing a coordinate homotopy $H_r$ for each $r$
+and currying $(x, t) \mapsto (r \mapsto H_r(t, x))$ yields a continuous map
+$s : S^m \to E$ satisfying $p \circ s = f$ strictly. Finally,
+\texttt{cohomologyMap\_emFundSphereMap\_ne\_zero} gives $(p \circ s)^*(\iota_m) = f^*(\iota_m) \neq 0$.
