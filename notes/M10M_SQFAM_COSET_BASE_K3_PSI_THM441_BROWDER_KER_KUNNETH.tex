@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Proof Note: \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER\_KER\_KUNNETH}}
+
+We prove \texttt{PsiLoopProdKunneth} for $X = |\mathrm{Sing}(\Omega E'_2)|$ and
+$Y = Y_4 \times Y_5 = \Omega^2 K(\mathbb{Z}_2, 6) \times \Omega^2 K(\mathbb{Z}_2, 7)$.
+
+\begin{enumerate}
+  \item \textbf{Connectivity and vanishing:}
+    $Y_4$ is $3$-connected, $Y_5$ is $4$-connected, so $Y = Y_4 \times Y_5$ is $3$-connected
+    and $H^q(Y; \mathbb{Z}_2) = 0$ for $1 \le q \le 3$, $H^4(Y_5; \mathbb{Z}_2) = 0$.
+    Similarly, $E'_2 = \mathrm{hofib}(k_0 : K(\mathbb{Z}_2,3) \to K(\mathbb{Z}_2,4))$ is $2$-connected,
+    so $\Omega E'_2$ is $1$-connected; via counit bijectivity on cohomology,
+    $H^1(X; \mathbb{Z}_2) = 0$ and $H^0(X; \mathbb{Z}_2) = \mathbb{Z}_2 \cdot 1$.
+  \item \textbf{Finiteness and $H^4(Y)$ generator:}
+    Iterating \texttt{evalSuspLoop\_bijective} twice gives
+    $H^q(Y_4; \mathbb{Z}_2) \cong H^{q+2}(K(\mathbb{Z}_2, 6); \mathbb{Z}_2)$ and
+    $H^q(Y_5; \mathbb{Z}_2) \cong H^{q+2}(K(\mathbb{Z}_2, 7); \mathbb{Z}_2)$ for $1 \le q \le 7$.
+    Combined with \texttt{finite\_singCohomology\_geomReal} and stable-range product splitting on $Y_4 \times Y_5$,
+    $H^p(Y; \mathbb{Z}_2)$ is finite for all $p \le 6$ and $H^4(Y; \mathbb{Z}_2) = \mathbb{Z}_2 \cdot e_4$.
+  \item \textbf{K\"unneth decomposition:}
+    Applying \texttt{kunnethSpanOfFiniteCohom} to $Y \times X$ and swapping via \texttt{Prod.swap}
+    and mod-$2$ cup commutativity gives $\mathrm{crossProdSpan}(X, Y, n) = \top$ for $n \le 6$.
+    Applying the projection $P_n(z) = z - \mathrm{fst}^*(\mathrm{inl}^* z) - \mathrm{snd}^*(\mathrm{inr}^* z)$
+    kills all edge terms $(0, n), (n, 0)$ and all vanishing bidegrees, giving the splits in degrees $2, 4$
+    and the single cross-term form in degree $6$.
+\end{enumerate}
+\end{document}
