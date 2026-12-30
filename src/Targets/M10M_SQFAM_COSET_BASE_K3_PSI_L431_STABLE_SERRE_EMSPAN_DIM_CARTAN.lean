@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiLemma431EM10DimSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Lemma431.Stable.Serre.EMSpan.Dim.Cartan.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_l431_stable_serre_emspan_dim_cartan :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiLemma431EM10DimSplit.EMSimpCartanDimBound10 :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Lemma431.Stable.Serre.EMSpan.Dim.Cartan.Basic.emSimpCartanDimBound10
