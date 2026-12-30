@@ -1,0 +1,12 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_EXIST}}
+
+We separate the existence of the $k=2$ universal coset secondary operation $\Psi = \Phi_{0,2}$
+into two independent subcards:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_CYCLE}: pure Steenrod-algebra existence of a
+        $k=2$ standard minimal cycle $d_2 : \texttt{StdCycle } S\ \alpha\ 2$ (degree $N = 5$,
+        cutoff $J = 2$, $z(2) = \operatorname{Sq}^1$).
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP}: Adams \S\S 3.3--3.6 universal two-stage
+        Postnikov construction of \texttt{UniversalCosetOpK2} for any given $d_2$.
+\end{enumerate}
+Combining both yields \texttt{UniversalCosetPsiExists} with zero \texttt{sorry}.
