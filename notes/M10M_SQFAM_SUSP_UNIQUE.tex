@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Uniqueness of Stable Cohomology Operations Commuting with Suspension (\texttt{M10M\_SQFAM\_SUSP\_UNIQUE})}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Main Result}
+We formalize \texttt{SuspensionUnique}: if a family of natural $\mathbb{F}_2$-linear maps
+$\Phi_n : H^n(-; \mathbb{F}_2) \to H^n(-; \mathbb{F}_2)$ ($n \ge 1$) commutes with the
+reduced suspension isomorphism $\Sigma : H^n(X; \mathbb{F}_2) \xrightarrow{\sim} \tilde{H}^{n+1}(\Sigma X; \mathbb{F}_2)$
+and vanishes on $H^1(S^1; \mathbb{F}_2)$, then $\Phi_n = 0$ on $H^n(X; \mathbb{F}_2)$ for all $n \ge 1$
+and all topological spaces $X$.
+
+\section{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Reduction to Weak Eilenberg--MacLane Models (\texttt{Abstract.lean}).}
+  By induction on $n \ge 1$ using suspension compatibility, $\Phi_n$ vanishes on $H^n(S^n; \mathbb{F}_2)$,
+  hence on any space with $H^n(K; \mathbb{F}_2) = \{0, \iota\}$ admitting a map $S^n \to K$ pulling back $\iota$
+  nontrivially (or directly via $S^n \to K$ and naturality once $\Phi_n(\iota) \in \{0, \iota\}$ is tested against
+  a space where $\Phi_n$ vanishes). Given a weak model $(K_n, \iota_n)$ where every class $x \in H^n(X; \mathbb{F}_2)$
+  is pulled back along an injective map $p^* : H^n(X) \hookrightarrow H^n(Y)$ to $f^*(\iota_n)$, naturality forces
+  $\Phi_n(x) = 0$.
+
+  \item \textbf{Simplicial Model $K_\Delta(\mathbb{F}_2, n)$ (\texttt{KSpace.lean}, \texttt{DeltaSet.lean}, \texttt{KDeltaCohom.lean}).}
+  We define the $\Delta$-set $K_\Delta(\mathbb{F}_2, n)$ whose $q$-simplices are simplicial $n$-cocycles
+  $c \in Z^n(\Delta^q; \mathbb{F}_2)$, with face maps induced by monotone injections. Using an explicit cone
+  contraction on $K_\Delta(\mathbb{F}_2, n)$, we prove $H^n_\Delta(K_\Delta(\mathbb{F}_2, n); \mathbb{F}_2) = \{0, \iota_\Delta\}$
+  with $\iota_\Delta \neq 0$.
+
+  \item \textbf{Singular-to-$\Delta$ Cohomology Isomorphism (\texttt{Skeleton.lean}--\texttt{DeltaIso.lean}).}
+  For any $\Delta$-set $D$ and its fat geometric realization $|D|$, we filter $|D|$ by skeleta $\mathrm{Skel}_k(D)$.
+  Every compact subset of $|D|$ meets only finitely many open simplices (\texttt{SkeletonCompact.lean}), yielding
+  skeletal stabilization $H^m(|D|) \xrightarrow{\sim} H^m(\mathrm{Skel}_{m+1}(D))$ (\texttt{SkelLimit.lean}).
+  Using barycentric radial retractions and excision on disjoint unions of open simplices (\texttt{DisjointUnion.lean},
+  \texttt{SimplexBdry.lean}--\texttt{RelCell.lean}), we establish
+  $H^q(\mathrm{Skel}_{k+1}(D), \mathrm{Skel}_k(D); \mathbb{F}_2) \cong C^{k+1}_\Delta(D; \mathbb{F}_2)$ for $q = k+1$
+  and $0$ otherwise. Chasing the pair long exact sequence (\texttt{DeltaIso.lean}) yields the natural isomorphism
+  $H^m(|D|; \mathbb{F}_2) \xrightarrow{\sim} H^m_\Delta(D; \mathbb{F}_2)$ for all $m \ge 1$.
+
+  \item \textbf{Assembly (\texttt{Basic.lean}).}
+  Applying the isomorphism to $K_\Delta(\mathbb{F}_2, n)$ and to the singular $\Delta$-set $S_\Delta(X)$
+  (whose realization evaluates to $X$ with injective pullback on cohomology by \texttt{DeltaReal.lean})
+  constructs \texttt{weakEMModel n hn} for all $n \ge 1$ and proves \texttt{suspensionUnique}.
+\end{enumerate}
+\end{document}
