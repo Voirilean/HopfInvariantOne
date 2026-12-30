@@ -1,0 +1,14 @@
+\section*{Card \texttt{M10M\_STEP23\_EM16\_KUDO\_SSS}: Kudo Transgression Theorem for EM Path-Loop Serre Spectral Sequence}
+
+\subsection*{Reduction Summary}
+We split \texttt{EMPathLoopKudoSerreSS} into two independent, flat subcards:
+\begin{enumerate}
+  \item \texttt{M10M\_STEP23\_EM16\_KUDO\_REL\_SQ} (\texttt{RelSteenrodSquaresConnecting}): constructs relative Steenrod squares $\mathrm{Sq}^k : H^n(X, A; \mathbb{Z}_2) \to H^{n+k}(X, A; \mathbb{Z}_2)$ for any Steenrod square operations satisfying \texttt{SteenrodSquaresAxioms}, proving naturality under maps of pairs and commutation with the pair connecting homomorphism $\delta : H^q(A; \mathbb{Z}_2) \to H^{q+1}(X, A; \mathbb{Z}_2)$.
+  \item \texttt{M10M\_STEP23\_EM16\_KUDO\_PATH\_SSS} (\texttt{EMPathLoopSerreSSTransgressionChar}): constructs for every $n \ge 1$ a contractible mod-2 Serre spectral sequence $ss$ for $(K(\mathbb{Z}_2, n+1), K(\mathbb{Z}_2, n))$ together with a fibration $p : E \to K(\mathbb{Z}_2, n+1)$ and fiber homeomorphism $i_F : K(\mathbb{Z}_2, n) \cong p^{-1}(b_0)$ such that $x \in H^q(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$ is transgressive in $ss$ if and only if there exists $y \in H^{q+1}(K(\mathbb{Z}_2, n+1), \{b_0\}; \mathbb{Z}_2)$ with $p^*(y) = \delta((i_F^{-1})^*(x))$.
+\end{enumerate}
+
+Given $x \in H^q(K(\mathbb{Z}_2, n); \mathbb{Z}_2)$ transgressive in $ss$, let $y \in H^{q+1}(B, \{b_0\}; \mathbb{Z}_2)$ satisfy $p^*(y) = \delta((i_F^{-1})^*(x))$. Applying naturality of relative Steenrod squares, commutation with $\delta$, and naturality of $\mathrm{Sq}^k$ under $i_F^{-1}$ gives
+\[
+  p^*(\mathrm{Sq}^k y) = \mathrm{Sq}^k(p^* y) = \mathrm{Sq}^k(\delta((i_F^{-1})^* x)) = \delta(\mathrm{Sq}^k((i_F^{-1})^* x)) = \delta((i_F^{-1})^*(\mathrm{Sq}^k x)),
+\]
+showing that $\mathrm{Sq}^k x$ is transgressive in $ss$.
