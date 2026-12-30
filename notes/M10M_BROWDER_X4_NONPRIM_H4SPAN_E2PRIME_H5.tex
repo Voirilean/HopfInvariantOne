@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Degree-5 Cohomology of $E'_2$ (\texttt{M10M\_BROWDER\_X4\_NONPRIM\_H4SPAN\_E2PRIME\_H5})}
+\begin{document}
+\maketitle
+
+\section{Main Result}
+Let $k_0 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4)$ be the first coordinate of the universal degree-3 classifying map of $\Psi$, so that $k_0^*(\iota_4) = \mathrm{Sq}^1(\iota_3)$, and let $E'_2 = \mathrm{hofib}(k_0)$ with projection $p'_2 : E'_2 \to K(\mathbb{Z}_2, 3)$ and fiber $A = (p'_2)^{-1}(x_0) \simeq \Omega K(\mathbb{Z}_2, 4)$. We prove that
+\[
+  H^5(E'_2; \mathbb{Z}_2) = \mathbb{Z}_2 \cdot \mathrm{Sq}^2\bigl((p'_2)^*(\iota_3)\bigr).
+\]
+
+\section{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Nonvanishing Steenrod operations (\texttt{Sq2Sq1Nonzero.lean}):}
+  Evaluating on $\mathbb{R}P^\infty$ gives $\mathrm{Sq}^2(x^3) = x^5 \neq 0$, hence $\mathrm{Sq}^2(\iota_3) \neq 0$. Evaluating on $\mathbb{R}P^\infty \times \mathbb{R}P^\infty$ gives $\mathrm{Sq}^1(a \smile b^2) = a^2 \smile b^2$ and $\mathrm{Sq}^2(a^2 \smile b^2) = a^4 \smile b^2 + a^2 \smile b^4 \neq 0$, hence $\mathrm{Sq}^2(\mathrm{Sq}^1(\iota_3)) \neq 0$ and $\mathrm{Sq}^2(\iota_4) \neq 0$.
+
+  \item \textbf{Low-degree cohomology of $K(\mathbb{Z}_2, n)$ (\texttt{EM2Deg4.lean}):}
+  On the normalized simplicial cochain complex of $\mathrm{emSimpSet}\ 2$, there are $64$ $4$-simplices ($23$ degenerate, $41$ nondegenerate). A $37$-step unit propagation from $4$ free simplices shows $\dim Z^4 \le 4$, and three explicit normalized $3$-cochain coboundaries kill $3$ of the $4$ free variables, yielding $\dim H^4(K(\mathbb{Z}_2, 2); \mathbb{Z}_2) \le 1$. Stable-range suspension injectivity ($5 \le 2\cdot 2+1$ and $6 \le 2\cdot 3+1$) then implies $H^5(K(\mathbb{Z}_2, 3)) = \mathbb{Z}_2 \cdot \mathrm{Sq}^2(\iota_3)$ and $H^6(K(\mathbb{Z}_2, 4)) = \mathbb{Z}_2 \cdot \mathrm{Sq}^2(\iota_4)$.
+
+  \item \textbf{Asymmetric Serre relative cohomology (\texttt{AsymSerreCW.lean}, \texttt{AsymSerreInj.lean}, \texttt{AsymSerreSurj.lean}):}
+  When $B$ is $n$-connected ($n \ge 1$) and $K$ is $(m+1)$-connected (so path fibers are $m$-connected), $(p'_2)^* : H^q(B, \{x_0\}) \to H^q(\mathrm{hofib}(k), F)$ is surjective for $q \le n+m+1$ and injective for $q \le n+m+2$. For $B = K(\mathbb{Z}_2, 3)$ ($n = 2$) and $K = K(\mathbb{Z}_2, 4)$ ($m = 2$), this gives surjectivity in degree $5$ and injectivity in degree $6$.
+
+  \item \textbf{Assembly (\texttt{Basic.lean}):}
+  The generator $v_0 \in H^5(A) \cong H^6(K(\mathbb{Z}_2, 4)) = \mathbb{Z}_2 \cdot \mathrm{Sq}^2(\iota_4)$ transgresses nontrivially ($\delta(v_0) \neq 0$) because $k_0^*(\mathrm{Sq}^2(\iota_4)) = \mathrm{Sq}^2(\mathrm{Sq}^1(\iota_3)) \neq 0$ and $(p'_2)^*$ is injective on $H^6_{\mathrm{rel}}$. Therefore any $x \in H^5(E'_2)$ restricts to $0$ on $A$, lifts to $H^5(E'_2, A)$, and pulls back from $H^5(K(\mathbb{Z}_2, 3)) = \mathbb{Z}_2 \cdot \mathrm{Sq}^2(\iota_3)$.
+\end{enumerate}
+\end{document}
