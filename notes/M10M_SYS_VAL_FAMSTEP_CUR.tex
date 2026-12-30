@@ -1,0 +1,97 @@
+\section{Adams Theorem 4.5.1 / \S4.2 p.~89: Curried Transfer Step
+(`M10M\_SYS\_VAL\_FAMSTEP\_CUR`)}
+
+\subsection{Statement}
+
+We prove
+\texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepCur.transferOfExist}:
+if every standard cycle $d : \mathrm{StdCycle}\ S\ \alpha\ k$ ($k \ge 3$, internal degree
+$N = 2^k + 1$, cutoff $J = k$, top coefficient $z\,k = \mathrm{Sq}^1$) admits a particular
+stable secondary operation
+$\mathrm{op} : \mathrm{SecondaryOp}\ S\ \alpha\ \sigma\ d.z\ d.N\ d.hN\ d.J$
+satisfying the Adams (1960) Theorem 4.5.1 $\mathbb{C}P^\infty$ evaluations
+$\mathrm{OpEvalStd}\ S\ \alpha\ \sigma\ k\ hk\ d.z\ d.N\ d.hN\ d.J\ \mathrm{op}$
+(namely $\mathrm{op}(y^{2^k}) = y^{2^k + 2^{k-1}}$ and
+$\mathrm{op}(y^{2^{k'}}) = 0$ for $k' > k$, $k' \ge 3$, $k \ne 1$ on every model of
+$\mathbb{C}P^\infty$), then the transfer statement
+$\mathrm{TransferStatement}\ S\ \alpha\ \sigma$ holds:
+for every \texttt{StdOpData} datum $d_1 : \mathrm{StdOpData}\ S\ \alpha\ \sigma\ k\ hk$
+(a standard cycle together with a particular operation satisfying $\mathrm{OpEvalStd}$)
+and every standard cycle $d_2 : \mathrm{StdCycle}\ S\ \alpha\ k$, there exists
+\[
+  \mathrm{op}_2 : \mathrm{SecondaryOp}\ S\ \alpha\ \sigma\ d_2.z\ d_2.N\ d_2.hN\ d_2.J
+\]
+with $\mathrm{OpEvalStd}\ S\ \alpha\ \sigma\ k\ hk\ d_2.z\ d_2.N\ d_2.hN\ d_2.J\ \mathrm{op}_2$.
+
+Formally, the theorem is the curried statement
+\[
+  \Bigl(\forall S\ \alpha,\ \forall \sigma,\
+    \mathrm{SteenrodSquaresAxioms}\ S \to \mathrm{SteenrodActionProps}\ S\ \alpha \to
+    \mathrm{SuspensionPropsV3}\ S\ \sigma \to
+    \forall k \ge 3,\ \forall d : \mathrm{StdCycle}\ S\ \alpha\ k,\
+    \exists \mathrm{op},\ \mathrm{OpEvalStd}\ \mathrm{op}\Bigr)
+\]
+\[
+  \longrightarrow
+  \forall S\ \alpha\ \sigma,\
+    \mathrm{StdCycleDiffDecompStatement}\ S\ \alpha \to
+    \mathrm{TransferStatement}\ S\ \alpha\ \sigma .
+\]
+
+\subsection{Proof}
+
+The proof is the currying (quantifier-reordering) step, with no mathematical content beyond
+instantiating the existence hypothesis at the given cycle and unfolding
+\texttt{TransferStatement}:
+
+\begin{enumerate}
+  \item Introduce $S$, $\alpha$, $\sigma$ and the (unused) algebraic difference
+        decomposition hypothesis \texttt{StdCycleDiffDecompStatement} $S\ \alpha$.
+  \item Unfold \texttt{TransferStatement} $S\ \alpha\ \sigma$: introduce
+        $h_S : \mathrm{SteenrodSquaresAxioms}\ S$,
+        $h_\alpha : \mathrm{SteenrodActionProps}\ S\ \alpha$,
+        $h_\sigma : \mathrm{SuspensionPropsV3}\ S\ \sigma$, $k$, $hk : 3 \le k$, the
+        \texttt{StdOpData} datum $d_1$, and the standard cycle
+        $d_2 : \mathrm{StdCycle}\ S\ \alpha\ k$.
+  \item Apply the existence hypothesis $h$ to
+        $S$, $\alpha$, $\sigma$, $h_S$, $h_\alpha$, $h_\sigma$, $k$, $hk$ and $d_2$; the
+        result is exactly the required
+        $\exists \mathrm{op}_2,\ \mathrm{OpEvalStd}\ S\ \alpha\ \sigma\ k\ hk\ d_2.z\ d_2.N\ d_2.hN\ d_2.J\ \mathrm{op}_2$.
+\end{enumerate}
+
+In the Lean implementation
+(\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SecOpsCalcV3FamStepCur/Basic.lean}) this is
+the single term
+\texttt{fun S $\alpha$ $\sigma$ \_hdecomp \_hS \_h$\alpha$ \_h$\sigma$ k hk \_d$_1$ d$_2$
+$\Rightarrow$ h S $\alpha$ $\sigma$ \_hS \_h$\alpha$ \_h$\sigma$ k hk d$_2$}.
+
+\subsection{Remarks}
+
+\begin{itemize}
+  \item Both the algebraic hypothesis \texttt{StdCycleDiffDecompStatement} $S\ \alpha$
+        (the subject of the sibling card \texttt{M10M\_SYS\_VAL\_FAMDIFF}) and the datum
+        $d_1 : \mathrm{StdOpData}\ S\ \alpha\ \sigma\ k\ hk$ are irrelevant for this
+        implication: the conclusion quantified over every standard cycle $d_2$ is exactly
+        the hypothesis instantiated at $d_2$.
+  \item This matches the re-routing recorded in the \texttt{INVALID\_STATEMENT} feedback on
+        the parent card \texttt{M10M\_SYS\_VAL\_FAMSTEP}: the operation-level transfer is an
+        immediate corollary of the per-cycle existence statement
+        (\texttt{M10M\_SYS\_VAL\_FAMSTEP\_EXIST}, the statement of
+        \texttt{M10M\_SYS\_VAL\_FAMOP}), and its proof needs neither Adams Axiom~5 nor the
+        cycle-difference decomposition.
+  \item Literature anchor: Adams \cite[\S4.2, p.~89]{Adams1960} (independence of the choice
+        of the standard cycles $z_{i,j}$, via Theorem 3.7.2) and
+        \cite[Theorem 4.5.1]{Adams1960} for the $\mathbb{C}P^\infty$ evaluations
+        $\Phi_{0,j}(y^{2^k}) = y^{2^k + 2^{k-1}}$. This particular card is a purely
+        logical reduction step towards that statement; no additional hypothesis on $S$,
+        $\alpha$ or $\sigma$ is used beyond passing them to $h$.
+  \item The final target \texttt{verify\_m10m\_sys\_val\_famstep\_cur} is proved by direct
+        application of \texttt{transferOfExist} and passes the full-project axiom audit.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem[Adams1960]{Adams1960}
+J.~F. Adams,
+\emph{On the non-existence of elements of Hopf invariant one},
+Ann.\ of Math.\ (2) \textbf{72} (1960), 20--104.
+\end{thebibliography}
