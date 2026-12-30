@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.SimpCoho.Basic
+
+theorem verify_m10m_sqfam_sq_unique_em_simp_coho :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMSplit.GeomRealCohomIsoStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.SimpCoho.Basic.geomRealCohomIso

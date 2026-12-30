@@ -1,0 +1,32 @@
+\section{Simplicial-to-Singular Cohomology Isomorphism on Geometric Realizations}
+
+We prove that for every simplicial set $S$ and every $q \in \mathbb{N}$, the unit map
+$\eta^* : H^q(|S|; \mathbb{Z}_2) \to H^q_{\mathrm{simp}}(S; \mathbb{Z}_2)$
+is an isomorphism via the cellular cohomology of the skeletal filtration
+$\mathrm{Sk}_0 |S| \subseteq \mathrm{Sk}_1 |S| \subseteq \cdots \subseteq |S|$,
+where $\mathrm{Sk}_k |S| = \operatorname{skel}(S, k)$ is the image of all simplices of dimension $< k$.
+
+The proof is factored into four mutually independent sub-obligations:
+\begin{enumerate}
+  \item \textbf{Normalized simplicial cohomology} (\texttt{M10M\_SQFAM\_EM\_SIMP\_COHO\_NORM}):
+        The inclusion $C^*_{\mathrm{norm}}(S; \mathbb{Z}_2) \hookrightarrow C^*(S; \mathbb{Z}_2)$
+        of cochains vanishing on degenerate simplices induces an isomorphism
+        $H^q_{\mathrm{norm}}(S; \mathbb{Z}_2) \xrightarrow{\sim} H^q_{\mathrm{simp}}(S; \mathbb{Z}_2)$.
+  \item \textbf{Compact support in finite skeletons} (\texttt{M10M\_SQFAM\_EM\_SIMP\_COHO\_COMPACT}):
+        Every singular simplex $\sigma : \Delta^m \to |S|$ has image contained in some
+        $\operatorname{skel}(S, k)$.
+  \item \textbf{Skeletal excision product} (\texttt{M10M\_SQFAM\_EM\_SIMP\_COHO\_SKEL\_EXC}):
+        Pulling back along the characteristic maps of non-degenerate $k$-simplices yields
+        $H^m(\operatorname{skel}(S, k+1), \operatorname{skel}(S, k); \mathbb{Z}_2)
+        \xrightarrow{\sim} \prod_{x \in \mathrm{NonDeg}(S, k)} H^m(\Delta^k, \partial\Delta^k; \mathbb{Z}_2)$.
+  \item \textbf{Relative cohomology of $(\Delta^k, \partial\Delta^k)$} (\texttt{M10M\_SQFAM\_EM\_SIMP\_COHO\_SIMPLEX\_REL}):
+        $H^m(\Delta^k, \partial\Delta^k; \mathbb{Z}_2) = 0$ for $m \neq k$, and evaluation on
+        $\mathrm{id}_{\Delta^k}$ gives $H^k(\Delta^k, \partial\Delta^k; \mathbb{Z}_2) \xrightarrow{\sim} \mathbb{Z}_2$.
+\end{enumerate}
+
+In \texttt{Stabilize.lean}, (2)--(4) imply $H^q(\operatorname{skel}(S, k); \mathbb{Z}_2) = 0$ for $k \le q$
+and bijectivity of restriction $H^q(|S|; \mathbb{Z}_2) \to H^q(\operatorname{skel}(S, q+2); \mathbb{Z}_2)$
+by inductive cochain/coboundary extension and gluing.
+In \texttt{Assemble.lean}, (3) and (4) identify $H^k(\operatorname{skel}(S, k+1), \operatorname{skel}(S, k); \mathbb{Z}_2)$
+with $C^k_{\mathrm{norm}}(S; \mathbb{Z}_2)$, intertwining the connecting homomorphism with the normalized
+simplicial coboundary and matching $\eta^*$ on cohomology, which together with (1) yields bijectivity of $\eta^*$.
