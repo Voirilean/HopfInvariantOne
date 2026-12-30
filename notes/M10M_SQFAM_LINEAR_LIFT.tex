@@ -1,0 +1,13 @@
+\section*{M10M\_SQFAM\_LINEAR\_LIFT: Strict $\mathbb{Z}_2$-Linear Lift of Coset-Additive Secondary Operations}
+
+Given a coset-additive stable secondary cohomology operation
+$\mathrm{op}_0 : \mathrm{CosetSecondaryOp}(S,\alpha,\sigma,z,N,hN,J)$,
+we construct a strictly additive operation
+$\mathrm{op} : \mathrm{SecondaryOp}(S,\alpha,\sigma,z,N,hN,J)$
+satisfying $\mathrm{op}(u) - \mathrm{op}_0(u) \in Q^m(X)$ for all $u \in D^m(X) = \mathrm{InDomain}(S,J,m)$.
+
+\begin{enumerate}
+  \item \textbf{Quotient linearity:} Since each $S.\mathrm{sq}(2^r)$ is $\mathbb{Z}_2$-linear, $D^m(X)$ is a $\mathbb{Z}_2$-subspace of $H^m(X;\mathbb{Z}_2)$. From $\mathrm{op}_0(0+0) - (\mathrm{op}_0(0) + \mathrm{op}_0(0)) \in Q^m(X)$ we obtain $\mathrm{op}_0(0) \in Q^m(X)$, so $u \mapsto [\mathrm{op}_0(u)] \in H^{m+N-1}(X;\mathbb{Z}_2)/Q^m(X)$ is $\mathbb{Z}_2$-linear on $D^m(X)$.
+  \item \textbf{Linear section:} Because $\mathbb{Z}_2$ is a field, the quotient projection $H^{m+N-1}(X;\mathbb{Z}_2) \twoheadrightarrow H^{m+N-1}(X;\mathbb{Z}_2)/Q^m(X)$ admits a $\mathbb{Z}_2$-linear right inverse $s$. Setting $\mathrm{op}(u) := s([\mathrm{op}_0(u)])$ for $u \in D^m(X)$ (and $0$ outside) yields strict additivity on $D^m(X)$ and $\mathrm{op}(u) - \mathrm{op}_0(u) \in Q^m(X)$.
+  \item \textbf{Invariance of indeterminacy:} Naturality of $\alpha$ implies $f^*(Q^m(Y)) \subseteq Q^m(X)$, giving naturality and the Peterson--Stein axiom for $\mathrm{op}$. Induction on monomials in $A_d$ shows $\sigma$ commutes with $\alpha.\mathrm{act}(d,a)$, whence $\sigma(Q^m(X)) \subseteq Q^{m+1}(\Sigma X)$ and stability of $\mathrm{op}$ follows.
+\end{enumerate}
