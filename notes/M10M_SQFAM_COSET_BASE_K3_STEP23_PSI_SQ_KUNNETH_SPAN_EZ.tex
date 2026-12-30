@@ -1,0 +1,20 @@
+\section{Mod-2 K\"unneth Cross-Product Spanning}
+
+\subsection{Goal}
+We prove \texttt{KunnethSpanOfFiniteCohom}: for any topological spaces $X, Y$ and degree $n \in \mathbb{N}$, if $H^p(X; \mathbb{Z}_2)$ is finite for all $p \le n$, then the $\mathbb{Z}_2$-linear span of cross products
+\[
+  \mathrm{crossProdSpan}(X, Y, n) = \operatorname{span}_{\mathbb{Z}_2} \bigl\{ \mathrm{cast}(\alpha \times \beta) \mid p + q = n,\ \alpha \in H^p(X; \mathbb{Z}_2),\ \beta \in H^q(Y; \mathbb{Z}_2) \bigr\}
+\]
+equals the entire cohomology group $H^n(X \times Y; \mathbb{Z}_2)$.
+
+\subsection{Modular Architecture}
+The proof is decomposed into seven Lean 4 modules under \texttt{EZ/}:
+\begin{enumerate}
+  \item \texttt{EZ/Chain.lean}: Singular chain complexes $C_*(X; \mathbb{Z}_2)$ as finitely supported functions on singular simplices, functoriality, boundary maps $\partial$, evaluation pairing with cochains, and the total tensor product complex $(C_*(X) \otimes C_*(Y))_n$ with $\partial^{\otimes} \circ \partial^{\otimes} = 0$.
+  \item \texttt{EZ/Cone.lean}: Standard-simplex cone operators $K : C_k(\Delta^p \times \Delta^q) \to C_{k+1}(\Delta^p \times \Delta^q)$ contracting the product of two standard simplices to the basepoint $(v_0, v_0)$, satisfying $\partial K + K \partial = \mathrm{id}$ in positive degrees and $\partial K_0 = \mathrm{id} + \mathrm{aug} \cdot [(v_0, v_0)]$ in degree $0$.
+  \item \texttt{EZ/AW.lean}: The Alexander--Whitney chain map $\mathrm{AW} : C_*(X \times Y) \to (C_*(X) \otimes C_*(Y))_*$, verified to be a chain map by duality against the Leibniz rule for the cup product of cochains (\texttt{coboundary\_cupCochain}), together with the pullback $\mathrm{awPullback}$ and identification of $\mathrm{awPullback}(\alpha \otimes \beta)$ with $\pi_1^*\alpha \smile \pi_2^*\beta$.
+  \item \texttt{EZ/EilenbergZilber.lean}: Acyclic-models construction of a natural Eilenberg--Zilber chain map $\mathrm{EZ} : (C_*(X) \otimes C_*(Y))_* \to C_*(X \times Y)$ and a natural chain homotopy $H : C_*(X \times Y) \to C_{*+1}(X \times Y)$ satisfying $\partial H + H \partial = \mathrm{id} + \mathrm{EZ} \circ \mathrm{AW}$, yielding cohomologousness of any cocycle $\varphi \in Z^n(X \times Y)$ with $\mathrm{AW}^*(\mathrm{EZ}^*(\varphi))$.
+  \item \texttt{EZ/ChainSplit.lean}: Direct-sum splitting over the field $\mathbb{Z}_2$ of $C_p(X) = Z_p \oplus D_p$ and $Z_p = B_p \oplus H_p$, yielding a contracting chain homotopy $s$ for the projection $\mathrm{proj}_H : C_*(X) \to H_*$ and showing that finiteness of $H^p(X; \mathbb{Z}_2)$ implies finiteness of $H_p$.
+  \item \texttt{EZ/AlgKunneth.lean}: Lifting $s$ to the tensor complex via $s \otimes \mathrm{id}$, showing every tensor $n$-cocycle $\Psi$ is cohomologous to $\Psi \circ (\mathrm{proj}_H \otimes \mathrm{id})$, and expanding $\Psi \circ (\mathrm{proj}_H \otimes \mathrm{id})$ over finite bases of $H_p$ ($0 \le p \le n$) into a finite sum of pure tensor cocycles whose $\mathrm{AW}$-pullbacks lie in $\mathrm{crossProdSpan}(X, Y, n)$.
+  \item \texttt{EZ/Basic.lean}: Combines \texttt{cohomologous\_awPullback\_ezMap} and \texttt{tensorCocycle\_mem\_crossProdSpan} to establish \texttt{kunnethSpanOfFiniteCohom}.
+\end{enumerate}
