@@ -1,0 +1,14 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23}}
+
+We split Adams \S4.5 (\texttt{UniversalCosetStep23}: $\Phi_{0,3}(y^8) = (\Psi(y^4))^2$ on $\mathbb{C}P^\infty$)
+into three flat, parallel proof obligations:
+\begin{enumerate}
+\item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_ALG}: Adams Lemma~4.3.3 ($k=2$) decomposition in the
+  6-generator free $\mathcal{A}$-module $C_0''$ on degrees $(1,2,4,9,10,12)$, yielding
+  $\rho_3(d_3) = a_{02}\iota_2(d_2) + a'_{02}\rho_2(d_2) + \sum_j b_j w_j$ with $a_{02} \cdot y^6 = y^{12}$.
+\item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_PSI\_SQ}: Vanishing $\Psi(y^8) = 0$ in $H^{20}(\mathbb{C}P^\infty;\mathbb{Z}_2)$.
+\item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23\_STABLE}: Adams Theorem~3.7.2 stable two-stage Postnikov
+  relation pulled back to $\mathbb{C}P^\infty$.
+\end{enumerate}
+Combining these three results immediately kills the $a'_{02}\Psi(y^8)$, $b_j\psi_j$, and $c\cdot y^4$
+terms on $\mathbb{C}P^\infty$, leaving $\Phi_{0,3}(y^8) = a_{02}\Psi(y^4) = (\Psi(y^4))^2$.
