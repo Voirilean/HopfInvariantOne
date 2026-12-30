@@ -138,8 +138,10 @@ Sq⁶Sq²Sq¹ u,   Sq⁶Sq³ u
 
 Therefore `indeterminacy z_A ⊄ indeterminacy z_B`. (This computation was checked by an
 independent finite-field implementation of the Adem relations and the free unstable module
-`U(3)`; the same table shows all 32 cycles with `N = 9, J = 3, z₃ = Sq¹` have
-`dim I(z_A) = 1` and `dim I(z_B) = 0` at `m = 4`.)
+`U(3)`. Enumerating all 32 minimal cycles with `N = 9, J = 3, z₃ = Sq¹` in the admissible
+basis, the dimension of the indeterminacy at `m = 4` takes both values `0` and `1`
+(for instance `dim I(z_A) = 1` and `dim I(z_B) = 0`), so the containment fails for many
+pairs of standard cycles.)
 
 Hence for `op₂.val := d₁.op.val`, the `natural` / `stable` / `peterson_stein` fields of
 `op₁` only give differences in `indeterminacy z_A`, which need not lie in
