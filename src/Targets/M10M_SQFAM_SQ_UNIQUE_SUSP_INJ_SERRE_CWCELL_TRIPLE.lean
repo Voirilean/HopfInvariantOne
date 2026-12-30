@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreCWCellAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreCWCellTriple.Basic
+
+theorem verify_m10m_sqfam_sq_unique_susp_inj_serre_cwcell_triple :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreCWCellAux.TripleLESStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreCWCellTriple.Basic.tripleLES

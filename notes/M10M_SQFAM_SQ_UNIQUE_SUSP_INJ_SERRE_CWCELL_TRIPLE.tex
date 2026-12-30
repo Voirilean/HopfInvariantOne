@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\begin{document}
+\section*{Proof of \texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_CWCELL\_TRIPLE}}
+
+We prove \texttt{TripleLESStatement}, the natural long exact sequence of a topological triple
+$(X, A, C)$ with $C \subseteq A$ in mod 2 singular cohomology.
+
+\begin{itemize}
+  \item \textbf{Connecting homomorphism:} Define
+  $\delta : H^n(A, C; \mathbb{Z}_2) \to H^{n+1}(X, A; \mathbb{Z}_2)$ as the composition
+  $\delta_{(X, A)} \circ j_{(A, C)}^*$, where $\delta_{(X, A)}$ is the pair connecting
+  homomorphism from \texttt{PairLES/Main.lean}.
+  \item \textbf{Extension lemma:} Extending a relative cochain $\varphi \in C^n(A, C; \mathbb{Z}_2)$
+  by $0$ on simplices outside $A$ produces a cochain $\tilde\varphi \in C^n(X, C; \mathbb{Z}_2)$,
+  because $C \subseteq A$ forces every simplex in $C$ to lift to $A$ with image in $C$.
+  \item \textbf{Exactness:} Degree-0 injectivity of $j^*$ and the three exactness identities
+  $\operatorname{im} j^* = \ker i^*$, $\operatorname{im} i^* = \ker \delta$, and
+  $\operatorname{im} \delta = \ker j^*$ follow directly from the extension lemma and the
+  cochain-level properties in \texttt{PairLES/Main.lean}.
+  \item \textbf{Naturality:} For a map of triples $f : (X, A_1, C_1) \to (Y, A_2, C_2)$ and a
+  relative cocycle $\psi$ on $(A_2, C_2)$, the pullback $\beta = f^*(\tilde\psi) \in C^n(X; \mathbb{Z}_2)$
+  restricts to $f_A^* \psi$ on $A_1$, so $\delta(f_A^*[\psi]) = [\delta \beta] = [f^*(\delta \tilde\psi)] = f^*(\delta[\psi])$.
+\end{itemize}
+\end{document}
