@@ -1,0 +1,21 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Point-avoidance homotopy for $S^m \to \mathrm{int}(\Delta^k)$ ($1 \le m < k$)}
+\date{}
+\begin{document}
+\maketitle
+\paragraph{Statement.}
+For $1 \le m < k$, an open subset $U \subseteq S^m$, and a boundary-proper continuous map $g : U \to \mathrm{int}(\Delta^k)$, there exist a closed subset $K \subseteq U$, an interior point $p \in \mathrm{int}(\Delta^k)$, and a homotopy $G : I \times U \to \mathrm{int}(\Delta^k)$ from $g$ relative to $U \setminus K$ such that $G(1, u) \neq p$ for all $u \in U$.
+
+\paragraph{Proof overview.}
+\begin{enumerate}
+\item \textbf{Compact localization and Urysohn cutoff (\texttt{Main.lean}).}
+Set $r_0 = \frac{1}{8(k+1)^2}$ and take nested compact $\ell^\infty$-boxes $C_{\mathrm{small}} \subset C_{\mathrm{big}} \subset \mathrm{int}(\Delta^k)$ of radii $r_0$ and $2r_0$ around the barycenter. By boundary-properness, $K_{\mathrm{small}} = g^{-1}(C_{\mathrm{small}})$ and $K = g^{-1}(C_{\mathrm{big}})$ are closed (hence compact) subsets of $U$, with an open neighborhood $V_{\mathrm{open}}$ satisfying $K_{\mathrm{small}} \subseteq V_{\mathrm{open}} \subseteq K$. Urysohn's lemma gives a continuous cutoff $\varphi : S^m \to [0,1]$ with $\varphi = 1$ on $K_{\mathrm{small}}$ and $\varphi = 0$ outside $V_{\mathrm{open}}$ (hence outside $K$).
+\item \textbf{Lipschitz approximation (\texttt{LipschitzApprox.lean}).}
+Uniform continuity of $g$ on compact $K$ and a finite open ball cover with $1$-Lipschitz tent weights $w_a(z) = \max(0, 2\delta - d(z, a))$ produce a globally Lipschitz map $h : S^m \to \mathbb{R}^k$ approximating the first $k$ barycentric coordinates of $g$ within $r_0 / 4$ on $K$.
+\item \textbf{Grid pigeonhole point avoidance (\texttt{GridAvoid.lean}).}
+Radial projection from the $2(m+1)$ faces of $\partial([-1,1]^{m+1})$ onto $S^m$ is Lipschitz and surjective. Subdividing $[-1,1]^m$ into $N^m$ subcubes of side $2/N$, each subcube image meets at most $B^k$ points of an $N^k$-grid in the $r_0/2$-box around the barycenter (for a constant $B$ independent of $N$). Since $m < k$, choosing $N = 2(m+1)B^k + 1$ gives $2(m+1)B^k N^m < N^k$, yielding a point $q$ in the $r_0/2$-box missed by $h(S^m)$, which defines $p \in \mathrm{int}(\Delta^k)$.
+\item \textbf{Straight-line homotopy (\texttt{Main.lean}).}
+In the first $k$ barycentric coordinates, $G(s, u) = (1 - s\varphi(u))g(u) + s\varphi(u)h(u)$ stays within $3r_0$ of the barycenter on $K$ (hence inside $\mathrm{int}(\Delta^k)$), equals $g(u)$ at $s=0$ and for $u \notin K$, and avoids $p$ at $s=1$ on $K_{\mathrm{small}}$ (since $G(1,u)=h(u)\neq q$), on $K \setminus K_{\mathrm{small}}$ (moved by $< r_0/4$ from distance $> r_0$ to barycenter, whereas $q$ is within $r_0/2$), and on $U \setminus K$.
+\end{enumerate}
+\end{document}
