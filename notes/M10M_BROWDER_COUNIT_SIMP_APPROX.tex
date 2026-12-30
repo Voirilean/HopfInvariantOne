@@ -1,0 +1,12 @@
+\section{Simplicial Approximation on Spheres (\texttt{M10M\_BROWDER\_COUNIT\_SIMP\_APPROX})}
+
+We formalize \texttt{SimplicialApproxSphere}: for any $j \in \mathbb{N}$, any finite ordered simplicial complex $K$, and any continuous map $f : S^j \to |K|$, there exist finite simplicial sets $L \hookrightarrow T$, compatible homeomorphisms $e : D^{j+1} \xrightarrow{\sim} |T|$ and $e_L : S^j \xrightarrow{\sim} |L|$, and a simplicial map $\psi : L \to \mathrm{complexSimpSet}(K)$ such that $f \simeq |\psi| \circ e_L$.
+
+\subsection{Architecture}
+\begin{enumerate}
+  \item \textbf{Polyhedron model} (\texttt{Polyhedron.lean}): Identifies $|\mathrm{complexSimpSet}(K)|$ homeomorphically with the barycentric polyhedron $\mathrm{Polyhedron}(K) \subseteq \mathbb{R}^{K.V}$, proves compactness, and expresses geometric realizations of order-preserving simplicial maps in barycentric coordinates.
+  \item \textbf{Barycentric subdivision} (\texttt{Subdiv.lean}): Constructs the iterated barycentric subdivision $\mathrm{sd}^r(C)$, proves the canonical affine map $\mathrm{Polyhedron}(\mathrm{sd}(C)) \to \mathrm{Polyhedron}(C)$ is a homeomorphism (via explicit superlevel-set inversion), and establishes naturality for subcomplex embeddings.
+  \item \textbf{Mesh shrinkage} (\texttt{Mesh.lean}): Shows every barycentric subdivision preserves the simplex dimension bound $\le d$ and shrinks simplex diameters by at least $d / (d+1)$.
+  \item \textbf{Sphere triangulation} (\texttt{SphereTriang.lean}): Uses the gauge homeomorphism $\Delta^{j+1} \cong D^{j+1}$ (\texttt{simplexBallHomeo}) to build compatible homeomorphisms $(D^{j+1}, S^j) \cong (\mathrm{Polyhedron}(\Delta^{j+1}), \mathrm{Polyhedron}(\partial \Delta^{j+1}))$.
+  \item \textbf{Simplicial approximation} (\texttt{Basic.lean}): Applies the Lebesgue number lemma to the open star cover pulled back along $f$, chooses $r+1$ with $(j/(j+1))^{r+1} < \delta$, reindexes the linear orders on $\mathrm{sd}^{r+1}(\Delta^{j+1})$ and $\mathrm{sd}^{r+1}(\partial \Delta^{j+1})$ lexicographically so both inclusion and vertex approximation are monotone, and connects $f$ to $|\psi| \circ e_L$ by a straight-line homotopy in $\mathrm{Polyhedron}(K)$.
+\end{enumerate}
