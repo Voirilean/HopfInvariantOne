@@ -277,6 +277,7 @@ import HopfInvariantOne.Specs.SecOpsAlgSpanPart2Dual
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
 import HopfInvariantOne.Specs.SecondaryOpsV2
+import HopfInvariantOne.Specs.SecondaryOpsV3
 import HopfInvariantOne.Specs.SingularCohomology
 import HopfInvariantOne.Specs.SpanTwoBundle
 import HopfInvariantOne.Specs.SteenrodAlgebra
