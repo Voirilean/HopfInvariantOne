@@ -1,0 +1,34 @@
+\section{Relative Cohomology of $(\Delta^k, \partial\Delta^k)$ and Fundamental Evaluation}
+
+We prove \texttt{StdSimplexRelCohomStatement} (\texttt{M10M\_SQFAM\_EM\_SIMP\_COHO\_SIMPLEX\_REL}):
+for every $k \ge 0$, $H^m(\Delta^k, \partial\Delta^k; \mathbb{Z}_2) = 0$ for all $m \neq k$, and
+evaluation on $\mathrm{id}_{\Delta^k}$ defines a bijection
+$\mathrm{stdSimplexEval}_k : H^k(\Delta^k, \partial\Delta^k; \mathbb{Z}_2) \xrightarrow{\sim} \mathbb{Z}_2$.
+
+\begin{proof}
+We proceed by induction on $k$:
+\begin{enumerate}
+  \item \textbf{Base case $k = 0$:} $\partial\Delta^0 = \emptyset$ and $\Delta^0$ is a single point,
+  so $H^m(\Delta^0, \emptyset; \mathbb{Z}_2) = 0$ for $m \ge 1$ by contractibility and the pair
+  long exact sequence, while $\mathrm{stdSimplexEval}_0$ is manifestly bijective.
+  \item \textbf{Inductive step $k \to k+1$:} Consider the $0$-th horn
+  $\Lambda_0^{k+1} = \{ t \in \Delta^{k+1} \mid \exists i \neq 0,\; t_i = 0 \} \subseteq \partial\Delta^{k+1}$.
+  Both $\Delta^{k+1}$ and $\Lambda_0^{k+1}$ are star-shaped at vertex $v_0 = (1, 0, \dots, 0)$, so by
+  homotopy invariance and the Five Lemma on the pair long exact sequence,
+  $H^m(\Delta^{k+1}, \Lambda_0^{k+1}; \mathbb{Z}_2) = 0$ for all $m \ge 0$.
+  \item Applying the long exact sequence of the triple $(\Delta^{k+1}, \partial\Delta^{k+1}, \Lambda_0^{k+1})$
+  gives $H^0(\Delta^{k+1}, \partial\Delta^{k+1}; \mathbb{Z}_2) = 0$ and isomorphisms
+  $\delta : H^m(\partial\Delta^{k+1}, \Lambda_0^{k+1}; \mathbb{Z}_2) \xrightarrow{\sim} H^{m+1}(\Delta^{k+1}, \partial\Delta^{k+1}; \mathbb{Z}_2)$.
+  \item Excising the open cap $U = \{ t \in \partial\Delta^{k+1} \mid t_0 > \tfrac{1}{2} \}$
+  (whose closure lies in $\{ t_0 > 0 \} \subseteq \mathrm{int}(\Lambda_0^{k+1})$) and
+  straight-line deformation retracting $W = \partial\Delta^{k+1} \setminus U$ onto the $0$-th face
+  via $t \mapsto (t_1, \dots, t_{k+1}) / (1 - t_0)$ shows that the $0$-th face map induces a
+  bijection $d_0^* : H^m(\partial\Delta^{k+1}, \Lambda_0^{k+1}; \mathbb{Z}_2) \xrightarrow{\sim} H^m(\Delta^k, \partial\Delta^k; \mathbb{Z}_2)$.
+  \item This yields $H^m(\Delta^{k+1}, \partial\Delta^{k+1}; \mathbb{Z}_2) = 0$ for $m \neq k+1$
+  and $H^{k+1}(\Delta^{k+1}, \partial\Delta^{k+1}; \mathbb{Z}_2) \cong \mathbb{Z}_2$. Finally,
+  evaluating $\mathrm{stdSimplexEval}_{k+1}$ on the explicit connecting map applied to a class
+  $u \in H^k(\partial\Delta^{k+1}, \Lambda_0^{k+1}; \mathbb{Z}_2)$ annihilates all faces $i \neq 0$
+  and equals $\mathrm{stdSimplexEval}_k(d_0^* u)$. Choosing $u$ with $\mathrm{stdSimplexEval}_k(d_0^* u) = 1$
+  shows $\mathrm{stdSimplexEval}_{k+1} \neq 0$, hence bijective. \qedhere
+\end{enumerate}
+\end{proof}
