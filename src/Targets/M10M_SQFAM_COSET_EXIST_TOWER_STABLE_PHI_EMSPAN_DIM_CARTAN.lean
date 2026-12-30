@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanDimSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Cartan.Basic
+
+theorem verify_m10m_sqfam_coset_exist_tower_stable_phi_emspan_dim_cartan :
+    HopfInvariantOne.Specs.SecOpsCosetExistTowerStablePhiEMSpanDimSplit.EMSimpCartanDimBound :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetExistTowerStablePhi.EMSpan.Dim.Cartan.Basic.emSimpCartanDimBound

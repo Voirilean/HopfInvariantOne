@@ -1,0 +1,19 @@
+\section{Cartan--Serre Cohomology Dimension Upper Bound for $K(\mathbb{Z}/2, n)$}
+
+We reduce \texttt{EMSimpCartanDimBound} via induction on $n \ge 1$ to two independent
+sub-obligations formulating the Cartan--Serre polynomial algebra theorem for
+$H^*(K(\mathbb{Z}/2, n); \mathbb{Z}/2)$:
+\begin{enumerate}
+  \item \textbf{Base case ($n = 1$)} (\texttt{EMSpace1CartanPoly}):
+        $H^*(\mathrm{emSpace}\,1; \mathbb{Z}/2)$ is a polynomial algebra on a single
+        degree-$1$ generator.
+  \item \textbf{Borel transgression step ($n \to n+1$)} (\texttt{EMSpaceCartanPolyStep}):
+        if $H^*(\mathrm{emSpace}\,n; \mathbb{Z}/2)$ is a polynomial algebra on
+        $\mathrm{cartanGenCount}\,n\,d$ generators in each degree $d$, then
+        $H^*(\mathrm{emSpace}\,(n+1); \mathbb{Z}/2)$ is a polynomial algebra on
+        $\mathrm{cartanGenCount}\,(n+1)\,d$ generators in each degree $d$.
+\end{enumerate}
+Combining the two by induction on $n \ge 1$ and transporting along the already-established
+simplicial-to-singular cohomology isomorphism \texttt{geomRealCohomIso} yields an explicit
+$\mathbb{Z}/2$-linear injection
+$H^k_{\mathrm{simp}}(\mathrm{emSimpSet}\,n; \mathbb{Z}/2) \hookrightarrow (\mathrm{CartanMonomial}\,n\,k \to \mathbb{Z}/2)$.
