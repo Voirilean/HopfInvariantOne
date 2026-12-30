@@ -1,0 +1,15 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_NULLHTPY}
+
+\subsection*{Target Statement}
+We prove \texttt{PsiSuspEMNullHtpy}: for any family of fundamental classes $\iota$, simplicial set $S$, $q \ge 2$, basepoint $b_0 \in K(\mathbb{Z}_2, q) = \texttt{emSpace } q$, and continuous map $h : \Sigma|S| \to K(\mathbb{Z}_2, q)$ mapping both suspension poles to $b_0$ with $h^*(\iota_q) = 0$, there exists a homotopy $H$ from $\mathrm{const}_{b_0}$ to $h$ fixing both suspension poles at $b_0$.
+
+\subsection*{Reduction via Suspension--Loop Adjunction and Obstruction Theory}
+Using the suspension--loop adjunction (Hatcher, \emph{Algebraic Topology}, \S4.3), $h : \Sigma|S| \to K(\mathbb{Z}_2, q)$ sending both poles to $b_0$ corresponds to $f = \texttt{loopAdj } h : |S| \to \Omega(K(\mathbb{Z}_2, q), b_0)$ with $\mathrm{evalLoop} \circ \Sigma f = h$. Any homotopy $G : \mathrm{const}_{\mathrm{constLoop } b_0} \simeq f$ in $\Omega(K(\mathbb{Z}_2, q), b_0)$ uncurries via the compact-open topology on $C(I, K(\mathbb{Z}_2, q))$ and the quotient property of $\Sigma|S|$ to a rel-poles homotopy $H : \mathrm{const}_{b_0} \simeq h$.
+
+Since $q \ge 2$, $\Omega(K(\mathbb{Z}_2, q), b_0)$ is a $K(\mathbb{Z}_2, q - 1)$ with $q - 1 \ge 1$. The nullhomotopy of $f$ decomposes into three independent flat CW obstruction-theory subcards:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_NULLHTPY\_PIN} (\texttt{SphereNullhomotopicInLoopEM}): any map $g : S^{q-1} \to \Omega(K(\mathbb{Z}_2, q), b_0)$ with $(\mathrm{evalLoop} \circ \Sigma g)^*(\iota_q) = 0$ is nullhomotopic.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_NULLHTPY\_SKEL} (\texttt{SkelCompressAndExtendLoopEM}): skeletal compression of $|S| \to \Omega(K(\mathbb{Z}_2, q), b_0)$ below degree $q - 1$ (to $\mathrm{constLoop } b_0$ on $\mathrm{skel}_{q-2}|S|$) and nullhomotopy extension above degree $q - 1$ (from $\mathrm{skel}_{q-1}|S|$ to all of $|S|$).
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_NULLHTPY\_OBS} (\texttt{KillDimPObstructionLoopEM}): assuming \texttt{SphereNullhomotopicInLoopEM}, killing the $(q-1)$-dimensional obstruction cocycle to deform a map constant on $\mathrm{skel}_{q-2}|S|$ with $(\mathrm{evalLoop} \circ \Sigma f)^*(\iota_q) = 0$ to a map constant on $\mathrm{skel}_{q-1}|S|$.
+\end{enumerate}
+Composing compression ($f \simeq f_1$), homotopy invariance of singular cohomology ($(\mathrm{evalLoop} \circ \Sigma f_1)^*(\iota_q) = 0$), obstruction killing ($f_1 \simeq f_2$), and extension ($f_2 \simeq \mathrm{const}_{\mathrm{constLoop } b_0}$) yields the desired homotopy $G$ and hence $H$.
