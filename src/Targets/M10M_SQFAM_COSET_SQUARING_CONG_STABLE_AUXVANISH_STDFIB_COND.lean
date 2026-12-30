@@ -1,0 +1,11 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableAuxVanishSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Stable.AuxVanish.StdFib.Cond.Basic
+
+namespace Targets.M10M_SQFAM_COSET_SQUARING_CONG_STABLE_AUXVANISH_STDFIB_COND
+
+theorem target :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableAuxVanishSplit.AuxStableEMSpan →
+      HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableAuxVanishSplit.AuxStdCycleVanish :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Stable.AuxVanish.StdFib.Cond.Basic.auxStdCycleVanish_of_emSpan
+
+end Targets.M10M_SQFAM_COSET_SQUARING_CONG_STABLE_AUXVANISH_STDFIB_COND

@@ -1,0 +1,10 @@
+\section{Reduction for \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_AUXVANISH\_STDFIB\_COND}}
+
+We prove \texttt{AuxStableEMSpan $\to$ AuxStdCycleVanish} by strong induction on $r \ge 2$ via four independent flat sub-cards:
+\begin{enumerate}
+  \item \texttt{MIDBASE}: proves \texttt{MidDegPullbackVanishAt 2} for all $p \ge 2$.
+  \item \texttt{CUPSQ}: proves \texttt{MidDegPullbackVanishAt $r \to$ TwoStageStdCycleVanishAt $r$} for all $r \ge 2$.
+  \item \texttt{MIDSTEP}: proves \texttt{AuxStableEMSpan $\to$ TwoStageStdCycleVanishAt $(r-1) \to$ MidDegPullbackVanishAt $r$} for all $r \ge 3$.
+  \item \texttt{REDUCE}: reduces \texttt{AuxStdCycleVanish} to $\forall r \ge 2,\;\texttt{TwoStageStdCycleVanishAt } r$ assuming \texttt{AuxStableEMSpan}.
+\end{enumerate}
+\texttt{Nat.le\_induction} combines (1)--(3) to obtain $\forall r \ge 2,\;\texttt{TwoStageStdCycleVanishAt } r$, and (4) concludes \texttt{AuxStdCycleVanish}.
