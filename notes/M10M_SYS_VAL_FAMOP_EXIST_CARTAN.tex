@@ -1,0 +1,124 @@
+\section{Adams \S4.5 (Theorem 4.5.1): the power formula implies the base value
+and the Cartan-power formula (\texttt{M10M\_SYS\_VAL\_FAMOP\_EXIST\_CARTAN})}
+
+\subsection{Statement}
+
+We prove the packaging half of Adams \cite[\S4.5, Theorem 4.5.1]{Adams1960}:
+for every family $S$ of Steenrod square operations with
+\texttt{SteenrodSquaresAxioms} $S$, every graded action $\alpha$ with
+\texttt{SteenrodActionProps} $S\,\alpha$, every suspension structure $\sigma$
+with \texttt{SuspensionPropsV3} $S\,\sigma$, every $k \ge 3$, every standard
+cycle $d : \mathrm{StdCycle}\ S\ \alpha\ k$ and every secondary operation
+\[
+  op : \mathrm{SecondaryOp}\ S\ \alpha\ \sigma\ d.z\ d.N\ d.hN\ d.J,
+\]
+the full power formula \texttt{PowFormula} $S\,\alpha\,\sigma\,k\,hk\,d\,op$
+on $\mathbb{C}P^\infty$, namely
+\[
+  op.\mathrm{val}\,(2\cdot 2^k t)\,(y^{2^k t})
+  = \mathrm{cohomologyCast}\,\bigl((t \bmod 2)\cdot y^{2^k t + 2^{k-1}}\bigr)
+  \qquad (t \ge 1),
+\]
+implies both
+\begin{itemize}
+  \item \texttt{BaseValue} $S\,\alpha\,\sigma\,k\,hk\,d\,op$: the value at
+        $t = 1$,
+        \[
+          op.\mathrm{val}\,(2\cdot 2^k)\,(y^{2^k})
+          = \mathrm{cohomologyCast}\,\bigl(y^{2^k + 2^{k-1}}\bigr),
+        \]
+        which is Adams \cite[Theorem 4.5.1]{Adams1960} with $i = 0$, $t = 1$;
+  \item \texttt{CartanPow} $S\,\alpha\,\sigma\,k\,hk\,d\,op$: the Cartan-power
+        formula (Adams \cite[Theorem 3.9.4]{Adams1960}) on $\mathbb{C}P^\infty$,
+        \[
+          op.\mathrm{val}\,(2\cdot 2^k(t+1))\,(y^{2^k(t+1)})
+          = \mathrm{cohomologyCast}\bigl(
+              op.\mathrm{val}\,(2\cdot 2^k t)\,(y^{2^k t}) \smile y^{2^k}
+              + y^{2^k t} \smile op.\mathrm{val}\,(2\cdot 2^k)\,(y^{2^k})
+            \bigr)
+        \]
+        for every $t \ge 1$.
+\end{itemize}
+This is the direction ``full formula $\Rightarrow$ (value at $1$ + Cartan-power
+recurrence)'' of Adams \S4.5, the converse of the card
+\texttt{M10M\_SYS\_VAL\_FAMOP\_CARTAN}.
+
+\subsection{Proof}
+
+\begin{enumerate}
+  \item \textbf{Transport lemmas for \texttt{cohomologyCast}.}
+        All degree bookkeeping is absorbed by the degree casts
+        \texttt{cohomologyCast}, which satisfy identity, composition
+        (\texttt{cohomologyCast\_trans}), inverse laws and proof irrelevance of
+        the degree proofs.  Since the casts are $\mathbb{Z}_2$-linear
+        equivalences, \texttt{map\_smul} and \texttt{map\_add} commute scalars
+        and sums through them.  The general arithmetic input is
+        \[
+          \mathrm{hcast}(m) : 2\,(m + 2^{k-1}) = 2 m + (d.N - 1),
+        \]
+        valid uniformly in $m$ by $d.hNk : d.N = 2^k + 1$, so that
+        $d.N - 1 = 2^k$ and $2\cdot 2^{k-1} = 2^k$.
+  \item \textbf{Cup-product algebra of the powers $y^a$.}
+        Using \texttt{cupProduct\_assoc} and \texttt{cupProduct\_comm} from
+        \texttt{Impl.Cohomology.Main}, together with \texttt{cupProduct\_one}
+        and the recursive definition \texttt{cupPowEven}, we prove
+        \[
+          y^a \smile y^b = \mathrm{cohomologyCast}\,(2(a+b) = 2a+2b)\,(y^{a+b})
+        \]
+        (\texttt{cupPowEven\_add}) for $y \in H^2(X;\mathbb{Z}_2)$, by
+        induction on $a$, as well as the compatibility
+        \texttt{cupPowEven\_cast} of the powers with \texttt{cohomologyCast}.
+  \item \textbf{Base value ($t = 1$).}
+        Evaluate \texttt{PowFormula} at $t = 1$; the coefficient is
+        $1 \in \mathbb{Z}_2$ and hence $1 \cdot y^{2^k + 2^{k-1}} =
+        y^{2^k + 2^{k-1}}$.  Since $2^k \cdot 1 = 2^k$ is propositional but not
+        definitional, the exponent is first treated through the predicate
+        \[
+          P(m) : op.\mathrm{val}\,(2m)\,(y^m)
+            = \mathrm{cohomologyCast}\,(\mathrm{hcast}(m))\,(y^{m + 2^{k-1}}),
+        \]
+        which is closed under rewriting the index; $P(2^k\cdot 1)$ is the
+        instance $t = 1$ of the power formula, and rewriting
+        $2^k = 2^k \cdot 1$ yields $P(2^k) = \texttt{BaseValue}$ (the two
+        degree proofs are equal by proof irrelevance).
+  \item \textbf{Cartan-power formula.}
+        Fix $t \ge 1$.  The power formula at $t + 1$ rewrites the left-hand
+        side as $\mathrm{cohomologyCast}\,((t+1)\cdot y^{2^k(t+1)+2^{k-1}})$.
+        For the two summands of the right-hand side:
+        \begin{itemize}
+          \item the first summand is transformed by substituting the power
+                formula at $t$, pulling the $\mathbb{Z}_2$-scalar out of the
+                left argument of \texttt{cupProduct}
+                (\texttt{cupProduct\_smul\_left}), and applying
+                \texttt{cupPowEven\_add} with
+                $a = 2^k t + 2^{k-1}$, $b = 2^k$, using
+                $(2^k t + 2^{k-1}) + 2^k = 2^k (t+1) + 2^{k-1}$;
+          \item the second summand is transformed by substituting the base
+                value, pulling the degree cast out of the right argument of
+                \texttt{cupProduct}, and applying \texttt{cupPowEven\_add}
+                with $a = 2^k t$, $b = 2^k + 2^{k-1}$, using
+                $2^k t + (2^k + 2^{k-1}) = 2^k (t+1) + 2^{k-1}$.
+        \end{itemize}
+        Adding the two casts (\texttt{map\_add}) and combining the scalar
+        coefficients in $\mathbb{Z}/2$ via
+        $(t \bmod 2) + 1 = (t+1) \bmod 2$ (\texttt{add\_smul},
+        \texttt{Nat.cast\_add}, \texttt{Nat.cast\_one}) gives the
+        Cartan-power identity.
+\end{enumerate}
+
+\subsection{Remarks}
+
+The proof is purely formal: the Steenrod-square and suspension axioms
+(\texttt{SteenrodSquaresAxioms}, \texttt{SteenrodActionProps},
+\texttt{SuspensionPropsV3}) are carried through the quantifiers without being
+needed, and no property of the secondary operation beyond the power formula is
+used.  The only genuine cup-product computation is the iterated power law
+$y^a \smile y^b = y^{a+b}$, and the only arithmetic input is
+$d.hNk : d.N = 2^k + 1$.
+
+\begin{thebibliography}{9}
+\bibitem[Adams1960]{Adams1960}
+J.~F. Adams,
+\emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math. \textbf{72} (1960), 20--104.
+\end{thebibliography}
