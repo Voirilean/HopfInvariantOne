@@ -1,0 +1,11 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Reduction of Adams Theorem 3.9.4 (\texttt{UniversalProductCartanModIndet})}
+We decompose \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN} into two independent flat proof obligations:
+\begin{enumerate}
+  \item \texttt{CartanProdFiberLift} (\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_LIFT}): constructs $c_1 \in H^{m_1+m_2+(N-1)}(E_1 \times E_2; \mathbb{Z}_2)$ agreeing with $\Phi(u_1 \smile u_2)$ modulo indeterminacy and matching $\varphi_1 \smile u_2 + u_1 \smile \varphi_2$ on $F_1 \times E_2$.
+  \item \texttt{CartanProdKunnethKill} (\texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_U1SQ\_CARTAN\_KUNNETH}): proves that if $D_1, D_2 \in H^{m_1+m_2+(N-1)}(E_1 \times E_2; \mathbb{Z}_2)$ restrict to $0$ on $F_1 \times E_2$ and $E_1 \times F_2$ respectively with $D_1 - D_2 \in Q$, then $D_1 \in Q$.
+\end{enumerate}
+Domain membership $u_1 \smile u_2 \in \mathrm{InDomain}(J)$ is proved directly via the Cartan formula for $\mathrm{Sq}^{2^r}$ and Adem decomposability of non-powers of two. Applying \texttt{CartanProdFiberLift} to $(m_1, m_2)$ and $(m_2, m_1)$ and pulling back along the product swap yields $c_1, c_2$ whose differences $D_i = c_i - (\varphi_1 \smile u_2 + u_1 \smile \varphi_2)$ satisfy the hypotheses of \texttt{CartanProdKunnethKill}.
+\end{document}
