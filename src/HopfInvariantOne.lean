@@ -312,6 +312,7 @@ import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueSuspInjAux
 import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSquaring
 import HopfInvariantOne.Specs.SecOpsCalcV3FamTransferAux
 import HopfInvariantOne.Specs.SecOpsCalcV3Std
+import HopfInvariantOne.Specs.SecOpsCanonicalModel
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
 import HopfInvariantOne.Specs.SecondaryOpsV2
