@@ -1,0 +1,16 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG}}
+
+This card reduces Adams Lemma~4.3.3 ($k \ge 3$, \texttt{SquaringAlgDecomp}) into three flat,
+independent algebraic sub-obligations specified in \texttt{SecOpsCosetSquaringCongAlgSplit.lean}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_MATRIX}: existence of the Adem
+    right-multiplication matrix $M : \mathrm{AdemRightMulMatrix}(k)$ representing
+    $\mathrm{Sq}^{2^r}\mathrm{Sq}^{2^{k+1}}$ ($0 \le r \le k+1$) in $C_0''$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_SPAN}: decomposition of the
+    degree-$(2^{k+2}+1)$ cycle $\rho_{k+1}(d_2.z)$ in $C_0''$ as
+    $a_{0,k}\iota_k(d_1.z) + a_{0,k}'\rho_k(d_1.z) + \sum_j b_j w_j$ with auxiliary cycle
+    degrees $N_j$ in \texttt{hN\_range}.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_ALG\_EVAL}: verification that the leading
+    coefficient $a_{0,k} \in A_{3\cdot 2^k}$ acts on $y^{3\cdot 2^{k-1}} \in H^*(\mathbb{C}P^\infty;\mathbb{Z}_2)$
+    as $y^{3\cdot 2^k}$.
+\end{enumerate}
