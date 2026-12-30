@@ -1,0 +1,18 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_COSET\_SQUARING}}
+
+We decompose Adams (1960), \S 4.5 (\texttt{UniversalCosetSquaringStep},
+$\Phi_{0,k+1}(y^{2^{k+1}}) = (\Phi_{0,k}(y^{2^k}))^2$ on $\mathbb{C}P^\infty$ for $k \ge 3$)
+into two independent flat sub-obligations in
+\texttt{HopfInvariantOne.Specs.SecOpsCosetSquaringSplit}:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CP\_EVAL} (\texttt{CPCosetSquaringEval}):
+  verifies on every model of $\mathbb{C}P^\infty$ that $y^{2^{k+1}} = \mathrm{Sq}^{2^{k+1}}(y^{2^k})$,
+  that every degree-$2^{k+2}$ primary Steenrod operation annihilates $y^{2^k}$, that the
+  indeterminacy of $d_2$ vanishes in degree $2 \cdot 2^{k+1}$, and that any normalized
+  degree-$(3 \cdot 2^k)$ operation $a$ acts as squaring on $H^{3 \cdot 2^k}(\mathbb{C}P^\infty; \mathbb{Z}_2)$.
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG} (\texttt{UniversalCosetSquaringCongruence}):
+  establishes the Adams \S\S 4.3, 4.5 universal two-stage Postnikov squaring congruence
+  $\Phi_{0,k+1}(\mathrm{Sq}^{2^{k+1}} y^{2^k}) - a \cdot \Phi_{0,k}(y^{2^k}) - c \cdot y^{2^k} \in \mathrm{indet}(d_2)$
+  on every model of $\mathbb{C}P^\infty$.
+\end{enumerate}
+Combining both sub-obligations immediately yields \texttt{UniversalCosetSquaringStep}.
