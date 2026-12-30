@@ -1,0 +1,11 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI}}
+
+We decompose \texttt{StablePhiExists} (Adams 1960, \S\S3.3--3.6 for all $k \ge 3$ and $m \ge N+1$, where $N = 2^k + 1$) into three flat, mutually independent obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_LIFT} (\texttt{StableSerreLift}): existence of a class $\psi \in H^{m+N-1}(E_m; \mathbb{Z}_2)$ restricting on the fiber $F_m$ to $\sum_{r=0}^J z_r \cdot \mathrm{loopClass}_r$.
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EXACT} (\texttt{StableSerreKerSubIm}): Serre exactness $\ker(i_m^*) \subseteq \operatorname{im}(p_m^*)$ in degree $m + N - 1$ for $m \ge N + 1$.
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST\_TOWER\_STABLE\_PHI\_EMSPAN} (\texttt{StableEMSpan}): Serre's theorem in the stable range ($1 \le q$, $q + 2 \le m$), showing $H^{m+q}(K(\mathbb{Z}_2, m); \mathbb{Z}_2) = \mathcal{A}_q \cdot \iota_m$.
+\end{enumerate}
+
+\subsection{Inductive Reduction Proof}
+We construct $\varphi_m$ for $m = (N+1) + n$ by recursion on $n$. At $n=0$, $\varphi_{N+1}$ is provided directly by \texttt{StableSerreLift}. Given $\varphi_m$, we choose a raw lift $\psi \in H^{m+1+N-1}(E_{m+1}; \mathbb{Z}_2)$ via \texttt{StableSerreLift} and form the suspension discrepancy $\delta_{\mathrm{susp}} = (\mathrm{suspE}_m)^*(\psi) - \sigma(\varphi_m)$. Its desuspension $\delta = \sigma^{-1}(\delta_{\mathrm{susp}}) \in H^{m+N-1}(E_m; \mathbb{Z}_2)$ satisfies $i_m^*(\delta) = 0$ by naturality of $\sigma$, compatibility of $\mathrm{suspE}_m$ and $\mathrm{suspF}_m$, and commutation of $\sigma$ with $\mathcal{A}$. By \texttt{StableSerreKerSubIm} and \texttt{StableEMSpan} (with $q = N - 1 \ge 8$ and $q + 2 = N + 1 \le m$), we obtain $a \in \mathcal{A}_{N-1}$ with $p_m^*(a \cdot \iota_m) = \delta$. Setting $\varphi_{m+1} := \psi - p_{m+1}^*(a \cdot \iota_{m+1})$ preserves $i_{m+1}^*(\varphi_{m+1})$ (since $p_{m+1} \circ i_{m+1}$ is constant) and achieves exact suspension compatibility $(\mathrm{suspE}_m)^*(\varphi_{m+1}) - \sigma(\varphi_m) = 0 \in Q^{m+1+N-1}$.
