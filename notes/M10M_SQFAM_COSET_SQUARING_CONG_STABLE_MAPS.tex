@@ -1,0 +1,14 @@
+\section*{Proof Notes for \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CONG\_STABLE\_MAPS}}
+
+We prove \texttt{CosetSquaringStableMaps} for all $k \ge 3$ in stable degree $m = 3 \cdot 2^{k+1}$ and $m' = 4 \cdot 2^{k+1}$.
+
+\begin{enumerate}
+  \item \textbf{Classifying map $k''$ (\texttt{Aux.multiStageBase\_exists})}:
+  For each $i \in \mathrm{Fin}(2(k+1))$, we represent $\mathrm{Sq}^{\mathrm{degC0''}(k,i)}(\iota_m) \in H^{m + \mathrm{degC0''}(k,i)}(K(\mathbb{Z}_2, m); \mathbb{Z}_2)$ by a continuous map $K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, m + \mathrm{degC0''}(k,i))$ via \texttt{rep\_on\_emSpace}, and assemble them into $k'' : K(\mathbb{Z}_2, m) \to \prod_i K(\mathbb{Z}_2, m + \mathrm{degC0''}(k,i))$.
+
+  \item \textbf{Fibration map $f_1 : E'' \to E_{d_1, m}$ (\texttt{Basic.build\_f1})}:
+  Projecting onto the first $k+1$ factors ($\mathrm{degC0''}(k, r) = 2^r$) commutes with $k''$ and $k_{d_1, m}$ up to homotopy via \texttt{emSpaceHomotopicOfCohomEq}. Applying \texttt{hofibMapOfSquare} yields $f_1$ preserving $\iota_m$ on the base and pulling back $\varphi_{d_1, m}$ on the fiber to $\sum_i \mathrm{multiCoefAct}(\iota_k(d_1.z))_i(\mathrm{multiLoopClass}_i)$.
+
+  \item \textbf{Fibration maps $f_2 : E'' \to E_{d_1, m'}$ and $f_3 : E'' \to E_{d_2, m'}$ (\texttt{Aux.build\_c\_map}, \texttt{Basic.build\_f\_rho})}:
+  Given an Adem right-multiplication matrix $M$ representing $\mathrm{Sq}^{2^r}\mathrm{Sq}^{2^{k+1}} = \sum_i M_{r,i}\mathrm{Sq}^{\mathrm{degC0''}(k,i)}$, we realize each coordinate $c_r : \prod_i K(\mathbb{Z}_2, m + \mathrm{degC0''}(k,i)) \to K(\mathbb{Z}_2, m' + 2^r)$ as a finite Eilenberg--MacLane sum (\texttt{emSpace\_sum\_map}) of Steenrod actions $M_{r,i} \cdot \mathrm{pr}_i^*(\iota)$. By \texttt{c\_map\_pullback\_kMap}, $c_r \circ k'' \simeq k_{d, m'} \circ b$ where $b : K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, m')$ realizes $\mathrm{Sq}^{2^{k+1}}(\iota_m)$. A unified homotopy-fiber construction \texttt{build\_f\_rho} (using \texttt{multiLoop\_pullback\_act} and \texttt{Finset.sum\_comm}) produces both $f_2$ (for $J = k$, $\rho_k$) and $f_3$ (for $J = k+1$, $\rho_{k+1}$).
+\end{enumerate}
