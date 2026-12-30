@@ -1,0 +1,11 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT}
+
+This card constructs a continuous lift $g : |\operatorname{Sing}(\mathbb{C}P^\infty)| \to \Omega E_3$ realizing the looped fundamental class $u_2 \in H^2(\Omega E_3; \mathbb{Z}_2)$ as $\varepsilon^* y$, where $E_3 = \operatorname{hofib}(k_3)$ is the degree-$3$ universal two-stage Postnikov example for Adams's auxiliary secondary operation $\Psi$.
+
+The proof is reduced cleanly (zero \texttt{sorry}) to two independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_SUSPMAP}: construct $f_3 : \Sigma|\operatorname{Sing}(X)| \to K(\mathbb{Z}_2, 3)$ sending both suspension poles to the canonical basepoint and pulling back $\iota_3$ to $\sigma(\varepsilon^* u)$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT\_NULLHTPY}: prove that any map $h : \Sigma|S| \to K(\mathbb{Z}_2, q)$ ($q \ge 2$) fixing both suspension poles at $b_0$ with $h^*(\iota_q) = 0$ is nullhomotopic rel poles to $\operatorname{const}_{b_0}$.
+\end{enumerate}
+
+For $X = |\operatorname{Sing}(\mathbb{C}P^\infty)|$ and $u = y$, the three Steenrod squares $\mathrm{Sq}^1(y), \mathrm{Sq}^3(y), \mathrm{Sq}^4(y)$ vanish on $\mathbb{C}P^\infty$, so each coordinate of $k_3 \circ f_3$ is cohomologically trivial and admits a rel-poles nullhomotopy $H_i$. Packaging $(f_3, (H_i)_i)$ yields $\tilde{g} : \Sigma X \to E_3$ sending both poles to the basepoint $e_3$, whose loop-suspension adjoint $g : X \to \Omega E_3$ satisfies $p_3 \circ \mathrm{ev} \circ \Sigma g = f_3$ and hence $g^* u_2 = \varepsilon^* y$.
