@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Proof Note: \texttt{M10M\_BROWDER\_X4\_E2P\_LOOP\_CW\_SURJ}}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Target Statement}
+We formalize \texttt{PathPullbackRelSurj5}: given a $2$-connected space $B$ with basepoint $b_0 \in B$, a class $u_3 \in H^3(B;\mathbb{Z}_2)$ generating $H^3(B;\mathbb{Z}_2)$, a space $W$ with $H^3(W;\mathbb{Z}_2) = \langle f^* u_3 \rangle$ and $(f^* u_3)^2 \neq 0$ for a pointed map $f : (W, w_0) \to (B, b_0)$ where $W$ is homotopy equivalent to a finite reduced $2$-connected CW complex $W'$, the homotopy-fiber projection $p : F(f, b_0) \to W$ induces a surjection in relative singular cohomology
+\[
+p^* : H^5(W, \{w_0\}; \mathbb{Z}_2) \twoheadrightarrow H^5(F(f, b_0), p^{-1}(\{w_0\}); \mathbb{Z}_2).
+\]
+
+\section{Proof Architecture}
+The proof uses an algebraic mapping-cone and slant-product argument on the path-space pullback fibration $\pi : \mathrm{PullbackPath}(b_0, f') \to W'$, avoiding the full machinery of the Serre spectral sequence in degree $5$:
+\begin{enumerate}
+  \item \textbf{Algebraic Mapping Cone (\texttt{ConeSlant.lean})}: For a pair map $p : (E, E_A) \to (X, A)$, we define the relative mapping-cone cohomology $\mathrm{ConeCohom}(p, 4)$ sitting in an exact sequence
+  \[
+  H^5(X, A) \xrightarrow{p^*} H^5(E, E_A) \xrightarrow{\iota} \mathrm{ConeCohom}(p, 4) \xrightarrow{\partial} H^6(X, A) \xrightarrow{p^*} H^6(E, E_A),
+  \]
+  together with functoriality, exactness for a triple $(X, A, C)$, and a chain-level cup/slant compatibility.
+  \item \textbf{Slant Product with a Loop $2$-Cycle (\texttt{SlantMap.lean})}: Using a $2$-cycle $c_2 \in Z_2(\Omega B; \mathbb{Z}_2)$ dual to the generator of $H^2(\Omega B; \mathbb{Z}_2)$, we construct a natural linear map
+  \[
+  \mathrm{slantConeMap} : \mathrm{ConeCohom}(\pi, 4) \longrightarrow H^3(E, E_A; \mathbb{Z}_2)
+  \]
+  induced by the left loop action $\mu : E \times \Omega B \to E$ satisfying $\pi \circ \mu = \pi \circ \mathrm{pr}_1$.
+  \item \textbf{Trivialized Disk Case (\texttt{DiskCollapse.lean}, \texttt{DiskSlant.lean})}: For a trivial bundle $D^{p+1} \times F \to D^{p+1}$ ($p \ge 2$), the mapping cone vanishes for $p \ge 3$ (by degree reasons on $H^*(D^{p+1}, S^p)$) and for $p = 2$ has $\mathrm{slantConeMap}$ injective because $H^3(D^3, S^2) \cong \mathbb{Z}_2$ and $H^2(F) \cong \mathbb{Z}_2$ pair nontrivially with $c_2$.
+  \item \textbf{Radial Trivialization and Single-Cell Excision (\texttt{RadialTriv.lean}, \texttt{CellSlant.lean})}: Over an attached $(p+1)$-cell in $\mathrm{MappingCone}(g)$, the pullback path fibration is radially trivialized over $D^{p+1}$, and a $5$-step excision/thickening transfer yields injectivity of $\mathrm{slantConeMap}$ on the relative cell pair $(E', E'_A)$.
+  \item \textbf{CW Induction (\texttt{CWSlantInj.lean})}: By induction on $\mathrm{IsFinReducedCW}\;2\;W'$ using the cone triple exact sequence and $H^2(W', \{w_0\}) = 0$, $\mathrm{slantConeMap}$ is injective for every finite reduced $2$-connected CW complex $W'$.
+  \item \textbf{Degree-$5$ Surjectivity and Homotopy Transfer (\texttt{CWRelSurj5.lean}, \texttt{Basic.lean})}: Since $H^3(W')$ is $1$-dimensional and spanned by $f'^* u_3$ with $(f'^* u_3)^2 \neq 0$, the pullback $f'^* u_3$ maps to $0$ in $H^3(E', F')$ and its cup square yields $H^6(W', \{w_0\})$ injectivity or forces $\iota(y) = 0$ via $\mathrm{slantConeMap}(\iota(y)) \in H^3(E', F') = 0$. Finally, transferring from $W'$ to $W$ along the homotopy equivalence and comparing $\mathrm{PullbackPath}$ with $\mathrm{HomotopyFiber}$ yields \texttt{pathPullbackRelSurj5}.
+\end{enumerate}
+
+\section{Module Map}
+\begin{itemize}
+  \item \texttt{ConeSlant.lean}: Relative mapping cone cohomology, LES, and triple exactness.
+  \item \texttt{DiskCollapse.lean}: Product disk collapse and K\"unneth-style slant evaluation on $(D^3, S^2) \times F$.
+  \item \texttt{SlantMap.lean}: Chain-level slant map and naturality on mapping cones.
+  \item \texttt{DiskSlant.lean}: Injectivity of \texttt{slantConeMap} on trivial disk bundles.
+  \item \texttt{RadialTriv.lean}: Radial trivialization of \texttt{PullbackPath} over a closed ball.
+  \item \texttt{CellSlant.lean}: Single-cell excision and injectivity of \texttt{slantConeMap}.
+  \item \texttt{CWSlantInj.lean}: CW induction proving \texttt{cw\_slantConeMap\_injective}.
+  \item \texttt{CWRelSurj5.lean}: Fiber $H^2$ generator/cycle construction and degree-$5$ surjectivity for CW complexes.
+  \item \texttt{Basic.lean}: Transfer to general $W \simeq W'$ and final theorem \texttt{pathPullbackRelSurj5}.
+\end{itemize}
+\end{document}
