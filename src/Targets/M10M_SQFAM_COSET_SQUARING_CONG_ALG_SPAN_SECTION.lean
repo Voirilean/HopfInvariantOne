@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSpanSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Alg.Span.Section.Basic
+
+theorem verify_m10m_sqfam_coset_squaring_cong_alg_span_section :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSpanSplit.BarToC0SectionExists :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Alg.Span.Section.Basic.barToC0SectionExists

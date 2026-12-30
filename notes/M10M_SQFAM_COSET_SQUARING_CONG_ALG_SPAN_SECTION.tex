@@ -1,0 +1,30 @@
+\section{Bar-to-$C_0''$ Linear Section $s_1$ up to Degree $2^{k+2}+1$ ($k \ge 3$)}
+
+We construct a degree-preserving $\mathbb{Z}_2$-linear section
+$s_1 : (B_1(A) \otimes M(k+1))_N \to (C_0'')_N$ for $N \le 2^{k+2} + 1$
+satisfying the differential and generator compatibility axioms of
+\texttt{BarToC0Section}.
+
+\begin{enumerate}
+  \item \textbf{Power-of-two expansion.} Using \texttt{mul\_sq\_mem\_expandMod},
+    every $x \in A_d$ ($d \ge 1$) expands as $\sum_{2^r \le d} b_r \mathrm{Sq}^{2^r}$
+    with $b_r \in A_{d - 2^r}$. Any sum with $2^r \le \min(2^k, N)$ lies directly in
+    $\mathrm{im}(d : (C_0'')_N \to A_N)$.
+  \item \textbf{Cases $q = 1, 2$.} For $q = 1$ ($1 \le d \le 2^{k+1} + 1$), expanding
+    $x$ and applying the Adem right-multiplication matrix $M$ yields
+    $x \cdot \mathrm{Sq}^{2^{k+1}} \in \mathrm{im}(d)$. For $q = 2$ ($d = 1$),
+    the Adem relations give $\mathrm{Sq}^1 \mathrm{Sq}^{2^{k+2}} = \mathrm{Sq}^{2^{k+2}+1}$
+    and express $\mathrm{Sq}^{2^{k+2}+1}$ from $\mathrm{Sq}^{2^{k+1}}\mathrm{Sq}^{2^{k+1}+1}$
+    modulo terms ending in $\mathrm{Sq}^c$ ($1 \le c \le 2^k$), all in $\mathrm{im}(d)$.
+  \item \textbf{Case $q = 0$.} In degree $d = 2^{k+1}$ or $2^{k+2}$, expanding $x$
+    isolates a scalar multiple of $\mathrm{Sq}^d$ modulo $\mathrm{im}(d)$. Because
+    $\xi_1^{2^m}$ is primitive under the Milnor coproduct and every generator degree
+    $\mathrm{degC0''}(k, i)$ is strictly different from $2^{k+1}, 2^{k+2}$, the Milnor
+    pairing $P(\xi_1^{2^m}, -)$ vanishes on $\mathrm{im}(d)$ and takes value $1$ on
+    $\mathrm{Sq}^{2^m}$.
+  \item \textbf{Linear lifting.} Over $\mathbb{Z}_2$, since $\mathrm{degC0''}(k, -)$
+    and $r \mapsto 2^r$ are injective and $\mathrm{Sq}^n \ne 0$ (by $P$), splitting
+    off the 1-dimensional subspace spanned by the prescribed generator (when present)
+    and lifting on a complement via a vector-space basis yields $s_1$ with the required
+    generator values.
+\end{enumerate}
