@@ -1,0 +1,15 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_EM\_HOM\_PIN}}
+
+To prove \texttt{EMSpacePiNIsoStatement} (maps $f,g : S^n \to |\mathrm{emSimpSet}\,n|$ inducing the same pullback of the fundamental class $\iota \in H^n(|\mathrm{emSimpSet}\,n|; \mathbb{Z}_2)$ are homotopic for $n \ge 1$), we construct the explicit fundamental sphere map
+\[
+u_n = \texttt{emFundSphereMap}\;n\;h_n : S^n \to |\mathrm{emSimpSet}\,n|
+\]
+by descending the characteristic map $\Delta^n \to |\mathrm{emSimpSet}\,n|$ of the unique non-degenerate $n$-simplex $\texttt{oneEMSimplex}\,n$ along the quotient map $\texttt{stdSimplexToSphere}\,n : \Delta^n \to S^n$ collapsing $\partial\Delta^n$ to the south pole.
+
+We decompose the proof into two independent flat subcards:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_EM\_HOM\_PIN\_CELL}: every continuous map $f : S^n \to |\mathrm{emSimpSet}\,n|$ is homotopic to $u_n \circ \varphi$ for some $\varphi : S^n \to S^n$.
+  \item \texttt{M10M\_SQFAM\_EM\_HOM\_PIN\_DEG}: for every $\varphi : S^n \to S^n$, $u_n \circ \varphi$ is homotopic either to the constant basepoint map or to $u_n$.
+\end{enumerate}
+
+Combining both subcards gives a dichotomy: every $f : S^n \to |\mathrm{emSimpSet}\,n|$ is homotopic to either the constant basepoint map or $u_n$. Since $H^n(\mathrm{pt}; \mathbb{Z}_2) = 0$ for $n \ge 1$, the constant map pulls $\iota$ back to $0$. Direct cochain evaluation on $\texttt{stdSimplexToSphere}\,n$ shows $u_n^*(\iota) \ne 0$. By homotopy invariance of singular cohomology, $f^*(\iota) = g^*(\iota)$ forces $f$ and $g$ into the same homotopy class.

@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMHomSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiNIso.Basic
+
+theorem verify_m10m_sqfam_em_hom_pin :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqUniqueEMHomSplit.EMSpacePiNIsoStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueEMExist.Homotopy.PiNIso.Basic.emSpacePiNIso
