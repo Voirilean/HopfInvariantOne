@@ -1,0 +1,12 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER\_EXT\_X4\_SPAN}
+
+\subsection*{Goal}
+Prove \texttt{PsiLoopAxisKerSpan4}: for the degree-$3$ universal two-stage Postnikov space $E_3$ of $\Psi$ and its based loop space $X = \Omega(E_3, e_3)$, every class $w \in H^4(X \times X; \mathbb{Z}_2)$ whose restrictions along both coordinate axes $x \mapsto (x, e_0)$ and $x \mapsto (e_0, x)$ vanish is a $\mathbb{Z}_2$-multiple of $\pi_1^*(u_2) \cup \pi_2^*(u_2)$.
+
+\subsection*{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Right-factor chain-split projection} (\texttt{TensorProjRight.lean}): dualizes the left-factor homology projection and contracting homotopy of \texttt{ChainSplit} on $\mathrm{TensorChain}\, X\, Y$ to the right factor, proving that any tensor cocycle $\Psi$ on $\mathrm{TensorChain}\, X\, Y\, (m+1)$ is cohomologous (after \texttt{awPullback}) to $\Psi \circ \mathrm{tensorProjH} \circ \mathrm{tensorProjHRight}$.
+  \item \textbf{Degree-$4$ K\"unneth spanning without high-degree finiteness} (\texttt{KunnethAxisKer4.lean}): in every bidegree $(p, 4-p)$ of $X \times X$, at least one factor has degree $\le 2$, where $H^0(X) \cong \mathbb{Z}_2$, $H^1(X) = 0$, and $H^2(X) = \mathbb{Z}_2 \cdot u_2$ are finite-dimensional. Expanding the doubly projected cocycle against finite bases in degrees $0, 1, 2$ yields $\mathrm{crossProdSpan}\, X\, X\, 4 = \top$ with no finiteness assumption on $H^3(X)$ or $H^4(X)$. Restricting to the two coordinate axes kills the $\pi_1^*$ and $\pi_2^*$ summands, leaving a $\mathbb{Z}_2$-multiple of $\pi_1^*(u_2) \cup \pi_2^*(u_2)$.
+  \item \textbf{Low-degree cohomology of $\Omega E_3$} (\texttt{LoopLowCohom.lean}): connectivity propagation shows $E_3$ is $2$-connected and $\Omega E_3$ is $1$-connected (hence path-connected with $H^1(\Omega E_3; \mathbb{Z}_2) = 0$). By stable loop-suspension bijectivity $H^3(E_3) \simeq H^2(\Omega E_3)$, the pair LES for $(E_3, F_3)$, stable Serre relative bijectivity in degrees $3$ and $4$, the product splitting $H^4(K(\mathbb{Z}_2,4) \times K(\mathbb{Z}_2,6) \times K(\mathbb{Z}_2,7)) = \mathbb{Z}_2 \cdot \iota_4$, and $\mathrm{Sq}^1(\iota_3) \neq 0$ (witnessed by $x^3 \in H^3(\mathbb{R}P^\infty; \mathbb{Z}_2)$), we obtain $H^3(E_3) = \mathbb{Z}_2 \cdot p_3^*(\iota_3)$ and hence $H^2(\Omega E_3) = \mathbb{Z}_2 \cdot u_2$.
+  \item \textbf{Assembly} (\texttt{Basic.lean}): combines \texttt{axisKerSpan4\_of\_low\_cohom} with the low-degree cohomology results on $\Omega E_3$.
+\end{enumerate}
