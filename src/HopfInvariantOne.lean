@@ -182,6 +182,8 @@ import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CartanInduction
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceCartan.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceSqInd.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.PowEval
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreFiber.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreFiber.SuspSphereHomeo
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOpExistPowK3.Pack
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepCur.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionData.Basic

@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreFiber.Basic
+
+theorem verify_m10m_sqfam_sq_unique_susp_inj_serre_fiber :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSerreAux.PathFiberConnectedStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.SqUniqueSuspInjSerreFiber.Basic.pathFiberConnected

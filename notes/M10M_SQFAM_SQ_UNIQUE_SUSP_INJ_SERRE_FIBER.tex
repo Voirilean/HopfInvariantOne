@@ -1,0 +1,14 @@
+\section{Path-Loop Fiber Connectivity (\texttt{M10M\_SQFAM\_SQ\_UNIQUE\_SUSP\_INJ\_SERRE\_FIBER})}
+
+Let $B$ be an $n$-connected topological space ($n \ge 1$) and $b_0, b_1 \in B$.
+We prove that the path fiber
+\[
+  \mathrm{PathFiber}\,B\,b_0\,b_1 = \{\alpha \in C([0,1], B) \mid \alpha(0)=b_0,\;\alpha(1)=b_1\}
+\]
+is $(n - 1)$-connected via a single unified nullhomotopy lemma for all $m \ge 0$ with $m + 1 \le n$:
+\begin{enumerate}
+  \item Given any continuous map $f : S^m \to \mathrm{PathFiber}\,B\,b_0\,b_1$, its adjoint descends to a continuous map $F : \Sigma S^m \to B$ sending the south pole to $b_0$ and the north pole to $b_1$.
+  \item Composing with the homeomorphism $\Sigma S^m \simeq S^{m+1}$ and applying $n$-connectivity of $B$ yields a homotopy $H : [0,1] \times \Sigma S^m \to B$ from $F$ to the constant map $b_0$.
+  \item Tracking the pole trajectories $p_0(s) = H(s, \text{south})$ and $p_1(s) = H(s, \text{north})$ and concatenating $u \mapsto p_0(s \cdot 3u)$, $u \mapsto H(s, [x, 3u - 1])$, and $u \mapsto p_1(s(3 - 3u))$ produces a homotopy in $\mathrm{PathFiber}\,B\,b_0\,b_1$ from a reparametrization of $f$ (homotopic to $f$) to a constant map.
+  \item Taking $m = 0$ on $S^0 = \{\pm 1\}$ shows that $\mathrm{PathFiber}\,B\,b_0\,b_1$ is path-connected; taking $1 \le m \le n - 1$ shows that any two maps $S^m \to \mathrm{PathFiber}\,B\,b_0\,b_1$ are homotopic to constant maps and hence homotopic to each other.
+\end{enumerate}
