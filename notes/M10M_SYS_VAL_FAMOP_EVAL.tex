@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10M\_SYS\_VAL\_FAMOP\_EVAL}: from the full power formula on $\mathbb{C}P^\infty$ to \texttt{OpEvalStd}}
+\author{Voirilean card \texttt{M10M\_SYS\_VAL\_FAMOP\_EVAL}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10M\_SYS\_VAL\_FAMOP\_EVAL.lean} asks for the
+declaration
+\texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.PowEval.powEval}
+of type
+\texttt{HopfInvariantOne.Specs.SecOpsCalcV3FamOpAux.PowEvalStatement}:
+for every family $S$ of mod $2$ Steenrod squares satisfying
+\texttt{SteenrodSquaresAxioms} $S$, every compatible action $\alpha$ satisfying
+\texttt{SteenrodActionProps} $S\,\alpha$, every suspension structure $\sigma$
+satisfying \texttt{SuspensionPropsV3} $S\,\sigma$, every $k \ge 3$, every standard
+cycle $d : \texttt{StdCycle}\;S\,\alpha\,k$ (of internal degree $2^k + 1$, cutoff
+$J = k$, top coefficient $\mathrm{Sq}^1$), and every operation
+\[
+  op : \texttt{SecondaryOp}\;S\,\alpha\,\sigma\;d.z\;d.N\;d.hN\;d.J,
+\]
+the full power formula \texttt{PowFormula} implies the evaluation conditions
+\texttt{OpEvalStd}:
+\[
+  \texttt{PowFormula} \;\longrightarrow\; \texttt{OpEvalStd}.
+\]
+Unfolding the definitions, \texttt{PowFormula} asserts that on every model
+$\mathbb{C}P^\infty$ satisfying \texttt{ComplexProjectiveSpaceAxioms} $S$ and for
+every $t \ge 1$,
+\[
+  op.val\bigl(2\cdot(2^k t)\bigr)\bigl(y^{2^k t}\bigr)
+  =
+  \mathrm{cast}\Bigl((t \bmod 2)\cdot y^{2^k t + 2^{k-1}}\Bigr),
+\]
+while \texttt{OpEvalStd} is the conjunction of
+\begin{itemize}
+  \item the \emph{value clause} at $t = 1$:
+        $op(y^{2^k}) = y^{2^k + 2^{k-1}}$, and
+  \item the \emph{vanishing clause}: for $k' > k$ with $k' \ge 3$,
+        $op(y^{2^{k'}}) = 0$.
+\end{itemize}
+
+\section*{Paper reference}
+
+J.~F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ \textbf{72} (1960), 20--104:
+\begin{itemize}
+  \item \S4.5, p.~97: the action of the secondary operations $\Phi_{i,j}$ on
+        $\mathbb{C}P^\infty$ with $H^*(\mathbb{C}P^\infty;\mathbb{Z}_2)
+        = \mathbb{Z}_2[y]$, $|y| = 2$; for $i = 0$ the operation $\Phi_{0,j}$
+        is defined on $y^t$ exactly when $t \equiv 0 \pmod{2^j}$ and its
+        indeterminacy vanishes.
+  \item \S4.5, \textbf{Theorem 4.5.1}, p.~98: with $h = 2^j$,
+        \[
+          \Phi_{0,j}\bigl(y^{ht}\bigr) = t\, y^{h(t + 1/2)}
+          \qquad\text{in } H^*(P;\mathbb{Z}_2),
+        \]
+        i.e.\ $\Phi_{0,j}(y^{2^j t}) = t\cdot y^{2^j t + 2^{j-1}}$ for
+        $t \ge 1$.  In particular, for $t = 1$ (odd) this is the value
+        $y^{2^j + 2^{j-1}}$, while for even $t$ the coefficient $t$ vanishes
+        mod $2$ and $\Phi_{0,j}(y^{2^j t}) = 0$; taking $t = 2^{k'-j}$ for
+        $k' > j$ gives the vanishing clause on $y^{2^{k'}}$.
+\end{itemize}
+
+\section*{Proof}
+
+The proof is an elementary consequence of \texttt{PowFormula}; the only
+delicate point is Lean's dependent degree arithmetic, since
+$op.val$ is indexed by the cohomological degree $m$.
+
+\begin{enumerate}
+  \item \textbf{Value clause ($t = 1$).}  Evaluate \texttt{PowFormula} at
+        $t = 1 \ge 1$.  The resulting formula is stated at degree
+        $m = 2^k \cdot 1$, whereas the goal \texttt{OpEvalStd} is stated at
+        degree $2 \cdot 2^k$.  Both are propositionally, but not
+        definitionally, equal.  We therefore introduce the predicate
+        \[
+          P(m) \;:=\;
+          op.val(2m)\bigl(y^{m}\bigr)
+          = \mathrm{cohomologyCast}\bigl(h(m)\bigr)
+              \bigl(y^{m + 2^{k-1}}\bigr),
+        \]
+        where $h(m) : 2(m + 2^{k-1}) = 2m + (d.N - 1)$ is the uniform degree
+        cast (using $d.hNk : d.N = 2^k + 1$).  \texttt{PowFormula} at $t = 1$
+        gives $P(2^k \cdot 1)$ after simplifying $1 \in \mathbb{Z}/2$ and
+        $1 \cdot x = x$; transporting along $2^k = 2^k \cdot 1$
+        ($\texttt{Nat.mul\_one}$) yields $P(2^k)$, which is the value clause.
+        Proofs of the degree equality are irrelevant by proof irrelevance
+        (both are propositions and \texttt{cohomologyCast} is defined by
+        transport), so the cast proof agrees with the one in \texttt{OpEvalStd}.
+  \item \textbf{Vanishing clause ($k' > k$).}  Set $t = 2^{k' - k}$.  Since
+        $k < k'$, we have $k' - k = r + 1$ for some $r$, hence
+        $t = 2^{r+1} = 2^r \cdot 2$ is even:
+        $((t : \mathbb{Z}/2)) = 0$.  Also
+        $2^k \cdot t = 2^{k + (k' - k)} = 2^{k'}$ by \texttt{Nat.pow\_add}.
+        Evaluating \texttt{PowFormula} at this $t$ gives
+        \[
+          op.val\bigl(2 \cdot 2^{k'}\bigr)\bigl(y^{2^{k'}}\bigr)
+          = \mathrm{cohomologyCast}\Bigl(0 \cdot y^{2^{k'} + 2^{k-1}}\Bigr)
+          = 0,
+        \]
+        using \texttt{zero\_smul} and the fact that \texttt{cohomologyCast} is a
+        linear equivalence (hence sends $0$ to $0$).  As in the value clause, we
+        state the intermediate claim as $P(m) := (op.val(2m)(y^m) = 0)$ for a
+        variable $m$ and transport from $m = 2^k \cdot t$ to $m = 2^{k'}$
+        along $2^k \cdot t = 2^{k'}$.
+\end{enumerate}
+
+\paragraph{Hypotheses check.}  The bound $k \ge 3$ is inherited from the
+standard cycle data and is not used in the arithmetic; $k - 1$ is well defined
+for all $k \ge 3$.  Both clauses are within the range $t \ge 1$ covered by
+\texttt{PowFormula}, and the vanishing clause only uses $k < k'$, so
+$t = 2^{k'-k} \ge 2$ is a valid (even) positive integer.  No extra hypotheses
+are missing and no boundary counterexample exists: at $t = 1$ the formula
+matches the value clause exactly, and at $t = 2^{k'-k}$ the even coefficient
+annihilates the class in characteristic $2$.
+
+\section*{Implementation}
+
+The proof is implemented in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SecOpsCalcV3FamOp/PowEval.lean}
+(namespace \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.PowEval},
+theorem \texttt{powEval}), without any banned placeholder and without extra assumptions.
+It has passed the Lean kernel check via
+\texttt{vl.sh check --kind LEAN} and the target
+\texttt{verify\_m10m\_sys\_val\_famop\_eval} is checked by
+\texttt{vl.sh check --kind CHECK}.
+
+\end{document}
