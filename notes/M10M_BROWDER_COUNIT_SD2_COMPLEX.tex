@@ -1,0 +1,10 @@
+\section{Decomposition of \texttt{M10M\_BROWDER\_COUNIT\_SD2\_COMPLEX}}
+
+To prove \texttt{FiniteSimpSetSubdivComplex} for an arbitrary finite simplicial set $A$
+(noting that Kan's $\mathrm{Sd}^2(A)$ is not a \texttt{FinSimpComplex} when $A$ has degenerate faces of non-degenerate simplices, such as $\Delta^2/\partial\Delta^2$),
+we factor the construction through the class of finite \emph{non-singular} simplicial sets (\texttt{IsNonSingularSimpSet}, where every non-degenerate simplex has pairwise distinct vertices):
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_COUNIT\_SD2\_NONSING\_REPLACE}: replace any finite simplicial set $A$ by a finite non-singular simplicial set $B$ with $b_1 : |A| \to |B|$ and $d_1 : B \to A$ satisfying $|d_1| \circ b_1 \simeq \mathrm{id}_{|A|}$.
+  \item \texttt{M10M\_BROWDER\_COUNIT\_SD2\_NONSING\_TO\_COMPLEX}: subdivide any finite non-singular simplicial set $B$ into a \texttt{FinSimpComplex} $K$ (the nerve of the face poset of non-degenerate simplices of $B$) with $b_2 : |B| \to |K|$ and $d_2 : K \to B$ satisfying $|d_2| \circ b_2 \simeq \mathrm{id}_{|B|}$.
+\end{enumerate}
+Composing $b = b_2 \circ b_1$ and $d = d_1 \circ d_2$ and whiskering the two homotopies directly yields \texttt{FiniteSimpSetSubdivComplex}.
