@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderIndepSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.IndepNonVan.Basic
+
+namespace Targets.M10M_SQFAM_COSET_BASE_K3_PSI_THM441_BROWDER_INDEP_NONVAN
+
+theorem target :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderIndepSplit.PsiLoopU2SqAndFiberNeZero :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.IndepNonVan.Basic.psiLoopU2SqAndFiberNeZero
+
+end Targets.M10M_SQFAM_COSET_BASE_K3_PSI_THM441_BROWDER_INDEP_NONVAN

@@ -1,0 +1,7 @@
+\section*{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER\_INDEP\_NONVAN}
+
+Proves \texttt{PsiLoopU2SqAndFiberNeZero}:
+\begin{enumerate}
+  \item $u_2^2 \ne 0 \in H^4(\Omega E_3; \mathbb{Z}_2)$: pulls back $u_2^2$ along the lift $g : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to \Omega E_3$ from \texttt{psiLoopCPLift} to $\varepsilon^*(y^2)$, which is nonzero because $\varepsilon^*$ is an isomorphism in cohomology and $y^2 \ne 0$ in $H^4(\mathbb{C}P^\infty; \mathbb{Z}_2)$.
+  \item $e_4 = \texttt{psiOmegaFiberClass}\, S\, \sigma\, \iota\, \psi\, 1 \ne 0 \in H^4(\Omega F_3; \mathbb{Z}_2)$: constructs $\psi_1 : K(\mathbb{Z}_2, 5) \to F_3$ via coordinate-$1$ inclusion of \texttt{etaEMLoop 5 (b\_0 1)} and $\Phi = \Omega \psi_1 \circ \texttt{etaEMBase 4} : K(\mathbb{Z}_2, 4) \to \Omega F_3$. By naturality of $\sigma$, $\psi_1^*$ sends the degree-$5$ fiber class to the unique nonzero class $\iota_5 \in H^5(K(\mathbb{Z}_2, 5); \mathbb{Z}_2)$, and then $\sigma(\Phi^* e_4) = (\texttt{suspEps 4})^*(\iota_5) = \texttt{suspCohomMap 4}(\iota_4) \ne 0$.
+\end{enumerate}
