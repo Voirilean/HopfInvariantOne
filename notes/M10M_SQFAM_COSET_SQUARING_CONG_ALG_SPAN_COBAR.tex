@@ -1,0 +1,41 @@
+\section{Cobar Duality and Functional Vanishing for $\ker(d_0'')$}
+
+We prove \texttt{KerC0FunctionalVanishing} (Adams 1960, \S 4.3, $k \ge 3$): given a
+\texttt{BarToC0Section} $s_1$ from $B_1(A) \otimes M(k+1)$ to $C_0''$, a Milnor pairing $P$,
+and Adams's Theorem~2.6.2 (\texttt{Theorem262StatementCorrected}) for $M(k+1)$, any
+$\mathbb{Z}_2$-linear functional $\varphi : \ker(d_0'')_N \to \mathbb{Z}_2$ ($2 \le N \le 2^{k+2}+1$,
+$N \notin \mathrm{InHNRang}_k$) that vanishes on decomposable cycles (and on $\iota_k(d_1.z)$ when
+$N = 2^k + 1$, or on $\rho_k(M, d_1.z)$ when $N = 3 \cdot 2^k + 1$) vanishes identically.
+
+\subsection{Bar-to-$C_0''$ Cycle Map and Dual $2$-Cocycle}
+For $q \in \{0,1,2\}$ and $a,b \ge 1$ with $\deg(m_{q+1}^*) + a + b = N \le 2^{k+2} + 1$, the
+bilinear map $(x, y) \in A_a \times A_b \mapsto c(q, a, b, x, y) \in \ker(d_0'')_N$ is defined by
+\[
+  c(q, a, b, x, y) = x \cdot s_1(q, b, y) + s_1(q, a+b, xy)
+  + \delta_{q,0}\Bigl(\mathbf{1}_{b=2^{k+1}} P(\xi_1^{2^{k+1}}, y) s_1(1, a, x)
+  + \mathbf{1}_{b=2^{k+2}} P(\xi_1^{2^{k+2}}, y) s_1(2, a, x)\Bigr).
+\]
+Primitivity of $\xi_1^{2^r}$ ensures $P(\xi_1^{2^r}, xy) = 0$ for $a,b \ge 1$, so $d_0''(c(q,a,b,x,y)) = 0$.
+By finite-dimensionality of $A_a$ and bijectivity of the Milnor pairing $P$ in each degree, the
+bilinear forms $(x, y) \mapsto \varphi(c(q, a, b, x, y))$ dualize to a homogeneous $2$-cochain
+$z_\varphi \in C^2(M(k+1)^*)_N$. Evaluating $\langle d_M(z_\varphi), (q, x, y, z) \rangle$ yields
+$\varphi(x \cdot c(q, b, c, y, z)) = 0$ because $\varphi$ annihilates decomposable cycles; by
+faithfulness of the tensor pairing on $C^3(M(k+1)^*)$, $z_\varphi$ is a $2$-cocycle.
+
+\subsection{Application of Theorem~2.6.2 and Vanishing}
+Since $N \le 2^{k+2} + 1 < 3 \cdot 2^{k+1}$ for $k \ge 3$, Theorem~2.6.2 expresses $z_\varphi$
+modulo a coboundary $d_M(b)$ as a linear combination of the $\mathrm{Ext}^2$ basis elements
+$j^*(h_i h_l)$, $(i_2^*)^{-1}(h_i h_k)^{(2)}$, and $(i_2^*)^{-1}(h_{k-1} h_{k+1})^{(2)}$.
+By degree orthogonality of the pairing, every basis element of internal degree $\ne N$ pairs to $0$
+in degree $N$:
+\begin{itemize}
+  \item For $N \notin \mathrm{InHNRang}_k \cup \{2^k + 1, 3 \cdot 2^k + 1\}$, no basis element has
+        degree $N$, so $z_\varphi$ agrees with $d_M(b)$ in degree $N$.
+  \item For $N = 2^k + 1$, only $j^*(h_0 h_k)$ has degree $N$; evaluating $\varphi(\iota_k(d_1.z)) = 0$
+        via $s_1(0, \deg c_i, \mathrm{Sq}^{\deg c_i}) = e_i$ forces its coefficient to vanish.
+  \item For $N = 3 \cdot 2^k + 1$, only $(i_2^*)^{-1}(h_0 h_k)^{(2)}$ has degree $N$; evaluating
+        $\varphi(\rho_k(M, d_1.z)) = 0$ via $s_1(1, 2^r, \mathrm{Sq}^{2^r}) = M_r$ and the
+        $i_2^*$-preimage relation forces its coefficient to vanish.
+\end{itemize}
+In all three cases, $z_\varphi$ agrees with $d_M(b)$ in degree $N$, and for every cycle
+$w \in \ker(d_0'')_N$ we obtain $\varphi(w) = \langle b, (0, \sum_i w_i \mathrm{Sq}^{\deg c_i}) \rangle = 0$.

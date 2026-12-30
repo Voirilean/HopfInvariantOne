@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSpanSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Alg.Span.Cobar.Basic
+
+theorem verify_m10m_sqfam_coset_squaring_cong_alg_span_cobar :
+    HopfInvariantOne.Specs.SecOpsCosetSquaringCongAlgSpanSplit.KerC0FunctionalVanishing :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetSquaring.Cong.Alg.Span.Cobar.Basic.kerC0FunctionalVanishing
