@@ -1,0 +1,9 @@
+\section{M10M\_BROWDER\_KER\_SPLIT\_COUNIT\_ISO}
+
+We reduce \texttt{CounitFiberCohomIso} (that the pullback of any homotopy fiber along the geometric realization counit $\varepsilon_B : |\mathrm{Sing}(B)| \to B$ induces a mod-$2$ singular cohomology isomorphism in every degree) to two independent sub-obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_KER\_SPLIT\_COUNIT\_SPHERE\_EXT} (\texttt{CounitSphereExtend}): for every topological space $B$, $j \in \mathbb{N}$, and map $g : S^j \to |\mathrm{Sing}(B)|$ whose composition with $\varepsilon_B$ extends to $G : D^{j+1} \to B$, $g$ extends to $H : D^{j+1} \to |\mathrm{Sing}(B)|$.
+  \item \texttt{M10M\_BROWDER\_KER\_SPLIT\_COUNIT\_DEFORM} (\texttt{CounitSimplexDeformOfSphereExtend}): deducing face-compatible homotopies deforming any finite set of $(r+1)$-simplices in $|\mathrm{Sing}(B)|$ into characteristic simplices $\eta_B(\alpha_\sigma)$ from \texttt{CounitSphereExtend}.
+\end{enumerate}
+
+The reduction constructs an explicit strict simplicial section $s$ of the pullback map on homotopy fibers (proving injectivity), handles degree $0$ by lifting paths obtained from \texttt{CounitSphereExtend} at $j=0$, and handles degrees $r+1$ by combining relative mod-$2$ cycle extraction (\texttt{CycleExtract}) with explicit Hurewicz homotopy lifting and the prism cocycle identity (\texttt{PrismLift}).
