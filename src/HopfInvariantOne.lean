@@ -436,6 +436,7 @@ import HopfInvariantOne.Specs.SecOpsCalcV3Std
 import HopfInvariantOne.Specs.SecOpsCanonicalModel
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiEvalSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiExistSplit
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiLemma431Split
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpExistSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpSplit
 import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiOpTowerSplit
