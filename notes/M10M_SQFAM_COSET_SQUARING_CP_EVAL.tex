@@ -1,0 +1,26 @@
+\section*{Proof Notes for \texttt{M10M\_SQFAM\_COSET\_SQUARING\_CP\_EVAL}}
+
+We prove \texttt{HopfInvariantOne.Specs.SecOpsCosetSquaringSplit.CPCosetSquaringEval} for every
+$k \ge 3$ and every model $CP$ of $\mathbb{C}P^\infty$ satisfying
+\texttt{ComplexProjectiveSpaceAxioms}:
+\begin{enumerate}
+  \item \textbf{Cup-squaring identity}: By \texttt{hCP.sq\_even} at $t = m = 2^k$ and
+  $\binom{2^k}{2^k} = 1$, we have $\mathrm{Sq}^{2^{k+1}}(y^{2^k}) = y^{2^{k+1}}$ (up to the
+  degree cast $2 \cdot 2^k + 2^{k+1} = 2 \cdot 2^{k+1}$).
+  \item \textbf{Vanishing of degree-$2^{k+2}$ primary errors}: For every Steenrod monomial
+  $\mathrm{Sq}^I$ of total degree $2^{k+2}$, factoring off the rightmost square $\mathrm{Sq}^b$
+  yields three cases on $y^{2^k} \in H^{2^{k+1}}(\mathbb{C}P^\infty; \mathbb{Z}_2)$:
+  $0 < b < 2^{k+1}$ vanishes by Lucas's theorem mod $2$ and \texttt{sq\_odd};
+  $b > 2^{k+1}$ vanishes by instability (\texttt{sq\_instability}); and $b = 2^{k+1}$ sends
+  $y^{2^k}$ to $y^{2^{k+1}}$, which is then annihilated by the remaining monomial of positive
+  degree $2^{k+1} < 2 \cdot 2^{k+1}$. Extending linearly over $\mathbb{Z}_2$ shows every
+  $c \in A_{2^{k+2}}$ annihilates $y^{2^k}$.
+  \item \textbf{Vanishing indeterminacy and action-to-squaring identification}: By
+  \texttt{CPDomIndet.Basic.cpDomainAndIndetBot} at level $k+1$ and $t = 1$, the indeterminacy of
+  $d_2$ in degree $2 \cdot 2^{k+1}$ is $\bot$. Since
+  $H^{3 \cdot 2^k}(\mathbb{C}P^\infty; \mathbb{Z}_2) \cong \mathbb{Z}_2$ is spanned by
+  $y^{3 \cdot 2^{k-1}}$, any $w_1$ in this degree is $r \cdot y^{3 \cdot 2^{k-1}}$ ($r \in \mathbb{Z}_2$),
+  and any normalized $a \in A_{3 \cdot 2^k}$ satisfies
+  $a \cdot w_1 = \mathrm{Sq}^{3 \cdot 2^k}(w_1) = w_1 \smile w_1$ via \texttt{sq\_degree\_eq\_cup}
+  and \texttt{sq\_even}.
+\end{enumerate}
