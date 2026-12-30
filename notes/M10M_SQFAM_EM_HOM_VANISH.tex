@@ -1,0 +1,8 @@
+\section*{Reduction of \texttt{M10M\_SQFAM\_EM\_HOM\_VANISH}}
+
+We decompose \texttt{EMSpacePiVanishStatement} ($\forall n \ge 1,\ \forall m \neq n,\ \forall f, g : S^m \to |\mathrm{emSimpSet}(n)|,\ f \simeq g$) by dimension regime:
+\begin{enumerate}
+  \item \textbf{$m = 0$ (proved directly in the reduction):} Since $S^0 = \{-1, 1\}$ is discrete and $|\mathrm{emSimpSet}(n)|$ is path-connected for $n \ge 1$ (\texttt{M10M\_SQFAM\_EM\_HOM\_PATH}), connecting $f(\pm 1)$ to $g(\pm 1)$ by paths yields a homotopy $f \simeq g$.
+  \item \textbf{$1 \le m < n$ (\texttt{M10M\_SQFAM\_EM\_HOM\_VANISH\_LOW}):} Below the fundamental dimension $n$, $\mathrm{emSimpSet}(n)$ has only degenerate simplices, so $|\mathrm{emSimpSet}(n)|$ is $(n-1)$-connected.
+  \item \textbf{$m > n$ (\texttt{M10M\_SQFAM\_EM\_HOM\_VANISH\_HIGH}):} Above the fundamental dimension $n$, $\mathrm{emSimpSet}(n)$ is a Kan complex and $(n+1)$-coskeletal, so $\pi_m(|\mathrm{emSimpSet}(n)|) = 0$.
+\end{enumerate}
