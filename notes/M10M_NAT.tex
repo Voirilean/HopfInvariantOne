@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10M\_NAT}: naturality of the canonical suspension isomorphism}
+\author{Voirilean card \texttt{M10M\_NAT}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10M\_NAT.lean} asks for
+\texttt{HopfInvariantOne.Specs.SecondaryOpsV3.NaturalSuspensionStatement}:
+for every family $S$ of mod $2$ Steenrod square operations satisfying
+\texttt{SteenrodSquaresAxioms} $S$, there exists a suspension structure
+$\sigma : \texttt{SuspensionStructure } S$ satisfying
+\texttt{SuspensionPropsV3} $S\,\sigma$, i.e.\ both
+\begin{enumerate}
+  \item \texttt{SuspensionProps} $S\,\sigma$: the suspension isomorphisms
+        $\sigma_n : H^n(X;\mathbb Z_2) \simeq H^{n+1}(\Sigma X;\mathbb Z_2)$
+        commute with all Steenrod squares $\mathrm{Sq}^k$ (Adams 1960, \S3.4--3.5,
+        Theorem~3.4.9; Steenrod--Epstein, \emph{Cohomology Operations}, Ch.~I, \S2);
+  \item \texttt{SuspensionNatural} $S\,\sigma$: for every continuous
+        $f : C(X,Y)$, every $n$ and $x \in H^n(Y;\mathbb Z_2)$,
+        \[
+          \sigma_n\bigl(f^*x\bigr)
+            = (\Sigma f)^*\bigl(\sigma_n x\bigr),
+        \]
+        where $\Sigma f : C(\Sigma X,\Sigma Y)$ is the induced map on unreduced
+        suspensions (\texttt{Specs.SecondaryOpsV3.suspMap}).
+\end{enumerate}
+Adding naturality is exactly the interface repair recommended in
+\texttt{docs/shared/notes/m10l-secops-suspension-naturality-gap.md}: the earlier
+\texttt{M10L} refutations exploited non-natural shear automorphisms of
+\texttt{SuspensionProps}, whereas the canonical geometric suspension is natural.
+
+\section*{Declarations}
+
+All declarations live in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SuspensionV3Nat/Basic.lean}
+(namespace \texttt{HopfInvariantOne.Impl.SecondaryOps.SuspensionV3Nat}):
+\begin{itemize}
+  \item \texttt{suspMap\_mk}, \texttt{suspHeight\_suspMap},
+        \texttt{mapsTo\_suspOpenLower\_suspMap},
+        \texttt{mapsTo\_suspOpenUpper\_suspMap}: the suspension map preserves
+        the height coordinate and therefore both open hemispheres;
+  \item \texttt{upperSuspMap}, \texttt{bandSuspMap}: restrictions of
+        $\Sigma f$ to the open upper hemispheres and to the equatorial band
+        $B_X \subseteq V_X = \texttt{suspOpenUpper } X$;
+  \item a verbatim copy of the private equatorial projection
+        \texttt{suspEqProj} of \texttt{Adem.Reduction} (as
+        \texttt{suspEqProjV3}, with the auxiliary
+        \texttt{suspBandV3}, \texttt{suspBand\_exists\_repV3},
+        \texttt{suspEqProjFunV3}, \texttt{suspEqProjFun\_mkV3});
+  \item \texttt{suspCohomMap\_eq\_factor}: definitional identification of the
+        canonical suspension homomorphism with the factorization
+        \[
+          H^n(X) \xrightarrow{\mathrm{proj}^*} H^n(B_X)
+            \xrightarrow{\delta} H^{n+1}(V_X,B_X)
+            \xleftarrow{\ \mathrm{exc}\ } H^{n+1}(\Sigma X,U_X)
+            \xrightarrow{j^*} H^{n+1}(\Sigma X);
+        \]
+  \item \texttt{relToAbsMap\_relCohomologyMap},
+        \texttt{connectingMap\_naturalV3},
+        \texttt{suspExcisionEquiv\_naturalV3}: naturality of the absolute map,
+        the connecting map, and the excision isomorphism;
+  \item \texttt{suspEqProjV3\_comp\_bandSuspMap}: the square
+        \[
+          \begin{array}{ccc}
+            B_X & \xrightarrow{\ \mathrm{proj}_X\ } & X\\
+            \downarrow{\texttt{bandSuspMap } f} && \downarrow{f}\\
+            B_Y & \xrightarrow{\ \mathrm{proj}_Y\ } & Y
+          \end{array}
+        \]
+        commutes;
+  \item \texttt{suspCohomMap\_natural}: naturality of the canonical suspension
+        homomorphism $\texttt{suspCohomMap}$ with respect to $\Sigma f$;
+  \item \texttt{naturalSuspensionStatement}: the target statement, obtained by
+        assembling $\texttt{SuspensionV2.suspensionStructure}$ with
+        $\texttt{suspCohomMap\_natural}$ (naturality) and
+        $\texttt{SuspensionV2Stab.suspCohomMap\_sq}$ (compatibility with
+        Steenrod squares).
+\end{itemize}
+
+\section*{Proof outline}
+
+The proof uses the same factorization of $\texttt{suspCohomMap}$ through the
+equatorial band that was used in \texttt{SuspensionV2Eq} to establish
+bijectivity, and checks naturality factor by factor:
+\begin{enumerate}
+  \item \emph{Band projection.} For $z = [(x,t)] \in B_X$ with
+        $1/3 < t < 2/3$, the projection is determined by
+        $\mathrm{proj}_X[(x,t)] = x$.  Since $\Sigma f[(x,t)] = [(f x,t)]$, the
+        two composites $\mathrm{proj}_Y \circ \texttt{bandSuspMap } f$ and
+        $f \circ \mathrm{proj}_X$ agree; functoriality of
+        \texttt{cohomologyMap} yields the required commutation on
+        cohomology.
+  \item \emph{Connecting map.} Naturality of $\delta$ for a map of pairs is
+        proved at the cochain level using the explicit cocycle lift
+        \texttt{connectingMap\_toCohomologyClass\_eq\_of\_lift}.
+  \item \emph{Excision.} The excision equivalence is by construction the
+        relative pullback $\texttt{relCohomologyMap}$ along
+        $\texttt{subtypeIncl } V_X$.  Naturality reduces to functoriality of
+        \texttt{relCohomologyMap} and the equality
+        $g \circ \mathrm{incl}_X = \mathrm{incl}_Y \circ g_V$; injectivity of
+        the excision equivalence converts it to the stated square.
+  \item \emph{Absolute map.} Naturality of $\texttt{relToAbsMap}$ follows by
+        cases on the degree (the positive-degree case is immediate on the
+        quotient representatives).
+  \item \emph{Assembly.} Chaining these four naturality squares identifies
+        $(\Sigma f)^*\circ\texttt{suspCohomMap}_Y$ with
+        $\texttt{suspCohomMap}_X\circ f^*$, which gives
+        \texttt{suspCohomMap\_natural} in all degrees $n$ (not only $n \ge 1$).
+        Combining with \texttt{suspCohomMap\_bijective} and
+        \texttt{suspCohomMap\_sq} proves
+        \texttt{naturalSuspensionStatement}.
+\end{enumerate}
+
+\paragraph{Remark on private names.}
+The projection \texttt{suspEqProj} and the band \texttt{suspBand} are private
+in \texttt{Impl.SteenrodSquares.Adem.Reduction} and
+\texttt{Impl.SecondaryOps.SuspensionV2Eq}.  They are reproduced verbatim in
+this file; the kernel definitional equality check in
+\texttt{suspCohomMap\_eq\_factor} (\texttt{rfl}) confirms the copies are
+definitionally equal to the originals.
+
+\end{document}

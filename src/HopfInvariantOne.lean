@@ -180,6 +180,7 @@ import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.CircleH2
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.CrossLift
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Stab.ProdInj
+import HopfInvariantOne.Impl.SecondaryOps.SuspensionV3Nat.Basic
 import HopfInvariantOne.Impl.SteenrodMilnor.AdemDecomposable
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleBasis
 import HopfInvariantOne.Impl.SteenrodMilnor.AdmissibleSpan
