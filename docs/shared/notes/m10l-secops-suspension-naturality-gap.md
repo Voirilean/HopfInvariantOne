@@ -103,3 +103,68 @@ sheared `σ`.
 3. Until then, `SecOpsLinearityAndEvalStatement` and `SecOpsCalcStatement` should be treated
    as **unprovable as stated** (missing hypothesis), in the same sense as
    `Chapter2Ext.Theorem262Statement` in the roadmap errata.
+
+
+## 5. Addendum (session `0229861a`, holding `M10L_SECOPS` after the rollback)
+
+The parent statement `Chapter4V2Split.SecOpsLinearityAndEvalStatement` is itself **false**:
+the same sheared suspension `σ` breaks the *non-vanishing clause* of every witness, without
+any use of `CPValue` or `SysLin`.  The argument is a short variant of the child refutation and
+only uses the axioms of `SecondaryOp` (`additive`, `natural`, `stable`) together with the
+(non-formalized but mathematically standard) naturality of the canonical suspension
+isomorphism `σ₀ = suspCohomMap`.
+
+### Sketch
+
+Assume the conclusion of `SecOpsLinearityAndEvalStatement` holds for the sheared `σ` with some
+`sys`; apply it to `k = 3` and fix a witness `(Z, a, c)`.  For each pair `p ∈ PairIdx 3` write
+`Φ_p = sys.op (Z p) (pairDeg p) …` (cutoff `J_p = p.1.2.val ≤ 3`, `N_p = pairDeg p ≥ 2`).
+
+Let `W := Sphere 16 ⊕ CPn 12` (disjoint union), let `a ∈ H¹⁶(W)` be `inl^*(gen)` and
+`s := inr^* i^*(y^8)` with `i = cpToInf 12 : CPn 12 → CP^∞`.  On `W`:
+
+* `H^odd(W) = 0`; `H^{15+N_p}(S^16) = 0`; `H^{15+N_p}(ΣS^16) = 0` (for `N_p ≥ 2`);
+* `indet_p^W(16) = indet_p^{CPn 12}(16) = indet_p^{ΣW}(17) = 0`:
+  the `r ≥ 1` generators live in `H^{15+2^r}(W)` (odd degrees, hence `0`), and the `r = 0`
+  generators apply `Z_p 0 ∈ A_{N_p-1}` to `H^16`.  For `p = (0,2)` (`A_4`) and `p = (0,3)`
+  (`A_8`) every monomial of positive length applies a square `Sq^{2i} y^8 = C(8,i) y^{8+i} = 0`
+  (or `Sq^8 y^8 = 0` mod 2) in `CPn 12` (`y^{16} = 0` as `32 > 24`), and `Sq^k a = 0`; the
+  other pairs have `H^{15+N_p}(W) = 0`.
+* The shear `T(a) = a + s`, `T(s) = s` on `H¹⁶(W)` is an automorphism commuting with all
+  `Sq^k` (in the precise `suspCohomMap` sense: `T` fixes `im(Sq^k → H¹⁶) = ℤ s` for
+  `1 ≤ k ≤ 15`, every positive square kills `s` in `CPn 12` by Lucas, and every positive
+  square kills all of `H¹⁶(W)`).
+
+Let `σ` be `σ₀` twisted at `(W, 16)` by `T`.  Then for every `p`:
+
+1. naturality on `W` (with `indet_W = 0`) and `indet_{S^16} = 0` gives `Φ_p^W(a) = 0`;
+2. naturality along `i : CPn 12 → CP^∞`, `inr : CPn 12 → W` and `indet = 0` gives
+   `Φ_p^W(s) = ε_p · y^{12}_W`, where `ε_p ∈ ℤ₂` is defined by
+   `Φ_p^{CP^∞}(y^8) = ε_p y^{12}` (`H^{24}(CP^∞) = ℤ₂ y^{12}`);
+3. stability at `m = 16` on `W` (output index `15 + N_p ≠ 16`, so untwisted) and additivity
+   give `Φ_p^{ΣW}(σ₀ a) = ε_p · σ₀(y^{12}_W)`;
+4. naturality of `Φ_p` along `Σr : ΣW → ΣS^16` (`r` the retraction collapsing `CPn 12`) and
+   naturality of `σ₀` along `r` give `Φ_p^{ΣW}(σ₀ a) = (Σr)^*(Φ_p^{ΣS^16}(σ₀ gen)) = 0`,
+   because `H^{25}(ΣS^16) ≅ H^{24}(S^16) = 0`.
+
+Hence `ε_p σ₀(y^{12}_W) = 0` for every `p`, and since `y^{12}_W ≠ 0` and `σ₀` is injective,
+`ε_p = 0` for every `p`.  Therefore on the `ℂP^∞` model
+`linSum(y^8) = Σ_p a_p · Φ_p(y^8) = (Σ_p a_p ε_p) · y^{12} = 0 ∉ / ∈ linIndet`,
+contradicting the non-vanishing clause (which requires `linSum(y^8) ∉ linIndet`, while
+`0 ∈ linIndet` always).
+
+### Consequence for the reduction
+
+* The non-vanishing clause of the parent does **not** need `StandardCycles`,
+  `MilnorNormalized` or `CPValue`: the sheared `σ` forces *every* secondary operation
+  associated with any minimal cycle of degree `pairDeg p` (`p ∈ PairIdx 3`) to vanish on
+  `y^8 ∈ H^{16}(ℂP^∞)`.  So the parent is not merely "unproved", it is refutable by the same
+  sheared `σ` that refutes `M10L_SECOPS_SYS`.
+* Formalizing this in Lean requires (a) the disjoint-union cohomology splitting for
+  `Sum A B` (not yet in the mainline), (b) `CPn 12` `Sq`-vanishing computations
+  (`cpn_high_subsingleton`, `cpn_even_finrank`, Lucas), and (c) naturality of a canonical
+  suspension isomorphism with respect to suspended maps `Σr`.  The mainline `suspCohomMap`
+  (`Impl.SteenrodSquares.Adem` / `Impl.SecondaryOps.SuspensionV2Eq`) exposes no naturality
+  lemma and its components (`suspEqProj`, …) are `private`, so (c) cannot be obtained from the
+  current public API without re-developing the construction.  This is why the present session
+  reports the card as `INVALID_STATEMENT` rather than machine-refuting the parent.
