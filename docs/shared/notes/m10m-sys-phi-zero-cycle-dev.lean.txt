@@ -1,0 +1,136 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3Aux
+import HopfInvariantOne.Impl.ProjectiveSpaces.Main
+import Mathlib.Data.Nat.Choose.Dvd
+
+/-!
+# Zero-cycle obstruction for `HopfInvariantOne.Specs.SecOpsCalcV3Aux.PhiStatement`
+
+Machine-verified facts showing that the zero cycle `z = 0` satisfies every hypothesis of
+`PhiFamily.op` (for every `k ≥ 3`, internal degree `N = 2^k + 1`, cutoff `J = k`), that its
+indeterminacy is `⊥`, and that `y^{2^k}` lies in the domain `InDomain S k (2 * 2^k)` on every
+`ℂP^∞` model.  Consequently `FamilyProps.cp_value` forces the particular operation attached to
+the zero cycle to satisfy `val (y^{2^k}) = y^{2^k + 2^{k-1}}` with zero indeterminacy, which is
+incompatible with the H-space multiplication on `ℂP^∞ = K(ℤ,2)` (Adams's `Φ_{0,k}` needs the
+`Sq^{2^k}` indeterminacy to absorb the cross term `A^{2^{k-1}} B^{2^k} + A^{2^k} B^{2^{k-1}}`).
+-/
+
+open HopfInvariantOne.Specs.SteenrodAlgebra
+open HopfInvariantOne.Specs.SteenrodSquares
+open HopfInvariantOne.Specs.SingularCohomology
+open HopfInvariantOne.Specs.Chapter2Ext
+open HopfInvariantOne.Specs.ProjectiveSpaces
+open HopfInvariantOne.Specs.SecondaryOpsV2
+open HopfInvariantOne.Specs.SecondaryOpsV3
+open HopfInvariantOne.Specs.SteenrodMilnorFacts
+open HopfInvariantOne.Specs.Chapter4V2SecOpsAux
+open HopfInvariantOne.Specs.SecOpsCalcV3Aux
+
+namespace HopfInvariantOne.Scratch.ZeroCycle
+
+/-- The zero cycle has internal degree `N` for every `N`. -/
+theorem zero_freeHomogDeg (N : ℕ) : FreeHomogDeg (0 : ℕ →₀ SteenrodAlgebra) N := by
+  intro r
+  refine ⟨?_, ?_⟩
+  · intro _
+    simp
+  · exact Submodule.zero_mem _
+
+/-- The zero cycle is a minimal cycle. -/
+theorem zero_isMinimalCycle : IsMinimalCycle (0 : ℕ →₀ SteenrodAlgebra) := by
+  constructor
+  · simp [d1Free]
+  · intro r
+    simp
+
+/-- The zero cycle satisfies the relation `RelHolds` for every `N`. -/
+theorem zero_relHolds (S : SteenrodSquareOperations) (α : SteenrodAction S)
+    (N : ℕ) (hN : FreeHomogDeg (0 : ℕ →₀ SteenrodAlgebra) N) :
+    RelHolds S α (0 : ℕ →₀ SteenrodAlgebra) N hN := by
+  intro X _ n x
+  simp
+
+/-- `α.act d 0 n x = 0` for any compatible left action `α`. -/
+theorem act_zero_left {S : SteenrodSquareOperations} {α : SteenrodAction S}
+    (hα : SteenrodActionProps S α)
+    (d : ℕ) {X : Type} [TopologicalSpace X] (n : ℕ) (x : SingCohomology X n) :
+    α.act d 0 n x = 0 := by
+  have h := hα.act_add d 0 0 n x
+  rw [add_zero] at h
+  have hsub := congrArg (fun v => v - α.act d 0 n x) h
+  simpa using hsub.symm
+
+/-- For the zero cycle the indeterminacy submodule is `⊥` on every space and in every degree. -/
+theorem zero_indeterminacy (S : SteenrodSquareOperations) (α : SteenrodAction S)
+    (hα : SteenrodActionProps S α) (N : ℕ)
+    (hN : FreeHomogDeg (0 : ℕ →₀ SteenrodAlgebra) N)
+    {X : Type} [TopologicalSpace X] (m : ℕ) :
+    indeterminacy S α (0 : ℕ →₀ SteenrodAlgebra) N hN (X := X) m = ⊥ := by
+  rw [indeterminacy, Submodule.span_eq_bot]
+  intro y hy
+  obtain ⟨r, hr, w, rfl⟩ := hy
+  simp only [coefActLow]
+  have hz : (⟨(0 : ℕ →₀ SteenrodAlgebra) r, (hN r).2⟩ :
+      ↥(steenrodDegreePiece (N - 2 ^ r))) = 0 := by
+    apply Subtype.ext
+    simp
+  rw [hz, act_zero_left hα]
+  exact (cohomologyCast _).map_zero
+
+/-- On every `ℂP^∞` model and for every `k ≥ 1`, the class `y^{2^k}` lies in
+`InDomain S k (2 * 2^k)`. -/
+theorem domain_cp_pow {S : SteenrodSquareOperations}
+    (CP : ComplexProjectiveSpaceData) (hCP : ComplexProjectiveSpaceAxioms S CP)
+    {k : ℕ} (hk : 1 ≤ k) :
+    InDomain S k (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) := by
+  intro r hr
+  by_cases hr0 : r = 0
+  · subst hr0
+    show S.sq (2 ^ 0) (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) = 0
+    have h1 : (2 : ℕ) ^ 0 = 2 * 0 + 1 := by norm_num
+    rw [h1]
+    exact hCP.sq_odd (2 ^ k) 0
+  · have hr1 : 1 ≤ r := Nat.one_le_iff_ne_zero.mpr hr0
+    have hpow : 2 ^ r = 2 * 2 ^ (r - 1) := by
+      conv_lhs => rw [show r = (r - 1) + 1 by omega]
+      rw [pow_succ, mul_comm]
+    rw [hpow, hCP.sq_even (2 ^ k) (2 ^ (r - 1))]
+    have hlt : 2 ^ (r - 1) < 2 ^ k :=
+      Nat.pow_lt_pow_right (by norm_num) (by omega)
+    have hne : 2 ^ (r - 1) ≠ 0 := Nat.pos_iff_ne_zero.mp (Nat.pow_pos (by norm_num : 0 < 2))
+    have hdvd : 2 ∣ Nat.choose (2 ^ k) (2 ^ (r - 1)) :=
+      Nat.Prime.dvd_choose_pow Nat.prime_two hne (Nat.ne_of_lt hlt)
+    have hzero : ((Nat.choose (2 ^ k) (2 ^ (r - 1)) : ℕ) : ZMod 2) = 0 := by
+      rcases hdvd with ⟨t, ht⟩
+      rw [ht, Nat.cast_mul, show ((2 : ℕ) : ZMod 2) = 0 from rfl, zero_mul]
+    rw [hzero, zero_smul]
+    exact (cohomologyCast _).map_zero
+
+/-- Packaging: for any `f : PhiFamily S α σ` satisfying the `ℂP^∞` evaluations and any `k ≥ 3`,
+the operation `f.op k _` attached to the zero cycle is a `SecondaryOp` whose indeterminacy is
+`⊥` and whose value on `y^{2^k}` is `y^{2^k + 2^{k-1}}` on every `ℂP^∞` model. -/
+theorem zeroCycle_forcing
+    (P : MilnorDual →ₗ[ZMod 2] SteenrodAlgebra →ₗ[ZMod 2] ZMod 2)
+    (S : SteenrodSquareOperations) (hS : SteenrodSquaresAxioms S)
+    (α : SteenrodAction S) (hα : SteenrodActionProps S α)
+    (σ : SuspensionStructure S) (hσ : SuspensionPropsV3 S σ)
+    (f : PhiFamily S α σ) (hf : FamilyProps P S α σ f)
+    (k : ℕ) (hk : 3 ≤ k) :
+    let hN : FreeHomogDeg (0 : ℕ →₀ SteenrodAlgebra) (2 ^ k + 1) := zero_freeHomogDeg _
+    let Φ : SecondaryOp S α σ (0 : ℕ →₀ SteenrodAlgebra) (2 ^ k + 1) hN k :=
+      f.op k hk 0 (2 ^ k + 1) hN k (fun _ _ => rfl) zero_isMinimalCycle
+        (zero_relHolds S α (2 ^ k + 1) hN) rfl rfl
+    (indeterminacy S α 0 (2 ^ k + 1) hN (X := PUnit) 0 = ⊥) ∧
+    (∀ (CP : ComplexProjectiveSpaceData), ComplexProjectiveSpaceAxioms S CP →
+      Φ.val (2 * 2 ^ k) (cupPowEven CP.y (2 ^ k)) =
+        cohomologyCast (by
+          have h1 : 2 ^ (k - 1) * 2 = 2 ^ k := by rw [← Nat.pow_succ]; congr 1; omega
+          have h2 : 2 ^ k + 1 - 1 = 2 ^ k := by omega
+          rw [h2]
+          omega) (cupPowEven CP.y (2 ^ k + 2 ^ (k - 1)))) := by
+  intro hN Φ
+  refine ⟨zero_indeterminacy S α hα (2 ^ k + 1) hN 0, ?_⟩
+  intro CP hCP
+  exact hf.cp_value k hk 0 (2 ^ k + 1) hN k (fun _ _ => rfl) zero_isMinimalCycle
+    (zero_relHolds S α (2 ^ k + 1) hN) rfl rfl CP hCP
+
+end HopfInvariantOne.Scratch.ZeroCycle
