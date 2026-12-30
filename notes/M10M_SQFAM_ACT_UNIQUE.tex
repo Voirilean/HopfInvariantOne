@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M10M\_SQFAM\_ACT\_UNIQUE: Uniqueness of the Graded Left Steenrod Action}
+
+We prove \texttt{SteenrodActionUnique}: for any fixed family $S$ of Steenrod squares,
+any two graded left actions $\alpha_1, \alpha_2 : \mathrm{SteenrodAction}\ S$ satisfying
+\texttt{SteenrodActionProps} coincide.
+
+\begin{enumerate}
+  \item By \texttt{act\_add} applied to $0 + 0 = 0$, every action satisfies
+  $\alpha(d, 0)(x) = 0$. Since the scalar ring is $\mathbb{Z}/2\mathbb{Z}$, case analysis
+  on $c \in \{0, 1\}$ yields $\alpha(d, c \cdot a)(x) = c \cdot \alpha(d, a)(x)$.
+  \item By induction on index lists $I \in \mathrm{List}\ \mathbb{N}$:
+  for $I = []$, $\mathrm{sqMonomial}\ [] = 1 = \mathrm{Sq}^0$, so both actions equal $S.\mathrm{sq}\ 0$
+  by \texttt{act\_sq}; for $I = k :: \mathrm{rest}$, \texttt{act\_mul}, \texttt{act\_sq},
+  the induction hypothesis, and injectivity of the degree-cast equivalence \texttt{cohomologyCast}
+  give equality on $\mathrm{sqMonomial}\ (k :: \mathrm{rest})$.
+  \item Since $\mathrm{steenrodDegreePiece}\ d$ is the $\mathbb{Z}/2\mathbb{Z}$-span of
+  monomials $\mathrm{sqMonomial}\ I$ with $\sum I = d$, \texttt{Submodule.span\_induction}
+  extends agreement to all homogeneous elements, and extensionality concludes $\alpha_1 = \alpha_2$.
+\end{enumerate}
+\end{document}
