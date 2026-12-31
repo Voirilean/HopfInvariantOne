@@ -1030,6 +1030,7 @@ import HopfInvariantOne.Specs.SecOpsCosetSquaringCongStableSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringU1SqCartanKunnethSplit
 import HopfInvariantOne.Specs.SecOpsCosetSquaringU1SqCartanSplit
+import HopfInvariantOne.Specs.SecOpsSysValSplit
 import HopfInvariantOne.Specs.SecondaryOpsBundles
 import HopfInvariantOne.Specs.SecondaryOpsCore
 import HopfInvariantOne.Specs.SecondaryOpsV2
