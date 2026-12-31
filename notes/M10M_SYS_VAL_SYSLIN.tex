@@ -1,0 +1,32 @@
+\section{M10M\_SYS\_VAL\_SYSLIN: Linearity Congruence (Adams Theorem 3.7.1)}
+
+We prove \texttt{UniversalCosetSysLin} for any \texttt{UniversalCosetSystem} $U$ over a shared classifying family $\mathrm{sqMap}_{m,r} : K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, m + 2^r)$ and any syzygy $d : \mathrm{SyzygyData}\;S\;\alpha\;k$ ($k \ge 3$).
+
+\begin{enumerate}
+  \item \textbf{Strict coordinate forgetting and universal fiber vanishing} (\texttt{Fiber.lean}):
+  For every pair $p = (i, j) \in \mathrm{PairIdx}\;k$ we have $j \le k$, so coordinate projection
+  $\mathrm{forgetProd}_{m,j,k}$ strictly intertwines $\mathrm{prodSqMap}\;U.\mathrm{sqMap}\;m\;k$
+  with $\mathrm{prodSqMap}\;U.\mathrm{sqMap}\;m\;j$ and induces strict maps $\mathrm{forgetHofib}$
+  and $\mathrm{forgetLoop}$ satisfying $\mathrm{forgetLoop}^*(\mathrm{loopClass}_r) = \mathrm{loopClass}_r$.
+  Pulling back each universal class $\varphi_{p,m}$ and forming
+  $\Psi_m = \sum_p a_p \cdot \mathrm{forgetHofib}_p^*(\varphi_{p,m}) \in H^{m + 2^{k+1}}(E_{m,k};\mathbb{Z}_2)$,
+  the fiber restriction is $\sum_{r \le k} (\sum_p a_p Z_p(r)) \cdot \mathrm{loopClass}_r = 0$
+  by $d.\mathrm{hlin}$ and $d.\mathrm{hcut}$.
+
+  \item \textbf{Stable-range Serre exactness and CW lifting} (\texttt{Universal.lean}):
+  For every $m \ge 2^{k+1} + 4$, stable-range Serre exactness
+  (\texttt{homotopyFiberProj\_relCohomologyMap\_surjective}) and
+  \texttt{emSpace\_stable\_span} yield $c_m \in A_{2^{k+1}}$ such that
+  $p_m^*(c_m \cdot \iota_m) = \Psi_m$.
+  For any $u \in H^m(X;\mathbb{Z}_2)$ in the joint domain, CW-approximation lifts
+  $\varepsilon_X^*(u)$ into $E_{m,k}$, and compatibility of $U.\mathrm{genOp}$ with naturality
+  and counit bijectivity (\texttt{Indet.lean}) yields
+  $c_m \cdot u - \mathrm{cosetLinSum}(u) \in \mathrm{linIndet}_m$.
+
+  \item \textbf{Pigeonhole and suspension descent} (\texttt{Basic.lean}):
+  Since $A_{2^{k+1}}$ is finite over $\mathbb{Z}_2$ (\texttt{steenrodDegreePiece\_finite}),
+  the pigeonhole principle selects a single $c \in A_{2^{k+1}}$ working in arbitrarily high
+  degrees $M_0 + n$. Suspension stability of $\mathrm{cosetLinSum}$ and injectivity of
+  $\sigma$ on $\mathrm{linIndet}$ (\texttt{Indet.sysLin\_descend}) descend the congruence to
+  all degrees $m \ge 1$.
+\end{enumerate}

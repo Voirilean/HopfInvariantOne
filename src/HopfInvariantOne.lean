@@ -822,6 +822,10 @@ import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStep.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepCur.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepExist.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamTransfer.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValSysLin.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValSysLin.Fiber
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValSysLin.Indet
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValSysLin.Universal
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenKMapAdd
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenKMapSusp
