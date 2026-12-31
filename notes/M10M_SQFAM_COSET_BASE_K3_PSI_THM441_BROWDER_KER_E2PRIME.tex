@@ -1,0 +1,24 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Cohomology of $\Omega E'_2$ in degrees $2$ and $6$ and $\ker((\Omega i'_2)^*)$}
+\date{}
+\begin{document}
+\maketitle
+\paragraph{Card.}
+\texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER\_KER\_E2PRIME}, proving
+\texttt{PsiLoopE2PrimeProps} for $\Omega E'_2 = \Omega \operatorname{hofib}(k_0 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4))$.
+\paragraph{Reduction.}
+The target is decomposed into three flat independent children:
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_DEG2} (\texttt{PsiLoopE2PrimeDeg2}):
+        $(\Omega i'_2)^*(u'_2) = 0$ and $H^2(\Omega E'_2; \mathbb{Z}_2) = \mathbb{Z}_2 \cdot u'_2$.
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_K2\_H6} (\texttt{PsiLoopEM3H6Span}):
+        $H^6(\Omega K(\mathbb{Z}_2, 3); \mathbb{Z}_2) = \operatorname{span}\{b_2^3, (\operatorname{Sq}^1 b_2)^2\}$.
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_LIFT} (\texttt{PsiLoopE2PrimeKer6Lift}):
+        $\ker((\Omega i'_2)^*) \subseteq \operatorname{im}((\Omega p'_2)^*)$ in degree $6$.
+\end{enumerate}
+Since $(\Omega p'_2)^*(b_2) = u'_2$ by loop-suspension naturality and
+$\operatorname{Sq}^1(u'_2) = 0$ because $k_0 \circ p'_2$ is nullhomotopic, pulling back
+$w = a b_2^3 + b (\operatorname{Sq}^1 b_2)^2$ along $(\Omega p'_2)^*$ kills
+$(\operatorname{Sq}^1 b_2)^2$ and yields $c = a (u'_2)^3$.
+\end{document}

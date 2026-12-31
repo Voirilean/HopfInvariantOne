@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderKerSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.Ker.E2Prime.Basic
+
+theorem verify_m10m_sqfam_coset_base_k3_psi_thm441_browder_ker_e2prime :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderKerSplit.PsiLoopE2PrimeProps :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.Ker.E2Prime.Basic.psiLoopE2PrimeProps
