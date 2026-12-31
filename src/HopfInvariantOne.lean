@@ -172,6 +172,7 @@ import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.NsqMonoCalc.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Chapter4V2.SecOps.Rel.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Existence.Basic
 import HopfInvariantOne.Impl.SecondaryOps.FinalDeduction.Basic
+import HopfInvariantOne.Impl.SecondaryOps.Main
 import HopfInvariantOne.Impl.SecondaryOps.Particular.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CP.Basic

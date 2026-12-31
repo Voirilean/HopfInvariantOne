@@ -1,0 +1,21 @@
+\section{Adams Chapters 3--4: Decomposability of $\mathrm{Sq}^{2^{k+1}}$ for $k \ge 3$ (\texttt{M10})}
+
+This milestone proves \texttt{SecondaryOperationDecomposabilityStatement}: for every family $S$ of Steenrod squares satisfying \texttt{SteenrodSquaresAxioms S}, every $k \ge 3$, every topological space $X$, and every $u \in H^m(X; \mathbb{Z}_2)$ ($m \ge 1$) with $H^{m+t}(X; \mathbb{Z}_2) = 0$ for $0 < t < 2^{k+1}$, we have $\mathrm{Sq}^{2^{k+1}}(u) = 0$.
+
+\subsection{Repair of the suspension-naturality interface (\texttt{SecondaryOpsV3})}
+
+In \texttt{Specs.SecondaryOpsV2}, \texttt{SuspensionProps} omitted naturality of $\sigma.\mathrm{susp}$ with respect to continuous maps $f : X \to Y$, allowing an $A$-module shear twist on $W = S^{16} \sqcup \mathbb{C}P^{12}$ in degree $16$ that refuted \texttt{M10L}. In \texttt{Specs.SecondaryOpsV3}, we add \texttt{SuspensionNatural} to form \texttt{SuspensionPropsV3} and split \texttt{M10} into two flat children:
+\begin{enumerate}
+  \item \texttt{M10M\_NAT} (\texttt{NaturalSuspensionStatement}): existence of a suspension isomorphism satisfying \texttt{SuspensionPropsV3} (naturality + Steenrod stability of the canonical \texttt{suspCohomMap}).
+  \item \texttt{M10M\_SYS} (\texttt{SecOpsCalcNaturalStatement}): existence of a \texttt{SecondarySystem} for any \texttt{SuspensionPropsV3} satisfying Adams Theorem 3.7.1 linearity (\texttt{SysLin}) and Theorem 4.5.1 evaluations on $\mathbb{C}P^\infty$ (\texttt{CPValue}).
+\end{enumerate}
+
+\subsection{Reduction Proof}
+
+Combining \texttt{M10M\_NAT} and \texttt{M10M\_SYS} with the already-completed mainline results \texttt{M1} (\texttt{MilnorPairingProps}), \texttt{M6} (\texttt{ComplexProjectiveSpaceAxioms}), \texttt{M10J} (\texttt{SteenrodActionProps}), \texttt{M10L\_ALG} (\texttt{AlgebraicReductionStatement}), \texttt{M10L\_SECOPS\_ALG} (\texttt{AlgSyzygyStatement}), \texttt{M10L\_SECOPS\_REL} (\texttt{RelOfStatement}), \texttt{M10L\_SECOPS\_CP} (\texttt{CPActionStatement}), and \texttt{M10L\_SECOPS\_FINAL} (\texttt{NonVanishingStatement}):
+\begin{itemize}
+  \item For $k \ge 3$, obtain the Milnor-normalized syzygy $d$ and primary operation $c \in A_{2^{k+1}}$ from \texttt{SysLin}.
+  \item By \texttt{AlgebraicReductionStatement}, $c$ acts on any class in the common domain as $\lambda \cdot \mathrm{Sq}^{2^{k+1}}$ ($\lambda \in \mathbb{Z}_2$).
+  \item Evaluating on $y^{2^k} \in H^{2 \cdot 2^k}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ and applying \texttt{NonVanishingStatement} forces $\lambda \ne 0$, hence $\lambda = 1$.
+  \item On any space $X$ with trivial cohomology in degrees $m + t$ ($0 < t < 2^{k+1}$), every $\Phi_p(u)$ and every indeterminacy group vanishes, so the congruence gives $\mathrm{Sq}^{2^{k+1}}(u) = 0$.
+\end{itemize}
