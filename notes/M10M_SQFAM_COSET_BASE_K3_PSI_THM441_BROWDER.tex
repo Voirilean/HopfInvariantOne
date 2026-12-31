@@ -1,0 +1,35 @@
+\section{Reduction of the Liulevicius--Browder Congruence on $\Omega E_3$}
+
+We reduce \texttt{PsiLoopBrowderCongr} (Adams 1960, Addendum \S4.4, pp.~101--103), namely
+\[
+  v_6 - u_2^3 \in \operatorname{Indet}(\Psi, 2) = \operatorname{Sq}^4 H^2(\Omega E_3) + \operatorname{Sq}^2 H^4(\Omega E_3) + \operatorname{Sq}^1 H^5(\Omega E_3)
+\]
+on $\Omega E_3$, to four independent lemmas in
+\texttt{HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderSplit}:
+\begin{enumerate}
+  \item \texttt{LoopSuspPrimitive}: cohomology suspension classes $\sigma^{-1}(\mathrm{ev}^* w) \in H^n(\Omega Y; \mathbb{Z}_2)$ are primitive under loop concatenation $\mu : \Omega Y \times \Omega Y \to \Omega Y$.
+  \item \texttt{PsiLoopFiberExtExists}: there exist classes $x_4 \in H^4(\Omega E_3; \mathbb{Z}_2)$ and $x_5 \in H^5(\Omega E_3; \mathbb{Z}_2)$ restricting along $\Omega i_3 : \Omega F_3 \to \Omega E_3$ to the canonical looped fiber generators $e_4, e_5$, with reduced coproducts $\bar{\mu}^*(x_4) = \pi_1^*(u_2) \cup \pi_2^*(u_2)$ and $\bar{\mu}^*(x_5) = 0$.
+  \item \texttt{PsiLoopFiberKerSpan}: for any such $(x_4, x_5)$, the kernel of $(\Omega i_3)^* : H^6(\Omega E_3; \mathbb{Z}_2) \to H^6(\Omega F_3; \mathbb{Z}_2)$ is spanned over $\mathbb{Z}_2$ by $u_2^3$ and $u_2 \cup x_4$.
+  \item \texttt{PsiLoopCrossIndep}: the symmetric reduced-coproduct cross-terms
+  \[
+    \alpha = \pi_1^*(u_2^2)\cup\pi_2^*(u_2) + \pi_1^*(u_2)\cup\pi_2^*(u_2^2), \qquad
+    \beta = \pi_1^*(u_2)\cup\pi_2^*(x_4) + \pi_1^*(x_4)\cup\pi_2^*(u_2)
+  \]
+  are linearly independent over $\mathbb{Z}_2$ in $H^6(\Omega E_3 \times \Omega E_3; \mathbb{Z}_2)$.
+\end{enumerate}
+
+\paragraph{Proof of the reduction.}
+By \texttt{LoopSuspPrimitive}, both $u_2$ and $v_6$ are primitive, and by \texttt{psiLoopCompat} we have $\operatorname{Sq}^1 u_2 = 0$.
+Pulling back the defining fiber formula for $\varphi \in H^7(E_3; \mathbb{Z}_2)$ along $\mathrm{ev} \circ \Sigma(\Omega i_3) = i_3 \circ \mathrm{ev}$ and using instability $\operatorname{Sq}^4(e_2) = 0$ gives
+\[
+  (\Omega i_3)^*(v_6) = \operatorname{Sq}^2(e_4) + \operatorname{Sq}^1(e_5) = (\Omega i_3)^*(\operatorname{Sq}^2 x_4 + \operatorname{Sq}^1 x_5).
+\]
+Hence $w := v_6 - (\operatorname{Sq}^2 x_4 + \operatorname{Sq}^1 x_5) \in \ker(\Omega i_3)^*$, so by \texttt{PsiLoopFiberKerSpan} there exist $c_1, c_2 \in \mathbb{Z}_2$ with $w = c_1 u_2^3 + c_2 (u_2 \cup x_4)$.
+Applying the reduced coproduct $\bar{\mu}^*(z) = \mu^*(z) - \pi_1^*(z) - \pi_2^*(z)$ yields:
+\begin{itemize}
+  \item $\bar{\mu}^*(v_6) = 0$ and $\bar{\mu}^*(\operatorname{Sq}^1 x_5) = \operatorname{Sq}^1 \bar{\mu}^*(x_5) = 0$;
+  \item by Cartan's formula and $\operatorname{Sq}^1 u_2 = 0$, $\bar{\mu}^*(\operatorname{Sq}^2 x_4) = \operatorname{Sq}^2(\pi_1^*(u_2)\cup\pi_2^*(u_2)) = \alpha$;
+  \item $\bar{\mu}^*(u_2^3) = \alpha$ and $\bar{\mu}^*(u_2 \cup x_4) = \alpha + \beta$.
+\end{itemize}
+Comparing the two evaluations of $\bar{\mu}^*(w)$ gives $(c_1 + c_2 + 1)\alpha + c_2 \beta = 0$.
+By \texttt{PsiLoopCrossIndep}, $c_2 = 0$ and $c_1 = 1$, whence $v_6 - u_2^3 = \operatorname{Sq}^2 x_4 + \operatorname{Sq}^1 x_5 \in \operatorname{Indet}(\Psi, 2)$.
