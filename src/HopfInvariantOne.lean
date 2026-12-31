@@ -820,6 +820,7 @@ import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOpExistPowK3.Pack
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStep.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepCur.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepExist.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamTransfer.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionData.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.Basic

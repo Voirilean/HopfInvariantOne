@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M10M\_SYS\_VAL\_FAMTRANS: reduction}
+
+The card `M10M_SYS_VAL_FAMTRANS` is reduced to two flat direct children:
+\begin{enumerate}
+\item `M10M_SYS_VAL_FAMDIFF` proves `StdCycleDiffDecompStatement`: for every
+  $k\ge 3$ there is a syzygy datum $D$ of standard cycles $Z_p$ such that every
+  difference $z_2+z_1$ of two standard cycles of internal degree $2^k+1$, cutoff
+  $k$ and top coefficient $\mathrm{Sq}^1$ is a linear combination of the lower
+  components $Z_p$ with $p.1.2<k$ (Adams 1960, \S4.2 and Lemma 2.2.1; mainline
+  tools: `algSyzygy` and `decompose_cycle`).
+\item `M10M_SYS_VAL_FAMSTEP` proves the conditional transfer statement
+  `StdCycleDiffDecompStatement S α → TransferStatement S α σ`, i.e.\ that given
+  one particular operation on a standard cycle with the Theorem 4.5.1
+  $\mathbb{C}P^\infty$ evaluations, every other standard cycle carries such an
+  operation (Adams 1960, \S4.2 p.~89, Theorems 3.6.2 and 3.7.2, Lemma 4.3.2).
+\end{enumerate}
+The parent theorem `transfer` composes the two child statements; it is proved
+in `src/HopfInvariantOne/Impl/SecondaryOps/SecOpsCalcV3FamTransfer/Basic.lean`.
+
+\end{document}
