@@ -1,0 +1,15 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_BASE\_K3}}
+
+We reduce the $k=3$ base evaluation $\Phi_{0,3}(y^8) = y^{12}$ on $\mathbb{C}P^\infty$
+(Adams 1960, \S\S 4.4--4.5, Theorem~4.4.1) to three independent, parallelizable subcards:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_EXIST}: existence of a $k=2$ standard cycle
+        $d_2$ and universal two-stage Postnikov coset secondary operation $\Psi = \Phi_{0,2}$
+        associated with $h_0 h_2$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_EVAL}: evaluation $\Psi(y^4) = y^6$ on every
+        model of $\mathbb{C}P^\infty$ (zero indeterminacy in degree $12$).
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_STEP23}: Adams \S 4.5 squaring relation
+        $\Phi_{0,3}(y^8) = (\Psi(y^4))^2$ in $H^{24}(\mathbb{C}P^\infty;\mathbb{Z}_2)$.
+\end{enumerate}
+Combining these three results with the cup-power identity $y^6 \smile y^6 = y^{12}$ in
+\texttt{CosetBaseK3/Basic.lean} proves \texttt{UniversalCosetBaseK3} with zero \texttt{sorry}.
