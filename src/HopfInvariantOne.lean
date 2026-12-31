@@ -121,6 +121,7 @@ import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.H3Indep.Triples
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStep.Relations.Main
 import HopfInvariantOne.Impl.ExtCobar.SubCobarStepQn
 import HopfInvariantOne.Impl.ExtCobar.TripleCocycleRep
+import HopfInvariantOne.Impl.MainTheorem.Main
 import HopfInvariantOne.Impl.MinimalResolution.Basic
 import HopfInvariantOne.Impl.MinimalResolution.Main
 import HopfInvariantOne.Impl.ProjectiveSpaces.CPInf.AsymDiskCup

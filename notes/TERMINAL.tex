@@ -1,0 +1,13 @@
+\section*{Terminal Theorem: Adams Theorem 1.1.1(a) (Hopf Invariant One Theorem)}
+
+\subsection*{Goal}
+Prove \texttt{HopfInvariantOneHSpaceStatement}: for every integer $n \ge 1$, if the unit sphere $S^{n-1} \subseteq \mathbb{R}^n$ is an H-space (admits a continuous product with a two-sided unit), then $n \in \{1, 2, 4, 8\}$.
+
+\subsection*{Proof Summary}
+Let $n \ge 1$ and suppose $S^{n-1}$ is an H-space.
+\begin{enumerate}
+  \item If $n = 1$, the conclusion holds immediately.
+  \item Otherwise $n \ge 2$. If $n$ is not a power of $2$, Milestone \texttt{M9} (\texttt{AdamsConclusion.Main.no\_hspace\_non\_power\_of\_two}, combining the Hopf construction \texttt{M3} with Adem's decomposability theorem \texttt{M4}) shows that $S^{n-1}$ cannot be an H-space, a contradiction.
+  \item Hence $n = 2^r$ for some $r \in \mathbb{N}$. If $r \ge 4$, then $n = 2^r \ge 16$, and Milestone \texttt{M11} (\texttt{AdamsFinal.Main.hopfInvariantOnePowerOfTwo}, combining \texttt{M3}, \texttt{M4}, and the secondary cohomology operation decomposability of $\mathrm{Sq}^{2^{k+1}}$ from \texttt{M10}) shows that $S^{n-1}$ cannot be an H-space, a contradiction.
+  \item Therefore $r \in \{0, 1, 2, 3\}$, yielding $n = 2^r \in \{1, 2, 4, 8\}$.
+\end{enumerate}
