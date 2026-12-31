@@ -1,0 +1,12 @@
+\section{Reduction of \texttt{M10M\_SQFAM\_COSET\_MODEL}}
+
+We factor \texttt{CosetAdamsSquaringFamilyExists} (Adams 1960, \S\S3.3--3.6, 3.9, 4.4--4.5) into four independent flat proof obligations over the canonical two-stage Postnikov homotopy fiber contract \texttt{Specs.SecOpsCosetModelSplit}:
+
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_EXIST}: existence of fundamental classes on $K(\mathbb{Z}/2, n)$ (\texttt{emSpace}) and universal two-stage Postnikov coset-additive secondary operations (\texttt{UniversalCosetOp}) satisfying Adams Axiom~3 fiber restriction.
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN}: the Theorem~3.9.4 Cartan-power formula \texttt{CosetCartanPow} on $\mathbb{C}P^\infty$ for any \texttt{UniversalCosetOp}.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3}: the $k = 3$ base value $\Phi_{0,3}(y^8) = y^{12}$ (\texttt{CosetBaseValue}) on $\mathbb{C}P^\infty$ (Adams \S\S4.4--4.5, Theorem~4.4.1).
+  \item \texttt{M10M\_SQFAM\_COSET\_SQUARING}: the Adams \S4.5 squaring relation $\Phi_{0,k+1}(y^{2^{k+1}}) = (\Phi_{0,k}(y^{2^k}))^2$ on $\mathbb{C}P^\infty$.
+\end{enumerate}
+
+The reduction module \texttt{CosetModel.Basic} instantiates the mainline canonical triple $(S, \alpha, \sigma)$ from \texttt{SteenrodSquares.Main}, \texttt{ActionV2}, and \texttt{SuspensionV3Nat}, chooses a \texttt{UniversalCosetOp} for each standard cycle $d$, and assembles \texttt{CosetAdamsSquaringFamily}.
