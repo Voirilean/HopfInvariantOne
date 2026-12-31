@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{Reduction of \texttt{M10M\_SYS\_VAL}: Universal Two-Stage Postnikov Secondary Operation System (Adams \S\S3.6--4.5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+Card \texttt{M10M\_SYS\_VAL} asks for a system $\mathrm{sys} : \mathrm{SecondarySystem}\ S\ \alpha\ \sigma$
+of strictly additive stable secondary cohomology operations satisfying simultaneously:
+\begin{enumerate}
+  \item Adams's Theorem 3.7.1 linearity (\texttt{SysLin}): for every $k \ge 3$ and every syzygy
+  $d = (Z_p, a_p)$ of internal degree $2^{k+1}+1$ with $\sum_p a_p Z_p = 0$, the linear combination
+  $\sum_p a_p \Phi_p(u)$ is congruent to a primary operation $c \cdot u$ ($c \in \mathcal{A}_{2^{k+1}}$)
+  modulo the total indeterminacy;
+  \item Adams's Theorem 4.5.1 evaluations on $\mathbb{C}P^\infty$ (\texttt{FamilyEvalStd}): on standard
+  cycles of internal degree $2^k + 1$ with cutoff $J = k$ and $z(k) = \mathrm{Sq}^1$, we have
+  $\Phi_{0,k}(y^{2^k}) = y^{2^k + 2^{k-1}}$ for $k \ge 3$ and $\Phi_{0,k}(y^{2^{k'}}) = 0$ for
+  $k \neq 1$, $k' \ge 3$, $k < k'$.
+\end{enumerate}
+
+\section{Flat Three-Child Decomposition}
+We introduce the contract \texttt{Specs/SecOpsSysValSplit.lean} defining
+\texttt{UniversalCosetSystem}, which assigns to \emph{every} minimal cycle $(z, N, J)$ a
+two-stage Postnikov coset-additive secondary operation built over a single shared family of
+classifying maps $\mathrm{sqMap}_{m,r} : K(\mathbb{Z}_2, m) \to K(\mathbb{Z}_2, m + 2^r)$ realizing
+$\mathrm{Sq}^{2^r}$. The card decomposes into three independent flat \texttt{PROOF} children:
+\begin{enumerate}
+  \item \texttt{M10M\_SYS\_VAL\_UNIV} (\texttt{UniversalCosetSystemExists}): existence of
+  $\iota$ and $U : \mathrm{UniversalCosetSystem}\ S\ \alpha\ \sigma\ \iota$ (Adams \S\S3.3--3.6).
+  \item \texttt{M10M\_SYS\_VAL\_SYSLIN} (\texttt{UniversalCosetSysLin}): Adams Theorem 3.7.1
+  linearity for any \texttt{UniversalCosetSystem} $U$. Because every operation in $U$ uses the same
+  coordinate classifying maps $\mathrm{sqMap}$, coordinate forgetting gives canonical maps
+  $E_M(k) \to E_M(p.1.2)$ preserving fiber loop classes, so $\sum_p a_p Z_p = 0$ kills the fiber
+  restriction and the stable Serre exact sequence yields $c \in \mathcal{A}_{2^{k+1}}$.
+  \item \texttt{M10M\_SYS\_VAL\_K2VANISH} (\texttt{UniversalCosetVanishK2}): vanishing of universal
+  $\Phi_{0,2}$ on $y^{2^{k'}} \in H^{2\cdot 2^{k'}}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ for $k' \ge 3$.
+\end{enumerate}
+
+\section{Reduction Proof}
+Given $U$ from \texttt{M10M\_SYS\_VAL\_UNIV}, \texttt{LinearLift.cosetSecondaryOpLift} lifts every
+coset operation of $U$ to a strictly additive \texttt{SecondaryOp}, forming $\mathrm{sys}$.
+\begin{itemize}
+  \item \texttt{SysLin} transfers immediately from \texttt{M10M\_SYS\_VAL\_SYSLIN}, since each
+  per-pair lift difference lies in $\mathrm{indeterminacy}(Z_p)$ and its image under $a_p$ lies in
+  $\mathrm{linIndet}$.
+  \item For $k \ge 3$, $U$ restricts on every standard cycle $d : \mathrm{StdCycle}\ S\ \alpha\ k$
+  to a \texttt{UniversalCosetOp}. Mainline \texttt{CPDomIndet}, \texttt{CosetBaseK3},
+  \texttt{CosetSquaring}, \texttt{CosetCartan}, \texttt{CartanInduction}, and \texttt{PowEval}
+  yield both \texttt{cp\_value} and \texttt{cp\_vanish} for $k \ge 3$.
+  \item For $k = 0$, $2 \cdot 2^{k'} + (N - 1) = 2 \cdot 2^{k'} + 1$ is odd, so
+  $H^{2\cdot 2^{k'} + 1}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ is a subsingleton.
+  \item For $k = 2$, $y^{2^{k'}}$ lies in $\mathrm{InDomain}\ S\ 2$ (since $2 \mid \binom{2^{k'}}{1}$
+  and $2 \mid \binom{2^{k'}}{2}$ for $k' \ge 3$), the indeterminacy at degree $2\cdot 2^{k'}$
+  vanishes by \texttt{CPAction} and odd-degree vanishing, and \texttt{M10M\_SYS\_VAL\_K2VANISH}
+  concludes $\Phi_{0,2}(y^{2^{k'}}) = 0$.
+\end{itemize}
+
+\end{document}
