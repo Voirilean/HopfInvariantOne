@@ -175,6 +175,7 @@ import HopfInvariantOne.Impl.SecondaryOps.FinalDeduction.Basic
 import HopfInvariantOne.Impl.SecondaryOps.Particular.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CP.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3CPVal.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamBase.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamCycle.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamDiff.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ActUnique.Basic

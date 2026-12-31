@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10M\_SYS\_VAL\_FAMBASE}: base existence/evaluation of a standard-cycle particular operation $\Phi_{0,k}$}
+\author{Voirilean card \texttt{M10M\_SYS\_VAL\_FAMBASE}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target}
+
+The locked target \texttt{src/Targets/M10M\_SYS\_VAL\_FAMBASE.lean} asks for
+\texttt{HopfInvariantOne.Specs.SecOpsCalcV3FamAux.BaseEvalStatement}:
+for every family $S$ of mod $2$ Steenrod squares satisfying
+\texttt{SteenrodSquaresAxioms} $S$, every compatible graded left action $\alpha$
+satisfying \texttt{SteenrodActionProps} $S\,\alpha$, every natural suspension
+structure $\sigma$ satisfying \texttt{SuspensionPropsV3} $S\,\sigma$ and every
+$k \ge 3$, there is a standard minimal cycle $z$ of internal degree
+$N = 2^k + 1$, cut off at $J = k$ ($z\,r = 0$ for $r > k$), with top coefficient
+$z\,k = \mathrm{Sq}^1$ and $\mathrm{RelHolds}\;S\,\alpha\,z\,N$, together with a
+particular stable secondary cohomology operation
+\[
+  \mathrm{op} : \texttt{SecondaryOp}\; S\,\alpha\,\sigma\,z\,N\,J
+\]
+satisfying \texttt{OpEvalStd} $S\,\alpha\,\sigma\,k\,z\,N\,J\,\mathrm{op}$, i.e.\
+Adams (1960), Theorem~4.5.1 on every model of $\mathbb{CP}^\infty$:
+\[
+  \mathrm{op}\bigl(y^{2^k}\bigr) = y^{2^k + 2^{k-1}},
+  \qquad
+  \mathrm{op}\bigl(y^{2^{k'}}\bigr) = 0 \quad (k' \ge 3,\ k' > k).
+\]
+
+\section*{Paper reference}
+
+J.~F. Adams, \emph{On the non-existence of elements of Hopf invariant one},
+Annals of Math.\ \textbf{72} (1960), 20--104:
+\begin{itemize}
+  \item \S3.6, Theorem 3.6.1 (p.~69--74): existence of stable secondary cohomology
+        operations associated with a pair $(d, z)$;
+  \item \S4.2, pp.~87--89: the standard cycles $z_{i,j} = \mathrm{Sq}^{2^i} c_j +
+        \sum_{r<j} b_r c_r \in C_1(j)$ of internal degree $2^i + 2^j$ with
+        top coefficient $z_{i,j}\,j = \mathrm{Sq}^{2^i}$;
+  \item \S4.5, Theorem 4.5.1 (pp.~97--99): the evaluations
+        $\Phi_{0,j}(y^t) = t\,y^{h(t + 1/2)}$ ($h = 2^j$), in particular
+        $\Phi_{0,k}(y^{2^k}) = y^{2^k + 2^{k-1}}$ and vanishing on $y^{2^{k'}}$
+        for $k' > k$.
+\end{itemize}
+
+\section*{Decomposition into flat direct children}
+
+The card is split (under the project's \texttt{experimentalFeatures} flat-split
+regime) into two independent \texttt{PROOF} children, and the present card's
+\texttt{Impl} file carries the sorry-free reduction
+\texttt{Impl.SecondaryOps.SecOpsCalcV3FamBase.baseEval}.
+
+\paragraph{\texttt{M10M\_SYS\_VAL\_FAMCYC} (Adams \S4.2).}
+\texttt{Impl.SecondaryOps.SecOpsCalcV3FamCycle.stdCycleExists}:
+for all $S,\alpha$ with the axioms and all $k \ge 3$,
+$\mathrm{Nonempty}\;(\texttt{StdCycle}\;S\,\alpha\,k)$.
+The proof reduces directly to existing mainline results:
+\begin{itemize}
+  \item \texttt{Impl.SteenrodMilnor.Main.pairing\_exists} provides a Milnor pairing
+        $P$ with \texttt{MilnorPairingProps} $P$;
+  \item \texttt{Impl.SecondaryOps.Chapter4V2.SecOps.Alg.algSyzygy} applied to
+        $S, \alpha, P, k$ provides a syzygy datum $d : \texttt{SyzygyData}\;S\,\alpha\,k$
+        with \texttt{StandardCycles} $d$;
+  \item \texttt{Impl.SecondaryOps.Chapter4V2.SecOps.Rel.relOf} turns the minimal
+        cycles $d.Z\,p$ into \texttt{RelHolds}-relations;
+  \item taking the distinguished pair $p_0 = (0,k) : \texttt{PairIdx}\;k$
+        (\texttt{pair0k} $hk$) gives
+        $\mathrm{pairDeg}\;p_0 = 2^k + 1$, cutoff $p_0.\mathrm{snd} = k$,
+        minimality (\texttt{d.hz}), the relation (\texttt{hrel}),
+        and the top coefficient
+        $d.Z\,p_0\,k = \mathrm{Sq}^{2^0} = \mathrm{Sq}^1$ by
+        \texttt{StandardCycles} $d$.
+\end{itemize}
+This construction has been checked in the session scratch file and is
+sorry-free.
+
+\paragraph{\texttt{M10M\_SYS\_VAL\_FAMOP} (Adams \S3.6, \S4.5).}
+\texttt{Impl.SecondaryOps.SecOpsCalcV3FamOp.opEvalStd}:
+for all $S,\alpha,\sigma$ with the axioms and all $k \ge 3$ and every standard cycle
+datum $d : \texttt{StdCycle}\;S\,\alpha\,k$, there exists a particular operation
+$\mathrm{op} : \texttt{SecondaryOp}\;S\,\alpha\,\sigma\,d.z\,d.N\,d.hN\,d.J$
+satisfying \texttt{OpEvalStd}.  This is the substantive Adams construction: it
+requires the universal example / canonical fibering machinery of \S\S3.3--3.5 to
+construct the operations of Theorem 3.6.1 (Axioms 1--5 in Adams's strong form,
+including the universal-example condition of Lemma 3.6.3), the relation theorems
+of \S\S3.7, 3.9 together with Lemmas 4.3.1--4.3.4, the base evaluation
+(Theorem 4.4.1 via the Addendum), and finally the induction of \S4.5 proving
+Theorem 4.5.1.  The formal \texttt{SecondaryOp} interface of
+\texttt{Specs.SecondaryOpsV2} only records Axioms 1--4 and the weak form of
+Axiom 5, so the zero operation is a valid \texttt{SecondaryOp} with all CP values
+zero; the nonzero values required by \texttt{OpEvalStd} can only come from a
+genuine construction of the particular operations.
+
+\section*{Reduction}
+
+Given $S,\alpha,\sigma$ and the hypotheses $h_S,h_\alpha,h_\sigma$, and $k \ge 3$:
+\begin{enumerate}
+  \item apply \texttt{stdCycleExists} to obtain $d : \texttt{StdCycle}\;S\,\alpha\,k$;
+  \item apply \texttt{opEvalStd} to $d$ to obtain
+        $\mathrm{op} : \texttt{SecondaryOp}\;S\,\alpha\,\sigma\,d.z\,d.N\,d.hN\,d.J$
+        with $h_{\mathrm{op}} : \texttt{OpEvalStd}\;S\,\alpha\,\sigma\,k\,hk\,d.z\,d.N\,d.hN\,d.J\,\mathrm{op}$;
+  \item the structure $\langle d, \mathrm{op}, h_{\mathrm{op}}\rangle :
+        \texttt{StdOpData}\;S\,\alpha\,\sigma\,k\,hk$ gives
+        $\mathrm{Nonempty}\;(\texttt{StdOpData}\;S\,\alpha\,\sigma\,k\,hk)$.
+\end{enumerate}
+The reduction is implemented in
+\texttt{src/HopfInvariantOne/Impl/SecondaryOps/SecOpsCalcV3FamBase/Basic.lean}
+(namespace \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamBase}, theorem
+\texttt{baseEval}) and is checked by the split typechecker with the two child
+contracts as \texttt{sorry} stubs.
+
+\end{document}
