@@ -1,0 +1,16 @@
+\section{Serre Spectral Sequence for $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$}
+
+\textbf{Target declaration:} \texttt{PsiLoopE2PrimeKer6SerreSS} (\texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_SERRE\_SS}), corresponding to the Serre spectral sequence calculation for the looped fibration $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$ in Adams's proof of the Hopf Invariant One Theorem (Theorem~4.4.1 / Browder's argument on $\ker(\Psi)$).
+
+\subsection{Architecture of the Proof}
+Rather than constructing a spectral sequence from an arbitrary non-commutative \texttt{BoundedFilteredMod2DGA} (for which $E_2$-commutativity may fail), we establish $E_2$-commutativity directly for the simplicial skeletal filtered DGA \texttt{emPathPullbackDGA} $\varphi$ and assemble the multiplicative \texttt{FibrationSerreSS} in two modules:
+\begin{enumerate}
+  \item \textbf{$E_2$-page commutativity (\texttt{PullbackE2Comm.lean}):} For any simplicial map $f : E \to B$, the skeletal filtered mod~2 DGA \texttt{simpSkelFiltDGA} $f$ has a commutative $E_2$-page (\texttt{simpSkelFiltDGA\_e2\_comm}). Using Steenrod's simplicial $\cup_1$ product (\texttt{cup1Cochain}), its coboundary formula $\delta(a \cup_1 b) = a \cup b + b \cup a + \delta a \cup_1 b + a \cup_1 \delta b$, and its skeletal filtration bound $F^{p_1} \cup_1 F^{p_2} \subseteq F^{p_1 + p_2 - 1}$, the commutator $a \cup b + b \cup a$ of two $Z_2$-cocycles lies in $F^{p_1+p_2+1} + B_2^{p_1+p_2, q_1+q_2}$, hence vanishes in $E_2$. Instantiating at $f = \texttt{emPathPullbackProj}\,\varphi$ gives \texttt{emPathPullbackDGA\_e2\_comm}.
+  \item \textbf{Spectral sequence construction and transgressions (\texttt{Basic.lean}):}
+  \begin{itemize}
+    \item Given any \texttt{BoundedFilteredMod2DGA} $A$, \texttt{FibrationE2Witness} $W$, and $E_2$-commutativity \texttt{he2\_comm}, \texttt{mkFibrationSerreSS} packages the bigraded page algebras \texttt{PageAlg A (effR r)} with their commutative $\mathbb{Z}_2$-algebra structures (\texttt{pageCommRing}, \texttt{pageAlgebra}), differentials (\texttt{ssDiff}), and homology transitions (\texttt{ssNextLin}).
+    \item \textbf{Abutment (\texttt{dgaFiltCohom\_step}, \texttt{dgaFiltCohom\_advance}):} If $E_{n+2}^{m, n-m} = 0$ for all $1 \le m < n$, then every cocycle $z \in F^m A^n$ decomposes as $z = u + dw$ with $u \in F^{m+1} A^n$, advancing the cohomology filtration inductively from $F^1 H^n(A)$ to $F^n H^n(A)$, where \texttt{W.filt\_top\_mem\_im\_proj} yields a preimage in $H^n(B; \mathbb{Z}_2)$.
+    \item \textbf{Differentials (\texttt{mkFibrationSerreSS\_d2\_zero}, \texttt{d3\_transg}, \texttt{d5\_transg}):} Filtrational witnesses \texttt{FiltD2Zero} and \texttt{FiltTransgresses} lift through \texttt{pageNext\_lift\_step} to yield $d_2(\mathrm{Sq}^1 f_2) = 0$, $d_3(f_2) = \mathrm{Sq}^1 b_2$, and $d_5(f_2^2) = \mathrm{Sq}^2 \mathrm{Sq}^1 b_2$.
+    \item Finally, \texttt{psiLoopE2PrimeKer6SerreSS} combines the completed simplicial pullback model (\texttt{psiLoopE2PrimeSimpModel}), canonical $E_2$ witness (\texttt{emPathPullbackE2Witness}), and filtrational transgression witnesses (\texttt{emPathPullbackTransgressions}), transports the witness along the multiplicative cohomology equivalences, and applies \texttt{mkFibrationSerreSS}.
+  \end{itemize}
+\end{enumerate}
