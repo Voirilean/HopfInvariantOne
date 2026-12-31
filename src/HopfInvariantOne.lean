@@ -822,6 +822,15 @@ import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStep.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepCur.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepExist.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamTransfer.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.Basic
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenKMapAdd
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenKMapSusp
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenKMapSuspAux
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenLift
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenStablePhi
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenStablePhiLift
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenStableProps
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3ValUniv.GenTower
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionData.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2.Basic
 import HopfInvariantOne.Impl.SecondaryOps.SuspensionV2Eq.Basic
