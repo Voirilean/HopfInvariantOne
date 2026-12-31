@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Reduction of \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_LIFT}}
+
+We reduce the degree-$6$ lifting statement
+\[
+  \ker\bigl((\Omega i'_2)^* : H^6(\Omega E'_2; \mathbb{Z}_2) \to H^6(\Omega F'_2; \mathbb{Z}_2)\bigr)
+  \subseteq
+  \operatorname{im}\bigl((\Omega p'_2)^* : H^6(\Omega K(\mathbb{Z}_2, 3); \mathbb{Z}_2) \to H^6(\Omega E'_2; \mathbb{Z}_2)\bigr)
+\]
+for the looped fibration $\Omega F'_2 \xrightarrow{\Omega i'_2} \Omega E'_2 \xrightarrow{\Omega p'_2} \Omega K(\mathbb{Z}_2, 3)$ into two independent child obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_SERRE\_SS}: Existence of the multiplicative mod $2$ cohomological Serre spectral sequence for $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$ with $d_2(\operatorname{Sq}^1 f_2) = 0$, $d_3(f_2) = \operatorname{Sq}^1 b_2$, and $d_5(f_2^2) = \operatorname{Sq}^2\operatorname{Sq}^1 b_2$.
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_EM2\_COHOM}: Low-degree mod $2$ cohomology of $\Omega K(\mathbb{Z}_2, 3) \simeq K(\mathbb{Z}_2, 2)$ and $\Omega F'_2 = \Omega^2 K(\mathbb{Z}_2, 4) \simeq K(\mathbb{Z}_2, 2)$: $H^1 = 0$, $H^2 = \mathbb{Z}_2 \cdot \iota$, $H^3 = \mathbb{Z}_2 \cdot \operatorname{Sq}^1 \iota$, $H^4 = \mathbb{Z}_2 \cdot \iota^2$, and $\mathbb{Z}_2$-linear independence of $b_2^2 \operatorname{Sq}^1 b_2$ and $b_2 \operatorname{Sq}^2\operatorname{Sq}^1 b_2$ in $H^7(\Omega K(\mathbb{Z}_2, 3); \mathbb{Z}_2)$.
+\end{enumerate}
+
+Given these two obligations, \texttt{SerreAlg.lean} proves purely algebraically that all five intermediate $E_8^{p,q}$ entries with $p+q=6$ and $1 \le p \le 5$ vanish:
+\begin{itemize}
+  \item $E_2^{1,5} = 0$ from $H^1(B) = 0$ and $E_2^{5,1} = 0$ from $H^1(F) = 0$;
+  \item $E_4^{3,3} = 0$ because $d_3(f_2 \cdot \operatorname{Sq}^1 f_2) = (\operatorname{Sq}^1 b_2) \otimes (\operatorname{Sq}^1 f_2)$;
+  \item $E_4^{4,2} = 0$ because $d_3(b_2^2 \otimes f_2) = b_2^2 \operatorname{Sq}^1 b_2 \ne 0$ in $E_3^{7,0}$;
+  \item $E_6^{2,4} = 0$ because $d_5(b_2 \otimes f_2^2) = b_2 \operatorname{Sq}^2\operatorname{Sq}^1 b_2 \ne 0$ in $E_5^{7,0} \cong H^7(B) / \langle b_2^2 \operatorname{Sq}^1 b_2 \rangle$.
+\end{itemize}
+Convergence of the edge filtration then gives $\ker((\Omega i'_2)^*) \subseteq \operatorname{im}((\Omega p'_2)^*)$ in degree $6$.
+
+\end{document}
