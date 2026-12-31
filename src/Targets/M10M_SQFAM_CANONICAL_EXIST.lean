@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqFamSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CanonicalExist.Basic
+
+theorem verify_m10m_sqfam_canonical_exist :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSqFamSplit.CanonicalAdamsSquaringFamilyExists :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CanonicalExist.Basic.canonicalAdamsSquaringFamilyExists

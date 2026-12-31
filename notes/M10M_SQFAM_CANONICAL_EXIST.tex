@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M10M\_SQFAM\_CANONICAL\_EXIST: Split Reduction}
+
+We factor \texttt{CanonicalAdamsSquaringFamilyExists} into three flat child obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_CP\_DOM\_INDET}: for every standard cycle $d$ at level $k \ge 3$
+  and every $t \ge 1$, the class $y^{2^k t} \in H^{2 \cdot 2^k t}(\mathbb{C}P^\infty; \mathbb{Z}_2)$
+  lies in $\mathrm{InDomain}\ S\ d.J$ and the indeterminacy submodule vanishes in degree $2 \cdot 2^k t$.
+  \item \texttt{M10M\_SQFAM\_LINEAR\_LIFT}: any coset-additive secondary operation
+  (\texttt{CosetSecondaryOp}) lifts over $\mathbb{Z}_2$ to a strictly additive \texttt{SecondaryOp}
+  agreeing with it modulo indeterminacy on $\mathrm{InDomain}$.
+  \item \texttt{M10M\_SQFAM\_COSET\_MODEL}: existence of a canonical model $(S, \alpha, \sigma)$
+  carrying a \texttt{CosetAdamsSquaringFamily}.
+\end{enumerate}
+Because the indeterminacy vanishes on $\mathbb{C}P^\infty$ at every degree $2 \cdot 2^k t$,
+the lifted strictly additive operations agree identically with the coset-additive ones on all
+powers $y^{2^k t}$, preserving \texttt{CartanPow}, \texttt{BaseValue} at $k = 3$, and the
+\S4.5 squaring relation.
+\end{document}
