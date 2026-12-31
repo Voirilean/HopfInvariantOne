@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M10M\_SQFAM\_COSET\_CARTAN: Adams \S3.9 (Theorem 3.9.4) Cartan-Power Formula on $\mathbb{C}P^\infty$}
+
+This card reduces \texttt{UniversalCosetCartanPow} to two independent flat proof obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN\_LIFT} (\texttt{TwoStageLiftExists}):
+    for any $m \ge 1$, universal two-stage Postnikov data $td$, space $X$, and class
+    $x \in H^m(X; \mathbb{Z}_2)$ in $\mathrm{InDomain}(S, d.J, m)$, there is a continuous lift
+    $g : |\mathrm{Sing}(X)| \to \mathrm{hofib}(td.\mathrm{kMap})$ realizing $\varepsilon^*(x)$.
+  \item \texttt{M10M\_SQFAM\_COSET\_CARTAN\_UNIV} (\texttt{UniversalProductCartanModIndet}):
+    in the stable range $2^k + 1 < m_1, m_2$, the external cup product $u_1 \smile u_2$ on
+    $E_1 \times E_2$ lies in $\mathrm{InDomain}(S, d.J, m_1 + m_2)$ and satisfies Adams's universal
+    Cartan formula
+    \[
+      u.\mathrm{op}(u_1 \smile u_2) \equiv \varphi_1 \smile u_2 + u_1 \smile \varphi_2
+      \pmod{\mathrm{indeterminacy}}
+    \]
+    on $E_1 \times E_2$.
+\end{enumerate}
+
+Given any model of $\mathbb{C}P^\infty$ and $t \ge 1$, we set $m_1 = 2 \cdot 2^k t$ and
+$m_2 = 2 \cdot 2^k$ (both strictly greater than $2^k + 1$ since $k \ge 3$).
+By \texttt{cpDomainAndIndetBot}, the classes $y^{2^k t}$, $y^{2^k}$, and $y^{2^k(t+1)}$ lie in
+$\mathrm{InDomain}(S, d.J)$ and have vanishing indeterminacy on $\mathbb{C}P^\infty$, hence also on
+$|\mathrm{Sing}(\mathbb{C}P^\infty)|$ via the cohomology isomorphism $\varepsilon^*$.
+Lifting $y^{2^k t}$ and $y^{2^k}$ to $g_1 : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_1$ and
+$g_2 : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_2$, pulling back the universal Cartan formula
+along $(g_1, g_2)$, and cancelling the bijection $\varepsilon^*$ yields \texttt{CosetCartanPow}.
+\end{document}
