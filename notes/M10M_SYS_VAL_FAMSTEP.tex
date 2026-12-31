@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Notes for card \texttt{M10M\_SYS\_VAL\_FAMSTEP}: transfer of the Theorem 4.5.1 evaluations between standard cycles}
+\author{Voirilean card \texttt{M10M\_SYS\_VAL\_FAMSTEP}}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Target}
+The locked target \texttt{src/Targets/M10M\_SYS\_VAL\_FAMSTEP.lean} asks for
+\[
+  \forall S\,\alpha\,\sigma,\quad
+  \texttt{StdCycleDiffDecompStatement}\;S\,\alpha \;\longrightarrow\;
+  \texttt{TransferStatement}\;S\,\alpha\,\sigma .
+\]
+Here, for $k\ge 3$, \texttt{TransferStatement} says: given a standard cycle datum
+$d_1 : \texttt{StdOpData}\;S\,\alpha\,\sigma\,k\,h_k$ (a standard minimal cycle
+$z_1$ of internal degree $N=2^k+1$, cutoff $J=k$, top coefficient
+$z_1(k)=\mathrm{Sq}^1$, together with a particular stable secondary operation
+$\mathrm{op}_1$ satisfying the Adams Theorem 4.5.1 evaluations \texttt{OpEvalStd})
+and any other standard cycle $d_2 : \texttt{StdCycle}\;S\,\alpha\,k$, there exists a
+particular operation $\mathrm{op}_2$ for $z_2$ satisfying \texttt{OpEvalStd}.
+
+\section*{Adams reference and the obstruction to the algebraic route}
+The mathematical input is Adams (1960), Theorem 4.5.1 together with the
+independence of the choice of the standard cycles $z_{i,j}$ in \S 4.2 (p.~89),
+Theorem 3.6.2 (uniqueness modulo primary operations) and Theorem 3.7.1/3.7.2
+(linearity and composition along maps of pairs).
+
+As recorded in \texttt{docs/shared/notes/m10m-sys-val-famstep-gap.md} and
+\texttt{docs/shared/notes/m10m-sys-val-famstep-gap-v2.md}, the purely algebraic
+cycle decomposition \texttt{StdCycleDiffDecompStatement} (proved in card
+\texttt{M10M\_SYS\_VAL\_FAMDIFF}) carries no operation-level data, and the formal
+interface \texttt{Specs.SecondaryOpsV2.SecondaryOp} records additivity,
+naturality, stability and the Peterson--Stein congruence only modulo the
+submodule \texttt{indeterminacy} of the cycle, without the universal-example
+condition of Adams \S 3.6. Consequently the operation-level transfer is not
+derivable from the cycle decomposition alone.
+
+\section*{Reduction delivered by the split}
+Following the re-routing recorded in the INVALID\_STATEMENT review of this card,
+the transfer is decomposed into two children:
+\begin{itemize}
+  \item \texttt{M10M\_SYS\_VAL\_FAMSTEP\_EXIST} states the existence of a
+    particular operation satisfying \texttt{OpEvalStd} for every standard cycle
+    $d : \texttt{StdCycle}\;S\,\alpha\,k$ (Adams 1960, Theorem 4.5.1; the
+    statement of card \texttt{M10M\_SYS\_VAL\_FAMOP}); that child depends on the
+    existing card \texttt{M10M\_SYS\_VAL\_FAMOP} and is closed by its
+    theorem \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.opEvalStd}.
+  \item \texttt{M10M\_SYS\_VAL\_FAMSTEP\_CUR} states the curried implication
+    \[
+      \bigl(\forall S\,\alpha\,\sigma,\;\text{existence for all standard cycles}\bigr)
+      \;\longrightarrow\;
+      \forall S\,\alpha\,\sigma,\;
+      \texttt{StdCycleDiffDecompStatement}\;S\,\alpha \to
+      \texttt{TransferStatement}\;S\,\alpha\,\sigma ,
+    \]
+    proved by the identity on operation data: the \texttt{StdOpData} hypothesis
+    $d_1$ is not needed because the existence hypothesis already supplies
+    $\mathrm{op}_2$ for every standard cycle $d_2$.
+\end{itemize}
+The file \texttt{Impl/SecondaryOps/SecOpsCalcV3FamStep/Basic.lean} composes the
+two children into the required theorem \texttt{transferOfDecomp}, which is
+definitionally the locked target of this card. No additional arithmetic,
+cohomological or Steenrod-algebra input is required in the reduction step.
+
+\end{document}
