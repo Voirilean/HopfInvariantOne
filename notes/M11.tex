@@ -1,0 +1,14 @@
+\section*{Milestone M11: Adams Theorem 1.1.1 (Power-of-Two Branch, $n = 2^r \ge 16$)}
+
+\subsection*{Goal}
+Prove \texttt{HopfInvariantOnePowerOfTwoStatement}: for every integer $n = 2^r \ge 16$, the sphere $S^{n-1}$ does not admit an H-space structure.
+
+\subsection*{Proof Summary}
+Let $n = 2^r \ge 16$, so $r \ge 4$, $k := r - 1 \ge 3$, and $n = 2^{k+1}$. Suppose for contradiction that $S^{n-1}$ is an H-space.
+\begin{enumerate}
+  \item By Milestone \texttt{M3} (\texttt{hopf\_construction\_reduction}), there exist a continuous map $f : S^{2n-1} \to S^n$ and a cohomology class $u \in H^n(C_f; \mathbb{Z}_2)$ on the mapping cone $C_f = S^n \cup_f E^{2n}$ such that $u \smile u \neq 0$.
+  \item By the two-cell cohomology computation of \texttt{M3} (\texttt{two\_cell\_mappingCone\_cohomology} with $m = n \ge 2$), $H^{n+t}(C_f; \mathbb{Z}_2)$ is trivial for all $0 < t < n = 2^{k+1}$.
+  \item By Milestone \texttt{M4} (\texttt{steenrodSquaresStatement}), there exists a family $S$ of mod $2$ Steenrod squares satisfying all standard axioms, in particular $\mathrm{Sq}^n u = u \smile u$.
+  \item By Milestone \texttt{M10} (\texttt{secondaryOperationDecomposability}), since $k \ge 3$ and all intermediate cohomology groups $H^{n+t}(C_f; \mathbb{Z}_2)$ ($0 < t < 2^{k+1}$) vanish, we obtain $\mathrm{Sq}^{2^{k+1}} u = 0$.
+\end{enumerate}
+Hence $u \smile u = \mathrm{Sq}^n u = \mathrm{Sq}^{2^{k+1}} u = 0$, contradicting $u \smile u \neq 0$.
