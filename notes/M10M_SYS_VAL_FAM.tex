@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{M10M\_SYS\_VAL\_FAM: Adams \S\S 3.6, 4.2, 4.5}
+
+This card provides the existence half of
+\texttt{HopfInvariantOne.Specs.SecOpsCalcV3Std.SecOpsValuesStatement}:
+for every family $S$ of Steenrod squares satisfying \texttt{SteenrodSquaresAxioms S},
+every compatible left action $\alpha$ and every natural suspension structure $\sigma$,
+there is a family $f : \texttt{PhiFamily } S\ \alpha\ \sigma$ of particular operations
+$\Phi_{0,k}$ whose assembled system
+$\texttt{assembleSystem } S\ \alpha\ \sigma\ f$ satisfies \texttt{FamilyEvalStd}.
+
+\paragraph{Split reduction.}
+The proof is decomposed into two flat independent child cards, matching the two
+ingredients of Adams (1960), \S\S 3.6, 4.2 and 4.5:
+\begin{enumerate}
+\item \texttt{M10M\_SYS\_VAL\_FAMBASE} (\texttt{BaseEvalStatement}): for every
+  $k \ge 3$ there exists a standard cycle $z$ of internal degree $2^k+1$ cut off at
+  $J=k$ with top coefficient $z(k) = \mathrm{Sq}^1$, together with a particular stable
+  secondary operation (\texttt{SecondaryOp}) carrying the Theorem 4.5.1 evaluations on
+  every model of $\mathbb{C}P^\infty$:
+  $\Phi_{0,k}(y^{2^k}) = y^{2^k + 2^{k-1}}$ and
+  $\Phi_{0,k}(y^{2^{k'}}) = 0$ for $k' > k$, $k' \ge 3$, $k \ne 1$
+  (\texttt{OpEvalStd}).
+\item \texttt{M10M\_SYS\_VAL\_FAMTRANS} (\texttt{TransferStatement}): independence of
+  the choice of standard cycle.  Given one standard cycle carrying a particular
+  operation with the Theorem 4.5.1 evaluations, every other standard cycle of the same
+  degree $2^k+1$ and cutoff $J=k$ also carries a particular operation with the same
+  Theorem 4.5.1 evaluations (Adams 1960, \S 4.2 p.~89, Theorems 3.6.2 and 3.7.2).
+\end{enumerate}
+The parent reduction (\texttt{SecOpsCalcV3Fam.Basic}) chooses, for each $k \ge 3$, a
+base datum from the first child and applies the transfer theorem to every standard
+cycle $z$ appearing in \texttt{FamilyEvalStd}; non-standard cycles are assigned the
+zero secondary operation \texttt{zeroSecondaryOp}.  The reduction is checked by the
+Lean~4 kernel without \texttt{sorry}.
+\end{document}
