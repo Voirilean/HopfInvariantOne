@@ -1,0 +1,17 @@
+\section{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_EVAL}
+
+Proof-carrying flat decomposition of Adams (1960), \S\S 4.3--4.4 (Theorem 4.4.1 / Lemma 4.3.1),
+reducing $\Phi_{0,2}(y^4) = y^6$ in $H^{12}(\mathbb{C}P^\infty;\mathbb{Z}_2)$ to three
+independent child obligations via the auxiliary degree-$4$ universal secondary operation $\Psi$
+associated with the Adem relation $\mathrm{Sq}^4\mathrm{Sq}^1 + \mathrm{Sq}^2\mathrm{Sq}^3 + \mathrm{Sq}^1\mathrm{Sq}^4 = 0$:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_OP\_EXIST}: existence of a universal two-stage
+        Postnikov secondary operation $\Psi$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441}: Adams Addendum Theorem 4.4.1
+        ($\Psi(y) = y^3$ in $H^6(\mathbb{C}P^\infty;\mathbb{Z}_2)$).
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_LEMMA431}: Adams Lemma 4.3.1 specialized to
+        $\mathbb{C}P^\infty$ ($\Phi_{0,2}(y^4) = \mathrm{Sq}^6(\Psi(y))$ in
+        $H^{12}(\mathbb{C}P^\infty;\mathbb{Z}_2)$).
+\end{enumerate}
+Combining these with $\mathrm{Sq}^6(y^3) = \binom{3}{3} y^6 = y^6$ from
+\texttt{ComplexProjectiveSpaceAxioms.sq\_even} yields $\Phi_{0,2}(y^4) = y^6$ directly.
