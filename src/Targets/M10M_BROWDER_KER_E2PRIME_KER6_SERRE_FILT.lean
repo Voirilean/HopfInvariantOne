@@ -1,0 +1,10 @@
+import HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderKerE2PrimeKer6SerreSplit
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.Ker.E2Prime.Ker6Lift.SerreSS.Filt.Basic
+
+namespace HopfInvariantOne.Targets
+
+theorem target_M10M_BROWDER_KER_E2PRIME_KER6_SERRE_FILT :
+    HopfInvariantOne.Specs.SecOpsCosetBaseK3PsiThm441BrowderKerE2PrimeKer6SerreSplit.PsiLoopE2PrimeFilteredDGA :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.CosetBaseK3.PsiEval.Thm441.Browder.Ker.E2Prime.Ker6Lift.SerreSS.Filt.Basic.psiLoopE2PrimeFilteredDGA
+
+end HopfInvariantOne.Targets

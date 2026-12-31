@@ -1,0 +1,9 @@
+\section{Reduction of \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_SERRE\_FILT}}
+
+We decompose \texttt{PsiLoopE2PrimeFilteredDGA} into three flat, mutually independent sub-obligations using the simplicial Eilenberg--MacLane path-pullback model $E_\varphi = \mathrm{emSimpSet}(2) \times_{\mathrm{emSimpSet}(3)} \mathrm{emPathSimpSet}(2)$ equipped with the skeletal filtration \texttt{emPathPullbackDGA}:
+\begin{enumerate}
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_MODEL}: constructs $\varphi : \mathrm{emSimpSet}(2) \to \mathrm{emSimpSet}(3)$ classifying $\mathrm{Sq}^1 \iota_2$ and multiplicative mod 2 cohomology isomorphisms identifying $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$ with $|\mathrm{emSimpSet}(2)| \to |E_\varphi| \to |\mathrm{emSimpSet}(2)|$.
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_E2}: constructs the canonical \texttt{FibrationE2Witness} $W$ on \texttt{emPathPullbackDGA} $\varphi$ satisfying \texttt{IsCanonicalPullbackE2Witness}.
+  \item \texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_TRANSG}: constructs explicit simplicial cochain witnesses for $d_2(\mathrm{Sq}^1 \iota_2) = 0$, $d_3(\iota_2) = \varphi^*(\iota_3)$, and $d_5(\iota_2^2) = \varphi^*(\mathrm{Sq}^2 \iota_3)$.
+\end{enumerate}
+Transporting $W$ along the multiplicative cohomology isomorphisms $(e_B, e_F, e_E)$ yields the required \texttt{FibrationE2Witness} and filtrational witnesses on $\Omega F'_2 \to \Omega E'_2 \to \Omega K(\mathbb{Z}_2, 3)$.
