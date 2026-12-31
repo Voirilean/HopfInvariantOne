@@ -1,0 +1,28 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+
+\title{M10M\_SYS\_VAL\_FAMSTEP\_EXIST: Existence of Particular Operations on Standard Cycles}
+\author{HopfInvariantOne Formalization Notes}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Overview}
+We prove \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamStepExist.existOpEvalStd}:
+for every family $S$ of mod $2$ Steenrod squares satisfying \texttt{SteenrodSquaresAxioms},
+every compatible left action $\alpha$ (\texttt{SteenrodActionProps}), every natural suspension
+structure $\sigma$ (\texttt{SuspensionPropsV3}), every $k \ge 3$, and every standard cycle
+datum $d : \mathrm{StdCycle}\ S\ \alpha\ k$ (internal degree $N = 2^k + 1$, cutoff $J = k$,
+top coefficient $z(k) = \mathrm{Sq}^1$), there exists a particular stable secondary operation
+$\mathrm{op} : \mathrm{SecondaryOp}\ S\ \alpha\ \sigma\ d.z\ d.N\ d.hN\ d.J$ satisfying
+\texttt{OpEvalStd} (Adams 1960, Theorem~4.5.1).
+
+\section{Proof}
+The statement coincides with \texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.opEvalStd},
+already established by card \texttt{M10M\_SYS\_VAL\_FAMOP}. Importing
+\texttt{HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.Basic} and applying
+\texttt{opEvalStd} closes the goal directly.
+
+\end{document}
