@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Notes for card \texttt{M10M\_SYS\_VAL\_FAMOP}: Adams \S\S 3.3--3.6, 4.3--4.5}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Card target.}
+For every family $S$ of mod $2$ Steenrod squares satisfying \texttt{SteenrodSquaresAxioms}
+$S$, every compatible left action $\alpha$ (\texttt{SteenrodActionProps} $S$ $\alpha$),
+every natural suspension structure $\sigma$ (\texttt{SuspensionPropsV3} $S$ $\sigma$),
+every $k \ge 3$ and every standard cycle datum
+$d : \texttt{StdCycle}\ S\ \alpha\ k$ (internal degree $N = 2^k+1$, cutoff $J = k$,
+top coefficient $z\,k = \mathrm{Sq}^1$, minimal cycle satisfying the relation), there exists
+a particular stable secondary operation
+\[
+  \mathrm{op} : \texttt{SecondaryOp}\ S\ \alpha\ \sigma\ d.z\ d.N\ d.hN\ d.J
+\]
+satisfying \texttt{OpEvalStd}: on every model $CP$ of $\mathbb{C}P^\infty$,
+\[
+  \mathrm{op}(y^{2^k}) = y^{2^k + 2^{k-1}},
+  \qquad
+  \mathrm{op}(y^{2^{k'}}) = 0 \quad (k' \ge 3,\ k' > k).
+\]
+
+\paragraph{Factoring of the target (three flat children).}
+The auxiliary file \texttt{Specs/SecOpsCalcV3FamOpAux.lean} introduces the predicates:
+\begin{itemize}
+\item \texttt{BaseValue} $S$ $\alpha$ $\sigma$ $k$ $hk$ $d$ $op$: the Theorem 4.5.1 base
+  value $op(y^{2^k}) = y^{2^k+2^{k-1}}$ on every model of $\mathbb{C}P^\infty$
+  (Adams 1960, Theorem 4.5.1, $i=0$, $t=1$);
+\item \texttt{CartanPow} $S$ $\alpha$ $\sigma$ $k$ $hk$ $d$ $op$: the Cartan--power formula
+  on $\mathbb{C}P^\infty$
+  \[
+    op\bigl(y^{2^k(t+1)}\bigr)
+      = op\bigl(y^{2^k t}\bigr)\cdot y^{2^k}
+        + y^{2^k t}\cdot op\bigl(y^{2^k}\bigr)
+    \qquad (t \ge 1),
+  \]
+  a consequence of the Cartan formula for secondary operations (Adams 1960,
+  Theorem 3.9.4, applied to the powers $y^{2^k t}$ and $y^{2^k}$; the intermediate terms
+  of the expansion yield zero, exactly as in \S 4.5);
+\item \texttt{PowFormula} $S$ $\alpha$ $\sigma$ $k$ $hk$ $d$ $op$: the full power formula
+  \[
+    op\bigl(y^{2^k t}\bigr) = t\cdot y^{2^k t + 2^{k-1}} \qquad (t \ge 1)
+  \]
+  on every model of $\mathbb{C}P^\infty$ (Adams 1960, Theorem 4.5.1).
+\end{itemize}
+The three child cards are:
+\begin{enumerate}
+\item \texttt{M10M\_SYS\_VAL\_FAMOP\_EXIST}: proves \texttt{ExistenceStatement}, i.e.\ for
+  every standard cycle $d$ there is a particular stable secondary operation satisfying
+  \texttt{BaseValue} and \texttt{CartanPow}.  This is the construction half of the card:
+  Adams \S\S 3.3--3.6 (universal examples, canonical fiberings, Theorem 3.6.1 existence of
+  an operation satisfying Axioms 1--5 including the universal-example normalization of
+  Lemma 3.6.3, Theorem 3.6.2 uniqueness modulo primary operations), \S\S 3.7, 3.9
+  (Theorems 3.7.1, 3.7.2 and the Cartan formula Theorem 3.9.4), \S 4.2 (standard cycles
+  $z_{i,j}$), \S 4.4 (Theorem 4.4.1, via the Addendum, pp.~100--103) and the base
+  evaluation of \S 4.5.
+\item \texttt{M10M\_SYS\_VAL\_FAMOP\_CARTAN}: proves \texttt{CartanInductionStatement},
+  i.e.\ \texttt{BaseValue} together with \texttt{CartanPow} implies \texttt{PowFormula} on
+  every model of $\mathbb{C}P^\infty$, by induction on $t$:
+  the coefficient of $y^{2^k t + 2^{k-1}}$ in $op(y^{2^k t})$ is $t \bmod 2$,
+  starting from $t = 1$ and using the Cartan--power recurrence
+  $f(t+1) = f(t) + 1$.
+\item \texttt{M10M\_SYS\_VAL\_FAMOP\_EVAL}: proves \texttt{PowEvalStatement}, i.e.\
+  \texttt{PowFormula} implies \texttt{OpEvalStd}: the value clause is $t = 1$, and for
+  $k' > k$ the vanishing clause is obtained at $t = 2^{k'-k}$, which is even, so
+  $t \cdot y^{2^{k'} + 2^{k-1}} = 0$.  (The indeterminacy of the standard cycle vanishes
+  on $\mathbb{C}P^\infty$ in all even degrees of the relevant parity, by the mainline
+  \texttt{CPActionStatement}.)
+\end{enumerate}
+
+\paragraph{Assembly.}
+The parent reduction \texttt{Impl/SecondaryOps/SecOpsCalcV3FamOp/Basic.lean} unpacks the
+operation and its two properties from \texttt{ExistenceStatement}, applies
+\texttt{CartanInductionStatement} to obtain \texttt{PowFormula}, and applies
+\texttt{PowEvalStatement} to conclude \texttt{OpEvalStd}.
+
+\paragraph{Mainline inputs used by the children.}
+\texttt{Specs.SecOpsCalcV3FamAux} (\texttt{StdCycle}, \texttt{OpEvalStd}),
+\texttt{Specs.SecOpsCalcV3Std}, \texttt{Impl.SecondaryOps.SecOpsCalcV3FamCycle.stdCycleExists},
+\texttt{Impl.SecondaryOps.Chapter4V2.SecOps.Alg.algSyzygy},
+\texttt{Impl.SecondaryOps.Chapter4V2.SecOps.Rel.relOf},
+\texttt{Impl.SecondaryOps.Chapter4V2.SecOps.CPAction.cpAction},
+\texttt{Impl.SecondaryOps.Chapter4V2.SecOps.Final},
+\texttt{Impl.SecondaryOps.SuspensionV3Nat.naturalSuspensionStatement},
+\texttt{Impl.SecondaryOps.ActionV2.steenrodActionStatement}, and the cup-product
+calculus of \texttt{Impl.Cohomology.Main} / \texttt{Impl.Cohomology.CupStruct.Main}.
+
+\end{document}
