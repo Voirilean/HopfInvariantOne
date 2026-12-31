@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+
+\section*{Card M10M\_SYS: Adams \S\S3.6--4.5 with natural suspension}
+
+The parent target is \texttt{HopfInvariantOne.Specs.SecondaryOpsV3.SecOpsCalcNaturalStatement}:
+given a Milnor pairing $P$, Steenrod squares $S$, a compatible left action $\alpha$ and a
+\emph{natural} suspension isomorphism $\sigma$ commuting with the squares, construct a system
+$\mathrm{sys}$ of stable secondary cohomology operations satisfying Adams's Theorem 3.7.1
+linearity (\texttt{SysLin}) and the Theorem 4.5.1 evaluations on $\mathbb{CP}^\infty$
+(\texttt{CPValue}).
+
+The previous split of this card introduced the interface \texttt{SecOpsCalcV3Aux.PhiFamily}
+whose particular operations $\Phi_{0,k}$ were quantified over all minimal cycles $z$ of
+internal degree $2^k+1$ cut off at $J=k$, including the zero cycle $z=0$; its companion
+\texttt{FamilyProps} demanded the nonzero value $y^{2^k+2^{k-1}}$ for every such cycle.  For the
+zero cycle the indeterminacy is trivial, so the corresponding operation is an exact natural
+stable operation; this contradicts the H-space multiplication of $\mathbb{CP}^\infty$
+(documented in \texttt{docs/shared/notes/m10m-sys-phi-zero-cycle-gap-v2.md}).  Hence the child
+card \texttt{M10M\_SYS\_PHI} was invalidated and the split rolled back.
+
+\paragraph{Repaired interface (\texttt{Specs/SecOpsCalcV3Std.lean}).}
+The new predicate \texttt{FamilyEvalStd} imposes the Theorem 4.5.1 evaluations, for a given
+system $\mathrm{sys}$, only on the \emph{standard} cycles: minimal cycles $z$ of internal
+degree $N=2^k+1$ with cutoff $J=k$ and top coefficient $z\,k=\mathrm{Sq}^1$ (the
+\texttt{StandardCycles} normalization of Adams \S4.2, which is exactly the class of cycles
+appearing at the pair $(0,k)$ of a standard syzygy), and the vanishing clause for
+$k'>k$, $k'\ge 3$ (the clause $k\ne 1$ reflects that the pair $(0,1)$ is omitted from
+\texttt{PairIdx}).
+
+\paragraph{Split and reduction.}
+\begin{itemize}
+\item \texttt{M10M\_SYS\_VAL} (\texttt{SecOpsValuesStatement}): existence of a system
+  $\mathrm{sys}$ of stable secondary operations with \texttt{SysLin} for all syzygies and the
+  per-cycle evaluations \texttt{FamilyEvalStd} on $\mathbb{CP}^\infty$; this is the genuine
+  Adams \S\S3.6--4.5 construction.
+\item \texttt{M10M\_SYS\_CPV} (\texttt{CPValueFromEvalStatement}): from \texttt{FamilyEvalStd}
+  for a system derive the \texttt{CPValue} contract for every standard syzygy.  The proof
+  splits on the pair $p=(i,j)$: the nonzero branch is the pair $(0,k)$ and uses
+  \texttt{cp\_value}; the other branches use \texttt{cp\_vanish} (for $i=0$, $2\le j<k$),
+  degree parity (odd output degree for $i\ge 1$, or $i=j/0$), or the vanishing clause at
+  level ($k=2$).
+\item The parent reduction imports both child implementations and assembles
+  \texttt{SecOpsCalcNaturalStatement} from \texttt{SecOpsValuesStatement} and
+  \texttt{CPValueFromEvalStatement}.
+\end{itemize}
+
+The new interface excludes the zero cycle from the evaluation clauses and does not force
+particular operations on non-standard cycles, avoiding the obstruction that invalidated
+\texttt{M10M\_SYS\_PHI}.
+
+\end{document}
