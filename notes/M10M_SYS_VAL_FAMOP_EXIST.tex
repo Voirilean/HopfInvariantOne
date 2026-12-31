@@ -1,0 +1,7 @@
+\section*{Reduction of \texttt{M10M\_SYS\_VAL\_FAMOP\_EXIST}}
+Following Adams (1960), \S\S3.3--3.6, 3.9, 4.4--4.5, we factor \texttt{ExistenceStatement} into two independent flat sub-cards via \texttt{Specs.SecOpsCalcV3FamOpSquaring}:
+\begin{enumerate}
+  \item \texttt{M10M\_SYS\_VAL\_FAMOP\_EXIST\_SQFAM} constructs a family \texttt{AdamsSquaringFamily} of particular stable secondary operations $\Phi_{0,k}$ ($k \ge 3$) on standard cycles carrying the Theorem 3.9.4 Cartan-power formula, the $k = 3$ base value (Theorem 4.4.1 / \S4.5), and the \S4.5 squaring relation $\Phi_{0,k+1}(y^{2^{k+1}}) = (\Phi_{0,k}(y^{2^k}))^2$ on every model of $\mathbb{C}P^\infty$.
+  \item \texttt{M10M\_SYS\_VAL\_FAMOP\_EXIST\_SQIND} proves \texttt{BaseValue} for all $k \ge 3$ and all standard cycles $d$ from \texttt{AdamsSquaringFamily} by induction on $k \ge 3$ using \texttt{stdCycleExists} and the cup-power law $y^a \smile y^b = y^{a+b}$.
+\end{enumerate}
+The parent reduction file directly composes \texttt{squaringInduction} with \texttt{squaringFamily}.
