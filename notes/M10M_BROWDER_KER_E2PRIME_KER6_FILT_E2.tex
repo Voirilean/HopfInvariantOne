@@ -1,0 +1,46 @@
+\section{Canonical $E_2$ Witness for the Simplicial EM Path-Pullback Skeletal DGA}
+
+This note documents the proof of \texttt{EMPathPullbackE2Witness}
+(\texttt{M10M\_BROWDER\_KER\_E2PRIME\_KER6\_FILT\_E2}) for any simplicial map
+$\varphi : K(\mathbb{Z}/2, 2) \to K(\mathbb{Z}/2, 3)$ preserving the zero simplex.
+
+\subsection{Architecture}
+The proof constructs a \texttt{FibrationE2Witness} for the skeletal-filtered DGA
+$A = \mathrm{emPathPullbackDGA}\,\varphi$ together with its canonical base-edge and
+fiber-edge identifications:
+\begin{enumerate}
+  \item \textbf{Base Edge and Filtration Edges (\texttt{Prism.lean}, \texttt{BaseEdge.lean})}:
+  Constructs the base-edge homomorphism \texttt{pullbackE2Base} via normalized simplicial
+  cochains, proves injectivity (\texttt{pullbackE2Base\_inj}), multiplicativity
+  (\texttt{pullbackE2Base\_mul}), canonical characterization (\texttt{pullbackE2Base\_canon}),
+  the total cohomology isomorphism \texttt{pullbackCohomIso}, and the top-filtration image
+  property \texttt{pullback\_filt\_top\_mem\_im\_proj} using the simplicial cone/prism
+  section over the path fibration.
+  \item \textbf{Fiber Edge (\texttt{FiberEdge.lean})}:
+  Constructs the fiber-edge homomorphism \texttt{pullbackE2Fiber} by inverting the bijective
+  restriction map \texttt{e2FiberToSimp}, proves multiplicativity (\texttt{pullbackE2Fiber\_mul}),
+  canonical characterization (\texttt{pullbackE2Fiber\_canon}), and the kernel-in-$F^1$
+  property (\texttt{pullback\_ker\_incl\_mem\_filt1}).
+  \item \textbf{Simplicial Relative K\"unneth Theorem (\texttt{SimpChain.lean},
+  \texttt{SimpAW.lean}, \texttt{SimpCone.lean}, \texttt{SimpEZ.lean}, \texttt{StdQuot.lean},
+  \texttt{RedSplit.lean}, \texttt{RelKunnethBase.lean}, \texttt{RelKunneth.lean})}:
+  Develops the $\mathbb{Z}/2$-linear simplicial chain/cochain machinery, Alexander--Whitney
+  and Eilenberg--Zilber maps with acyclic-model homotopy, the reduced splitting of
+  $C_*(\Delta^p, \partial \Delta^p)$, and proves the relative K\"unneth decomposition
+  (\texttt{relKunneth\_decomp}) and injectivity (\texttt{relKunneth\_inj}) for
+  $(\Delta^{p'+1}, \partial \Delta^{p'+1}) \times F$.
+  \item \textbf{Local Trivialization and $E_2$ Tensor Spanning (\texttt{E2Triv.lean},
+  \texttt{E2SpanAux.lean}, \texttt{E2Span.lean})}:
+  Constructs the local trivialization $\mathrm{trivMap}\,\varphi\,p\,\beta :
+  \Delta^p \times K(\mathbb{Z}/2, 2) \to E_\varphi$, establishes Eilenberg--Zilber
+  uniqueness for nondegenerate simplices, glues relative cochains along nondegenerate
+  base $(p'+1)$-simplices, and verifies the exact cup-product pullback formula
+  \texttt{pullback\_trivMap\_cup}. For any $z \in Z_2^{p'+1, n}$, applying
+  \texttt{relKunneth\_decomp} over each nondegenerate base $(p'+1)$-simplex $\beta$ extracts
+  normalized base $(p'+1)$-cochains $a_i$ in a finite fiber cohomology basis; subtracting
+  $\sum_i (p^* a_i) \smile y_i + d\eta$ pushes $z$ into $F^{p'+2}$, and applying
+  \texttt{relKunneth\_inj} over $(p'+2)$-simplices forces $d a_i = 0$, proving
+  \texttt{pullbackE2\_span}.
+  \item \textbf{Assembly (\texttt{Basic.lean})}:
+  Combines all components into \texttt{emPathPullbackE2Witness}.
+\end{enumerate}
