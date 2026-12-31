@@ -1,0 +1,6 @@
+import HopfInvariantOne.Specs.SecOpsCalcV3FamOpSquaring
+import HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceSqFam.Basic
+
+theorem verify_m10m_sys_val_famop_exist_sqfam :
+    HopfInvariantOne.Specs.SecOpsCalcV3FamOpSquaring.AdamsSquaringFamilyStatement :=
+  HopfInvariantOne.Impl.SecondaryOps.SecOpsCalcV3FamOp.ExistenceSqFam.Basic.squaringFamily

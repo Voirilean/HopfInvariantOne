@@ -1,0 +1,18 @@
+\section*{Reduction of \texttt{M10M\_SYS\_VAL\_FAMOP\_EXIST\_SQFAM}}
+
+We factor \texttt{AdamsSquaringFamilyStatement} (existence of an \texttt{AdamsSquaringFamily}
+for every triple $(S, \alpha, \sigma)$ satisfying \texttt{SteenrodSquaresAxioms},
+\texttt{SteenrodActionProps}, and \texttt{SuspensionPropsV3}) into three independent
+obligations:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_ACT\_UNIQUE}: for a fixed $S$, the compatible graded left
+    Steenrod algebra action $\alpha$ is unique (pure algebra on \texttt{steenrodDegreePiece}).
+  \item \texttt{M10M\_SQFAM\_SQ\_SUSP\_UNIQUE}: the pair $(S, \sigma)$ is unique up to
+    equality (Steenrod--Epstein uniqueness of mod~$2$ Steenrod squares together with
+    uniqueness of the natural mod~$2$ suspension isomorphism).
+  \item \texttt{M10M\_SQFAM\_CANONICAL\_EXIST}: existence of one concrete triple
+    $(S_0, \alpha_0, \sigma_0)$ carrying an \texttt{AdamsSquaringFamily}
+    (Adams 1960, \S\S3.3--3.6, 3.9, 4.4--4.5).
+\end{enumerate}
+Transporting the canonical family along the equalities $S_0 = S$, $\sigma_0 = \sigma$,
+and $\alpha_0 = \alpha$ immediately yields \texttt{AdamsSquaringFamilyStatement}.
