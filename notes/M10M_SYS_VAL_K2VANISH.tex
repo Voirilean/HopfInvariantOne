@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb, amsthm}
+
+\title{Adams Theorem 4.5.1 ($k = 2$ Vanishing): Universal $\Phi_{0,2}(y^{2^{k'}}) = 0$ for $k' \ge 3$}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Statement}
+Let $(S, \alpha, \sigma)$ be a Steenrod square and suspension system with Eilenberg--MacLane
+fundamental classes $\iota$ and a universal two-stage Postnikov coset-additive secondary
+operation system $U$. For any minimal cycle $z$ of internal degree $N = 5$ cut off at $J = 2$
+with $z(2) = \mathrm{Sq}^1$, any integer $k' \ge 3$, and any model $\mathbb{C}P^\infty$ with
+generator $y \in H^2(\mathbb{C}P^\infty; \mathbb{Z}_2)$, we prove:
+\[
+  \Phi_{0,2}\!\left(y^{2^{k'}}\right) = 0 \in H^{2 \cdot 2^{k'} + 4}(\mathbb{C}P^\infty; \mathbb{Z}_2).
+\]
+
+\section{Proof Architecture}
+\begin{enumerate}
+  \item \textbf{Domain and vanishing indeterminacy on $\mathbb{C}P^\infty$} (\texttt{K2Model.lean}):
+    Write $t = 2^{k'-3} \ge 1$, $s = 4t = 2^{k'-1} \ge 4$, and $m = 2s = 2^{k'} \ge 8 > 5$.
+    By Lucas's theorem modulo $2$ and vanishing of odd-degree cohomology on $\mathbb{C}P^\infty$,
+    both $u = y^s \in H^m(\mathbb{C}P^\infty; \mathbb{Z}_2)$ and
+    $y^{2^{k'}} = u \smile u \in H^{2m}(\mathbb{C}P^\infty; \mathbb{Z}_2)$ lie in
+    $\mathrm{InDomain}(S, 2)$ and have zero indeterminacy for $(z, 5)$.
+
+  \item \textbf{Universal product Cartan formula at $k = 2$, $m > 5$}
+    (\texttt{FiberTrans.lean}, \texttt{FiberLift.lean}, \texttt{Ker.lean}, \texttt{Kunneth.lean}):
+    Packaging $(z, 5, 2)$ into a $k = 2$ standard cycle and universal two-stage Postnikov space
+    $E_m = \mathrm{HomotopyFiber}(k_m)$, we construct a fiber-adjusted representative
+    $c_1 \in H^{2m+4}(E_m \times E_m; \mathbb{Z}_2)$ matching $\Phi(u_1 \smile u_2)$ modulo
+    indeterminacy and restricting on $F_m \times E_m$ to $\varphi_1 \smile u_2 + u_1 \smile \varphi_2$.
+    Symmetrizing via the coordinate swap gives $c_2$, and the stable-range Serre/K\"unneth
+    analysis (valid for $m > 2^2 + 1 = 5$, since $t + 2 \le 6 \le m$ for all $1 \le t \le 4$)
+    kills $c_1 - (\varphi_1 \smile u_2 + u_1 \smile \varphi_2)$ modulo indeterminacy.
+
+  \item \textbf{Diagonal pullback and $\mathbb{Z}_2$ cancellation} (\texttt{Basic.lean}):
+    Lifting $u$ to $g_1 : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to E_m$ and pulling back along the
+    diagonal $(g_1, g_1)$ yields, since indeterminacy vanishes on $\mathbb{C}P^\infty$:
+    \[
+      \Phi_{0,2}(u \smile u) = \Phi_{0,2}(u) \smile u + u \smile \Phi_{0,2}(u)
+      = \Phi_{0,2}(u) \smile u + \Phi_{0,2}(u) \smile u = 0
+    \]
+    by graded commutativity of the cup product over $\mathbb{Z}_2$ and $x + x = 0$.
+\end{enumerate}
+
+\end{document}
