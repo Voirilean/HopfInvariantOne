@@ -1,0 +1,16 @@
+\section{Kernel of $(\Omega i_3)^*$ on $H^6(\Omega E_3; \mathbb{Z}_2)$}
+
+We decompose \texttt{PsiLoopFiberKerSpan} (Adams Addendum \S4.4, pp.\ 101--103) into three independent sub-obligations using the intermediate two-stage Postnikov space
+$E'_2 = \mathrm{hofib}(k_0 : K(\mathbb{Z}_2, 3) \to K(\mathbb{Z}_2, 4))$
+and the residual looped fiber product
+$Y_{4,5} = \Omega^2 K(\mathbb{Z}_2, 6) \times \Omega^2 K(\mathbb{Z}_2, 7)$:
+
+\begin{enumerate}
+  \item \texttt{PsiLoopProdSplit}: a CW-approximated product splitting
+  $\Phi : |\mathrm{Sing}(\Omega E'_2)| \times Y_{4,5} \to \Omega E_3$
+  inducing cohomology isomorphisms in all degrees and compatible with $u_2$, $x_4$, and the fiber inclusions $\Omega i'_2$ and $\Omega i_3$.
+  \item \texttt{PsiLoopProdKunneth}: mod 2 K\"unneth splitting on $|\mathrm{Sing}(\Omega E'_2)| \times Y_{4,5}$ in degrees $2, 4, 6$.
+  \item \texttt{PsiLoopE2PrimeProps}: $(\Omega i'_2)^*(u'_2) = 0$, $H^2(\Omega E'_2; \mathbb{Z}_2) = \mathbb{Z}_2 \cdot u'_2$, and $\ker((\Omega i'_2)^* : H^6(\Omega E'_2; \mathbb{Z}_2) \to H^6(\Omega F'_2; \mathbb{Z}_2)) = \mathbb{Z}_2 \cdot (u'_2)^3$.
+\end{enumerate}
+
+By connectivity ($Y_4$ is $3$-connected and $Y_5$ is $4$-connected) and double loop-suspension bijectivity on $K(\mathbb{Z}_2, 6)$, $H^4(Y_{4,5}; \mathbb{Z}_2)$ is spanned by $e_4$. Pulling any $w \in \ker((\Omega i_3)^*)$ back along $\Phi$ eliminates the $H^6(Y_{4,5})$ term, expresses the $(2,4)$ K\"unneth cross-term as $c_2 \cdot \Phi^*(u_2 \cup x_4)$ modulo $\mathrm{fst}^* H^6$, and reduces the remaining $\mathrm{fst}^*$ term to $c_1 \cdot \Phi^*(u_2^3)$ via \texttt{PsiLoopE2PrimeProps}. Injectivity of $\Phi^*$ in degree $6$ yields $w = c_1 u_2^3 + c_2 (u_2 \cup x_4)$.
