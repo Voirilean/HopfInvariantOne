@@ -1,0 +1,17 @@
+\section{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441}
+
+Proof-carrying flat decomposition of Adams (1960), Addendum to \S 4.4 (Theorem 4.4.1, pp.~100--103),
+reducing $\Psi(y) = y^3$ in $H^6(\mathbb{C}P^\infty;\mathbb{Z}_2)$ to three independent child
+obligations on the loop space $\Omega E_3$ of the degree-$3$ universal example $E_3$ for $\Psi$:
+\begin{enumerate}
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_COMPAT}: $u_2 \in \mathrm{InDomainPsi}$
+        and $\Psi(u_2) \equiv v_6 \pmod{\mathrm{indeterminacyPsi}}$ on $\Omega E_3$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_BROWDER}: Liulevicius--Browder
+        primitive-element congruence $v_6 \equiv u_2^3 \pmod{\mathrm{indeterminacyPsi}}$ on
+        $\Omega E_3$.
+  \item \texttt{M10M\_SQFAM\_COSET\_BASE\_K3\_PSI\_THM441\_CPLIFT}: existence of a lift
+        $g : |\mathrm{Sing}(\mathbb{C}P^\infty)| \to \Omega E_3$ with $g^* u_2 = \mathrm{counit}^* y$.
+\end{enumerate}
+Pulling back $\Psi(u_2) \equiv u_2^3$ along $g$ and using the vanishing of $\mathrm{indeterminacyPsi}$
+and the cohomology isomorphism $\mathrm{counit}^* : H^*(\mathbb{C}P^\infty;\mathbb{Z}_2) \xrightarrow{\sim}
+H^*(|\mathrm{Sing}(\mathbb{C}P^\infty)|;\mathbb{Z}_2)$ yields $\Psi(y) = y^3$.
